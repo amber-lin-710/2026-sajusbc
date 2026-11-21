@@ -488,7 +488,7 @@ footer { margin-top: 28px; font-size: 13px; color: var(--muted); }
   </section>
 </div>
 
-<script src="players-data.js?v=2d7c2143"></script>
+<script src="players-data.js?v=699f52fc"></script>
 <script src="past-data.js?v=3417bd7e"></script>
 <script src="results-data.js?v=402ca9cc"></script>
 <script>
@@ -596,13 +596,13 @@ const DAYS = [
     ] },
   { id: "dec27", dow: "Sun", date: "Dec 27", long: "Sunday, December 27",
     label: { u26: "Training camp", u21: "Training camp", u16: "Arrivals day" },
-    count: { u26: "12 teams", u21: "7 teams" },
+    count: { u26: "11 teams", u21: "7 teams" },
     items: [...camp("u26"), ...camp("u21"), ...arrive("u16"),
       span("20:00", "22:00", "Optional evening activity", "TBD", true),
     ] },
   { id: "dec28", dow: "Mon", date: "Dec 28", long: "Monday, December 28",
     label: { u26: "Round robin\n6 × 10 boards", u21: "Round robin\n7 × 8 boards", u26w: "Arrivals day", u16: "Training camp" },
-    count: { u26: "12 teams", u21: "7 teams", u16: "14 pairs" },
+    count: { u26: "11 teams", u21: "7 teams", u16: "14 pairs" },
     items: [
       ...play("u26", U26_RR, "Match", 1, 10, 1, U26_MEALS),
       ...play("u21", U21_RR, "Match", 1, 8, 1, U21_MEALS),
@@ -611,7 +611,7 @@ const DAYS = [
     ] },
   { id: "dec29", dow: "Tue", date: "Dec 29", long: "Tuesday, December 29",
     label: { u26: "Round robin\n5 × 10 boards", u21: "Round robin\n7 × 8 boards", u26w: "Training camp", u16: "Training camp", chal: "Arrivals day" },
-    count: { u26: "12 teams", u21: "7 teams", u26w: "8 pairs", u16: "14 pairs" },
+    count: { u26: "11 teams", u21: "7 teams", u26w: "8 pairs", u16: "14 pairs" },
     items: [
       ...play("u26", U26_RR.slice(0, 5), "Match", 7, 10, 1, [["13:45","15:15","Lunch"],["18:00","20:00","Dinner"]]),
       ...play("u21", U21_RR, "Match", 8, 8, 1, U21_MEALS),
@@ -662,7 +662,7 @@ const DAYS = [
     ] },
 ];
 const INTRO = {
-  u26:  "One day of training camp, a 12-team round robin (11 matches of 10 boards), then 60-board knockouts: 4 segments of 15 boards per day. The USA1 Final runs 120 boards over two days.",
+  u26:  "One day of training camp, an 11-team round robin (11 rounds of 10-board matches; each team has one bye), then 60-board knockouts: 4 segments of 15 boards per day. The USA1 Final runs 120 boards over two days.",
   u21:  "One day of training camp, a double round robin (14 matches of 8 boards, one bye per round), then 60-board knockouts: 4 segments of 15 boards per day.",
   u26w: "Two days of training camp, then a three-day final. Each day is a full round robin of up to 8 pairs: 7 rounds of 8 boards.",
   u16:  "Two days of training camp, a two-day qualifier (14 pairs, 13 rounds of 8 boards), then a two-day final for the top 8 pairs (double round robin, 14 rounds of 8 boards). Round times match the U26 Women schedule. Pairs that don't reach the final can drop into the U16 Challenger.",
