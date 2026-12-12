@@ -15,7 +15,7 @@ img { max-width: 100%; }
 <title>2026 Sam Amer JUSBC</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600..700&family=Figtree:wght@400;600;700&family=DM+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600..800&family=Figtree:wght@400;600;700&display=swap">
 <style>
 /* Layout: masthead with USBF mark → category tabs → week time-grid for one category (columns = days) on wide screens, day-by-day agenda on phones */
 /* Palette: taken from the USBF mark — raspberry (♥♦) and royal blue (♠♣) on a warm white, deep aubergine ink */
@@ -42,7 +42,6 @@ img { max-width: 100%; }
   --ev-chal: #7a4bb0;
   --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
   --font-body: "Figtree", "Avenir Next", "Segoe UI", sans-serif;
-  --font-mono: "DM Mono", ui-monospace, Menlo, monospace;
   --tint: 12%;
   --shade-camp: 24%;
   --shade-play: 9%;
@@ -378,9 +377,9 @@ nav.cats { display: flex; gap: 6px; overflow-x: auto; padding-block: 16px 18px; 
 .lane { border-left: 1px solid var(--line); }
 .hour { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line); }
 .hour.half { border-top-style: dashed; opacity: .55; }
-.axis .t { position: absolute; right: 8px; transform: translateY(-50%); font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+.axis .t { position: absolute; right: 8px; transform: translateY(-50%); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--muted); }
 .blk { position: absolute; left: 4px; right: 4px; border-radius: 0; padding: 3px 7px; overflow: hidden; font-size: 12.5px; line-height: 1.22; display: grid; align-content: start; gap: 1px; z-index: 1; }
-.blk .tm { font-family: var(--font-mono); font-size: 10px; opacity: .8; }
+.blk .tm { font-size: 11.5px; font-weight: 600; opacity: .85; font-variant-numeric: tabular-nums; }
 .blk .ti { font-weight: 700; }
 .blk .nt { font-size: 11.5px; opacity: .85; }
 .blk.camp { background: color-mix(in srgb, var(--c) var(--shade-camp), var(--surface)); border-left: 4px solid var(--c); }
@@ -401,7 +400,7 @@ nav.cats { display: flex; gap: 6px; overflow-x: auto; padding-block: 16px 18px; 
 .agenda ol { list-style: none; margin: 0; padding: 0; }
 .agenda li { display: grid; grid-template-columns: 108px 1fr; gap: 10px; padding: 7px 14px; border-top: 1px solid var(--line); }
 .agenda li:first-child { border-top: none; }
-.agenda li .tm { font-family: var(--font-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 2px; }
+.agenda li .tm { font-size: 13px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 2px; }
 .agenda li.meal { color: var(--muted); }
 .agenda li.span .ti { color: var(--accent); }
 .agenda li .nt { display: block; font-size: 13px; color: var(--muted); }
