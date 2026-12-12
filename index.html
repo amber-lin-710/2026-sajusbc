@@ -893,7 +893,7 @@ function renderCity() {
     const css = getComputedStyle(document.documentElement);
     const col = (v) => css.getPropertyValue(v).trim() || "#333";
     cityMap = L.map("citymap", { scrollWheelZoom: false }).setView(GEO.hyatt, 12);
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", { maxZoom: 19, subdomains: "abcd", attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>' }).addTo(cityMap);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(cityMap);
     const hotel = L.circleMarker(GEO.hyatt, { radius: 10, color: "#fff", weight: 3, fillColor: col("--ink"), fillOpacity: 1 }).addTo(cityMap).bindPopup("<b>Hyatt Regency Santa Clara</b><br>Tournament hotel").bindTooltip("Hotel", { permanent: true, direction: "right", className: "maplabel" });
     const layers = {};
     for (const g of CITY) {
