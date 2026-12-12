@@ -1086,8 +1086,8 @@ function drawTable(ev, D, roster) {
   const d1 = (k) => firsts.includes(k) && k ? ' class="d1"' : "";
   return `<div class="rrbox" id="draw"><div class="tblwrap"><table class="x dr"><thead><tr><th class="l" rowspan="2">Draw</th>${D.days.map((d, k) => `<th colspan="${d.n}"${k ? ' class="d1"' : ""}>${esc(d.label)}</th>`).join("")}</tr>
     <tr>${Array.from({ length: R }, (_, k) => `<th${d1(k)}>R${k + 1}</th>`).join("")}</tr></thead><tbody>${
-    D.teams.map((t, i) => `<tr data-row="${i}"><td class="l team"><span class="no">${i + 1}.</span>${tm(t, roster)}</td>${opp[i].map((o, k) => o ? `<td${d1(k)}>${o}</td>` : `<td class="bye${firsts.includes(k) && k ? " d1" : ""}">Bye</td>`).join("")}</tr>`).join("")
-  }</tbody></table></div><p class="xkey">Each row shows a team's opponents in order, by team number.${ev === "u21" ? " Tuesday's rounds repeat Monday's in reverse order, so every pair of teams meets twice." : ""}</p></div>`;
+    D.teams.map((t, i) => `<tr data-row="${i}"><td class="l team"><span class="no">${i + 1}.</span>${tm(t, roster)}</td>${opp[i].map((o, k) => o ? `<td${d1(k)}><span class="tm" tabindex="0" data-team="${esc(D.teams[o - 1])}" data-players="${esc(playersFor(D.teams[o - 1], roster))}">${o}</span></td>` : `<td class="bye${firsts.includes(k) && k ? " d1" : ""}">Bye</td>`).join("")}</tr>`).join("")
+  }</tbody></table></div><p class="xkey">Each row shows a team's opponents in order, by team number. Hover over or tap a number to see that team.${ev === "u21" ? " Tuesday's rounds repeat Monday's in reverse order, so every pair of teams meets twice." : ""}</p></div>`;
 }
 // Knockout bracket with the teams still to be decided
 function emptyBracket(pfx, stages) {
