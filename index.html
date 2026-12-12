@@ -536,7 +536,7 @@ footer { margin-top: 28px; font-size: 13px; color: var(--muted); }
 <script src="players-data.js?v=55aba910"></script>
 <script src="past-data.js?v=082a1c4a"></script>
 <script src="results-data.js?v=402ca9cc"></script>
-<script src="draw-data.js?v=49218412"></script>
+<script src="draw-data.js?v=5b14b1e4"></script>
 <script>
 const EVENTS = {
   u26:  { name: "U26 Open", sub: "Teams", suit: "♠" },
@@ -760,7 +760,7 @@ function renderSite() {
 // ---------- Announcements (newest first) ----------
 const NEWS = [
   { date: "Saturday, December 12, 2026", items: [
-    { title: "U26 and U21 round-robin draws posted", html: `<p>The draws for the U26 Open and U21 Open round robins are on the Results page.</p><div class="links"><button class="drawlink" data-draw="u26" style="--c:${color("u26")}">${suit("u26")}U26 Open draw</button><button class="drawlink" data-draw="u21" style="--c:${color("u21")}">${suit("u21")}U21 Open draw</button></div>` },
+    { title: "U21 round-robin draw posted", html: `<p>The draw for the U21 Open round robin is on the Results page.</p><div class="links"><button class="drawlink" data-draw="u21" style="--c:${color("u21")}">${suit("u21")}U21 Open draw</button></div>` },
     { title: "The trophies have arrived!", html: `<figure class="nphoto"><img src="photos/news/trophies-2026-12-12.jpg" alt="The 2026 Sam Amer JUSBC trophies" loading="lazy"><figcaption>Engravings have not been added yet.</figcaption></figure>` },
     { title: "Hotel room confirmations sent", html: `<p>Hotel room confirmations have been sent out. If you have any questions, please email <a href="mailto:amber.y.lin@gmail.com">amber.y.lin@gmail.com</a>.</p>` },
   ] },
@@ -1100,7 +1100,7 @@ function liveResults(ev) {
     teams.map((a, i) => `<tr data-row="${i}"><td class="rk"></td><td class="l team" data-row="${i}"><span class="no">${i + 1}.</span>${tm(a, roster)}</td><td class="tot"></td>${teams.map((_, j) => `<td data-col="${j}"${i === j ? ' class="self"' : ""}></td>`).join("")}<td></td></tr>`).join("")
   }</tbody></table></div>`;
   return `<div class="rhead"><h2>${suit(ev)}${EVENTS[ev].name} Teams</h2><p>Results will be posted here during the event. Hover over or tap a team name to see its players.</p></div>
-    <section class="rsec"><h3>${icon("match")}Round robin</h3><div class="rrpair"><div class="rrbox">${cross}<p class="xkey">Teams are listed by draw number. Click a row to highlight that team.</p></div>${D ? drawTable(ev, D, roster) : ""}</div>${tbdLinks}</section>
+    <section class="rsec"><h3>${icon("match")}Round robin</h3><div class="rrpair"><div class="rrbox">${cross}<p class="xkey">Teams are listed by team number. Click a row to highlight that team.</p></div>${D ? drawTable(ev, D, roster) : ""}</div>${tbdLinks}</section>
     ${["USA1", "USA2"].map((pfx) => emptyBracket(pfx, KO_2026[ev][pfx])).join("")}`;
 }
 // The draw: each team's opponent (by team number) in each round
