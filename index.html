@@ -175,8 +175,8 @@ table.x tbody tr.hl td.self { background: color-mix(in srgb, var(--c) 34%, var(-
 .xkey { margin: 0 auto; font-size: 12.5px; color: var(--muted); }
 .xkey b.q1 { color: var(--c); } .xkey b.q2 { color: var(--muted); }
 /* Instant player popover (positioned by script so scroll containers don't clip it) */
-.tm { cursor: help; text-decoration: underline dotted color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: 3px; }
-.tm:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 0; }
+.tm[data-team] { cursor: help; text-decoration: underline dotted color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: 3px; }
+.tm[data-team]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 0; }
 #pop { position: fixed; z-index: 50; max-width: 280px; padding: 9px 11px; border-radius: 0; background: var(--ink); color: var(--bg); font-size: 12.5px; line-height: 1.4; box-shadow: 0 6px 20px rgba(0,0,0,.18); pointer-events: none; }
 #pop b { display: block; font-family: var(--font-display); font-size: 13.5px; margin-bottom: 2px; }
 .tblwrap { background: var(--surface); border: 1px solid var(--line); border-radius: 0; overflow-x: auto; }
@@ -1001,9 +1001,9 @@ function teamsResults(ev, d, roster) {
     p.style.left = x + "px"; p.style.top = y + "px";
   };
   const hide = () => { const p = pop(); if (p) p.hidden = true; };
-  document.addEventListener("mouseover", (e) => { const el = e.target.closest(".tm"); el ? show(el) : hide(); });
-  document.addEventListener("focusin", (e) => { const el = e.target.closest(".tm"); el ? show(el) : hide(); });
-  document.addEventListener("click", (e) => { const el = e.target.closest(".tm"); el ? show(el) : hide(); });
+  document.addEventListener("mouseover", (e) => { const el = e.target.closest(".tm[data-team]"); el ? show(el) : hide(); });
+  document.addEventListener("focusin", (e) => { const el = e.target.closest(".tm[data-team]"); el ? show(el) : hide(); });
+  document.addEventListener("click", (e) => { const el = e.target.closest(".tm[data-team]"); el ? show(el) : hide(); });
   addEventListener("scroll", hide, true);
 })();
 // Gold / silver / bronze medal with the place number
