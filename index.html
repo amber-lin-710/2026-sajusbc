@@ -522,7 +522,7 @@ footer { margin-top: 28px; font-size: 13px; color: var(--muted); }
   </section>
 </div>
 
-<script src="players-data.js?v=83600c94"></script>
+<script src="players-data.js?v=55aba910"></script>
 <script src="past-data.js?v=082a1c4a"></script>
 <script src="results-data.js?v=402ca9cc"></script>
 <script src="draw-data.js?v=49218412"></script>
@@ -637,7 +637,7 @@ const DAYS = [
     ] },
   { id: "dec28", dow: "Mon", date: "Dec 28", long: "Monday, December 28",
     label: { u26: "Round robin\n6 × 10 boards", u21: "Round robin\n7 × 8 boards", u26w: "Arrivals day", u16: "Training camp" },
-    count: { u26: "11 teams", u21: "7 teams", u16: "14 pairs" },
+    count: { u26: "11 teams", u21: "7 teams", u16: "16 pairs" },
     items: [
       ...play("u26", U26_RR, "Match", 1, 10, 1, U26_MEALS),
       ...play("u21", U21_RR, "Match", 1, 8, 1, U21_MEALS),
@@ -646,7 +646,7 @@ const DAYS = [
     ] },
   { id: "dec29", dow: "Tue", date: "Dec 29", long: "Tuesday, December 29",
     label: { u26: "Round robin\n5 × 10 boards", u21: "Round robin\n7 × 8 boards", u26w: "Training camp", u16: "Training camp", chal: "Arrivals day" },
-    count: { u26: "11 teams", u21: "7 teams", u26w: "8 pairs", u16: "14 pairs" },
+    count: { u26: "11 teams", u21: "7 teams", u26w: "8 pairs", u16: "16 pairs" },
     items: [
       ...play("u26", U26_RR.slice(0, 5), "Match", 7, 10, 1, [["13:45","15:15","Lunch"],["18:00","20:00","Dinner"]]),
       ...play("u21", U21_RR, "Match", 8, 8, 1, U21_MEALS),
@@ -655,7 +655,7 @@ const DAYS = [
     ] },
   { id: "dec30", dow: "Wed", date: "Dec 30", long: "Wednesday, December 30",
     label: { u26: "USA1 SF\nUSA2 Stage 1", u21: "USA1 SF", u26w: "Training camp", u16: "Qualifier (1/2)", chal: "Training camp" },
-    count: { u26: "4 + 4 teams", u21: "4 teams", u26w: "8 pairs", u16: "14 pairs", chal: "Pairs TBD" },
+    count: { u26: "4 + 4 teams", u21: "4 teams", u26w: "8 pairs", u16: "16 pairs", chal: "Pairs TBD" },
     items: [
       ...ko("u26"), ...ko("u21"),
       ...camp("u26w"),
@@ -666,7 +666,7 @@ const DAYS = [
   { id: "dec31", dow: "Thu", date: "Dec 31", long: "Thursday, December 31",
     label: { u26: "USA1 Final (1/2)\nUSA2 QF", u21: "USA1 Final\nUSA2 SF", u26w: "Final (1/3)", u16: "Qualifier (2/2)", chal: "Training camp" },
     drop: { u16: "chal" },
-    count: { u26: "2 + 4 teams", u21: "2 + 2 teams", u26w: "8 pairs", u16: "14 pairs", chal: "Pairs TBD" },
+    count: { u26: "2 + 4 teams", u21: "2 + 2 teams", u26w: "8 pairs", u16: "16 pairs", chal: "Pairs TBD" },
     items: [
       ...ko("u26"), ...ko("u21"),
       ...play("u26w", W_ROUNDS, "Round", 1, 8, 1, W_MEALS),
@@ -700,7 +700,7 @@ const INTRO = {
   u26:  "One day of training camp, followed by an 11-team round robin of 10-board matches (each team has one bye). Knockout matches are 60 boards, played in four 15-board segments a day. The USA1 Final consists of 120 boards played over two days.",
   u21:  "One day of training camp, followed by a 7-team double round robin of 8-board matches (each team has two byes). Knockout matches are 60 boards, played in four 15-board segments a day.",
   u26w: "Two days of training camp, followed by a three-day final. Each day is a complete round robin of up to 8 pairs: 7 rounds of 8 boards.",
-  u16:  "Two days of training camp, a two-day qualifier (14 pairs, 13 rounds of 8 boards), then a two-day final for the top 8 pairs (a double round robin of 14 rounds of 8 boards). Rounds start at the same times as the U26 Women. Pairs that don't make the final may enter the U16 Challenger.",
+  u16:  "Two days of training camp, a two-day qualifier (16 pairs, 13 rounds of 8 boards), then a two-day final for the top 8 pairs (a double round robin of 14 rounds of 8 boards). Rounds start at the same times as the U26 Women. Pairs that don't make the final may enter the U16 Challenger.",
   chal: "Two days of training camp, followed by a two-day pairs event. U16 Open pairs that don't make the final may join on day 1. Play finishes by 5:30pm each day. The format depends on the number of pairs and will be announced later.",
 };
 
