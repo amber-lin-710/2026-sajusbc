@@ -208,7 +208,22 @@ table.st td.rk { font-weight: 700; color: var(--c); }
 .nphoto { margin: 0; display: grid; gap: 6px; max-width: 360px; }
 .nphoto img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
 .nphoto figcaption { font-size: 13px; color: var(--muted); }
-#page-news .rhead h2 { display: flex; align-items: center; gap: 8px; }
+#page-news .rhead h2, #page-city .rhead h2, #page-faq .rhead h2 { display: flex; align-items: center; gap: 8px; }
+/* Santa Clara guide + FAQ */
+.notice { border: 1px solid var(--line); border-left: 4px solid var(--ev-u16); background: var(--surface); padding: 12px 16px; margin: 0 0 16px; max-width: 90ch; }
+.notice b { display: block; margin-bottom: 2px; }
+.gsec { margin-bottom: 22px; }
+.gsec > h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-family: var(--font-display); font-size: 19px; }
+.gsec > p { margin: 0 0 10px; color: var(--muted); font-size: 13.5px; max-width: 90ch; }
+.gitems { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+.gitem { background: var(--surface); border: 1px solid var(--line); padding: 12px 14px; display: grid; gap: 4px; align-content: start; }
+.gitem h4 { margin: 0; font-size: 15px; }
+.gitem h4 a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.gitem .meta { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.gitem p { margin: 0; font-size: 14px; }
+.gitem .hrs { font-size: 13px; color: var(--muted); }
+.faq .nitem a { overflow-wrap: anywhere; }
+.faq ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
 /* Results sub-menu: 2026 results or the 2024 example */
 .rmode { display: flex; flex-wrap: wrap; margin-top: 16px; }
 .rmode button { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 0; padding: 6px 14px; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
@@ -532,6 +547,10 @@ footer { margin-top: 28px; font-size: 13px; color: var(--muted); }
   <section id="page-past" hidden></section>
 
   <section id="page-news" hidden></section>
+
+  <section id="page-faq" hidden></section>
+
+  <section id="page-city" hidden></section>
 </div>
 
 <script src="players-data.js?v=cc820096"></script>
@@ -566,6 +585,11 @@ const PATHS = {
   arrow:  "M5 12h14M13 6l6 6-6 6",
   people: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8",
   history: "M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2",
+  pin:    "M12 22s7-7.5 7-13a7 7 0 0 0-14 0c0 5.5 7 13 7 13zM12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5",
+  help:   "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01",
+  plane:  "M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z",
+  key:    "M15.5 7.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0zM12 11v11M12 17h3M12 20h3",
+  sun:    "M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4",
   doc:    "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M9 13h6M9 17h6",
 };
 const icon = (name) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${PATHS[name]}"/></svg>`;
@@ -730,6 +754,8 @@ const PAGES = [
   { id: "players", name: "The Players", ic: "people" },
   { id: "past", name: "Past Events", ic: "history" },
   { id: "news", name: "Announcements", ic: "megaphone" },
+  { id: "faq", name: "FAQ", ic: "help" },
+  { id: "city", name: "Santa Clara", ic: "pin" },
 ];
 const fromHash = location.hash.slice(1) === "hotel" ? "news" : location.hash.slice(1), saved = store.get("sajusbc-cat");
 let current = ids.includes(fromHash) ? fromHash : ids.includes(saved) ? saved : "overview";
@@ -752,16 +778,94 @@ function renderSite() {
   document.getElementById("page-past").hidden = page !== "past";
   document.getElementById("page-players").hidden = page !== "players";
   document.getElementById("page-news").hidden = page !== "news";
+  document.getElementById("page-faq").hidden = page !== "faq";
+  document.getElementById("page-city").hidden = page !== "city";
   if (page === "news") renderNews();
+  if (page === "faq") renderFaq();
+  if (page === "city") renderCity();
   if (page === "results") renderResults();
   if (page === "past") renderPast();
   if (page === "players") renderPlayers();
+}
+
+// ---------- FAQ ----------
+const A = (url, label) => `<a href="${url}" target="_blank" rel="noopener">${label}</a>`;
+const MAIL = (e) => `<a href="mailto:${e}">${e}</a>`;
+const FAQ = [
+  { h: "Rules", items: [
+    { q: "Where are the Conditions of Contest?", a: `<p>The ${A("https://docs.google.com/document/d/1u-wwrO-wNUmkQCj5mmMEEXt0PSsOpkKfLqZOJbbG6mM/edit?tab=t.0", "2026 Sam Amer JUSBC Conditions of Contest")} cover the U26 Open, U21 Open, U26 Women and U16 Open. They are read together with the ${A("https://docs.google.com/document/d/1CLqqW9aE-dnsPHgUZdH-UAct_9RWCusjqGi2vLSujbQ/edit?usp=sharing", "USBF 2026 General Conditions of Contest")}.</p>` },
+    { q: "What system rules apply?", a: `<p>Play is under the ${A("https://usbf.org/docs/COC/CONVENTION-CHARTS-For-USBF.pdf", "ACBL Open+ Convention Chart")}. Each pair submits a System Summary Form on usbf.org at least two weeks before the event (log in, then User Menu → Create/Edit SSF) and links an ACBL convention card to it. See the ${A("https://usbf.org/system-regunations-2/system-summary-form-guidelines", "System Summary Form guidelines")}.</p>` },
+    { q: "Can I bring my phone into the playing room?", a: `<p>No. Phones, laptops, tablets, earbuds, smartwatches and smart rings are not allowed in the playing room. Health aids and devices approved by the director are fine. Staff may do random checks.</p><ul><li>First offense: 3 VP (round robin and pairs) or 10 IMPs (knockouts). If a second member of the same team or pair is also caught, the team or pair is eliminated.</li><li>Second offense: 9 VP or 30 IMPs.</li><li>Third offense: elimination.</li></ul>` },
+    { q: "Is there a dress code?", a: `<p>There is no formal dress code. Players are expected to dress and behave appropriately at all times.</p>` },
+    { q: "What do I need to sign?", a: `<p>The USBF Competitor's Agreement and the Junior Competitor Agreement/Waiver, before play starts.</p>` },
+  ] },
+  { h: "Watching", items: [
+    { q: "How can I watch?", a: `<p>Matches will be shown online with a delay (vugraph). Links will be posted on the Results page and in Announcements once they are set up. In 2024 the matches were on ${A("https://vugraph.lovebridge.com", "LoveBridge")}, delayed 30 minutes.</p>` },
+  ] },
+  { h: "Schedule, hotel and contacts", items: [
+    { q: "Where is the daily schedule?", a: `<p>On the Schedule page. Pick a category to see its full schedule. The U21 round-robin draw is on the Results page.</p>` },
+    { q: "How do I book a hotel room?", a: `<p>Don't book rooms yourself. USBF emails booking details, and room confirmations have been sent. Families pay their own rooms at the USBF rate. See the ${A("https://usbf.org/2026-sam-amer-jusbc/2026-sam-amer-jusbc-site-hotel-information", "hotel information page")}.</p>` },
+    { q: "Who do I contact?", a: `<ul><li>Junior events and hotel rooms: ${MAIL("amber.y.lin@gmail.com")}</li><li>General USBF questions: ${MAIL("jan@usbf.org")}</li><li>Entry or usbf.org website problems: ${MAIL("al@usbf.org")}</li></ul>` },
+  ] },
+];
+function renderFaq() {
+  const el = document.getElementById("page-faq");
+  el.innerHTML = `<div class="rhead"><h2>${icon("help")} FAQ</h2></div><div class="faq">${FAQ.map((g) => `<article class="npost"><h3>${esc(g.h)}</h3>${g.items.map((it) => `<section class="nitem"><h4>${esc(it.q)}</h4>${it.a}</section>`).join("")}</article>`).join("")}</div>`;
+}
+
+// ---------- Santa Clara ----------
+// Checked Dec 12, 2026. Holiday hours change, so each pick says to check before going.
+const CITY = [
+  { h: "Getting there", ic: "plane", items: [
+    { n: "San José airport (SJC)", url: "https://www.flysanjose.com", m: "About 10 min by car", t: "The closest airport." },
+    { n: "San Francisco airport (SFO)", url: "https://www.flysfo.com", m: "35–50 min by car", t: "More flights; allow extra time in traffic." },
+    { n: "Oakland airport (OAK)", url: "https://www.oaklandairport.com", m: "35–50 min by car", t: "Another option across the bay." },
+    { n: "VTA light rail", url: "https://www.vta.org", m: "Great America station, a short walk", t: "The Orange Line goes to Mountain View (for Caltrain); the Green Line goes to downtown San Jose. On weekends trains run about every 20 minutes." },
+    { n: "Caltrain to San Francisco", url: "https://www.caltrain.com/holidays", m: "About 1.5 hours", t: "Take the VTA Orange Line to Mountain View, then Caltrain north. Check the holiday schedule for Dec 31 and Jan 1." },
+    { n: "Parking", m: "Hyatt Regency Santa Clara", t: "The hotel has self-parking. Ask the hotel for the current rate." },
+  ] },
+  { h: "Food", ic: "meal", note: "Holiday hours aren't published; expect shorter hours on Dec 31 and Jan 1.", items: [
+    { n: "Tomatina", url: "https://www.tomatina.com", m: "Mission College Blvd · 5 min · $$", t: "Family-friendly Italian: pasta and pizza." },
+    { n: "Bafang Dumpling", url: "https://www.bafangdumpling.com", m: "Santa Clara Square · 7 min · $", t: "Taiwanese potstickers and noodle soup." },
+    { n: "Pacific Catch", url: "https://www.pacificcatch.com", m: "Santa Clara Square · 7 min · $$", t: "Seafood, poke bowls and fish tacos." },
+    { n: "Gong Cha", url: "https://www.gongchausa.com", m: "Santa Clara Square · 7 min · $", t: "Boba and milk tea." },
+    { n: "Dumpling Time", url: "https://www.santanarow.com", m: "Santana Row · 15 min · $$", t: "Dumplings and noodles. Santana Row has many more restaurants and shops." },
+    { n: "Ike's Love & Sandwiches", url: "https://www.santanarow.com", m: "Santana Row · 15 min · $", t: "Big sandwiches." },
+    { n: "Boba Guys and Smitten Ice Cream", url: "https://www.santanarow.com", m: "Santana Row · 15 min · $", t: "Boba, and ice cream made to order." },
+  ] },
+  { h: "Things to do", ic: "star", note: "Most places have holiday hours. Check before you go.", items: [
+    { n: "The Tech Interactive", url: "https://www.thetech.org/visit/daily-schedule", m: "Downtown San Jose · 15 min, or the VTA Green Line", t: "Hands-on science museum; tickets include an IMAX film.", h: "Open every day of the event (Dec 31: 10am–3pm)." },
+    { n: "Computer History Museum", url: "https://computerhistory.org/hours-admission/", m: "Mountain View · 15 min", t: "The world's largest collection of computing history.", h: "Wed–Sun 10am–5pm. Closed Jan 1." },
+    { n: "Winchester Mystery House", url: "https://winchestermysteryhouse.com", m: "San Jose · 15 min", t: "Tours of a famously strange 160-room mansion.", h: "Daily tours; evening holiday open house Dec 26–30." },
+    { n: "Stanford campus and Cantor Arts Center", url: "https://museum.stanford.edu/visit", m: "Palo Alto · 25 min", t: "Walk the campus; the Cantor is a free art museum.", h: "Cantor closed Dec 29–31 and Jan 1." },
+    { n: "Apple Park Visitor Center", url: "https://www.apple.com/retail/appleparkvisitorcenter/", m: "Cupertino · 15 min", t: "Apple store, café and an AR model of the campus.", h: "Check holiday hours." },
+    { n: "49ers Museum at Levi's Stadium", url: "https://www.levisstadium.com/visit-the-museum/", m: "Across the street", t: "Football history and interactive exhibits.", h: "Open Jan 2; mostly closed the rest of the week." },
+    { n: "San Francisco day trip", url: "https://www.caltrain.com", m: "About 1.5 hours by train", t: "VTA to Mountain View, then Caltrain. Easiest on Dec 28–30." },
+  ] },
+  { h: "Escape rooms", ic: "key", note: "Book ahead, especially for Dec 31 and Jan 1. Check room themes for younger players.", items: [
+    { n: "Omescape Sunnyvale", url: "https://www.omescape.us", m: "Sunnyvale · 10 min", t: "Award-winning rooms; some are built for larger groups." },
+    { n: "Omescape San Jose", url: "https://www.omescape.us", m: "San Jose · 20 min", t: "Five games." },
+    { n: "The Escape Game (Valley Fair)", url: "https://theescapegame.com/san-jose/", m: "Westfield Valley Fair · 15 min", t: "60-minute, family-friendly games with unlimited hints." },
+    { n: "The Escape Game (Great Mall)", url: "https://theescapegame.com/milpitas/", m: "Milpitas · 12 min", t: "Same company and format." },
+    { n: "EDscapade Games", url: "https://www.edscapadegames.com", m: "San Jose · 10 min", t: "Groups of 2–6. Closed Wednesdays and Thursdays." },
+  ] },
+  { h: "Weather", ic: "sun", items: [
+    { n: "Late December", m: "Highs around 58–60°F, lows around 42–44°F", t: "About a 1-in-4 chance of rain on any day. Bring layers and a light rain jacket; the playing rooms may be cool." },
+  ] },
+];
+function renderCity() {
+  const el = document.getElementById("page-city");
+  const item = (it) => `<div class="gitem"><h4>${it.url ? A(it.url, esc(it.n)) : esc(it.n)}</h4>${it.m ? `<span class="meta">${esc(it.m)}</span>` : ""}<p>${esc(it.t)}</p>${it.h ? `<span class="hrs">${esc(it.h)}</span>` : ""}</div>`;
+  el.innerHTML = `<div class="rhead"><h2>${icon("pin")} What to do in Santa Clara</h2><p>Picks near the Hyatt Regency Santa Clara. Times are by car from the hotel.</p></div>
+    <div class="notice"><b>California's Great America is closed during the event.</b>We recommended it earlier, but the park is closed for the winter. It reopens in March 2027 for its final season.</div>
+    ${CITY.map((g) => `<section class="gsec"><h3>${icon(g.ic)} ${esc(g.h)}</h3>${g.note ? `<p>${esc(g.note)}</p>` : ""}<div class="gitems">${g.items.map(item).join("")}</div></section>`).join("")}`;
 }
 
 // ---------- Announcements (newest first) ----------
 const NEWS = [
   { date: "Saturday, December 12, 2026", items: [
     { title: "U21 round-robin draw posted", html: `<p>The draw for the U21 Open round robin is on the Results page. U21 is a double round robin; teams with more than four players must line up so that every player plays against each team at least once.</p><p>U26 is a single round robin, so we will not publish its draw ahead of time. Both teams will be blind going in.</p><div class="links"><button class="drawlink" data-draw="u21" style="--c:${color("u21")}">${suit("u21")}U21 Open draw</button></div>` },
+    { title: "New FAQ and Santa Clara pages", html: `<p>The FAQ covers the Conditions of Contest, system rules, electronic devices and how to watch. The Santa Clara page has restaurants, things to do and escape rooms near the hotel.</p><p>California's Great America is closed during the event, so it is not an option this year.</p><div class="links"><button class="drawlink" data-page="faq" style="--c:var(--rule)">${icon("help")}FAQ</button><button class="drawlink" data-page="city" style="--c:var(--rule)">${icon("pin")}Santa Clara</button></div>` },
     { title: "The trophies have arrived!", html: `<figure class="nphoto"><img src="photos/news/trophies-2026-12-12.jpg" alt="The 2026 Sam Amer JUSBC trophies" loading="lazy"><figcaption>Engravings have not been added yet.</figcaption></figure>` },
     { title: "Hotel room confirmations sent", html: `<p>Hotel room confirmations have been sent out. If you have any questions, please email <a href="mailto:amber.y.lin@gmail.com">amber.y.lin@gmail.com</a>.</p>` },
   ] },
@@ -769,7 +873,12 @@ const NEWS = [
 function renderNews() {
   const el = document.getElementById("page-news");
   el.innerHTML = `<div class="rhead"><h2>${icon("megaphone")} Announcements</h2></div>${NEWS.map((d) => `<article class="npost"><h3>${esc(d.date)}</h3>${d.items.map((it) => `<section class="nitem"><h4>${esc(it.title)}</h4>${it.html}</section>`).join("")}</article>`).join("")}`;
-  el.querySelectorAll(".drawlink").forEach((b) => b.addEventListener("click", () => openDraw(b.dataset.draw)));
+  el.querySelectorAll(".drawlink").forEach((b) => b.addEventListener("click", () => {
+    if (b.dataset.draw) return openDraw(b.dataset.draw);
+    page = b.dataset.page;
+    try { history.replaceState(null, "", "#" + page); } catch {}
+    renderSite(); window.scrollTo(0, 0);
+  }));
 }
 
 // ---------- The Players ----------
