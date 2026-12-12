@@ -16,6 +16,9 @@ img { max-width: 100%; }
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css" integrity="sha384-Nq6PQ+9vJPvw7U/VfDELyrWoGQMsy0gi6QShhaSrGzkpF5KkM40csg2leky+YMTd" crossorigin="">
+<script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js" integrity="sha384-GfxBM9x46BaAFxtCq39Fxir8fNZ4VDnwgfi6Kzi5/F1tAFsm0amuuV8kd+Pxzuf/" crossorigin="" defer></script>
+<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js" integrity="sha384-tXYNKOHx4T02jMP7YYCtBxPIv1B5gaA5mcVPBzqMp6d7VzWzxJgI2aWF/nJLrQdS" crossorigin="" defer></script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600..800&family=Figtree:wght@400;600;700&display=swap">
 <style>
@@ -72,7 +75,7 @@ header.mast .brandbar { display: flex; flex-wrap: wrap; align-items: center; jus
 header.mast .hlogo { height: 46px; width: auto; display: block; }
 header.mast h1 { color: var(--navy); }
 header.mast .official { margin: 0; font-weight: 700; }
-header.mast .official a { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
+header.mast .official a { color: var(--navy); text-decoration: none; font-weight: 600; }
 header.mast .official a:hover { color: var(--accent); }
 /* Donate button (same destination as usbf.org's round "Donate to USBF now" badge) */
 header.mast .brandright { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px 18px; }
@@ -165,7 +168,7 @@ table.x td.team { cursor: pointer; font-weight: 700; }
 table.x td.team .no { color: var(--muted); font-weight: 600; margin-right: 6px; }
 table.x tbody tr td.self { background: var(--meal); }
 table.x td small { display: block; font-size: 10px; color: var(--muted); }
-table.x td a.mlink { display: block; width: fit-content; margin-left: auto; font-size: 10px; color: var(--muted); text-decoration: underline dotted; text-underline-offset: 2px; }
+table.x td a.mlink { display: block; width: fit-content; margin-left: auto; font-size: 10px; color: var(--muted); text-decoration: none; }
 table.x td a.mlink:hover { color: var(--ink); text-decoration-style: solid; }
 table.x td.tot { font-weight: 800; }
 /* USA1 qualifiers in the category color (U26 blue, U21 green); USA2 qualifiers grey */
@@ -203,6 +206,8 @@ table.st td.rk { font-weight: 700; color: var(--c); }
 .nitem p { margin: 0; }
 .nitem p + p { margin-top: 8px; }
 .nitem a { color: var(--ink); font-weight: 600; }
+.nitem a, .gitem a, .leaflet-container a { text-decoration: none; }
+.nitem a:hover, .gitem a:hover, .leaflet-container a:hover { color: var(--ev-u26); }
 .drawlink { display: inline-flex; align-items: center; gap: 6px; padding: 5px 13px; border: 1.5px solid var(--c); border-radius: 0; background: var(--surface); color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
 .drawlink .suit { color: var(--c); }
 .drawlink:hover { background: var(--c); color: var(--surface); }
@@ -220,7 +225,7 @@ table.st td.rk { font-weight: 700; color: var(--c); }
 .gitems { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
 .gitem { background: var(--surface); border: 1px solid var(--line); padding: 12px 14px; display: grid; gap: 4px; align-content: start; }
 .gitem h4 { margin: 0; font-size: 15px; }
-.gitem h4 a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.gitem h4 a { color: var(--ink); }
 .gitem .meta { font-size: 12.5px; color: var(--muted); font-weight: 600; }
 .gitem p { margin: 0; font-size: 14px; }
 .gitem .hrs { font-size: 13px; color: var(--muted); }
@@ -238,7 +243,6 @@ table.st td.rk { font-weight: 700; color: var(--c); }
 .leaflet-container a { color: var(--ink); }
 .leaflet-popup-content-wrapper, .leaflet-popup-tip, .leaflet-bar a, .leaflet-tooltip { border-radius: 0 !important; }
 .maplabel { font-weight: 700; }
-.leaflet-tile-pane { filter: grayscale(1) brightness(1.12) contrast(.78); }
 .gitem .dir, .leaflet-popup .dir { font-size: 12.5px; font-weight: 600; color: var(--ink); }
 .gitem .dir { justify-self: start; margin-top: 2px; }
 .pop + .pop { margin-top: 6px; }
@@ -287,7 +291,7 @@ table.st.pe tbody td { height: 32px; }
 .person img, .person .ini { width: 52px; height: 52px; flex: none; object-fit: cover; object-position: top; background: var(--head); }
 .person .ini { display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; font-size: 17px; color: var(--c); background: color-mix(in srgb, var(--c) var(--shade-play), var(--surface)); }
 .person .pn { display: grid; font-size: 13.5px; font-weight: 600; line-height: 1.25; min-width: 0; }
-.person .pn a { color: var(--ink); text-decoration: underline dotted; text-underline-offset: 3px; }
+.person .pn a { color: var(--ink); text-decoration: none; }
 .person .pn a:hover { color: var(--c); }
 .person .role { font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--c); }
 .pfoot { margin-top: 14px; }
@@ -909,7 +913,9 @@ function renderCity() {
     const css = getComputedStyle(document.documentElement);
     const col = (v) => css.getPropertyValue(v).trim() || "#333";
     cityMap = L.map("citymap", { scrollWheelZoom: false }).setView(GEO.hyatt, 12);
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(cityMap);
+    // OpenFreeMap "Liberty" style: free, no API key
+    (L.maplibreGL ? L.maplibreGL({ style: "https://tiles.openfreemap.org/styles/liberty", attribution: '<a href="https://openfreemap.org">OpenFreeMap</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' })
+      : L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' })).addTo(cityMap);
     const hotel = L.circleMarker(GEO.hyatt, { radius: 10, color: "#fff", weight: 3, fillColor: col("--ink"), fillOpacity: 1 }).addTo(cityMap).bindPopup(`<b>Hyatt Regency Santa Clara</b><br>Tournament hotel<br>${dirLink("Parking")}`).bindTooltip("Hotel", { permanent: true, direction: "right", className: "maplabel" });
     const layers = {};
     for (const g of CITY) {
