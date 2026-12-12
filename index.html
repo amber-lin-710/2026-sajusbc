@@ -199,6 +199,7 @@ table.st td.rk { font-weight: 700; color: var(--c); }
 .nitem { display: grid; gap: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
 .nitem h4 { margin: 0; font-family: var(--font-display); font-size: 16px; }
 .nitem p { margin: 0; }
+.nitem p + p { margin-top: 8px; }
 .nitem a { color: var(--ink); font-weight: 600; }
 .drawlink { display: inline-flex; align-items: center; gap: 6px; padding: 5px 13px; border: 1.5px solid var(--c); border-radius: 0; background: var(--surface); color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
 .drawlink .suit { color: var(--c); }
@@ -760,7 +761,7 @@ function renderSite() {
 // ---------- Announcements (newest first) ----------
 const NEWS = [
   { date: "Saturday, December 12, 2026", items: [
-    { title: "U21 round-robin draw posted", html: `<p>The draw for the U21 Open round robin is on the Results page.</p><div class="links"><button class="drawlink" data-draw="u21" style="--c:${color("u21")}">${suit("u21")}U21 Open draw</button></div>` },
+    { title: "U21 round-robin draw posted", html: `<p>The draw for the U21 Open round robin is on the Results page. U21 is a double round robin; teams with more than four players must line up so that every player plays against each team at least once.</p><p>U26 is a single round robin, so we will not publish its draw ahead of time. Both teams will be blind going in.</p><div class="links"><button class="drawlink" data-draw="u21" style="--c:${color("u21")}">${suit("u21")}U21 Open draw</button></div>` },
     { title: "The trophies have arrived!", html: `<figure class="nphoto"><img src="photos/news/trophies-2026-12-12.jpg" alt="The 2026 Sam Amer JUSBC trophies" loading="lazy"><figcaption>Engravings have not been added yet.</figcaption></figure>` },
     { title: "Hotel room confirmations sent", html: `<p>Hotel room confirmations have been sent out. If you have any questions, please email <a href="mailto:amber.y.lin@gmail.com">amber.y.lin@gmail.com</a>.</p>` },
   ] },
