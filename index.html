@@ -783,7 +783,7 @@ function renderPlayers() {
   nav.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => { psub = b.dataset.id; store.set("sajusbc-psub", psub); renderPlayers(); }));
   const c = P[psub] || { groups: [] }, v = document.getElementById("pview");
   v.style.setProperty("--c", color(psub));
-  const initials = (n) => n.split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
+  const initials = (n) => n.replace(/\(.*?\)/g, "").split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
   const person = (m) => {
     const pic = m.photo ? `<img src="${esc(m.photo)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ini',textContent:'${initials(m.name)}'}))">` : `<span class="ini">${esc(initials(m.name))}</span>`;
     const role = m.role === "captain" ? '<em class="role">Captain</em>' : m.role === "npc" ? '<em class="role">NPC</em>' : "";
