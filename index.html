@@ -238,6 +238,10 @@ table.st td.rk { font-weight: 700; color: var(--c); }
 .leaflet-container a { color: var(--ink); }
 .leaflet-popup-content-wrapper, .leaflet-popup-tip, .leaflet-bar a, .leaflet-tooltip { border-radius: 0 !important; }
 .maplabel { font-weight: 700; }
+.leaflet-tile-pane { filter: grayscale(1) brightness(1.12) contrast(.78); }
+.gitem .dir, .leaflet-popup .dir { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+.gitem .dir { justify-self: start; margin-top: 2px; }
+.pop + .pop { margin-top: 6px; }
 .faq ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
 /* Results sub-menu: 2026 results or the 2024 example */
 .rmode { display: flex; flex-wrap: wrap; margin-top: 16px; }
@@ -875,13 +879,25 @@ const GEO = {
   apple: [37.33284, -122.00537], levis: [37.40299, -121.96965],
   omesv: [37.38096, -121.99955], omesj: [37.31433, -121.85157], tegvf: [37.3258, -121.9457], tegmil: [37.41572, -121.89768], edscap: [37.38227, -121.8951],
 };
+// Google Maps destinations (search text), by item name
+const DIR = {
+  "San José airport (SJC)": "San José Mineta International Airport", "San Francisco airport (SFO)": "San Francisco International Airport", "Oakland airport (OAK)": "Oakland International Airport",
+  "VTA light rail": "Great America VTA station, Santa Clara, CA", "Caltrain to San Francisco": "Mountain View Caltrain station", "Parking": "Hyatt Regency Santa Clara",
+  "Tomatina": "Tomatina, 3127 Mission College Blvd, Santa Clara, CA", "Bafang Dumpling": "Bafang Dumpling, Santa Clara Square, Santa Clara, CA", "Pacific Catch": "Pacific Catch, Santa Clara Square, Santa Clara, CA", "Gong Cha": "Gong Cha, Santa Clara Square, Santa Clara, CA",
+  "Dumpling Time": "Dumpling Time, Santana Row, San Jose, CA", "Ike's Love & Sandwiches": "Ike's Love & Sandwiches, Santana Row, San Jose, CA", "Boba Guys and Smitten Ice Cream": "Santana Row, San Jose, CA",
+  "The Tech Interactive": "The Tech Interactive, San Jose, CA", "Computer History Museum": "Computer History Museum, Mountain View, CA", "Winchester Mystery House": "Winchester Mystery House, San Jose, CA",
+  "Stanford campus and Cantor Arts Center": "Cantor Arts Center, Stanford, CA", "Apple Park Visitor Center": "Apple Park Visitor Center, Cupertino, CA", "49ers Museum at Levi's Stadium": "49ers Museum, Levi's Stadium, Santa Clara, CA",
+  "Omescape Sunnyvale": "Omescape, 1135 E Arques Ave, Sunnyvale, CA", "Omescape San Jose": "Omescape, 625 Wool Creek Dr, San Jose, CA", "The Escape Game (Valley Fair)": "The Escape Game San Jose, Westfield Valley Fair", "The Escape Game (Great Mall)": "The Escape Game Milpitas, Great Mall", "EDscapade Games": "EDscapade Games, 1150 Murphy Ave, San Jose, CA",
+};
+const gdir = (n) => DIR[n] ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(DIR[n])}` : null;
+const dirLink = (n) => gdir(n) ? `<a class="dir" href="${gdir(n)}" target="_blank" rel="noopener">Directions ↗</a>` : "";
 const PLACE = { scsquare: "Santa Clara Square", santanarow: "Santana Row", mvcaltrain: "Mountain View station (Caltrain)", vta: "Great America station (VTA)" };
 const CATS = { go: { name: "Getting around", c: "--ev-u21" }, food: { name: "Food", c: "--ev-u16" }, todo: { name: "Things to do", c: "--ev-u26" }, escape: { name: "Escape rooms", c: "--ev-chal" } };
 const cityOn = new Set(Object.keys(CATS));
 let cityMap = null;
 function renderCity() {
   const el = document.getElementById("page-city");
-  const item = (it) => `<div class="gitem"><h4>${it.url ? A(it.url, esc(it.n)) : esc(it.n)}</h4>${it.m ? `<span class="meta">${esc(it.m)}</span>` : ""}<p>${esc(it.t)}${it.x ? ` ${it.x}` : ""}</p>${it.h ? `<span class="hrs">${esc(it.h)}</span>` : ""}</div>`;
+  const item = (it) => `<div class="gitem"><h4>${it.url ? A(it.url, esc(it.n)) : esc(it.n)}</h4>${it.m ? `<span class="meta">${esc(it.m)}</span>` : ""}<p>${esc(it.t)}${it.x ? ` ${it.x}` : ""}</p>${it.h ? `<span class="hrs">${esc(it.h)}</span>` : ""}${dirLink(it.n)}</div>`;
   const dot = (cat) => cat ? `<span class="cdot" style="--c:var(${CATS[cat].c})"></span>` : "";
   el.innerHTML = `<div class="rhead"><h2>${icon("pin")} What to do in Santa Clara</h2><p>Picks near the Hyatt Regency Santa Clara. Times are by car from the hotel.</p></div>
     <div class="notice"><b>California's Great America is closed during the event.</b>We recommended it earlier, but the park is closed for the winter. It reopens in March 2027 for its final season.</div>
@@ -894,7 +910,7 @@ function renderCity() {
     const col = (v) => css.getPropertyValue(v).trim() || "#333";
     cityMap = L.map("citymap", { scrollWheelZoom: false }).setView(GEO.hyatt, 12);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(cityMap);
-    const hotel = L.circleMarker(GEO.hyatt, { radius: 10, color: "#fff", weight: 3, fillColor: col("--ink"), fillOpacity: 1 }).addTo(cityMap).bindPopup("<b>Hyatt Regency Santa Clara</b><br>Tournament hotel").bindTooltip("Hotel", { permanent: true, direction: "right", className: "maplabel" });
+    const hotel = L.circleMarker(GEO.hyatt, { radius: 10, color: "#fff", weight: 3, fillColor: col("--ink"), fillOpacity: 1 }).addTo(cityMap).bindPopup(`<b>Hyatt Regency Santa Clara</b><br>Tournament hotel<br>${dirLink("Parking")}`).bindTooltip("Hotel", { permanent: true, direction: "right", className: "maplabel" });
     const layers = {};
     for (const g of CITY) {
       if (!g.cat) continue;
@@ -902,7 +918,7 @@ function renderCity() {
       for (const it of g.items) if (it.at) (byAt[it.at] ||= []).push(it);
       layers[g.cat] = L.layerGroup(Object.entries(byAt).map(([at, its]) => {
         const title = PLACE[at] && its.length > 1 ? `<b>${esc(PLACE[at])}</b><br>` : "";
-        const body = its.map((it) => `${title ? "" : "<b>"}${it.url ? A(it.url, esc(it.n)) : esc(it.n)}${title ? "" : "</b>"}${it.m && !title ? `<br><small>${esc(it.m)}</small>` : ""}`).join("<br>");
+        const body = its.map((it) => `<div class="pop">${title ? "" : "<b>"}${it.url ? A(it.url, esc(it.n)) : esc(it.n)}${title ? "" : "</b>"}${it.m && !title ? `<br><small>${esc(it.m)}</small>` : ""}${gdir(it.n) ? `<br>${dirLink(it.n)}` : ""}</div>`).join("");
         return L.circleMarker(GEO[at], { radius: 8, color: "#fff", weight: 2, fillColor: col(CATS[g.cat].c), fillOpacity: 0.95 }).bindPopup(title + body).bindTooltip(PLACE[at] && its.length > 1 ? PLACE[at] : its[0].n, { direction: "top", offset: [0, -6] });
       }));
     }
