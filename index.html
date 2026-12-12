@@ -1041,8 +1041,8 @@ const KO_2026 = {
 // Pairs tables: [title, rows, round counts per day]
 const PAIRS_2026 = {
   u26w: [["Final", null, [["Thu Dec 31", 7], ["Fri Jan 1", 7], ["Sat Jan 2", 7]]]],
-  u16:  [["Final", 8, [["Fri Jan 1", 7], ["Sat Jan 2", 7]], "The top 8 pairs from the qualifier play the final."],
-         ["Qualifier", null, [["Wed Dec 30", 7], ["Thu Dec 31", 6]]]],
+  // U16 final table hidden until the qualifier is done: ["Final", 8, [["Fri Jan 1", 7], ["Sat Jan 2", 7]], "The top 8 pairs from the qualifier play the final."]
+  u16:  [["Qualifier", null, [["Wed Dec 30", 7], ["Thu Dec 31", 6]]]],
 };
 const tbdLinks = `<div class="links">${[["match", "LoveBridge (TBD)"], ["doc", "Hand Records (TBD)"]].map(([ic, l]) => `<span class="tbd">${icon(ic)}${l}</span>`).join("")}</div>`;
 function liveResults(ev) {
