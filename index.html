@@ -246,6 +246,9 @@ table.st td.rk { font-weight: 700; color: var(--c); }
 .gitem .dir, .leaflet-popup .dir { font-size: 12.5px; font-weight: 600; color: var(--ink); }
 .gitem .dir { justify-self: start; margin-top: 2px; }
 .pop + .pop { margin-top: 6px; }
+table.dr td .ha { display: block; line-height: 1.1; font-size: 10px; font-weight: 700; color: var(--muted); }
+table.dr td.home { background: color-mix(in srgb, var(--ev-u21) 12%, var(--surface)); }
+table.dr td.home .ha { color: var(--ev-u21); }
 .faq ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
 .jump { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
 .jump button { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 0; background: var(--surface); color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
@@ -1385,11 +1388,21 @@ function drawTable(ev, D, roster) {
   const R = D.rounds.length, opp = D.teams.map(() => Array(R).fill(0));
   D.rounds.forEach((rd, r) => rd.m.forEach(([a, b]) => { opp[a - 1][r] = b; opp[b - 1][r] = a; }));
   const firsts = D.days.reduce((a, d) => [...a, a[a.length - 1] + d.n], [0]);
+  // Seating rights: day 1, odd rounds the lower number is home, even rounds the higher number.
+  // On day 2 the same pairing flips, so whoever was home on day 1 is away.
+  const home = D.teams.map(() => Array(R).fill(false)), day1Home = {};
+  D.rounds.forEach((rd, r) => rd.m.forEach(([a, b]) => {
+    const lo = Math.min(a, b), hi = Math.max(a, b), key = `${lo}-${hi}`;
+    let h;
+    if (r < firsts[1]) { h = (r + 1) % 2 ? lo : hi; day1Home[key] = h; }
+    else h = day1Home[key] === lo ? hi : lo;
+    home[h - 1][r] = true;
+  }));
   const d1 = (k) => firsts.includes(k) && k ? ' class="d1"' : "";
   return `<div class="rrbox" id="draw"><div class="tblwrap"><table class="x dr"><thead><tr><th class="l" rowspan="2">Draw</th>${D.days.map((d, k) => `<th colspan="${d.n}"${k ? ' class="d1"' : ""}>${esc(d.label)}</th>`).join("")}</tr>
     <tr>${Array.from({ length: R }, (_, k) => `<th${d1(k)}>R${k + 1}</th>`).join("")}</tr></thead><tbody>${
-    D.teams.map((t, i) => `<tr data-row="${i}"><td class="l team"><span class="no">${i + 1}.</span>${tm(t, roster)}</td>${opp[i].map((o, k) => o ? `<td${d1(k)}><span class="tm" tabindex="0" data-team="${esc(D.teams[o - 1])}" data-players="${esc(playersFor(D.teams[o - 1], roster))}">${o}</span></td>` : `<td class="bye${firsts.includes(k) && k ? " d1" : ""}">Bye</td>`).join("")}</tr>`).join("")
-  }</tbody></table></div><p class="xkey">Each row shows a team's opponents in order, by team number. Hover over or tap a number to see that team.${ev === "u21" ? " Tuesday's rounds repeat Monday's in reverse order, so every pair of teams meets twice." : ""}</p></div>`;
+    D.teams.map((t, i) => `<tr data-row="${i}"><td class="l team"><span class="no">${i + 1}.</span>${tm(t, roster)}</td>${opp[i].map((o, k) => o ? `<td class="${home[i][k] ? "home" : "away"}${firsts.includes(k) && k ? " d1" : ""}"><span class="tm" tabindex="0" data-team="${esc(D.teams[o - 1])}" data-players="${esc(playersFor(D.teams[o - 1], roster))}">${o}</span><small class="ha" title="${home[i][k] ? "Home: has seating rights" : "Away"}">${home[i][k] ? "H" : "A"}</small></td>` : `<td class="bye${firsts.includes(k) && k ? " d1" : ""}">Bye</td>`).join("")}</tr>`).join("")
+  }</tbody></table></div><p class="xkey">Each row shows a team's opponents in order, by team number. Hover over or tap a number to see that team. <b>H</b> = home team, with seating rights; <b>A</b> = away. On ${esc(D.days[0].label)}, the lower-numbered team is home in odd rounds and the higher-numbered team in even rounds.${ev === "u21" ? ` Tuesday's rounds repeat Monday's in reverse order, so every pair of teams meets twice; the team that was home on Monday is away on Tuesday.` : ""}</p></div>`;
 }
 // Knockout bracket with the teams still to be decided
 function emptyBracket(pfx, stages) {
