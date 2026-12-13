@@ -247,6 +247,41 @@ table.st td.rk { font-weight: 700; color: var(--c); }
 .gitem .dir { justify-self: start; margin-top: 2px; }
 .pop + .pop { margin-top: 6px; }
 .faq ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.jump { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
+.jump button { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 0; background: var(--surface); color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+.jump button:hover { border-color: var(--ink); }
+.jump .jall { margin-left: auto; color: var(--muted); }
+.gsec, .fgroup { scroll-margin-top: 16px; }
+.faq { max-width: 78ch; }
+.fgroup { margin-bottom: 22px; }
+.fgroup > h3 { margin: 0 0 8px; font-family: var(--font-display); font-size: 19px; }
+details.fq { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--rule); }
+details.fq + details.fq { margin-top: 6px; }
+details.fq summary { cursor: pointer; list-style: none; padding: 11px 16px; font-weight: 600; font-size: 15px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+details.fq summary::-webkit-details-marker { display: none; }
+details.fq summary::after { content: "+"; font-size: 20px; font-weight: 400; color: var(--muted); line-height: 1; }
+details.fq[open] summary::after { content: "−"; }
+details.fq summary:hover { color: var(--ev-u26); }
+.fa { padding: 0 16px 14px; display: grid; gap: 8px; line-height: 1.6; }
+.fa p { margin: 0; }
+.fa a { color: var(--ink); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+.fa a:hover { color: var(--ev-u26); }
+.fa ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.gitem { border-top: 3px solid var(--c); transition: box-shadow .15s; }
+.gitem.hl { box-shadow: 0 0 0 2px var(--c); }
+.gitem .hrs { display: inline-flex; align-items: center; gap: 6px; justify-self: start; padding: 3px 8px; background: color-mix(in srgb, var(--ev-u26w) 22%, var(--surface)); color: var(--ink); font-size: 12.5px; font-weight: 600; }
+.gitem .hrs svg { width: 13px; height: 13px; flex: none; }
+.gact { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 4px; }
+.gitem .gact .dir { margin-top: 0; }
+.onmap { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.onmap svg { width: 13px; height: 13px; }
+.onmap:hover { color: var(--ev-u26); }
+.sublist { list-style: none; margin: 2px 0 0; padding: 0; display: grid; gap: 7px; }
+.sublist li { display: grid; grid-template-columns: 1fr auto; column-gap: 8px; font-size: 14px; }
+.sublist .sn { font-weight: 600; }
+.sublist .sn a { color: var(--ink); }
+.sublist .pr { color: var(--muted); font-size: 12.5px; font-weight: 600; text-align: right; }
+.sublist .st { grid-column: 1 / -1; color: var(--muted); font-size: 13.5px; }
 /* Results sub-menu: 2026 results or the 2024 example */
 .rmode { display: flex; flex-wrap: wrap; margin-top: 16px; }
 .rmode button { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 0; padding: 6px 14px; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
@@ -613,6 +648,7 @@ const PATHS = {
   plane:  "M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z",
   key:    "M15.5 7.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0zM12 11v11M12 17h3M12 20h3",
   sun:    "M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4",
+  clock:  "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2",
   doc:    "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M9 13h6M9 17h6",
 };
 const icon = (name) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${PATHS[name]}"/></svg>`;
@@ -816,63 +852,76 @@ const A = (url, label) => `<a href="${url}" target="_blank" rel="noopener">${lab
 const MAIL = (e) => `<a href="mailto:${e}">${e}</a>`;
 const FAQ = [
   { h: "Rules", items: [
-    { q: "Where are the Conditions of Contest?", a: `<p>The ${A("https://docs.google.com/document/d/1u-wwrO-wNUmkQCj5mmMEEXt0PSsOpkKfLqZOJbbG6mM/edit?tab=t.0", "2026 Sam Amer JUSBC Conditions of Contest")} cover the U26 Open, U21 Open, U26 Women and U16 Open. They are read together with the ${A("https://docs.google.com/document/d/1CLqqW9aE-dnsPHgUZdH-UAct_9RWCusjqGi2vLSujbQ/edit?usp=sharing", "USBF 2026 General Conditions of Contest")}.</p>` },
-    { q: "What system rules apply?", a: `<p>Play is under the ${A("https://usbf.org/docs/COC/CONVENTION-CHARTS-For-USBF.pdf", "ACBL Open+ Convention Chart")}. Each pair submits a System Summary Form on usbf.org at least two weeks before the event (log in, then User Menu → Create/Edit SSF) and links an ACBL convention card to it. See the ${A("https://usbf.org/system-regunations-2/system-summary-form-guidelines", "System Summary Form guidelines")}.</p>` },
-    { q: "Can I bring my phone into the playing room?", a: `<p>No. Phones, laptops, tablets, earbuds, smartwatches and smart rings are not allowed in the playing room. Health aids and devices pre-approved by the director are fine. Staff may do random checks.</p><ul><li>First offense: 3 VP (round robin and pairs) or 10 IMPs (knockouts). If a second member of the same team or pair is also caught, the team or pair is eliminated.</li><li>Second offense: 9 VP or 30 IMPs.</li><li>Third offense: elimination.</li></ul>` },
-    { q: "What do I need to sign?", a: `<p>The USBF Competitor's Agreement and the Junior Competitor Agreement/Waiver, before play starts.</p>` },
+    { q: "Where are the Conditions of Contest?", a: `<p><b>Two documents, linked here.</b> The ${A("https://docs.google.com/document/d/1u-wwrO-wNUmkQCj5mmMEEXt0PSsOpkKfLqZOJbbG6mM/edit?tab=t.0", "2026 Sam Amer JUSBC Conditions of Contest")} cover the U26 Open, U21 Open, U26 Women and U16 Open. They are read together with the ${A("https://docs.google.com/document/d/1CLqqW9aE-dnsPHgUZdH-UAct_9RWCusjqGi2vLSujbQ/edit?usp=sharing", "USBF 2026 General Conditions of Contest")}.</p>` },
+    { q: "What system rules apply?", a: `<p><b>ACBL Open+ Convention Chart.</b> Play is under the ${A("https://usbf.org/docs/COC/CONVENTION-CHARTS-For-USBF.pdf", "ACBL Open+ Convention Chart")}. Each pair submits a System Summary Form on usbf.org at least two weeks before the event (log in, then User Menu → Create/Edit SSF) and links an ACBL convention card to it. See the ${A("https://usbf.org/system-regunations-2/system-summary-form-guidelines", "System Summary Form guidelines")}.</p>` },
+    { q: "Can I bring my phone into the playing room?", a: `<p><b>No.</b> Phones, laptops, tablets, earbuds, smartwatches and smart rings are not allowed in the playing room. Health aids and devices pre-approved by the director are fine. Staff may do random checks.</p><ul><li>First offense: 3 VP (round robin and pairs) or 10 IMPs (knockouts). If a second member of the same team or pair is also caught, the team or pair is eliminated.</li><li>Second offense: 9 VP or 30 IMPs.</li><li>Third offense: elimination.</li></ul>` },
+    { q: "What do I need to sign?", a: `<p><b>Two forms, before play starts:</b> the USBF Competitor's Agreement and the Junior Competitor Agreement/Waiver.</p>` },
   ] },
   { h: "Watching", items: [
-    { q: "How can I watch?", a: `<p>Matches will be shown online with a delay (vugraph). Links will be posted on the Results page and in Announcements once they are set up. In 2024 the matches were on ${A("https://vugraph.lovebridge.com", "LoveBridge")}, delayed 30 minutes.</p>` },
+    { q: "How can I watch?", a: `<p><b>Online, on a delay.</b> Matches will be shown on vugraph. Links will be posted on the Results page and in Announcements once they are set up. In 2024 the matches were on ${A("https://vugraph.lovebridge.com", "LoveBridge")}, delayed 30 minutes.</p>` },
   ] },
   { h: "Schedule, hotel and contacts", items: [
-    { q: "Where is the daily schedule?", a: `<p>On the Schedule page. Pick a category to see its full schedule. The U21 round-robin draw is on the Results page.</p>` },
-    { q: "How do I book a hotel room?", a: `<p>Don't book rooms yourself. USBF emails booking details, and room confirmations have been sent. Families pay their own rooms at the USBF rate. See the ${A("https://usbf.org/2026-sam-amer-jusbc/2026-sam-amer-jusbc-site-hotel-information", "hotel information page")}.</p>` },
-    { q: "Who do I contact?", a: `<ul><li>Junior events and hotel rooms: ${MAIL("amber.y.lin@gmail.com")}</li><li>General USBF questions: ${MAIL("jan@usbf.org")}</li><li>Entry or usbf.org website problems: ${MAIL("al@usbf.org")}</li></ul>` },
+    { q: "Where is the daily schedule?", a: `<p><b>On the Schedule page.</b> Pick a category to see its full schedule. The U21 round-robin draw is on the Results page.</p>` },
+    { q: "How do I book a hotel room?", a: `<p><b>Don't book rooms yourself.</b> USBF emails booking details, and room confirmations have been sent. Families pay their own rooms at the USBF rate. See the ${A("https://usbf.org/2026-sam-amer-jusbc/2026-sam-amer-jusbc-site-hotel-information", "hotel information page")}.</p>` },
+    { q: "Who do I contact?", a: `<p><b>It depends on the question:</b></p><ul><li>Junior events and hotel rooms: ${MAIL("amber.y.lin@gmail.com")}</li><li>General USBF questions: ${MAIL("jan@usbf.org")}</li><li>Entry or usbf.org website problems: ${MAIL("al@usbf.org")}</li></ul>` },
   ] },
 ];
 function renderFaq() {
   const el = document.getElementById("page-faq");
-  el.innerHTML = `<div class="rhead"><h2>${icon("help")} FAQ</h2></div><div class="faq">${FAQ.map((g) => `<article class="npost"><h3>${esc(g.h)}</h3>${g.items.map((it) => `<section class="nitem"><h4>${esc(it.q)}</h4>${it.a}</section>`).join("")}</article>`).join("")}</div>`;
+  const gid = (i) => `faq-g${i}`;
+  el.innerHTML = `<div class="rhead"><h2>${icon("help")} FAQ</h2><p>Click a question to see the answer.</p></div>
+    <nav class="jump" aria-label="FAQ sections">${FAQ.map((g, i) => `<button type="button" data-jump="${gid(i)}">${esc(g.h)}</button>`).join("")}<button type="button" class="jall" data-all>Open all</button></nav>
+    <div class="faq">${FAQ.map((g, i) => `<section class="fgroup" id="${gid(i)}"><h3>${esc(g.h)}</h3>${g.items.map((it) => `<details class="fq"><summary>${esc(it.q)}</summary><div class="fa">${it.a}</div></details>`).join("")}</section>`).join("")}</div>`;
+  el.querySelectorAll("[data-jump]").forEach((b) => b.addEventListener("click", () => document.getElementById(b.dataset.jump)?.scrollIntoView({ behavior: "smooth", block: "start" })));
+  const all = el.querySelector("[data-all]");
+  all.addEventListener("click", () => {
+    const open = all.textContent === "Open all";
+    el.querySelectorAll("details.fq").forEach((d) => (d.open = open));
+    all.textContent = open ? "Close all" : "Open all";
+  });
 }
 
 // ---------- Santa Clara ----------
 // Checked Dec 12, 2026. Holiday hours change, so each pick says to check before going.
 const CITY = [
-  { h: "Getting there", ic: "plane", cat: "go", items: [
-    { n: "San José airport (SJC)", at: "sjc", url: "https://www.flysanjose.com", m: "About 10 min by car", t: "The closest airport." },
-    { n: "San Francisco airport (SFO)", url: "https://www.flysfo.com", m: "35–50 min by car", t: "More flights; allow extra time in traffic." },
-    { n: "Oakland airport (OAK)", url: "https://www.oaklandairport.com", m: "35–50 min by car", t: "Another option across the bay." },
-    { n: "VTA light rail", at: "vta", url: "https://www.vta.org", m: "Great America station, a short walk", t: "The Orange Line goes to Mountain View (for Caltrain); the Green Line goes to downtown San Jose. On weekends trains run about every 20 minutes." },
-    { n: "Caltrain to San Francisco", at: "mvcaltrain", url: "https://www.caltrain.com/holidays", m: "About 1.5 hours", t: "Take the VTA Orange Line to Mountain View, then Caltrain north. Check the holiday schedule for Dec 31 and Jan 1." },
-    { n: "Parking", m: "Hyatt Regency Santa Clara", t: "Parking is free for the event.", x: `Email ${MAIL("amber.y.lin@gmail.com")} if you need a parking pass.` },
-  ] },
-  { h: "Food", ic: "meal", cat: "food", note: "Holiday hours aren't published; expect shorter hours on Dec 31 and Jan 1.", items: [
-    { n: "Tomatina", at: "tomatina", url: "https://www.tomatina.com", m: "Mission College Blvd · 5 min · $$", t: "Family-friendly Italian: pasta and pizza." },
-    { n: "Bafang Dumpling", at: "scsquare", url: "https://www.bafangdumpling.com", m: "Santa Clara Square · 7 min · $", t: "Taiwanese potstickers and noodle soup." },
-    { n: "Pacific Catch", at: "scsquare", url: "https://www.pacificcatch.com", m: "Santa Clara Square · 7 min · $$", t: "Seafood, poke bowls and fish tacos." },
-    { n: "Gong Cha", at: "scsquare", url: "https://www.gongchausa.com", m: "Santa Clara Square · 7 min · $", t: "Boba and milk tea." },
-    { n: "Dumpling Time", at: "santanarow", url: "https://www.santanarow.com", m: "Santana Row · 15 min · $$", t: "Dumplings and noodles. Santana Row has many more restaurants and shops." },
-    { n: "Ike's Love & Sandwiches", at: "santanarow", url: "https://www.santanarow.com", m: "Santana Row · 15 min · $", t: "Big sandwiches." },
-    { n: "Boba Guys and Smitten Ice Cream", at: "santanarow", url: "https://www.santanarow.com", m: "Santana Row · 15 min · $", t: "Boba, and ice cream made to order." },
+  { h: "Food", ic: "meal", cat: "food", note: "Three areas, closest first. Holiday hours aren't published; expect shorter hours on Dec 31 and Jan 1.", items: [
+    { n: "Near the hotel", at: "tomatina", m: "Mission College Blvd · 5 min", list: [
+      { n: "Tomatina", url: "https://www.tomatina.com", p: "$$", t: "Family-friendly Italian: pasta and pizza." },
+    ] },
+    { n: "Santa Clara Square", at: "scsquare", m: "7 min", list: [
+      { n: "Bafang Dumpling", url: "https://www.bafangdumpling.com", p: "$", t: "Taiwanese potstickers and noodle soup." },
+      { n: "Pacific Catch", url: "https://www.pacificcatch.com", p: "$$", t: "Seafood, poke bowls and fish tacos." },
+      { n: "Gong Cha", url: "https://www.gongchausa.com", p: "$", t: "Boba and milk tea." },
+    ] },
+    { n: "Santana Row", at: "santanarow", url: "https://www.santanarow.com", m: "San Jose · 15 min", t: "Many more restaurants and shops.", list: [
+      { n: "Dumpling Time", p: "$$", t: "Dumplings and noodles." },
+      { n: "Ike's Love & Sandwiches", p: "$", t: "Big sandwiches." },
+      { n: "Boba Guys and Smitten Ice Cream", p: "$", t: "Boba, and ice cream made to order." },
+    ] },
   ] },
   { h: "Things to do", ic: "star", cat: "todo", note: "Most places have holiday hours. Check before you go.", items: [
-    { n: "The Tech Interactive", at: "tech", url: "https://www.thetech.org/visit/daily-schedule", m: "Downtown San Jose · 15 min, or the VTA Green Line", t: "Hands-on science museum; tickets include an IMAX film.", h: "Open every day of the event (Dec 31: 10am–3pm)." },
-    { n: "Computer History Museum", at: "chm", url: "https://computerhistory.org/hours-admission/", m: "Mountain View · 15 min", t: "The world's largest collection of computing history.", h: "Wed–Sun 10am–5pm. Closed Jan 1." },
-    { n: "Winchester Mystery House", at: "winchester", url: "https://winchestermysteryhouse.com", m: "San Jose · 15 min", t: "Tours of a famously strange 160-room mansion.", h: "Daily tours; evening holiday open house Dec 26–30." },
-    { n: "Stanford campus and Cantor Arts Center", at: "cantor", url: "https://museum.stanford.edu/visit", m: "Palo Alto · 25 min", t: "Walk the campus; the Cantor is a free art museum.", h: "Cantor closed Dec 29–31 and Jan 1." },
-    { n: "Apple Park Visitor Center", at: "apple", url: "https://www.apple.com/retail/appleparkvisitorcenter/", m: "Cupertino · 15 min", t: "Apple store, café and an AR model of the campus.", h: "Check holiday hours." },
-    { n: "49ers Museum at Levi's Stadium", at: "levis", url: "https://www.levisstadium.com/visit-the-museum/", m: "Across the street", t: "Football history and interactive exhibits.", h: "Open Jan 2; mostly closed the rest of the week." },
+    { n: "The Tech Interactive", at: "tech", url: "https://www.thetech.org/visit/daily-schedule", m: "Downtown San Jose · 15 min, or the VTA Green Line", t: "Hands-on science museum; tickets include an IMAX film.", h: "Open every day of the event (Dec 31: 10am–3pm)" },
+    { n: "Computer History Museum", at: "chm", url: "https://computerhistory.org/hours-admission/", m: "Mountain View · 15 min", t: "The world's largest collection of computing history.", h: "Wed–Sun 10am–5pm. Closed Jan 1" },
+    { n: "Winchester Mystery House", at: "winchester", url: "https://winchestermysteryhouse.com", m: "San Jose · 15 min", t: "Tours of a famously strange 160-room mansion.", h: "Daily tours; evening holiday open house Dec 26–30" },
+    { n: "Stanford campus and Cantor Arts Center", at: "cantor", url: "https://museum.stanford.edu/visit", m: "Palo Alto · 25 min", t: "Walk the campus; the Cantor is a free art museum.", h: "Cantor closed Dec 29–31 and Jan 1" },
+    { n: "Apple Park Visitor Center", at: "apple", url: "https://www.apple.com/retail/appleparkvisitorcenter/", m: "Cupertino · 15 min", t: "Apple store, café and an AR model of the campus.", h: "Check holiday hours" },
+    { n: "49ers Museum at Levi's Stadium", at: "levis", url: "https://www.levisstadium.com/visit-the-museum/", m: "Across the street", t: "Football history and interactive exhibits.", h: "Open Jan 2; mostly closed the rest of the week" },
     { n: "San Francisco day trip", url: "https://www.caltrain.com", m: "About 1.5 hours by train", t: "VTA to Mountain View, then Caltrain. Easiest on Dec 28–30." },
   ] },
   { h: "Escape rooms", ic: "key", cat: "escape", note: "Book ahead, especially for Dec 31 and Jan 1. Check room themes for younger players.", items: [
     { n: "Omescape Sunnyvale", at: "omesv", url: "https://www.omescape.us", m: "Sunnyvale · 10 min", t: "Award-winning rooms; some are built for larger groups." },
+    { n: "EDscapade Games", at: "edscap", url: "https://www.edscapadegames.com", m: "San Jose · 10 min", t: "Groups of 2–6.", h: "Closed Wednesdays and Thursdays" },
+    { n: "The Escape Game (Great Mall)", at: "tegmil", url: "https://theescapegame.com/milpitas/", m: "Milpitas · 12 min", t: "60-minute, family-friendly games with unlimited hints." },
+    { n: "The Escape Game (Valley Fair)", at: "tegvf", url: "https://theescapegame.com/san-jose/", m: "Westfield Valley Fair · 15 min", t: "Same company and format." },
     { n: "Omescape San Jose", at: "omesj", url: "https://www.omescape.us", m: "San Jose · 20 min", t: "Five games." },
-    { n: "The Escape Game (Valley Fair)", at: "tegvf", url: "https://theescapegame.com/san-jose/", m: "Westfield Valley Fair · 15 min", t: "60-minute, family-friendly games with unlimited hints." },
-    { n: "The Escape Game (Great Mall)", at: "tegmil", url: "https://theescapegame.com/milpitas/", m: "Milpitas · 12 min", t: "Same company and format." },
-    { n: "EDscapade Games", at: "edscap", url: "https://www.edscapadegames.com", m: "San Jose · 10 min", t: "Groups of 2–6. Closed Wednesdays and Thursdays." },
   ] },
-  { h: "Weather", ic: "sun", items: [
-    { n: "Late December", m: "Highs around 58–60°F, lows around 42–44°F", t: "About a 1-in-4 chance of rain on any day. Bring layers and a light rain jacket; the playing rooms may be cool." },
+  { h: "Getting around", ic: "plane", cat: "go", items: [
+    { n: "San José airport (SJC)", at: "sjc", url: "https://www.flysanjose.com", m: "About 10 min by car", t: "The closest airport." },
+    { n: "San Francisco airport (SFO)", url: "https://www.flysfo.com", m: "35–50 min by car", t: "More flights; allow extra time in traffic." },
+    { n: "Oakland airport (OAK)", url: "https://www.oaklandairport.com", m: "35–50 min by car", t: "Another option across the bay." },
+    { n: "VTA light rail", at: "vta", url: "https://www.vta.org", m: "Great America station, a short walk", t: "The Orange Line goes to Mountain View (for Caltrain); the Green Line goes to downtown San Jose. On weekends trains run about every 20 minutes." },
+    { n: "Caltrain to San Francisco", at: "mvcaltrain", url: "https://www.caltrain.com/holidays", m: "About 1.5 hours", t: "Take the VTA Orange Line to Mountain View, then Caltrain north.", h: "Check the holiday schedule for Dec 31 and Jan 1" },
+    { n: "Parking", m: "Hyatt Regency Santa Clara", t: "Parking is free for the event.", x: `Email ${MAIL("amber.y.lin@gmail.com")} if you need a parking pass.` },
   ] },
 ];
 // Map points (OpenStreetMap coordinates). Items with the same "at" share one marker.
@@ -887,6 +936,7 @@ const GEO = {
 const DIR = {
   "San José airport (SJC)": "San José Mineta International Airport", "San Francisco airport (SFO)": "San Francisco International Airport", "Oakland airport (OAK)": "Oakland International Airport",
   "VTA light rail": "Great America VTA station, Santa Clara, CA", "Caltrain to San Francisco": "Mountain View Caltrain station", "Parking": "Hyatt Regency Santa Clara",
+  "Near the hotel": "Tomatina, 3127 Mission College Blvd, Santa Clara, CA", "Santa Clara Square": "Santa Clara Square Marketplace, Santa Clara, CA", "Santana Row": "Santana Row, San Jose, CA",
   "Tomatina": "Tomatina, 3127 Mission College Blvd, Santa Clara, CA", "Bafang Dumpling": "Bafang Dumpling, Santa Clara Square, Santa Clara, CA", "Pacific Catch": "Pacific Catch, Santa Clara Square, Santa Clara, CA", "Gong Cha": "Gong Cha, Santa Clara Square, Santa Clara, CA",
   "Dumpling Time": "Dumpling Time, Santana Row, San Jose, CA", "Ike's Love & Sandwiches": "Ike's Love & Sandwiches, Santana Row, San Jose, CA", "Boba Guys and Smitten Ice Cream": "Santana Row, San Jose, CA",
   "The Tech Interactive": "The Tech Interactive, San Jose, CA", "Computer History Museum": "Computer History Museum, Mountain View, CA", "Winchester Mystery House": "Winchester Mystery House, San Jose, CA",
@@ -895,18 +945,23 @@ const DIR = {
 };
 const gdir = (n) => DIR[n] ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(DIR[n])}` : null;
 const dirLink = (n) => gdir(n) ? `<a class="dir" href="${gdir(n)}" target="_blank" rel="noopener">Directions ↗</a>` : "";
-const PLACE = { scsquare: "Santa Clara Square", santanarow: "Santana Row", mvcaltrain: "Mountain View station (Caltrain)", vta: "Great America station (VTA)" };
-const CATS = { go: { name: "Getting around", c: "--ev-u21" }, food: { name: "Food", c: "--ev-u16" }, todo: { name: "Things to do", c: "--ev-u26" }, escape: { name: "Escape rooms", c: "--ev-chal" } };
+const PLACE = { mvcaltrain: "Mountain View station (Caltrain)", vta: "Great America station (VTA)" };
+const CATS = { food: { name: "Food", c: "--ev-u16" }, todo: { name: "Things to do", c: "--ev-u26" }, escape: { name: "Escape rooms", c: "--ev-chal" }, go: { name: "Getting around", c: "--ev-u21" } };
 const cityOn = new Set(Object.keys(CATS));
 let cityMap = null;
 function renderCity() {
   const el = document.getElementById("page-city");
-  const item = (it) => `<div class="gitem"><h4>${it.url ? A(it.url, esc(it.n)) : esc(it.n)}</h4>${it.m ? `<span class="meta">${esc(it.m)}</span>` : ""}<p>${esc(it.t)}${it.x ? ` ${it.x}` : ""}</p>${it.h ? `<span class="hrs">${esc(it.h)}</span>` : ""}${dirLink(it.n)}</div>`;
+  const nm = (it) => it.url ? A(it.url, esc(it.n)) : esc(it.n);
+  const sub = (r) => `<li><span class="sn">${nm(r)}</span>${r.p ? `<span class="pr">${r.p}</span>` : ""}<span class="st">${esc(r.t)}</span></li>`;
+  const item = (it, cat) => `<div class="gitem" data-at="${it.at || ""}" style="--c:var(${CATS[cat].c})"><h4>${nm(it)}</h4>${it.m ? `<span class="meta">${esc(it.m)}</span>` : ""}${it.t ? `<p>${esc(it.t)}${it.x ? ` ${it.x}` : ""}</p>` : ""}${it.list ? `<ul class="sublist">${it.list.map(sub).join("")}</ul>` : ""}${it.h ? `<span class="hrs">${icon("clock")}${esc(it.h)}</span>` : ""}<div class="gact">${it.at ? `<button type="button" class="onmap" data-at="${it.at}" data-cat="${cat}">${icon("pin")}Show on map</button>` : ""}${dirLink(it.n)}</div></div>`;
   const dot = (cat) => cat ? `<span class="cdot" style="--c:var(${CATS[cat].c})"></span>` : "";
+  const sid = (g) => `city-${g.cat}`;
   el.innerHTML = `<div class="rhead"><h2>${icon("pin")} What to do in Santa Clara</h2><p>Picks near the Hyatt Regency Santa Clara. Times are by car from the hotel.</p></div>
     <div class="notice"><b>California's Great America is closed during the event.</b>We recommended it earlier, but the park is closed for the winter. It reopens in March 2027 for its final season.</div>
-    <div class="mapbox"><div class="maptoggles" role="group" aria-label="Show or hide on the map">${Object.entries(CATS).map(([k, v]) => `<button type="button" data-cat="${k}" aria-pressed="${cityOn.has(k)}" style="--c:var(${v.c})"><span class="cdot"></span>${v.name}</button>`).join("")}</div><div id="citymap" role="region" aria-label="Map of recommendations"></div></div>
-    ${CITY.map((g) => `<section class="gsec"><h3>${icon(g.ic)} ${esc(g.h)}${dot(g.cat)}</h3>${g.note ? `<p>${esc(g.note)}</p>` : ""}<div class="gitems">${g.items.map(item).join("")}</div></section>`).join("")}`;
+    <div class="mapbox" id="citymapbox"><div class="maptoggles" role="group" aria-label="Show or hide on the map">${Object.entries(CATS).map(([k, v]) => `<button type="button" data-cat="${k}" aria-pressed="${cityOn.has(k)}" style="--c:var(${v.c})"><span class="cdot"></span>${v.name}</button>`).join("")}</div><div id="citymap" role="region" aria-label="Map of recommendations"></div></div>
+    <nav class="jump" aria-label="Sections">${CITY.map((g) => `<button type="button" data-jump="${sid(g)}">${dot(g.cat)}${esc(g.h)}</button>`).join("")}</nav>
+    ${CITY.map((g) => `<section class="gsec" id="${sid(g)}"><h3>${icon(g.ic)} ${esc(g.h)}${dot(g.cat)}</h3>${g.note ? `<p>${esc(g.note)}</p>` : ""}<div class="gitems">${g.items.map((it) => item(it, g.cat)).join("")}</div></section>`).join("")}`;
+  el.querySelectorAll("[data-jump]").forEach((b) => b.addEventListener("click", () => document.getElementById(b.dataset.jump)?.scrollIntoView({ behavior: "smooth", block: "start" })));
   if (cityMap) { cityMap.remove(); cityMap = null; }
   const start = () => {
     if (!window.L) return;
@@ -917,15 +972,20 @@ function renderCity() {
     (L.maplibreGL ? L.maplibreGL({ style: "https://tiles.openfreemap.org/styles/liberty", attribution: '<a href="https://openfreemap.org">OpenFreeMap</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' })
       : L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' })).addTo(cityMap);
     const hotel = L.circleMarker(GEO.hyatt, { radius: 10, color: "#fff", weight: 3, fillColor: col("--ink"), fillOpacity: 1 }).addTo(cityMap).bindPopup(`<b>Hyatt Regency Santa Clara</b><br>Tournament hotel<br>${dirLink("Parking")}`).bindTooltip("Hotel", { permanent: true, direction: "right", className: "maplabel" });
-    const layers = {};
+    const layers = {}, markers = {};
     for (const g of CITY) {
       if (!g.cat) continue;
       const byAt = {};
       for (const it of g.items) if (it.at) (byAt[it.at] ||= []).push(it);
       layers[g.cat] = L.layerGroup(Object.entries(byAt).map(([at, its]) => {
-        const title = PLACE[at] && its.length > 1 ? `<b>${esc(PLACE[at])}</b><br>` : "";
-        const body = its.map((it) => `<div class="pop">${title ? "" : "<b>"}${it.url ? A(it.url, esc(it.n)) : esc(it.n)}${title ? "" : "</b>"}${it.m && !title ? `<br><small>${esc(it.m)}</small>` : ""}${gdir(it.n) ? `<br>${dirLink(it.n)}` : ""}</div>`).join("");
-        return L.circleMarker(GEO[at], { radius: 8, color: "#fff", weight: 2, fillColor: col(CATS[g.cat].c), fillOpacity: 0.95 }).bindPopup(title + body).bindTooltip(PLACE[at] && its.length > 1 ? PLACE[at] : its[0].n, { direction: "top", offset: [0, -6] });
+        const group = PLACE[at] && its.length > 1;
+        const title = group ? `<b>${esc(PLACE[at])}</b><br>` : "";
+        const body = its.map((it) => `<div class="pop"><b>${nm(it)}</b>${it.m && !group ? `<br><small>${esc(it.m)}</small>` : ""}${it.list ? `<br>${it.list.map((r) => esc(r.n)).join(" · ")}` : ""}${gdir(it.n) ? `<br>${dirLink(it.n)}` : ""}</div>`).join("");
+        const mk = L.circleMarker(GEO[at], { radius: 8, color: "#fff", weight: 2, fillColor: col(CATS[g.cat].c), fillOpacity: 0.95 }).bindPopup(title + body).bindTooltip(group ? PLACE[at] : its[0].n, { direction: "top", offset: [0, -6] });
+        markers[at] = mk;
+        mk.on("popupopen", () => { el.querySelectorAll(".gitem.hl").forEach((c) => c.classList.remove("hl")); el.querySelectorAll(`.gitem[data-at="${at}"]`).forEach((c) => c.classList.add("hl")); });
+        mk.on("popupclose", () => el.querySelectorAll(`.gitem[data-at="${at}"]`).forEach((c) => c.classList.remove("hl")));
+        return mk;
       }));
     }
     const fit = () => {
@@ -933,16 +993,23 @@ function renderCity() {
       for (const k of cityOn) layers[k]?.eachLayer((m) => pts.push(m.getLatLng()));
       cityMap.fitBounds(L.latLngBounds(pts).pad(0.08), { maxZoom: 14 });
     };
+    const setCat = (k, on) => {
+      on ? cityOn.add(k) : cityOn.delete(k);
+      el.querySelector(`.maptoggles button[data-cat="${k}"]`)?.setAttribute("aria-pressed", on);
+      on ? layers[k].addTo(cityMap) : layers[k].remove();
+      hotel.bringToFront();
+    };
     for (const k of cityOn) layers[k]?.addTo(cityMap);
     hotel.bringToFront();
     fit();
-    el.querySelectorAll(".maptoggles button").forEach((b) => b.addEventListener("click", () => {
-      const k = b.dataset.cat, on = !cityOn.has(k);
-      on ? cityOn.add(k) : cityOn.delete(k);
-      b.setAttribute("aria-pressed", on);
-      on ? layers[k].addTo(cityMap) : layers[k].remove();
-      hotel.bringToFront();
-      fit();
+    el.querySelectorAll(".maptoggles button").forEach((b) => b.addEventListener("click", () => { setCat(b.dataset.cat, !cityOn.has(b.dataset.cat)); fit(); }));
+    el.querySelectorAll(".onmap").forEach((b) => b.addEventListener("click", () => {
+      const mk = markers[b.dataset.at];
+      if (!mk) return;
+      if (!cityOn.has(b.dataset.cat)) setCat(b.dataset.cat, true);
+      document.getElementById("citymapbox").scrollIntoView({ behavior: "smooth", block: "start" });
+      cityMap.setView(mk.getLatLng(), Math.max(cityMap.getZoom(), 13));
+      mk.openPopup();
     }));
   };
   window.L ? start() : window.addEventListener("load", start, { once: true });
