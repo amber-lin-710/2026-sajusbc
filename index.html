@@ -330,6 +330,11 @@ table.st.pe tbody td { height: 32px; }
 .person .pn a:hover { color: var(--c); }
 .person .role { font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--c); }
 .pfoot { margin-top: 14px; }
+.mentors { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); }
+.mentors h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-family: var(--font-display); font-size: 19px; }
+.mentors > p { margin: 0 0 12px; color: var(--muted); font-size: 13.5px; max-width: 90ch; }
+.mentors ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; }
+.mentors li { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--rule); padding: 7px 12px; font-weight: 600; font-size: 14.5px; }
 #page-players .rhead h2, #page-past .rhead h2 { display: flex; align-items: center; gap: 8px; }
 /* Past JUSBCs */
 .tally { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin: 4px 0 6px; padding: 14px 18px; background: var(--surface); border: 1px solid var(--line); }
@@ -600,6 +605,7 @@ footer { margin-top: 28px; font-size: 13px; color: var(--muted); }
     <div class="rhead" id="phead"></div>
     <nav class="cats" id="pcats" role="tablist" aria-label="Choose a category"></nav>
     <div id="pview"></div>
+    <section id="pmentors" class="mentors"></section>
   </section>
 
   <section id="page-past" hidden></section>
@@ -1056,7 +1062,10 @@ function renderPlayers() {
   };
   v.innerHTML = `<div class="pgrid ${c.type}">${c.groups.map((g) => `<section class="pgroup"><h4>${c.type === "teams" ? "Team " + esc(g.name) : esc(g.name)}</h4><ul>${g.members.map(person).join("")}</ul></section>`).join("")}</div>
     <p class="rnote pfoot">Entries as listed on usbf.org. Photos from the World Bridge Federation.</p>`;
+  document.getElementById("pmentors").innerHTML = `<h3>${icon("star")} Mentors</h3><p>Thank you to the ${MENTORS.length} mentors who are volunteering their time to help the juniors.</p><ul>${MENTORS.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`;
 }
+// Sorted by last name
+const MENTORS = ["Craig Allen", "Tom Carmichael", "Chris Chen", "Steve Chen", "Will Duan", "Cornelius Duffie", "Xin Ge", "Barry Goren", "Adam Kaplan", "Alex Kolesnik", "Max Krawcyk", "Ed Lechner", "Amber Lin", "Cheryl Mandala", "Chip Martel", "Jane McLaughlin", "Anant Rathi", "Debbie Rosenberg", "Kevin Rosenberg", "Michael Rosenberg", "Aaron Silverstein", "Will Watson"];
 
 // ---------- Past JUSBCs ----------
 const MEDAL_PLACE = { Gold: 1, Silver: 2, Bronze: 3 };
