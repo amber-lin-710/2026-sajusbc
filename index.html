@@ -967,7 +967,7 @@ function renderCity() {
   const dot = (cat) => cat ? `<span class="cdot" style="--c:var(${CATS[cat].c})"></span>` : "";
   const sid = (g) => `city-${g.cat}`;
   el.innerHTML = `<div class="rhead"><h2>${icon("pin")} What to do in Santa Clara</h2><p>Picks near the Hyatt Regency Santa Clara. Times are by car from the hotel.</p></div>
-    <div class="notice"><b>California's Great America is closed for the winter.</b>We recommended it earlier, but it won't be open during the event. It reopens in March 2027 for its final season.</div>
+    <div class="notice"><b>California's Great America is closed for the winter.</b>It reopens in March 2027 for its final season.</div>
     <div class="mapbox" id="citymapbox"><div class="maptoggles" role="group" aria-label="Show or hide on the map">${Object.entries(CATS).map(([k, v]) => `<button type="button" data-cat="${k}" aria-pressed="${cityOn.has(k)}" style="--c:var(${v.c})"><span class="cdot"></span>${v.name}</button>`).join("")}</div><div id="citymap" role="region" aria-label="Map of recommendations"></div></div>
     <nav class="jump" aria-label="Sections">${CITY.map((g) => `<button type="button" data-jump="${sid(g)}">${dot(g.cat)}${esc(g.h)}</button>`).join("")}</nav>
     ${CITY.map((g) => `<section class="gsec" id="${sid(g)}"><h3>${icon(g.ic)} ${esc(g.h)}${dot(g.cat)}</h3>${g.note ? `<p>${esc(g.note)}</p>` : ""}<div class="gitems">${g.items.map((it) => item(it, g.cat)).join("")}</div></section>`).join("")}`;
