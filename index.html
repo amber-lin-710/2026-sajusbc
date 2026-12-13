@@ -330,7 +330,7 @@ table.st.pe tbody td { height: 32px; }
 .person .pn a:hover { color: var(--c); }
 .person .role { font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--c); }
 .pfoot { margin-top: 14px; }
-.mentors { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); }
+.mentors { margin-top: 4px; }
 .mentors h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-family: var(--font-display); font-size: 19px; }
 .mentors > p { margin: 0 0 12px; color: var(--muted); font-size: 13.5px; max-width: 90ch; }
 .mentors ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; }
@@ -605,7 +605,6 @@ footer { margin-top: 28px; font-size: 13px; color: var(--muted); }
     <div class="rhead" id="phead"></div>
     <nav class="cats" id="pcats" role="tablist" aria-label="Choose a category"></nav>
     <div id="pview"></div>
-    <section id="pmentors" class="mentors"></section>
   </section>
 
   <section id="page-past" hidden></section>
@@ -1042,16 +1041,22 @@ function renderNews() {
 }
 
 // ---------- The Players ----------
-let psub = ORDER.includes(store.get("sajusbc-psub")) ? store.get("sajusbc-psub") : "u26";
+let psub = [...ORDER, "mentors"].includes(store.get("sajusbc-psub")) ? store.get("sajusbc-psub") : "u26";
 function renderPlayers() {
   const P = window.PLAYERS || {};
   const all = new Set(), groups = ORDER.reduce((n, ev) => n + ((P[ev] || {}).groups || []).length, 0);
   ORDER.forEach((ev) => ((P[ev] || {}).groups || []).forEach((g) => g.members.forEach((m) => all.add(m.name))));
   document.getElementById("phead").innerHTML = `<h2>${icon("people")} The Players</h2><p>${all.size} juniors are entered in the 2026 Sam Amer JUSBC, in ${groups} teams and pairs across five categories. Photos are from the World Bridge Federation, for players who have represented the USA internationally.</p>`;
   const nav = document.getElementById("pcats");
-  nav.innerHTML = ORDER.map((id) => { const c = P[id] || { groups: [] }; return `<button class="tab" role="tab" aria-selected="${id === psub}" data-id="${id}" style="--c:${color(id)}"><i aria-hidden="true">${EVENTS[id].suit}︎</i><b>${EVENTS[id].name}</b><span>${c.groups.length} ${c.type === "teams" ? "teams" : "pairs"}</span></button>`; }).join("");
+  nav.innerHTML = ORDER.map((id) => { const c = P[id] || { groups: [] }; return `<button class="tab" role="tab" aria-selected="${id === psub}" data-id="${id}" style="--c:${color(id)}"><i aria-hidden="true">${EVENTS[id].suit}︎</i><b>${EVENTS[id].name}</b><span>${c.groups.length} ${c.type === "teams" ? "teams" : "pairs"}</span></button>`; }).join("") + `<button class="tab" role="tab" aria-selected="${psub === "mentors"}" data-id="mentors" style="--c:var(--rule)"><i aria-hidden="true">★</i><b>Mentors</b><span>${MENTORS.length} volunteers</span></button>`;
   nav.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => { psub = b.dataset.id; store.set("sajusbc-psub", psub); renderPlayers(); }));
-  const c = P[psub] || { groups: [] }, v = document.getElementById("pview");
+  const v = document.getElementById("pview");
+  if (psub === "mentors") {
+    v.style.setProperty("--c", "var(--rule)");
+    v.innerHTML = `<div class="mentors"><p>Thank you to the ${MENTORS.length} mentors who are volunteering their time to help the juniors.</p><ul>${MENTORS.map((n) => `<li>${esc(n)}</li>`).join("")}</ul></div>`;
+    return;
+  }
+  const c = P[psub] || { groups: [] };
   v.style.setProperty("--c", color(psub));
   const initials = (n) => n.replace(/\(.*?\)/g, "").split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
   const person = (m) => {
@@ -1062,7 +1067,6 @@ function renderPlayers() {
   };
   v.innerHTML = `<div class="pgrid ${c.type}">${c.groups.map((g) => `<section class="pgroup"><h4>${c.type === "teams" ? "Team " + esc(g.name) : esc(g.name)}</h4><ul>${g.members.map(person).join("")}</ul></section>`).join("")}</div>
     <p class="rnote pfoot">Entries as listed on usbf.org. Photos from the World Bridge Federation.</p>`;
-  document.getElementById("pmentors").innerHTML = `<h3>${icon("star")} Mentors</h3><p>Thank you to the ${MENTORS.length} mentors who are volunteering their time to help the juniors.</p><ul>${MENTORS.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`;
 }
 // Sorted by last name
 const MENTORS = ["Craig Allen", "Tom Carmichael", "Chris Chen", "Steve Chen", "Will Duan", "Cornelius Duffie", "Xin Ge", "Barry Goren", "Adam Kaplan", "Alex Kolesnik", "Max Krawczyk", "Ed Lechner", "Amber Lin", "Cheryl Mandala", "Chip Martel", "Jane McLaughlin", "Anant Rathi", "Debbie Rosenberg", "Kevin Rosenberg", "Michael Rosenberg", "Aaron Silverstein", "Will Watson"];
