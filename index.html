@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="build" content="20261215063228">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -1500,6 +1501,31 @@ function renderView() {
 }
 
 renderSite(); renderTabs(); renderView();
+
+// Auto-update: when a newer version of the site is published, reload open copies.
+// Bump the "build" meta tag with every change you publish.
+(() => {
+  const mine = document.querySelector('meta[name="build"]')?.content;
+  if (!mine || location.protocol === "file:") return;
+  let busy = false;
+  const check = async () => {
+    if (busy || document.hidden) return;
+    busy = true;
+    try {
+      const res = await fetch(location.pathname + "?build=" + Date.now(), { cache: "no-store" });
+      const live = (await res.text()).match(/<meta name="build" content="([^"]+)"/)?.[1];
+      if (live && live !== mine && sessionStorage.getItem("sajusbc-reloaded") !== live) {
+        sessionStorage.setItem("sajusbc-reloaded", live);
+        await fetch(location.pathname, { cache: "reload" }).catch(() => {});
+        location.reload();
+      }
+    } catch {}
+    busy = false;
+  };
+  setTimeout(check, 3000);
+  setInterval(check, 5 * 60 * 1000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) check(); });
+})();
 </script>
 </body>
 </html>
