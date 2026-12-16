@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261216042338">
+<meta name="build" content="20261216062959">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -727,6 +727,9 @@ const W_ROUNDS = [...seq("10:00", 55, 15, 3), ...seq("14:30", 55, 15, 4)];
 const W_MEALS = [["13:15","14:30","Lunch"],["19:00","20:00","Dinner"]];
 const U16_ROUNDS = W_ROUNDS;
 const U16_MEALS = W_MEALS;
+// U16 qualifier: 6-board rounds of 45 min, 10-min breaks, 4 rounds in the morning, lunch 1:30–2:45, up to 4 in the afternoon
+const U16Q_ROUNDS = [...seq("10:00", 45, 10, 4), ...seq("14:45", 45, 10, 4)];
+const U16Q_MEALS = [["13:30","14:45","Lunch"],["19:00","20:00","Dinner"]];
 
 const DAYS = [
   { id: "dec26", dow: "Sat", date: "Dec 26", long: "Saturday, December 26",
@@ -766,7 +769,7 @@ const DAYS = [
     items: [
       ...ko("u26"), ...ko("u21"),
       ...camp("u26w"),
-      ...play("u16", U16_ROUNDS, "Round", 1, 8, 1, U16_MEALS),
+      ...play("u16", U16Q_ROUNDS, "Round", 1, 6, 1, U16Q_MEALS),
       ...camp("chal", "17:30"),
       MENTOR(),
     ] },
@@ -777,7 +780,7 @@ const DAYS = [
     items: [
       ...ko("u26"), ...ko("u21"),
       ...play("u26w", W_ROUNDS, "Round", 1, 8, 1, W_MEALS),
-      ...play("u16", U16_ROUNDS.slice(0, 6), "Round", 8, 8, 57, U16_MEALS),
+      ...play("u16", U16Q_ROUNDS.slice(0, 7), "Round", 9, 6, 49, U16Q_MEALS),
       ...camp("chal", "17:30"),
       MENTOR(),
     ] },
@@ -807,7 +810,7 @@ const INTRO = {
   u26:  "One day of training camp, followed by an 11-team round robin of 10-board matches (each team has one bye). Knockout matches are 60 boards, played in four 15-board segments a day. The USA1 Final consists of 120 boards played over two days.",
   u21:  "One day of training camp, followed by a 7-team double round robin of 8-board matches (each team has two byes). Knockout matches are 60 boards, played in four 15-board segments a day.",
   u26w: "Two days of training camp, followed by a three-day final. Each day is a complete round robin of up to 8 pairs: 7 rounds of 8 boards.",
-  u16:  "Two days of training camp, a two-day qualifier (16 pairs, 13 rounds of 8 boards), then a two-day final for the top 8 pairs (a double round robin of 14 rounds of 8 boards). Rounds start at the same times as the U26 Women. Pairs that don't make the final may enter the U16 Challenger.",
+  u16:  "Two days of training camp, a two-day qualifier (16 pairs, a complete round robin of 15 rounds of 6 boards: 8 on Wednesday, 7 on Thursday), then a two-day final for the top 8 pairs (a double round robin of 14 rounds of 8 boards). Final rounds start at the same times as the U26 Women. Pairs that don't make the final may enter the U16 Challenger.",
   chal: "Two days of training camp, followed by a two-day pairs event. U16 Open pairs that don't make the final may join on day 1. Play finishes by 5:30pm each day. The format depends on the number of pairs and will be announced later.",
 };
 
@@ -1351,7 +1354,7 @@ const KO_2026 = {
 const PAIRS_2026 = {
   u26w: [["Final", null, [["Thu Dec 31", 7], ["Fri Jan 1", 7], ["Sat Jan 2", 7]]]],
   // U16 final table hidden until the qualifier is done: ["Final", 8, [["Fri Jan 1", 7], ["Sat Jan 2", 7]], "The top 8 pairs from the qualifier play the final."]
-  u16:  [["Qualifier", null, [["Wed Dec 30", 7], ["Thu Dec 31", 6]]]],
+  u16:  [["Qualifier", null, [["Wed Dec 30", 8], ["Thu Dec 31", 7]]]],
 };
 const tbdLinks = `<div class="links">${[["match", "LoveBridge (TBD)"], ["doc", "Hand Records (TBD)"]].map(([ic, l]) => `<span class="tbd">${icon(ic)}${l}</span>`).join("")}</div>`;
 function liveResults(ev) {
