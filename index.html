@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261216063107">
+<meta name="build" content="20261216063429">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -730,6 +730,8 @@ const U16_MEALS = W_MEALS;
 // U16 qualifier: 6-board rounds of 45 min, 10-min breaks, 4 rounds in the morning, lunch 1:30–2:45, up to 4 in the afternoon
 const U16Q_ROUNDS = [...seq("10:00", 45, 10, 4), ...seq("14:45", 45, 10, 4)];
 const U16Q_MEALS = [["13:30","14:45","Lunch"],["18:30","20:00","Dinner"]];
+// Thursday: 45-min rounds starting at the same times as the U26 Women (longer breaks between rounds)
+const U16Q_THU = W_ROUNDS.map(([s]) => [s, toT(toMin(s) + 45)]);
 
 const DAYS = [
   { id: "dec26", dow: "Sat", date: "Dec 26", long: "Saturday, December 26",
@@ -780,7 +782,7 @@ const DAYS = [
     items: [
       ...ko("u26"), ...ko("u21"),
       ...play("u26w", W_ROUNDS, "Round", 1, 8, 1, W_MEALS),
-      ...play("u16", U16Q_ROUNDS.slice(0, 7), "Round", 9, 6, 49, U16Q_MEALS),
+      ...play("u16", U16Q_THU, "Round", 9, 6, 49, W_MEALS),
       ...camp("chal", "17:30"),
       MENTOR(),
     ] },
