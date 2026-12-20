@@ -38,8 +38,8 @@ def nonempty(x):
     return isinstance(x, list) and len(x) > 0
 
 for seg in EVENT_IDS:
-    for sess in range(1, 4):
-        for mini in range(1, 4):
+    for sess in range(1, 7):
+        for mini in range(1, 3):
             mid = f"usbc_{seg}_{sess}_{mini}"
             boards = get(f"/api/archive/boards/{mid}")
             if not nonempty(boards):
