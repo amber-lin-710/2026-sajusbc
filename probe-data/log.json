@@ -1,0 +1,458 @@
+[
+ {
+  "name": "screen.html",
+  "path": "/screen/usbc/558391?screen=running-score",
+  "status": 200,
+  "len": 5277,
+  "ctype": "text/html",
+  "cors": {}
+ },
+ {
+  "name": "js_index-Bqhf4VUI.js",
+  "path": "/assets/index-Bqhf4VUI.js",
+  "status": 200,
+  "len": 938160,
+  "ctype": "application/javascript",
+  "cors": {}
+ },
+ {
+  "name": "js_mini-sessions-DP93rCbr.js",
+  "path": "/assets/mini-sessions-DP93rCbr.js",
+  "status": 200,
+  "len": 33514,
+  "ctype": "application/javascript",
+  "cors": {}
+ },
+ {
+  "name": "js_clubs-DJZI_V2X.js",
+  "path": "/assets/clubs-DJZI_V2X.js",
+  "status": 200,
+  "len": 5596,
+  "ctype": "application/javascript",
+  "cors": {}
+ },
+ {
+  "name": "js_archive-CicusfQX.js",
+  "path": "/assets/archive-CicusfQX.js",
+  "status": 200,
+  "len": 9053,
+  "ctype": "application/javascript",
+  "cors": {}
+ },
+ {
+  "name": "js_screen-old-CDCdNLEA.js",
+  "path": "/assets/screen-old-CDCdNLEA.js",
+  "status": 200,
+  "len": 3827,
+  "ctype": "application/javascript",
+  "cors": {}
+ },
+ {
+  "name": "js_screen-DPLEvBj9.js",
+  "path": "/assets/screen-DPLEvBj9.js",
+  "status": 200,
+  "len": 26300,
+  "ctype": "application/javascript",
+  "cors": {}
+ },
+ {
+  "name": "js_upcoming-CBB_6Fh8.js",
+  "path": "/assets/upcoming-CBB_6Fh8.js",
+  "status": 200,
+  "len": 21434,
+  "ctype": "application/javascript",
+  "cors": {}
+ },
+ {
+  "name": "js_error-C_GYBJ94.js",
+  "path": "/assets/error-C_GYBJ94.js",
+  "status": 200,
+  "len": 4316,
+  "ctype": "application/javascript",
+  "cors": {}
+ },
+ {
+  "name": "js_privacy-uj6S_0mn.js",
+  "path": "/assets/privacy-uj6S_0mn.js",
+  "status": 200,
+  "len": 5303,
+  "ctype": "application/javascript",
+  "cors": {}
+ },
+ {
+  "name": "js_main-footer-CB5bko4H.js",
+  "path": "/assets/main-footer-CB5bko4H.js",
+  "status": 200,
+  "len": 19822,
+  "ctype": "application/javascript",
+  "cors": {}
+ },
+ {
+  "name": "js_ic_trash-SX-o9TEv.js",
+  "path": "/assets/ic_trash-SX-o9TEv.js",
+  "status": 200,
+  "len": 996,
+  "ctype": "application/javascript",
+  "cors": {}
+ },
+ {
+  "name": "js_ic_location-TWQlOCGL.js",
+  "path": "/assets/ic_location-TWQlOCGL.js",
+  "status": 200,
+  "len": 664,
+  "ctype": "application/javascript",
+  "cors": {}
+ },
+ {
+  "name": "u16_s1_rounds_usbc_558391_11_1.json",
+  "path": "/api/archive/rounds/usbc_558391_11_1",
+  "status": 200,
+  "len": 28,
+  "ctype": "application/json",
+  "cors": {}
+ },
+ {
+  "name": "u16_s1_rounds_usbc_558391_1_1.json",
+  "path": "/api/archive/rounds/usbc_558391_1_1",
+  "status": 200,
+  "len": 28,
+  "ctype": "application/json",
+  "cors": {}
+ },
+ {
+  "name": "u16_s1_rounds_usbc_558391.json",
+  "path": "/api/archive/rounds/usbc_558391",
+  "status": 200,
+  "len": 28,
+  "ctype": "application/json",
+  "cors": {}
+ },
+ {
+  "name": "u16_s1_teams_usbc_558391_11_1.json",
+  "path": "/api/archive/teams/usbc_558391_11_1",
+  "status": 200,
+  "len": 2,
+  "ctype": "application/json",
+  "cors": {}
+ },
+ {
+  "name": "u16_s1_teams_usbc_558391_1_1.json",
+  "path": "/api/archive/teams/usbc_558391_1_1",
+  "status": 200,
+  "len": 2,
+  "ctype": "application/json",
+  "cors": {}
+ },
+ {
+  "name": "u16_s1_teams_usbc_558391.json",
+  "path": "/api/archive/teams/usbc_558391",
+  "status": 200,
+  "len": 2,
+  "ctype": "application/json",
+  "cors": {}
+ },
+ {
+  "name": "u16_s1_boards_usbc_558391_11_1.json",
+  "path": "/api/archive/boards/usbc_558391_11_1",
+  "status": 200,
+  "len": 2,
+  "ctype": "application/json",
+  "cors": {}
+ },
+ {
+  "name": "u16_s1_boards_usbc_558391_1_1.json",
+  "path": "/api/archive/boards/usbc_558391_1_1",
+  "status": 200,
+  "len": 13482,
+  "ctype": "application/json",
+  "cors": {}
+ },
+ {
+  "name": "u16_s1_substitutes_usbc_558391_11_1.json",
+  "path": "/api/archive/substitutes/usbc_558391_11_1",
+  "status": 200,
+  "len": 2,
+  "ctype": "application/json",
+  "cors": {}
+ },
+ {
+  "name": "u16_s1_substitutes_usbc_558391_1_1.json",
+  "path": "/api/archive/substitutes/usbc_558391_1_1",
+  "status": 200,
+  "len": 2,
+  "ctype": "application/json",
+  "cors": {}
+ },
+ {
+  "name": "u16_s1_substitutes_usbc_558391.json",
+  "path": "/api/archive/substitutes/usbc_558391",
+  "status": 200,
+  "len": 2,
+  "ctype": "application/json",
+  "cors": {}
+ },
+ {
+  "name": "u16_s2_rounds_usbc_558456_7_1.json",
+  "path": "/api/archive/rounds/usbc_558456_7_1",
+  "status": 200,
+  "len": 28,
+  "ctype": "application/json",
+  "cors": {}
+ },
+ {
+  "name": "u16_s2_rounds_usbc_558456_1_1.json",
+  "path": "/api/archive/rounds/usbc_558456_1_1",
+  "status": 200,
+  "len": 28,
+  "ctype": "application/json",
+  "cors": {}
+ },
+ {
+  "name": "u16_s2_rounds_usbc_558456.json",
+  "path": "/api/archive/rounds/usbc_558456",
+  "status": 200,
+  "len": 28,
+  "ctype": "application/json",
+  "cors": {}
+ },
+ {
+  "name": "u16_s2_teams_usbc_558456_7_1.json",
+  "path": "/api/archive/teams/usbc_558456_7_1",
+  "status": 200,
+  "len": 2,
+  "ctype": "application/json",
+  "cors": {}
+ },
+ {
+  "name": "u16_s2_teams_usbc_558456_1_1.json",
+  "path": "/api/archive/teams/usbc_558456_1_1",
+  "status": 200,
+  "len": 2,
+  "ctype": "application/json",
+  "cors": {}
+ },
+ {
+  "name": "u16_s2_teams_usbc_558456.json",
+  "path": "/api/archive/teams/usbc_558456",
+  "status": 200,
+  "len": 2,
+  "ctype": "application/json",
+  "cors": {}
+ },
+ {
+  "name": "u16_s2_boards_usbc_558456_7_1.json",
+  "path": "/api/archive/boards/usbc_558456_7_1",
+  "status": 200,
+  "len": 2,
+  "ctype": "application/json",
+  "cors": {}
+ },
+ {
+  "name": "u16_s2_boards_usbc_558456_1_1.json",
+  "path": "/api/archive/boards/usbc_558456_1_1",
+  "status": 200,
+  "len": 14989,
+  "ctype": "application/json",
+  "cors": {}
+ },
+ {
+  "name": "u16_s2_substitutes_usbc_558456_7_1.json",
+  "path": "/api/archive/substitutes/usbc_558456_7_1",
+  "status": 200,
+  "len": 2,
+  "ctype": "application/json",
+  "cors": {}
+ },
+ {
+  "name": "u16_s2_substitutes_usbc_558456_1_1.json",
+  "path": "/api/archive/substitutes/usbc_558456_1_1",
+  "status": 200,
+  "len": 2,
+  "ctype": "application/json",
+  "cors": {}
+ },
+ {
+  "name": "u16_s2_substitutes_usbc_558456.json",
+  "path": "/api/archive/substitutes/usbc_558456",
+  "status": 200,
+  "len": 2,
+  "ctype": "application/json",
+  "cors": {}
+ },
+ {
+  "name": "u26w_s1_rounds_usbc_558313_11_1.json",
+  "path": "/api/archive/rounds/usbc_558313_11_1",
+  "status": 200,
+  "len": 28,
+  "ctype": "application/json",
+  "cors": {}
+ },
+ {
+  "name": "u26w_s1_rounds_usbc_558313_1_1.json",
+  "path": "/api/archive/rounds/usbc_558313_1_1",
+  "status": 200,
+  "len": 28,
+  "ctype": "application/json",
+  "cors": {}
+ },
+ {
+  "name": "u26w_s1_rounds_usbc_558313.json",
+  "path": "/api/archive/rounds/usbc_558313",
+  "status": 200,
+  "len": 28,
+  "ctype": "application/json",
+  "cors": {}
+ },
+ {
+  "name": "u26w_s1_teams_usbc_558313_11_1.json",
+  "path": "/api/archive/teams/usbc_558313_11_1",
+  "status": 200,
+  "len": 2,
+  "ctype": "application/json",
+  "cors": {}
+ },
+ {
+  "name": "u26w_s1_teams_usbc_558313_1_1.json",
+  "path": "/api/archive/teams/usbc_558313_1_1",
+  "status": 200,
+  "len": 2,
+  "ctype": "application/json",
+  "cors": {}
+ },
+ {
+  "name": "u26w_s1_teams_usbc_558313.json",
+  "path": "/api/archive/teams/usbc_558313",
+  "status": 200,
+  "len": 2,
+  "ctype": "application/json",
+  "cors": {}
+ },
+ {
+  "name": "u26w_s1_boards_usbc_558313_11_1.json",
+  "path": "/api/archive/boards/usbc_558313_11_1",
+  "status": 200,
+  "len": 2,
+  "ctype": "application/json",
+  "cors": {}
+ },
+ {
+  "name": "u26w_s1_boards_usbc_558313_1_1.json",
+  "path": "/api/archive/boards/usbc_558313_1_1",
+  "status": 200,
+  "len": 13482,
+  "ctype": "application/json",
+  "cors": {}
+ },
+ {
+  "name": "u26w_s1_substitutes_usbc_558313_11_1.json",
+  "path": "/api/archive/substitutes/usbc_558313_11_1",
+  "status": 200,
+  "len": 2,
+  "ctype": "application/json",
+  "cors": {}
+ },
+ {
+  "name": "u26w_s1_substitutes_usbc_558313_1_1.json",
+  "path": "/api/archive/substitutes/usbc_558313_1_1",
+  "status": 200,
+  "len": 2,
+  "ctype": "application/json",
+  "cors": {}
+ },
+ {
+  "name": "u26w_s1_substitutes_usbc_558313.json",
+  "path": "/api/archive/substitutes/usbc_558313",
+  "status": 200,
+  "len": 2,
+  "ctype": "application/json",
+  "cors": {}
+ },
+ {
+  "name": "u26w_s2_rounds_usbc_558373_7_1.json",
+  "path": "/api/archive/rounds/usbc_558373_7_1",
+  "status": 200,
+  "len": 28,
+  "ctype": "application/json",
+  "cors": {}
+ },
+ {
+  "name": "u26w_s2_rounds_usbc_558373_1_1.json",
+  "path": "/api/archive/rounds/usbc_558373_1_1",
+  "status": 200,
+  "len": 28,
+  "ctype": "application/json",
+  "cors": {}
+ },
+ {
+  "name": "u26w_s2_rounds_usbc_558373.json",
+  "path": "/api/archive/rounds/usbc_558373",
+  "status": 200,
+  "len": 28,
+  "ctype": "application/json",
+  "cors": {}
+ },
+ {
+  "name": "u26w_s2_teams_usbc_558373_7_1.json",
+  "path": "/api/archive/teams/usbc_558373_7_1",
+  "status": 200,
+  "len": 2,
+  "ctype": "application/json",
+  "cors": {}
+ },
+ {
+  "name": "u26w_s2_teams_usbc_558373_1_1.json",
+  "path": "/api/archive/teams/usbc_558373_1_1",
+  "status": 200,
+  "len": 2,
+  "ctype": "application/json",
+  "cors": {}
+ },
+ {
+  "name": "u26w_s2_teams_usbc_558373.json",
+  "path": "/api/archive/teams/usbc_558373",
+  "status": 200,
+  "len": 2,
+  "ctype": "application/json",
+  "cors": {}
+ },
+ {
+  "name": "u26w_s2_boards_usbc_558373_7_1.json",
+  "path": "/api/archive/boards/usbc_558373_7_1",
+  "status": 200,
+  "len": 2,
+  "ctype": "application/json",
+  "cors": {}
+ },
+ {
+  "name": "u26w_s2_boards_usbc_558373_1_1.json",
+  "path": "/api/archive/boards/usbc_558373_1_1",
+  "status": 200,
+  "len": 14989,
+  "ctype": "application/json",
+  "cors": {}
+ },
+ {
+  "name": "u26w_s2_substitutes_usbc_558373_7_1.json",
+  "path": "/api/archive/substitutes/usbc_558373_7_1",
+  "status": 200,
+  "len": 2,
+  "ctype": "application/json",
+  "cors": {}
+ },
+ {
+  "name": "u26w_s2_substitutes_usbc_558373_1_1.json",
+  "path": "/api/archive/substitutes/usbc_558373_1_1",
+  "status": 200,
+  "len": 2,
+  "ctype": "application/json",
+  "cors": {}
+ },
+ {
+  "name": "u26w_s2_substitutes_usbc_558373.json",
+  "path": "/api/archive/substitutes/usbc_558373",
+  "status": 200,
+  "len": 2,
+  "ctype": "application/json",
+  "cors": {}
+ }
+]
