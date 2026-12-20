@@ -1,0 +1,34 @@
+# Checks the results script against the 2024 results and previews the page.
+# Runs on pull requests that change the scoring or the site; it commits the
+# check output and screenshots to test-output/ on the pull request's branch.
+name: Live results test
+on:
+  pull_request:
+    paths: ["scoring/**", "index.html", ".github/workflows/live-results*.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "websockets>=14" playwright && python -m playwright install --with-deps chromium
+      - run: mkdir -p test-output && python scoring/check_2024.py | tee test-output/check_2024.txt
+      - run: python scoring/demo_2024.py test-output/demo-results-live.json | tee test-output/demo.txt
+      - run: python scoring/build_results.py --out test-output/results-live-2026.json | tee test-output/build_2026.txt
+      - run: python scoring/build_results.py --list SAJUSBC > test-output/sessions.txt || true
+      - run: python scoring/preview.py test-output/demo-results-live.json test-output
+      - name: Save the output on this branch
+        run: |
+          git config user.name "SAJUSBC results bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add test-output
+          git commit -qm "Test output" || exit 0
+          git push origin HEAD:${{ github.head_ref || github.ref_name }}

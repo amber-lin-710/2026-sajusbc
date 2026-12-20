@@ -1,0 +1,41 @@
+{
+  "comment": "Fill in each stage's LoveBridge segment number once the event is set up there: it is the number after the server name in the vugraph address, for example usbc/558391.",
+  "active_dates": [
+    "2026-12-27",
+    "2027-01-02"
+  ],
+  "overrides_sheet": "1c9eAn_ZdtoWZsEz-qZG3gpx1UfouUupHjpTaXyZUtJY",
+  "players_file": "players-data.js",
+  "events": {
+    "u16": {
+      "label": "U16",
+      "stages": [
+        {
+          "title": "Qualifier",
+          "rounds": 15,
+          "segments": []
+        },
+        {
+          "title": "Final",
+          "rounds": 14,
+          "segments": [],
+          "carryover": {
+            "from": "Qualifier",
+            "finalists": 8,
+            "max_share": 0.2
+          }
+        }
+      ]
+    },
+    "u26w": {
+      "label": "U26W",
+      "stages": [
+        {
+          "title": "Final",
+          "rounds": 21,
+          "segments": []
+        }
+      ]
+    }
+  }
+}
