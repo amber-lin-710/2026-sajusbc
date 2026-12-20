@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261216063429">
+<meta name="build" content="20261220003000">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -182,8 +182,8 @@ table.x tbody tr.hl td.self { background: color-mix(in srgb, var(--c) 34%, var(-
 /* Instant player popover (positioned by script so scroll containers don't clip it) */
 .tm[data-team] { cursor: help; text-decoration: underline dotted color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: 3px; }
 .tm[data-team]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 0; }
-#pop { position: fixed; z-index: 50; max-width: 280px; padding: 9px 11px; border-radius: 0; background: var(--ink); color: var(--bg); font-size: 12.5px; line-height: 1.4; box-shadow: 0 6px 20px rgba(0,0,0,.18); pointer-events: none; }
-#pop b { display: block; font-family: var(--font-display); font-size: 13.5px; margin-bottom: 2px; }
+#pop, #bpop { position: fixed; z-index: 50; max-width: 280px; padding: 9px 11px; border-radius: 0; background: var(--ink); color: var(--bg); font-size: 12.5px; line-height: 1.4; box-shadow: 0 6px 20px rgba(0,0,0,.18); pointer-events: none; }
+#pop b, #bpop b { display: block; font-family: var(--font-display); font-size: 13.5px; margin-bottom: 2px; }
 .tblwrap { background: var(--surface); border: 1px solid var(--line); border-radius: 0; overflow-x: auto; }
 table.st { border-collapse: collapse; width: 100%; font-size: 13px; }
 table.st th, table.st td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -489,6 +489,9 @@ nav.cats { display: flex; gap: 6px; overflow-x: auto; padding-block: 16px 18px; 
 .blk.span { background: var(--evening); color: var(--on-evening); }
 .blk.span.soft { background: var(--surface); color: var(--ink); border: 1.5px dashed var(--evening); }
 .blk.short { padding-block: 1px; }
+.blk.clip { cursor: help; }
+.blk.clip:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+#bpop small { display: block; margin-top: 3px; opacity: .8; }
 .blk.short .nt, .blk.short .tm { display: none; }
 .blk.short .ti::after { content: attr(data-nt); font-weight: 400; opacity: .8; margin-left: 6px; }
 
@@ -699,6 +702,36 @@ const chalPlay = (label) => [
   { ev: "chal", s: "14:30", e: "17:30", k: "ko", t: label, n: "Session 2 · format TBD" },
   { ev: "chal", s: "18:00", e: "20:00", k: "meal", t: "Dinner" },
 ];
+// Training camp days: the high-level blocks from the camp's Daily Plan
+const cb = (ev, s, e, t, n, k = "camp") => ({ ev, s, e, k, t, n });
+const MEALS = (ev, lunch = ["13:00", "14:30"]) => [cb(ev, lunch[0], lunch[1], "Lunch", "", "meal"), cb(ev, "18:00", "20:00", "Dinner", "", "meal")];
+// Sunday: U26 and U21 (their only camp day)
+const campSun = (ev) => [
+  cb(ev, "10:00", "11:15", "Group session", "Welcome, tournament prep, bridge ethics, & bridge club example"),
+  cb(ev, "11:20", "13:00", "Partnership coaching", "Match Quiz"),
+  cb(ev, "14:30", "15:10", "Group session", "Make Your Own Luck / Non-technical plays"),
+  cb(ev, "15:15", "18:00", "Practice match", "Team match & review · 10–12 boards"),
+  ...MEALS(ev),
+];
+// Day 1 of a two-day camp (U16 on Monday; U26 Women and the Challenger on Wednesday)
+const campDay1 = (ev) => [
+  cb(ev, "10:00", "10:50", "Group session", "Intro, ice breakers, tournament prep activity"),
+  cb(ev, "11:00", "11:50", "Partnership coaching", "Match Game"),
+  cb(ev, "12:00", "12:50", "Partnership coaching", "Leads & Carding"),
+  cb(ev, "14:30", "15:20", "Group activity", "Bridge Scoring Game"),
+  cb(ev, "15:30", "18:00", "Practice match", "Match and review"),
+  ...MEALS(ev),
+];
+// Day 2 of a two-day camp (U16 and U26 Women on Tuesday; the Challenger on Thursday, ending at 5:30pm)
+const campDay2 = (ev, end = "18:00") => [
+  cb(ev, "10:00", "10:50", "Group session", "Bridge Ethics Skits"),
+  cb(ev, "11:00", "11:50", "Small groups", "Defense Lesson"),
+  cb(ev, "12:00", "12:50", "Small groups", "Declarer Lesson"),
+  ...(end === "18:00"
+    ? [cb(ev, "14:30", "15:30", "Group activity", "Bridge Trivia Game"), cb(ev, "15:30", "18:00", "Practice match", "Match and review")]
+    : [cb(ev, "14:30", end, "Practice match", "Match and review")]),
+  ...MEALS(ev),
+];
 // Numbered play: slots, label prefix, first number, boards each, first board, meals
 function play(ev, slots, prefix, first, bpr, b0, meals) {
   return slots.map(([s, e], i) => {
@@ -744,7 +777,7 @@ const DAYS = [
   { id: "dec27", dow: "Sun", date: "Dec 27", long: "Sunday, December 27",
     label: { u26: "Training camp", u21: "Training camp", u16: "Arrivals day" },
     count: { u26: "11 teams", u21: "7 teams" },
-    items: [...camp("u26"), ...camp("u21"), ...arrive("u16"),
+    items: [...campSun("u26"), ...campSun("u21"), ...arrive("u16"),
       span("20:00", "22:00", "Optional evening activity", "TBD", true),
     ] },
   { id: "dec28", dow: "Mon", date: "Dec 28", long: "Monday, December 28",
@@ -753,7 +786,7 @@ const DAYS = [
     items: [
       ...play("u26", U26_RR, "Match", 1, 10, 1, U26_MEALS),
       ...play("u21", U21_RR, "Match", 1, 8, 1, U21_MEALS),
-      ...camp("u16"), ...arrive("u26w"),
+      ...campDay1("u16"), ...arrive("u26w"),
       span("20:00", "22:00", "Optional casual bridge + mentor Q&A", "e.g., system notes", true),
     ] },
   { id: "dec29", dow: "Tue", date: "Dec 29", long: "Tuesday, December 29",
@@ -762,7 +795,7 @@ const DAYS = [
     items: [
       ...play("u26", U26_RR.slice(0, 5), "Match", 7, 10, 1, [["13:45","15:15","Lunch"],["18:00","20:00","Dinner"]]),
       ...play("u21", U21_RR, "Match", 8, 8, 1, U21_MEALS),
-      ...camp("u26w"), ...camp("u16"), ...arrive("chal"),
+      ...campDay2("u26w"), ...campDay2("u16"), ...arrive("chal"),
       span("20:00", "22:00", "Crazy Bridge"),
     ] },
   { id: "dec30", dow: "Wed", date: "Dec 30", long: "Wednesday, December 30",
@@ -770,9 +803,9 @@ const DAYS = [
     count: { u26: "4 + 4 teams", u21: "4 teams", u26w: "8 pairs", u16: "16 pairs", chal: "Pairs TBD" },
     items: [
       ...ko("u26"), ...ko("u21"),
-      ...camp("u26w"),
+      ...campDay1("u26w"),
       ...play("u16", U16Q_ROUNDS, "Round", 1, 6, 1, U16Q_MEALS),
-      ...camp("chal", "17:30"),
+      ...campDay1("chal"),
       MENTOR(),
     ] },
   { id: "dec31", dow: "Thu", date: "Dec 31", long: "Thursday, December 31",
@@ -783,7 +816,7 @@ const DAYS = [
       ...ko("u26"), ...ko("u21"),
       ...play("u26w", W_ROUNDS, "Round", 1, 8, 1, W_MEALS),
       ...play("u16", U16Q_THU, "Round", 9, 6, 49, W_MEALS),
-      ...camp("chal", "17:30"),
+      ...campDay2("chal", "17:30"),
       MENTOR(),
     ] },
   { id: "jan1", dow: "Fri", date: "Jan 1", long: "Friday, January 1",
@@ -1467,7 +1500,8 @@ function renderOverview() {
 function blockHTML(it, ev) {
   const top = (toMin(it.s) - START) * PX, h = (toMin(it.e) - toMin(it.s)) * PX - 3;
   const short = h < 40;
-  return `<div class="blk ${it.k}${it.soft ? " soft" : ""}${short ? " short" : ""}" style="top:${top}px;height:${h}px;--c:${color(ev)}">
+  const tip = `${fmt(it.s)}–${fmt(it.e)}|${it.t}|${it.n || ""}`;
+  return `<div class="blk ${it.k}${it.soft ? " soft" : ""}${short ? " short" : ""}" style="top:${top}px;height:${h}px;--c:${color(ev)}" data-tip="${esc(tip)}">
     <span class="tm">${fmt(it.s)}–${fmt(it.e)}</span><span class="ti" data-nt="${short && it.n ? esc(it.n) : ""}">${icon(iconFor(it))}${esc(it.t)}</span>${it.n ? `<span class="nt">${esc(it.n)}</span>` : ""}</div>`;
 }
 
@@ -1506,6 +1540,38 @@ function renderView() {
 }
 
 renderSite(); renderTabs(); renderView();
+
+// Blocks too small to show their full name get an instant hover (tap on touch screens)
+(function () {
+  const pop = document.createElement("div");
+  pop.id = "bpop"; pop.setAttribute("role", "tooltip"); pop.hidden = true;
+  document.body.appendChild(pop);
+  const mark = () => document.querySelectorAll("#view .blk[data-tip]").forEach((b) => {
+    const clip = b.scrollHeight > b.clientHeight + 1 || b.scrollWidth > b.clientWidth + 1 ||
+      [...b.children].some((c) => c.scrollWidth > c.clientWidth + 1);
+    b.classList.toggle("clip", clip);
+    if (clip) b.tabIndex = 0; else b.removeAttribute("tabindex");
+  });
+  const show = (b) => {
+    const [tm, t, n] = b.dataset.tip.split("|");
+    pop.innerHTML = `<b>${esc(t)}</b>${n ? esc(n) + "<br>" : ""}<small>${esc(tm)}</small>`;
+    pop.hidden = false;
+    const r = b.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+    let x = Math.min(Math.max(8, r.left), innerWidth - w - 8), y = r.bottom + 6;
+    if (y + h > innerHeight - 8) y = r.top - h - 6;
+    pop.style.left = x + "px"; pop.style.top = y + "px";
+  };
+  const hide = () => { pop.hidden = true; };
+  const at = (e) => e.target.closest && e.target.closest(".blk.clip");
+  document.addEventListener("mouseover", (e) => { const b = at(e); b ? show(b) : hide(); });
+  document.addEventListener("focusin", (e) => { const b = at(e); b ? show(b) : hide(); });
+  document.addEventListener("click", (e) => { const b = at(e); b ? show(b) : hide(); });
+  addEventListener("scroll", hide, true);
+  let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(mark, 150); });
+  new MutationObserver(() => requestAnimationFrame(mark)).observe(document.getElementById("view"), { childList: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(mark);
+  mark();
+})();
 
 // Auto-update: when a newer version of the site is published, reload open copies.
 // Bump the "build" meta tag with every change you publish.
