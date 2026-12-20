@@ -15,12 +15,13 @@ try:
     with sync_playwright() as p:
         b = p.chromium.launch()
         for w, tag in [(1280, "desktop"), (390, "phone")]:
-            pg = b.new_page(viewport={"width": w, "height": 900})
-            pg.route("**/live-data/results-live.json*", lambda r: r.fulfill(path=data, content_type="application/json"))
             for ev in ["u16", "u26w"]:
+                pg = b.new_page(viewport={"width": w, "height": 900})
+                pg.route("**/live-data/results-live.json*", lambda r: r.fulfill(path=data, content_type="application/json"))
                 pg.goto(f"http://localhost:8123/index.html#results-{ev}")
                 pg.wait_for_timeout(2500)
                 pg.screenshot(path=os.path.join(outdir, f"{ev}-{tag}.png"), full_page=True)
+                pg.close()
         b.close()
 finally:
     srv.terminate()
