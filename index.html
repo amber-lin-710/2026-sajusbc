@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261220005000">
+<meta name="build" content="20261220005500">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -777,7 +777,7 @@ const DAYS = [
     label: { u26: "Training camp", u21: "Training camp", u16: "Arrivals day" },
     count: { u26: "11 teams", u21: "7 teams" },
     items: [...campSun("u26"), ...campSun("u21"), ...arrive("u16"),
-      ...["u26", "u21"].map((ev) => ({ ...span("20:00", "22:00", "Optional: U21/U26 suit combo contest", "", true), ev })),
+      ...["u26", "u21"].map((ev) => ({ ...span("20:00", "22:00", "Optional: U21/U26 suit combo contest", "Prize: $100 Uber Eats gift card", true), ev })),
     ] },
   { id: "dec28", dow: "Mon", date: "Dec 28", long: "Monday, December 28",
     label: { u26: "Round robin\n6 × 10 boards", u21: "Round robin\n7 × 8 boards", u26w: "Arrivals day", u16: "Training camp" },
@@ -1485,11 +1485,11 @@ function renderOverview() {
   const eve = `<tr class="evening"><th scope="row">${icon("moon")} Evenings<small>8–10pm</small></th>${
     DAYS.map((d) => {
       const all = d.items.find((i) => i.ev === "all");
-      if (all) return `<td>${eveRow(iconFor(all), all.t)}</td>`;
+      if (all) return `<td>${eveRow(iconFor(all), all.t + (all.n ? ` (${all.n})` : ""))}</td>`;
       // category-specific evenings: group by title, list the categories
       const byTitle = {};
       d.items.filter((i) => i.k === "span").forEach((i) => { (byTitle[i.t] ||= { it: i, evs: [] }).evs.push(EVENTS[i.ev].name); });
-      return `<td>${Object.entries(byTitle).map(([t, v]) => eveRow(iconFor(v.it), `${t} (${v.evs.join(", ")})`)).join("")}</td>`;
+      return `<td>${Object.entries(byTitle).map(([t, v]) => eveRow(iconFor(v.it), `${t} (${v.evs.join(", ")})${v.it.n ? `. ${v.it.n}` : ""}`)).join("")}</td>`;
     }).join("")
   }</tr>`;
   return `<div class="viewhead"><h2>Week at a glance</h2><p>Select a category to see its full schedule.</p></div>
