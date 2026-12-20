@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261220003000">
+<meta name="build" content="20261220003500">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -778,7 +778,7 @@ const DAYS = [
     label: { u26: "Training camp", u21: "Training camp", u16: "Arrivals day" },
     count: { u26: "11 teams", u21: "7 teams" },
     items: [...campSun("u26"), ...campSun("u21"), ...arrive("u16"),
-      span("20:00", "22:00", "Optional evening activity", "TBD", true),
+      span("20:00", "22:00", "Optional: U21/U26 suit combo contest", "", true),
     ] },
   { id: "dec28", dow: "Mon", date: "Dec 28", long: "Monday, December 28",
     label: { u26: "Round robin\n6 × 10 boards", u21: "Round robin\n7 × 8 boards", u26w: "Arrivals day", u16: "Training camp" },
@@ -787,7 +787,7 @@ const DAYS = [
       ...play("u26", U26_RR, "Match", 1, 10, 1, U26_MEALS),
       ...play("u21", U21_RR, "Match", 1, 8, 1, U21_MEALS),
       ...campDay1("u16"), ...arrive("u26w"),
-      span("20:00", "22:00", "Optional casual bridge + mentor Q&A", "e.g., system notes", true),
+      span("20:00", "22:00", "Optional: U21/U26 mentor review & U16 suit combo quiz", "", true),
     ] },
   { id: "dec29", dow: "Tue", date: "Dec 29", long: "Tuesday, December 29",
     label: { u26: "Round robin\n5 × 10 boards", u21: "Round robin\n7 × 8 boards", u26w: "Training camp", u16: "Training camp", chal: "Arrivals day" },
