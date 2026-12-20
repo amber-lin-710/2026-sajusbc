@@ -1,9 +1,9 @@
 # Before the event: waits for any pairs session in play on LoveBridge and runs
 # the live results script on it. Saves what it found to test-output/live-test/.
 name: Live feed test
+# Paused until Amber says to test again: it runs only when started by hand.
 on:
-  pull_request:
-    paths: ["scoring/live_test.py", ".github/workflows/live-feed-test.yml"]
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.head_ref }}
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -26,4 +26,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add test-output/live-test || exit 0
           git commit -qm "Live feed test output" || exit 0
-          for i in 1 2 3; do git pull -q --rebase origin ${{ github.head_ref }} && git push origin HEAD:${{ github.head_ref }} && break; sleep 5; done
+          for i in 1 2 3; do git pull -q --rebase origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep 5; done
