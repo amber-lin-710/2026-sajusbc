@@ -1,0 +1,443 @@
+{
+ "rounds": {
+  "rounds": [
+   {
+    "round": 1
+   },
+   {
+    "round": 2
+   },
+   {
+    "round": 3
+   },
+   {
+    "round": 4
+   },
+   {
+    "round": 5
+   },
+   {
+    "round": 6
+   },
+   {
+    "round": 7
+   },
+   {
+    "round": 8
+   }
+  ],
+  "withdraws": {}
+ },
+ "teams": [
+  {
+   "registrationId": 558274,
+   "name": "Wan (U26)",
+   "players": [
+    {
+     "playerId": 179025,
+     "name": "Stella Wan",
+     "surname": "Wan",
+     "bye": false
+    },
+    {
+     "playerId": 179019,
+     "name": "Brent Xiao",
+     "surname": "Xiao",
+     "bye": false
+    },
+    {
+     "playerId": 179021,
+     "name": "Cornelius Duffie",
+     "surname": "Duffie",
+     "bye": false
+    },
+    {
+     "playerId": 179364,
+     "name": "Jacob Freeman",
+     "surname": "Freeman",
+     "bye": false
+    },
+    {
+     "playerId": 178947,
+     "name": "Olivia Schireson",
+     "surname": "Schireson",
+     "bye": false
+    },
+    {
+     "playerId": 179023,
+     "name": "Richard Jeng",
+     "surname": "Jeng",
+     "bye": false
+    }
+   ]
+  },
+  {
+   "registrationId": 558273,
+   "name": "Kolesnik (U26)",
+   "players": [
+    {
+     "playerId": 2133,
+     "name": "Finn Kolesnik",
+     "surname": "Kolesnik",
+     "bye": false
+    },
+    {
+     "playerId": 178943,
+     "name": "Bo Han Zhu",
+     "surname": "Zhu",
+     "bye": false
+    },
+    {
+     "playerId": 237928,
+     "name": "Ethan Wood",
+     "surname": "Wood",
+     "bye": false
+    },
+    {
+     "playerId": 178945,
+     "name": "Harrison Luba",
+     "surname": "Luba",
+     "bye": false
+    },
+    {
+     "playerId": 178961,
+     "name": "Michael Hu",
+     "surname": "Hu",
+     "bye": false
+    },
+    {
+     "playerId": 2563,
+     "name": "Michael Xu",
+     "surname": "Xu",
+     "bye": false
+    }
+   ]
+  }
+ ],
+ "substitutes": [],
+ "running-scores": [
+  {
+   "registrationId": 0,
+   "played": 0,
+   "miniSessionPoints": 0.0,
+   "miniSessionPercent": 0.0,
+   "totalVp": 0.0,
+   "totalImp": 0.0,
+   "totalMp": 0.0,
+   "totalPlayed": 0,
+   "startVp": 0.0,
+   "startImp": 0.0,
+   "startMp": 0.0,
+   "viewImp": true,
+   "viewPlayed": true,
+   "viewAverage": true,
+   "knockout": true,
+   "knockoutMatches": [
+    {
+     "home": 558274,
+     "visiting": 558273,
+     "homeImp": 63.0,
+     "visitingImp": 70.0,
+     "segments": [
+      {
+       "segmentNumber": 1,
+       "boardNumber": 0,
+       "played": 15,
+       "homeImp": 13.0,
+       "visitingImp": 49.0,
+       "status": "NORMAL"
+      },
+      {
+       "segmentNumber": 2,
+       "boardNumber": 0,
+       "played": 15,
+       "homeImp": 50.0,
+       "visitingImp": 21.0,
+       "status": "NORMAL"
+      },
+      {
+       "segmentNumber": 3,
+       "boardNumber": 0,
+       "played": 0
+      },
+      {
+       "segmentNumber": 4,
+       "boardNumber": 0,
+       "played": 0
+      },
+      {
+       "segmentNumber": 5,
+       "boardNumber": 0,
+       "played": 0
+      },
+      {
+       "segmentNumber": 6,
+       "boardNumber": 0,
+       "played": 0
+      },
+      {
+       "segmentNumber": 7,
+       "boardNumber": 0,
+       "played": 0
+      },
+      {
+       "segmentNumber": 8,
+       "boardNumber": 0,
+       "played": 0
+      }
+     ]
+    }
+   ],
+   "withdraws": {}
+  }
+ ],
+ "withdraw-count": {
+  "tableCount": 1,
+  "withdrawCount": 0
+ },
+ "boards": [
+  {
+   "boardNumber": 1,
+   "played": true,
+   "dealer": "NORTH",
+   "vulnerability": "NONE",
+   "optimumScores": {
+    "score": -400,
+    "maxTricks": {
+     "NORTH": {
+      "CLUB": 3,
+      "DIAMOND": 6,
+      "SPADE": 6,
+      "NT": 3,
+      "HEART": 6
+     },
+     "EAST": {
+      "CLUB": 10,
+      "DIAMOND": 7,
+      "SPADE": 7,
+      "NT": 9,
+      "HEART": 7
+     },
+     "WEST": {
+      "CLUB": 10,
+      "DIAMOND": 7,
+      "SPADE": 7,
+      "NT": 9,
+      "HEART": 7
+     },
+     "SOUTH": {
+      "CLUB": 3,
+      "DIAMOND": 6,
+      "SPADE": 6,
+      "NT": 3,
+      "HEART": 6
+     }
+    }
+   }
+  },
+  {
+   "boardNumber": 2,
+   "played": true,
+   "dealer": "EAST",
+   "vulnerability": "NORTH_SOUTH",
+   "optimumScores": {
+    "score": 100,
+    "maxTricks": {
+     "NORTH": {
+      "CLUB": 4,
+      "DIAMOND": 4,
+      "SPADE": 8,
+      "NT": 7,
+      "HEART": 8
+     },
+     "EAST": {
+      "CLUB": 8,
+      "DIAMOND": 8,
+      "SPADE": 4,
+      "NT": 6,
+      "HEART": 3
+     },
+     "WEST": {
+      "CLUB": 8,
+      "DIAMOND": 8,
+      "SPADE": 4,
+      "NT": 6,
+      "HEART": 3
+     },
+     "SOUTH": {
+      "CLUB": 4,
+      "DIAMOND": 4,
+      "SPADE": 8,
+      "NT": 7,
+      "HEART": 8
+     }
+    }
+   }
+  },
+  {
+   "boardNumber": 3,
+   "played": true,
+   "dealer": "SOUTH",
+   "vulnerability": "EAST_WEST",
+   "optimumScores": {
+    "score": 430,
+    "maxTricks": {
+     "NORTH": {
+      "CLUB": 8,
+      "DIAMOND": 7,
+      "SPADE": 10,
+      "NT": 10,
+      "HEART": 10
+     },
+     "EAST": {
+      "CLUB": 4,
+      "DIAMOND": 6,
+      "SPADE": 3,
+      "NT": 3,
+      "HEART": 3
+     },
+     "WEST": {
+      "CLUB": 5,
+      "DIAMOND": 6,
+      "SPADE": 3,
+      "NT": 3,
+      "HEART": 3
+     },
+     "SOUTH": {
+      "CLUB": 8,
+      "DIAMOND": 7,
+      "SPADE": 10,
+      "NT": 8,
+      "HEART": 10
+     }
+    }
+   }
+  }
+ ],
+ "cross-table/0": null,
+ "tables/0": [],
+ "cross-table/1": null,
+ "tables/1": [
+  {
+   "calcTableId": "1",
+   "round": 1,
+   "home": 558274,
+   "visiting": 558273,
+   "vpHome": 8.48,
+   "vpVisiting": 11.52,
+   "impHome": 63.0,
+   "impVisiting": 70.0,
+   "mpHome": 8.48,
+   "mpVisiting": 11.52,
+   "impAdjustHome": 0.0,
+   "impAdjustVisiting": 0.0,
+   "readableImpAdjustHome": "",
+   "readableImpAdjustVisiting": "",
+   "openTableId": "OP 1",
+   "closeTableId": "CL 1",
+   "based": 30,
+   "watchable": true,
+   "openRunning": false,
+   "closeRunning": false,
+   "openCommentators": "",
+   "closedCommentators": "",
+   "openOperators": "",
+   "closedOperators": "",
+   "boardCount": 15,
+   "openPlayed": 15,
+   "closedPlayed": 15
+  }
+ ],
+ "cross-table/2": null,
+ "tables/2": [
+  {
+   "calcTableId": "1",
+   "round": 2,
+   "home": 558274,
+   "visiting": 558273,
+   "vpHome": 8.48,
+   "vpVisiting": 11.52,
+   "impHome": 63.0,
+   "impVisiting": 70.0,
+   "mpHome": 8.48,
+   "mpVisiting": 11.52,
+   "impAdjustHome": 0.0,
+   "impAdjustVisiting": 0.0,
+   "readableImpAdjustHome": "",
+   "readableImpAdjustVisiting": "",
+   "openTableId": "OP 1",
+   "closeTableId": "CL 1",
+   "based": 30,
+   "watchable": true,
+   "openRunning": false,
+   "closeRunning": false,
+   "openCommentators": "",
+   "closedCommentators": "",
+   "openOperators": "",
+   "closedOperators": "",
+   "boardCount": 15,
+   "openPlayed": 15,
+   "closedPlayed": 15
+  }
+ ],
+ "team-frequencies": [
+  {
+   "calculatedTableId": "1",
+   "registrations": {
+    "HOME": 558274,
+    "VISITING": 558273
+   },
+   "openResult": {
+    "contract": "4Sx",
+    "decl": "S",
+    "lead": "C7",
+    "result": -4,
+    "score": -800,
+    "replay": true,
+    "imp": -9.0,
+    "mp": 0.0,
+    "jury": false
+   },
+   "closedResult": {
+    "contract": "3N",
+    "decl": "W",
+    "lead": "S7",
+    "result": 1,
+    "score": -430,
+    "replay": true,
+    "imp": -9.0,
+    "mp": 0.0,
+    "jury": false
+   },
+   "round": 1,
+   "visitingImp": 9.0,
+   "homeMp": 0.0,
+   "visitingMp": 2.0,
+   "crossImp": true,
+   "openNsCross": -9.0,
+   "openEwCross": 9.0,
+   "closedNsCross": 9.0,
+   "closedEwCross": -9.0,
+   "openNs": [
+    179023,
+    179019
+   ],
+   "openEw": [
+    2133,
+    2563
+   ],
+   "closedNs": [
+    178945,
+    178943
+   ],
+   "closedEw": [
+    179025,
+    178947
+   ],
+   "status": "NORMAL",
+   "jury": false,
+   "openReplay": true,
+   "closedReplay": true
+  }
+ ]
+}

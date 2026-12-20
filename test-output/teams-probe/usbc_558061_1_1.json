@@ -1,0 +1,677 @@
+{
+ "rounds": {
+  "rounds": [
+   {
+    "round": 1
+   },
+   {
+    "round": 2
+   },
+   {
+    "round": 3
+   },
+   {
+    "round": 4
+   },
+   {
+    "round": 5
+   },
+   {
+    "round": 6
+   },
+   {
+    "round": 7
+   },
+   {
+    "round": 8
+   },
+   {
+    "round": 9
+   },
+   {
+    "round": 10
+   }
+  ],
+  "withdraws": {}
+ },
+ "teams": [
+  {
+   "registrationId": 557956,
+   "name": "Ge",
+   "players": [
+    {
+     "playerId": 557833,
+     "name": "Brandon Ge",
+     "surname": "Ge",
+     "bye": false
+    },
+    {
+     "playerId": 178915,
+     "name": "Arthur Gong",
+     "surname": "Gong",
+     "bye": false
+    },
+    {
+     "playerId": 437104,
+     "name": "Brian Zhang",
+     "surname": "Zhang",
+     "bye": false
+    },
+    {
+     "playerId": 557839,
+     "name": "Charlie Chen",
+     "surname": "Chen",
+     "bye": false
+    },
+    {
+     "playerId": 557861,
+     "name": "Eric Xiao",
+     "surname": "Xiao",
+     "bye": false
+    },
+    {
+     "playerId": 557887,
+     "name": "Kayden Ge",
+     "surname": "Ge",
+     "bye": false
+    }
+   ]
+  },
+  {
+   "registrationId": 557957,
+   "name": "He",
+   "players": [
+    {
+     "playerId": 178917,
+     "name": "Edward He",
+     "surname": "He",
+     "bye": false
+    },
+    {
+     "playerId": 178919,
+     "name": "Eric He",
+     "surname": "He",
+     "bye": false
+    },
+    {
+     "playerId": 557871,
+     "name": "Jason Yao",
+     "surname": "Yao",
+     "bye": false
+    },
+    {
+     "playerId": 178921,
+     "name": "Nathan Gong",
+     "surname": "Gong",
+     "bye": false
+    }
+   ]
+  },
+  {
+   "registrationId": 557958,
+   "name": "Hoagland",
+   "players": [
+    {
+     "playerId": 557907,
+     "name": "Michael Hoagland",
+     "surname": "Hoagland",
+     "bye": false
+    },
+    {
+     "playerId": 557819,
+     "name": "Alex Shih",
+     "surname": "Shih",
+     "bye": false
+    },
+    {
+     "playerId": 557859,
+     "name": "Eric White",
+     "surname": "White",
+     "bye": false
+    },
+    {
+     "playerId": 557867,
+     "name": "James Fu",
+     "surname": "Fu",
+     "bye": false
+    },
+    {
+     "playerId": 178939,
+     "name": "Owen Jiang",
+     "surname": "Jiang",
+     "bye": false
+    }
+   ]
+  },
+  {
+   "registrationId": 557959,
+   "name": "Silverstein",
+   "players": [
+    {
+     "playerId": 178949,
+     "name": "Avery Silverstein",
+     "surname": "Silverstein",
+     "bye": false
+    },
+    {
+     "playerId": 178903,
+     "name": "Daniel Balof",
+     "surname": "Balof",
+     "bye": false
+    },
+    {
+     "playerId": 178905,
+     "name": "Ethan Derman",
+     "surname": "Derman",
+     "bye": false
+    },
+    {
+     "playerId": 178955,
+     "name": "Jack Boge",
+     "surname": "Boge",
+     "bye": false
+    },
+    {
+     "playerId": 178911,
+     "name": "Michael Haas",
+     "surname": "Haas",
+     "bye": false
+    },
+    {
+     "playerId": 178913,
+     "name": "Sam Pahk",
+     "surname": "Pahk",
+     "bye": false
+    }
+   ]
+  },
+  {
+   "registrationId": 557960,
+   "name": "Xie",
+   "players": [
+    {
+     "playerId": 178895,
+     "name": "Ethan Xie",
+     "surname": "Xie",
+     "bye": false
+    },
+    {
+     "playerId": 557889,
+     "name": "Keith Lin",
+     "surname": "Lin",
+     "bye": false
+    },
+    {
+     "playerId": 557893,
+     "name": "Kyle Lin",
+     "surname": "Lin",
+     "bye": false
+    },
+    {
+     "playerId": 178901,
+     "name": "Zach Posternak",
+     "surname": "Posternak",
+     "bye": false
+    }
+   ]
+  },
+  {
+   "registrationId": 558127,
+   "name": "Bye",
+   "players": [
+    {
+     "playerId": 122460,
+     "name": "Bye1",
+     "surname": "Bye1",
+     "bye": true
+    },
+    {
+     "playerId": 122461,
+     "name": "Bye2",
+     "surname": "Bye2",
+     "bye": true
+    },
+    {
+     "playerId": 122462,
+     "name": "Bye3",
+     "surname": "Bye3",
+     "bye": true
+    },
+    {
+     "playerId": 122463,
+     "name": "Bye4",
+     "surname": "Bye4",
+     "bye": true
+    }
+   ]
+  }
+ ],
+ "substitutes": [],
+ "running-scores": [
+  {
+   "registrationId": 557959,
+   "played": 0,
+   "miniSessionPoints": 0.0,
+   "miniSessionPercent": 0.0,
+   "totalRank": 1,
+   "totalVp": 20.0,
+   "totalImp": 70.0,
+   "totalMp": 27.0,
+   "average": 20.0,
+   "totalPlayed": 1,
+   "startVp": 0.0,
+   "startImp": 0.0,
+   "startMp": 0.0,
+   "viewImp": true,
+   "viewPlayed": true,
+   "viewAverage": true,
+   "knockout": false,
+   "withdraws": {}
+  },
+  {
+   "registrationId": 557957,
+   "played": 0,
+   "miniSessionPoints": 0.0,
+   "miniSessionPercent": 0.0,
+   "totalRank": 2,
+   "totalVp": 10.39,
+   "totalImp": 1.0,
+   "totalMp": 18.0,
+   "average": 10.39,
+   "totalPlayed": 1,
+   "startVp": 0.0,
+   "startImp": 0.0,
+   "startMp": 0.0,
+   "viewImp": true,
+   "viewPlayed": true,
+   "viewAverage": true,
+   "knockout": false,
+   "withdraws": {}
+  },
+  {
+   "registrationId": 557960,
+   "played": 0,
+   "miniSessionPoints": 0.0,
+   "miniSessionPercent": 0.0,
+   "totalRank": 3,
+   "totalVp": 10.0,
+   "totalImp": 0.0,
+   "totalMp": 0.0,
+   "average": 10.0,
+   "totalPlayed": 1,
+   "startVp": 0.0,
+   "startImp": 0.0,
+   "startMp": 0.0,
+   "viewImp": true,
+   "viewPlayed": true,
+   "viewAverage": true,
+   "knockout": false,
+   "withdraws": {}
+  },
+  {
+   "registrationId": 557956,
+   "played": 0,
+   "miniSessionPoints": 0.0,
+   "miniSessionPercent": 0.0,
+   "totalRank": 4,
+   "totalVp": 9.61,
+   "totalImp": -1.0,
+   "totalMp": 22.0,
+   "average": 9.61,
+   "totalPlayed": 1,
+   "startVp": 0.0,
+   "startImp": 0.0,
+   "startMp": 0.0,
+   "viewImp": true,
+   "viewPlayed": true,
+   "viewAverage": true,
+   "knockout": false,
+   "withdraws": {}
+  },
+  {
+   "registrationId": 557958,
+   "played": 0,
+   "miniSessionPoints": 0.0,
+   "miniSessionPercent": 0.0,
+   "totalRank": 5,
+   "totalVp": 0.0,
+   "totalImp": -70.0,
+   "totalMp": 13.0,
+   "average": 0.0,
+   "totalPlayed": 1,
+   "startVp": 0.0,
+   "startImp": 0.0,
+   "startMp": 0.0,
+   "viewImp": true,
+   "viewPlayed": true,
+   "viewAverage": true,
+   "knockout": false,
+   "withdraws": {}
+  }
+ ],
+ "withdraw-count": null,
+ "boards": [
+  {
+   "boardNumber": 1,
+   "played": true,
+   "dealer": "NORTH",
+   "vulnerability": "NONE",
+   "optimumScores": {
+    "score": -140,
+    "maxTricks": {
+     "WEST": {
+      "NT": 7,
+      "SPADE": 8,
+      "HEART": 9,
+      "DIAMOND": 9,
+      "CLUB": 6
+     },
+     "SOUTH": {
+      "NT": 4,
+      "SPADE": 4,
+      "HEART": 3,
+      "DIAMOND": 3,
+      "CLUB": 7
+     },
+     "EAST": {
+      "NT": 8,
+      "SPADE": 9,
+      "HEART": 9,
+      "DIAMOND": 9,
+      "CLUB": 6
+     },
+     "NORTH": {
+      "NT": 4,
+      "SPADE": 4,
+      "HEART": 3,
+      "DIAMOND": 4,
+      "CLUB": 7
+     }
+    }
+   }
+  },
+  {
+   "boardNumber": 2,
+   "played": true,
+   "dealer": "EAST",
+   "vulnerability": "NORTH_SOUTH",
+   "optimumScores": {
+    "score": -130,
+    "maxTricks": {
+     "WEST": {
+      "NT": 6,
+      "SPADE": 6,
+      "HEART": 4,
+      "DIAMOND": 10,
+      "CLUB": 6
+     },
+     "SOUTH": {
+      "NT": 6,
+      "SPADE": 6,
+      "HEART": 9,
+      "DIAMOND": 2,
+      "CLUB": 5
+     },
+     "EAST": {
+      "NT": 6,
+      "SPADE": 6,
+      "HEART": 4,
+      "DIAMOND": 10,
+      "CLUB": 6
+     },
+     "NORTH": {
+      "NT": 6,
+      "SPADE": 6,
+      "HEART": 9,
+      "DIAMOND": 2,
+      "CLUB": 5
+     }
+    }
+   }
+  },
+  {
+   "boardNumber": 3,
+   "played": true,
+   "dealer": "SOUTH",
+   "vulnerability": "EAST_WEST",
+   "optimumScores": {
+    "score": 450,
+    "maxTricks": {
+     "WEST": {
+      "NT": 3,
+      "SPADE": 2,
+      "HEART": 4,
+      "DIAMOND": 6,
+      "CLUB": 5
+     },
+     "SOUTH": {
+      "NT": 9,
+      "SPADE": 11,
+      "HEART": 9,
+      "DIAMOND": 7,
+      "CLUB": 8
+     },
+     "EAST": {
+      "NT": 3,
+      "SPADE": 2,
+      "HEART": 4,
+      "DIAMOND": 6,
+      "CLUB": 5
+     },
+     "NORTH": {
+      "NT": 9,
+      "SPADE": 11,
+      "HEART": 9,
+      "DIAMOND": 6,
+      "CLUB": 8
+     }
+    }
+   }
+  }
+ ],
+ "cross-table/0": null,
+ "tables/0": [],
+ "cross-table/1": null,
+ "tables/1": [
+  {
+   "calcTableId": "B1",
+   "round": 1,
+   "home": 557956,
+   "visiting": 557957,
+   "vpHome": 9.61,
+   "vpVisiting": 10.39,
+   "impHome": 27.0,
+   "impVisiting": 28.0,
+   "mpHome": 9.61,
+   "mpVisiting": 10.39,
+   "impAdjustHome": 0.0,
+   "impAdjustVisiting": 0.0,
+   "readableImpAdjustHome": "",
+   "readableImpAdjustVisiting": "",
+   "openTableId": "OP B1",
+   "closeTableId": "CL B1",
+   "based": 10,
+   "watchable": true,
+   "openRunning": false,
+   "closeRunning": false,
+   "openCommentators": "",
+   "closedCommentators": "",
+   "openOperators": "",
+   "closedOperators": "",
+   "boardCount": 10,
+   "openPlayed": 10,
+   "closedPlayed": 10
+  },
+  {
+   "calcTableId": "B2",
+   "round": 1,
+   "home": 557958,
+   "visiting": 557959,
+   "vpHome": 0.0,
+   "vpVisiting": 20.0,
+   "impHome": 1.0,
+   "impVisiting": 71.0,
+   "mpHome": 0.0,
+   "mpVisiting": 20.0,
+   "impAdjustHome": 0.0,
+   "impAdjustVisiting": 0.0,
+   "readableImpAdjustHome": "",
+   "readableImpAdjustVisiting": "",
+   "openTableId": "OP B2",
+   "closeTableId": "CL B2",
+   "based": 10,
+   "watchable": true,
+   "openRunning": false,
+   "closeRunning": false,
+   "openCommentators": "",
+   "closedCommentators": "",
+   "openOperators": "",
+   "closedOperators": "",
+   "boardCount": 10,
+   "openPlayed": 10,
+   "closedPlayed": 10
+  },
+  {
+   "calcTableId": "B3",
+   "round": 1,
+   "home": 557960,
+   "visiting": 558127,
+   "vpHome": 10.0,
+   "mpHome": 10.0,
+   "impAdjustHome": 0.0,
+   "impAdjustVisiting": 0.0,
+   "openTableId": "OP B3",
+   "closeTableId": "CL B3",
+   "watchable": false,
+   "openRunning": false,
+   "closeRunning": false,
+   "openCommentators": "",
+   "closedCommentators": "",
+   "openOperators": "",
+   "closedOperators": "",
+   "boardCount": 10,
+   "openPlayed": 10,
+   "closedPlayed": 10
+  }
+ ],
+ "cross-table/2": null,
+ "tables/2": [],
+ "team-frequencies": [
+  {
+   "calculatedTableId": "B1",
+   "registrations": {
+    "HOME": 557956,
+    "VISITING": 557957
+   },
+   "openResult": {
+    "contract": "3N",
+    "decl": "E",
+    "lead": "C8",
+    "result": -2,
+    "score": 100,
+    "replay": true,
+    "imp": 5.0,
+    "mp": 2.0,
+    "jury": false
+   },
+   "closedResult": {
+    "contract": "2S",
+    "decl": "E",
+    "lead": "HK",
+    "result": 0,
+    "score": -110,
+    "replay": true,
+    "imp": 5.0,
+    "mp": 2.0,
+    "jury": false
+   },
+   "round": 1,
+   "homeImp": 5.0,
+   "homeMp": 2.0,
+   "visitingMp": 0.0,
+   "crossImp": true,
+   "openNsCross": 5.33,
+   "openEwCross": -5.33,
+   "closedNsCross": -1.33,
+   "closedEwCross": 1.33,
+   "openNs": [
+    437104,
+    557887
+   ],
+   "openEw": [
+    557871,
+    178921
+   ],
+   "closedNs": [
+    178919,
+    178917
+   ],
+   "closedEw": [
+    178915,
+    557833
+   ],
+   "status": "NORMAL",
+   "jury": false,
+   "openReplay": true,
+   "closedReplay": true
+  },
+  {
+   "calculatedTableId": "B2",
+   "registrations": {
+    "HOME": 557958,
+    "VISITING": 557959
+   },
+   "openResult": {
+    "contract": "3H",
+    "decl": "W",
+    "lead": "D4",
+    "result": 0,
+    "score": -140,
+    "replay": true,
+    "imp": -1.0,
+    "mp": 0.0,
+    "jury": false
+   },
+   "closedResult": {
+    "contract": "3C",
+    "decl": "S",
+    "lead": "H5",
+    "result": -2,
+    "score": -100,
+    "replay": true,
+    "imp": -1.0,
+    "mp": 0.0,
+    "jury": false
+   },
+   "round": 1,
+   "visitingImp": 1.0,
+   "homeMp": 0.0,
+   "visitingMp": 2.0,
+   "crossImp": true,
+   "openNsCross": -2.67,
+   "openEwCross": 2.67,
+   "closedNsCross": -1.33,
+   "closedEwCross": 1.33,
+   "openNs": [
+    557819,
+    557867
+   ],
+   "openEw": [
+    178913,
+    178911
+   ],
+   "closedNs": [
+    178955,
+    178905
+   ],
+   "closedEw": [
+    557859,
+    178939
+   ],
+   "status": "NORMAL",
+   "jury": false,
+   "openReplay": true,
+   "closedReplay": true
+  }
+ ]
+}

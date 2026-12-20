@@ -1,0 +1,155 @@
+{
+  "comment": "The script finds each event's LoveBridge sessions by name (find): pairs sessions whose tournament name has every word in 'tournament' and whose event name is the label. Stages take the event's segments in order. To set a stage's sessions by hand, add its segment number under segments, for example {\"server\": \"usbc\", \"segment\": 558391}: the number after the server name in the vugraph address. Team events: round robin sessions are found by the event label (U26, U21) in the session's names; knockout matches are placed in the bracket by day (ko_stages) and by whether both teams are still in USA1 (the round robin's top usa1_teams teams, less any that have lost a USA1 match). camp finds the training camp practice matches. boards: the board-by-board page, across every event in that tournament; a deal shows once every table that plays it has finished it.",
+  "active_dates": [
+    "2026-12-26",
+    "2027-01-02"
+  ],
+  "overrides_sheet": "1c9eAn_ZdtoWZsEz-qZG3gpx1UfouUupHjpTaXyZUtJY",
+  "players_file": "players-data.js",
+  "events": {
+    "u26": {
+      "type": "teams",
+      "label": "U26",
+      "tournament": "2026 Junior USBC",
+      "usa1_teams": 4,
+      "bye_vp": 10.0,
+      "ko_stages": [
+        {
+          "name": "USA1 Semifinal",
+          "boards": 60,
+          "days": [
+            "2026-12-30"
+          ],
+          "bracket": "USA1"
+        },
+        {
+          "name": "USA1 Final",
+          "boards": 120,
+          "days": [
+            "2026-12-31",
+            "2027-01-01"
+          ],
+          "bracket": "USA1"
+        },
+        {
+          "name": "USA2 Stage 1",
+          "boards": 60,
+          "days": [
+            "2026-12-30"
+          ],
+          "bracket": "USA2"
+        },
+        {
+          "name": "USA2 Quarterfinal",
+          "boards": 60,
+          "days": [
+            "2026-12-31"
+          ],
+          "bracket": "USA2"
+        },
+        {
+          "name": "USA2 Semifinal",
+          "boards": 60,
+          "days": [
+            "2027-01-01"
+          ],
+          "bracket": "USA2"
+        },
+        {
+          "name": "USA2 Final",
+          "boards": 60,
+          "days": [
+            "2027-01-02"
+          ],
+          "bracket": "USA2"
+        }
+      ]
+    },
+    "u21": {
+      "type": "teams",
+      "label": "U21",
+      "tournament": "2026 Junior USBC",
+      "usa1_teams": 4,
+      "bye_vp": 10.0,
+      "ko_stages": [
+        {
+          "name": "USA1 Semifinal",
+          "boards": 60,
+          "days": [
+            "2026-12-30"
+          ],
+          "bracket": "USA1"
+        },
+        {
+          "name": "USA1 Final",
+          "boards": 60,
+          "days": [
+            "2026-12-31"
+          ],
+          "bracket": "USA1"
+        },
+        {
+          "name": "USA2 Semifinal",
+          "boards": 60,
+          "days": [
+            "2026-12-31"
+          ],
+          "bracket": "USA2"
+        },
+        {
+          "name": "USA2 Final",
+          "boards": 60,
+          "days": [
+            "2027-01-01"
+          ],
+          "bracket": "USA2"
+        }
+      ]
+    },
+    "u16": {
+      "label": "U16",
+      "stages": [
+        {
+          "title": "Qualifier",
+          "rounds": 15,
+          "segments": []
+        },
+        {
+          "title": "Final",
+          "rounds": 14,
+          "segments": [],
+          "carryover": {
+            "from": "Qualifier",
+            "finalists": 8,
+            "max_share": 0.2
+          }
+        }
+      ],
+      "find": {
+        "tournament": "2026 Junior USBC",
+        "event": "U16"
+      }
+    },
+    "u26w": {
+      "label": "U26W",
+      "stages": [
+        {
+          "title": "Final",
+          "rounds": 21,
+          "segments": [],
+          "dropin_vp": 10
+        }
+      ],
+      "find": {
+        "tournament": "2026 Junior USBC",
+        "event": "U26W"
+      }
+    }
+  },
+  "camp": {
+    "tournament": "2026 Junior Camp Training"
+  },
+  "boards": {
+    "tournament": "2026 Junior USBC"
+  }
+}

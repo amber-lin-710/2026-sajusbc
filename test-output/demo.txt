@@ -1,0 +1,6 @@
+u26 rr matches 36 ko [('USA1 Semifinal', 2), ('USA1 Final', 1), ('USA2 Stage 1', 2), ('USA2 Quarterfinal', 2), ('USA2 Semifinal', 1), ('USA2 Final', 1)]
+u21 rr matches 20 ko [('USA1 Semifinal', 2), ('USA1 Final', 1), ('USA2 Semifinal', 1), ('USA2 Final', 1)]
+u16 Qualifier 10 11 12
+u26w Final 7 None 8
+boards [('2024-12-28', 40, 400, 30), ('2024-12-29', 114, 1311, 114), ('2024-12-30', 101, 1171, 101), ('2024-12-31', 120, 1080, 120), ('2025-01-01', 105, 690, 90), ('2025-01-02', 60, 120, 0)]
+camp sessions [('Day 2 Match', 15), ('Day 3 Match', 15)]

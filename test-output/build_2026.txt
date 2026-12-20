@@ -1,0 +1,7 @@
+could not read the 'Adjustments' tab of the adjustments sheet: HTTP Error 401: Unauthorized
+could not read the 'Score corrections' tab of the adjustments sheet: HTTP Error 401: Unauthorized
+u26 round robin matches: 0 knockout matches: 0
+u21 round robin matches: 0 knockout matches: 0
+u16 Qualifier complete rounds: 0 live round: None pairs: 0
+u16 Final complete rounds: 0 live round: None pairs: 0
+u26w Final complete rounds: 0 live round: None pairs: 0

@@ -1,0 +1,32 @@
+usbc_558061_1_1 U21 1/10 U21 Round Robin 10 boards 20 matches
+usbc_557961_1_1 U26 1/9 U26 Round Robin 10 boards 40 matches
+usbc_558061_2_1 U21 2/10 U21 Round Robin 10 boards 20 matches
+usbc_557961_2_1 U26 2/9 U26 Round Robin 10 boards 40 matches
+usbc_558061_3_1 U21 3/10 U21 Round Robin 10 boards 20 matches
+usbc_557961_3_1 U26 3/9 U26 Round Robin 10 boards 40 matches
+usbc_558061_4_1 U21 4/10 U21 Round Robin 10 boards 20 matches
+usbc_557961_4_1 U26 4/9 U26 Round Robin 10 boards 40 matches
+usbc_558061_5_1 U21 5/10 U21 Round Robin 10 boards 20 matches
+usbc_557961_5_1 U26 5/9 U26 Round Robin 10 boards 40 matches
+usbc_558061_6_1 U21 6/10 U21 Round Robin 10 boards 20 matches
+usbc_557961_6_1 U26 6/9 U26 Round Robin 10 boards 40 matches
+usbc_558061_7_1 U21 7/10 U21 Round Robin 10 boards 20 matches
+usbc_557961_7_1 U26 7/9 U26 Round Robin 10 boards 40 matches
+usbc_558061_8_1 U21 8/10 U21 Round Robin 10 boards 20 matches
+usbc_557961_8_1 U26 8/9 U26 Round Robin 10 boards 40 matches
+usbc_558061_9_1 U21 9/10 U21 Round Robin 10 boards 20 matches
+usbc_557961_9_1 U26 9/9 U26 Round Robin 10 boards 40 matches
+usbc_558061_10_1 U21 10/10 U21 Round Robin 10 boards 20 matches
+usbc_558283_1_1 Day 1 1/2 Day 1 Knockout 30 boards 180 matches
+usbc_558283_2_1 Day 1 2/2 Day 1 Knockout 30 boards 180 matches
+usbc_558287_1_1 Day 2 1/2 Day 2 Knockout 30 boards 120 matches
+usbc_558293_1_1 U26 USA1 Final 1/4 U26 USA1 Final Knockout 30 boards 30 matches
+usbc_558287_2_1 Day 2 2/2 Day 2 Knockout 30 boards 120 matches
+usbc_558293_2_1 U26 USA1 Final 2/4 U26 USA1 Final Knockout 30 boards 30 matches
+usbc_558290_1_1 Day 3 1/2 Day 3 Knockout 30 boards 60 matches
+usbc_558293_3_1 U26 USA1 Final 3/4 U26 USA1 Final Knockout 30 boards 30 matches
+usbc_558290_2_1 Day 3 2/2 Day 3 Knockout 30 boards 60 matches
+usbc_558293_4_1 U26 USA1 Final 4/4 U26 USA1 Final Knockout 30 boards 30 matches
+usbc_558298_1_1 U26 USA2 Final 1/2 U26 USA2 Final Knockout 30 boards 30 matches
+usbc_558298_2_1 U26 USA2 Final 2/2 U26 USA2 Final Knockout 30 boards 30 matches
+deals 340 bytes 262472

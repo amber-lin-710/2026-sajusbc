@@ -1,0 +1,24 @@
+# Live pairs results: during the event dates (scoring/config.json), each run
+# rebuilds results-live.json every 3 minutes for about 28 minutes and pushes it
+# to the live-data branch when it changes. The results page reads it from there.
+name: Live results
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: live-results
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "websockets>=14"
+      - run: python scoring/run_live.py --minutes 28 --every 3

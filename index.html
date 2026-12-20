@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261220034500">
+<meta name="build" content="20261220055428">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -303,6 +303,9 @@ table.x.e th, table.x.e td, table.x.dr th, table.x.dr td { width: 34px; min-widt
 table.x.e th.l, table.x.e td.l { min-width: 120px; max-width: none; width: auto; padding-inline: 8px; }
 table.x.dr th.l, table.x.dr td.l { min-width: 104px; max-width: none; width: auto; padding-inline: 8px; }
 table.x.e td { height: 30px; }
+table.x.lv th, table.x.lv td { width: 54px; min-width: 54px; max-width: 54px; padding: 5px 5px; }
+table.x.lv th.l, table.x.lv td.l { min-width: 120px; max-width: none; width: auto; padding-inline: 8px; }
+table.x.lv th.rkh, table.x.lv td.rk { width: 40px; min-width: 40px; max-width: 40px; }
 table.x.dr td:not(.l) { text-align: center; }
 table.x.dr td.bye { color: var(--muted); font-size: 11px; background: var(--meal); }
 table.x.dr .d1 { border-left: 3px solid var(--rule); }
@@ -314,6 +317,37 @@ table.st.pe th.dh { text-align: center; border-bottom: 1px solid var(--line); }
 table.st.pe .d1, table.st.pe th.dh + th.dh { border-left: 2px solid var(--line); }
 table.st.pe td.l { min-width: 200px; }
 table.st.pe tbody td { height: 32px; }
+table.st.pe i.run, table.x i.run, table.st.camp i.run { color: var(--muted); }
+table.st.camp td.vs { color: var(--muted); font-size: 11.5px; text-align: center; }
+table.st.camp td.win { font-weight: 700; }
+#page-camp .rmode { margin: 0 0 14px; }
+/* Results: board-by-board view across events */
+.bnav { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
+.bnav button { min-width: 34px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 5px 9px; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+.bnav button[aria-current="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.blabel { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-top: 10px; }
+.bdeal { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; margin: 6px 0 16px; }
+.compass { display: grid; grid-template-columns: repeat(3, minmax(88px, auto)); grid-template-rows: auto auto auto; gap: 8px 14px; border: 1px solid var(--line); background: var(--surface); padding: 14px 16px; }
+.compass .hand { font-size: 14px; line-height: 1.45; white-space: nowrap; }
+.compass .hand b { display: block; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.compass .n { grid-column: 2; grid-row: 1; } .compass .w { grid-column: 1; grid-row: 2; } .compass .e { grid-column: 3; grid-row: 2; } .compass .s { grid-column: 2; grid-row: 3; }
+.compass .mid { grid-column: 2; grid-row: 2; align-self: center; justify-self: center; text-align: center; border: 1px solid var(--line); padding: 6px 10px; font-size: 12px; color: var(--muted); }
+.compass .mid strong { display: block; color: var(--ink); font-size: 14px; }
+.su-h, .su-d { color: #c62f3a; }
+@media (prefers-color-scheme: dark) { .su-h, .su-d { color: #f27a82; } }
+table.dd { border-collapse: collapse; font-size: 13px; background: var(--surface); }
+table.dd caption { text-align: left; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-bottom: 4px; }
+table.dd th, table.dd td { border: 1px solid var(--line); padding: 4px 9px; text-align: center; }
+table.dd td.lo { color: var(--muted); }
+table.st.bd td, table.st.bd th { padding-inline: 8px; }
+table.st.bd td.ev { white-space: nowrap; font-weight: 600; }
+table.st.bd td.ev i { display: inline-block; width: 8px; height: 8px; margin-right: 5px; background: var(--c); vertical-align: 1px; }
+table.st.bd td.pos { color: #2a7d3c; } table.st.bd td.neg { color: #c62f3a; }
+@media (prefers-color-scheme: dark) { table.st.bd td.pos { color: #6cc77e; } table.st.bd td.neg { color: #f27a82; } }
+table.st.bd a.lbl { white-space: nowrap; font-size: 12.5px; }
+.rsec h3 small { font-weight: 500; color: var(--muted); margin-left: 6px; font-size: 13px; }
+table.st.pe sup { font-size: 9px; margin-left: 1px; }
+.rnote.fn { padding-left: 18px; margin: 6px 0 0; }
 /* Schedule: link to the round-robin draw */
 .vhl { display: grid; justify-items: start; gap: 8px; }
 .drawbtn { display: inline-flex; align-items: center; gap: 6px; padding: 5px 13px; border: 1.5px solid var(--c); border-radius: 0; background: var(--surface); color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
@@ -610,6 +644,8 @@ footer { margin-top: 28px; font-size: 13px; color: var(--muted); }
     <div id="pop" role="tooltip" hidden></div>
   </section>
 
+  <section id="page-camp" hidden></section>
+
   <section id="page-players" hidden>
     <div class="rhead" id="phead"></div>
     <nav class="cats" id="pcats" role="tablist" aria-label="Choose a category"></nav>
@@ -861,6 +897,7 @@ const ids = ["overview", ...ORDER];
 const PAGES = [
   { id: "schedule", name: "Schedule", ic: "cal" },
   { id: "results", name: "Results", ic: "trophy" },
+  { id: "camp", name: "Training Camp", ic: "camp" },
   { id: "players", name: "The Players", ic: "people" },
   { id: "past", name: "Past Events", ic: "history" },
   { id: "news", name: "Announcements", ic: "megaphone" },
@@ -869,11 +906,13 @@ const PAGES = [
 ];
 const fromHash = location.hash.slice(1) === "hotel" ? "news" : location.hash.slice(1), saved = store.get("sajusbc-cat");
 let current = ids.includes(fromHash) ? fromHash : ids.includes(saved) ? saved : "overview";
-let page = PAGES.some((p) => p.id === fromHash) ? fromHash : /^(results|example)-/.test(fromHash) ? "results" : "schedule";
+let page = PAGES.some((p) => p.id === fromHash) ? fromHash : /^(results-|example-|boards)/.test(fromHash) ? "results" : "schedule";
 let rsub = ORDER.includes(fromHash.replace(/^(results|example)-/, "")) ? fromHash.replace(/^(results|example)-/, "") : (ORDER.includes(store.get("sajusbc-rsub")) ? store.get("sajusbc-rsub") : "u26");
 // Results sub-menu: 2026 results ("live") or the 2024 example
-let rmode = /^example-/.test(fromHash) ? "example" : "live";
-const rhash = () => (rmode === "example" ? "example-" : "results-") + rsub;
+let rmode = /^example-/.test(fromHash) ? "example" : /^boards/.test(fromHash) ? "boards" : "live";
+// Boards view: the chosen day and board, kept in the address as #boards-2026-12-30-5
+let bsel = (fromHash.match(/^boards-(\d{4}-\d\d-\d\d)-(\d+)$/) || []).slice(1);
+const rhash = () => rmode === "boards" ? "boards" + (bsel.length ? `-${bsel[0]}-${bsel[1]}` : "") : (rmode === "example" ? "example-" : "results-") + rsub;
 
 function renderSite() {
   const el = document.getElementById("site");
@@ -885,6 +924,7 @@ function renderSite() {
   }));
   document.getElementById("page-schedule").hidden = page !== "schedule";
   document.getElementById("page-results").hidden = page !== "results";
+  document.getElementById("page-camp").hidden = page !== "camp";
   document.getElementById("page-past").hidden = page !== "past";
   document.getElementById("page-players").hidden = page !== "players";
   document.getElementById("page-news").hidden = page !== "news";
@@ -894,6 +934,7 @@ function renderSite() {
   if (page === "faq") renderFaq();
   if (page === "city") renderCity();
   if (page === "results") renderResults();
+  if (page === "camp") renderCamp();
   if (page === "past") renderPast();
   if (page === "players") renderPlayers();
 }
@@ -1172,7 +1213,7 @@ function renderPast() {
 const fmtN = (v) => v === null || v === undefined ? "" : typeof v === "number" ? (Number.isInteger(v) ? String(v) : v.toFixed(2)) : esc(v);
 function renderResults() {
   const mode = document.getElementById("rmode");
-  mode.innerHTML = [["live", "Results"], ["example", "Results (2024 Example)"]].map(([id, n]) => `<button data-id="${id}"${id === rmode ? ' aria-current="true"' : ""}>${n}</button>`).join("");
+  mode.innerHTML = [["live", "Results"], ["boards", "Boards"], ["example", "Results (2024 Example)"]].map(([id, n]) => `<button data-id="${id}"${id === rmode ? ' aria-current="true"' : ""}>${n}</button>`).join("");
   mode.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
     rmode = b.dataset.id;
     try { history.replaceState(null, "", "#" + rhash()); } catch {}
@@ -1180,6 +1221,8 @@ function renderResults() {
   }));
   document.getElementById("rbanner").hidden = rmode !== "example";
   const el = document.getElementById("rcats");
+  el.hidden = rmode === "boards";
+  if (rmode === "boards") { renderBoards(); return; }
   el.innerHTML = ORDER.map((id) => `<button class="tab" role="tab" id="rtab-${id}" aria-selected="${id === rsub}" data-id="${id}" style="--c:${color(id)}"><i aria-hidden="true">${EVENTS[id].suit}\uFE0E</i><b>${EVENTS[id].name}</b><span>${EVENTS[id].sub}</span></button>`).join("");
   el.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => {
     rsub = b.dataset.id; store.set("sajusbc-rsub", rsub);
@@ -1400,21 +1443,63 @@ const PAIRS_2026 = {
   u16:  [["Qualifier", null, [["Wed Dec 30", 8], ["Thu Dec 31", 7]]]],
 };
 const tbdLinks = `<div class="links">${[["match", "LoveBridge (TBD)"], ["doc", "Hand Records (TBD)"]].map(([ic, l]) => `<span class="tbd">${icon(ic)}${l}</span>`).join("")}</div>`;
+// Stages shown only once they have results
+const PAIRS_2026_LATER = {
+  u16: [["Final", 8, [["Fri Jan 1", 7], ["Sat Jan 2", 7]], "The top 8 pairs from the qualifier play the final, starting with carryover VPs from the qualifier."]],
+};
+// Live pairs results, written every few minutes by scoring/build_results.py (GitHub Action) to the live-data branch
+const LIVE_URL = "https://raw.githubusercontent.com/amber-lin-710/2026-sajusbc/live-data/results-live.json";
+let LIVE = null;
+async function loadLive() {
+  if (!((page === "results" && rmode !== "example") || page === "camp") || document.hidden) return;
+  try {
+    const r = await fetch(LIVE_URL + "?t=" + Math.floor(Date.now() / 60000), { cache: "no-store" });
+    if (!r.ok) return;
+    const d = await r.json();
+    const changed = !LIVE || d.updated !== LIVE.updated;
+    LIVE = d;
+    if (changed && page === "results" && rmode !== "example") renderResults();
+    if (changed && page === "camp") renderCamp();
+  } catch {}
+}
+setTimeout(loadLive, 500);
+setInterval(loadLive, 2 * 60 * 1000);
+document.addEventListener("visibilitychange", loadLive);
+const ptTime = (iso) => new Date(iso).toLocaleString("en-US", { timeZone: "America/Los_Angeles", weekday: "short", hour: "numeric", minute: "2-digit" });
 function liveResults(ev) {
   const P = (window.PLAYERS || {})[ev] || { groups: [] };
   if (ev === "chal") return `<section class="pending"><h2>${EVENTS[ev].name}</h2><p>The format depends on the number of pairs and will be announced later. Results will be posted here during the event.</p></section>`;
   if (EVENTS[ev].sub !== "Teams") {
+    if (!LIVE) loadLive();
     const pairs = P.groups.map((g) => g.name);
+    const L = (((LIVE || {}).events || {})[ev] || { stages: [] }).stages;
+    const liveStage = (title) => L.find((x) => x.title === title && x.rows && x.rows.length);
+    const fmtV = (x) => (x == null ? "" : x.toFixed(2));
     const table = ([title, n, days, note]) => {
-      const R = days.reduce((a, d) => a + d[1], 0), rows = n ? Array.from({ length: n }, () => "") : pairs;
+      const R = days.reduce((a, d) => a + d[1], 0);
       const firsts = days.reduce((a, d) => [...a, a[a.length - 1] + d[1]], [0]);
+      const st = liveStage(title), notes = [];
+      const mark = (t) => { let i = notes.indexOf(t); if (i < 0) { notes.push(t); i = notes.length - 1; } return `<sup>${i + 1}</sup>`; };
+      const cell = (c) => !c ? "" : c.imps != null
+        ? `<i class="run" title="Running IMPs after ${c.played} board${c.played === 1 ? "" : "s"}">${c.imps > 0 ? "+" : ""}${c.imps.toFixed(1)}</i>`
+        : `${c.bye ? `<span title="Bye">${fmtV(c.vp)}</span>` : fmtV(c.vp)}${c.note ? mark(c.note) : ""}`;
+      const carry = st && st.rows.some((r) => r.carryover != null);
+      const rows = st ? st.rows : (n ? Array.from({ length: n }, () => ({ pair: "" })) : pairs.map((p) => ({ pair: p })));
+      const td = (k, inner) => `<td${firsts.includes(k) ? ' class="d1"' : ""}>${inner}</td>`;
+      const body = rows.map((r) => `<tr><td class="rk">${r.rank ?? ""}</td><td class="l">${esc(r.pair)}</td>${carry ? `<td>${fmtV(r.carryover)}</td>` : ""}${Array.from({ length: R }, (_, k) => td(k, cell((r.rounds || [])[k]))).join("")}<td class="tot">${st ? fmtV(r.total) : ""}</td></tr>`).join("");
       return `<section class="rsec"><h3>${icon(title === "Final" ? "trophy" : "match")}${title}</h3>
-        <div class="tblwrap"><table class="st pe"><thead><tr><th rowspan="2">Rank</th><th class="l" rowspan="2">Pair</th>${days.map(([d, k]) => `<th class="dh" colspan="${k}">${d}</th>`).join("")}<th class="tot" rowspan="2">Total</th></tr>
+        <div class="tblwrap"><table class="st pe"><thead><tr><th rowspan="2">Rank</th><th class="l" rowspan="2">Pair</th>${carry ? '<th rowspan="2">Carry&shy;over</th>' : ""}${days.map(([d, k]) => `<th class="dh" colspan="${k}">${d}</th>`).join("")}<th class="tot" rowspan="2">Total</th></tr>
         <tr>${Array.from({ length: R }, (_, k) => `<th${firsts.includes(k) ? ' class="d1"' : ""}>R${k + 1}</th>`).join("")}</tr></thead>
-        <tbody>${rows.map((p) => `<tr><td class="rk"></td><td class="l">${esc(p)}</td>${Array.from({ length: R }, (_, k) => `<td${firsts.includes(k) ? ' class="d1"' : ""}></td>`).join("")}<td class="tot"></td></tr>`).join("")}</tbody></table></div>
+        <tbody>${body}</tbody></table></div>
+        ${notes.length ? `<ol class="rnote fn">${notes.map((t) => `<li>${esc(t)}</li>`).join("")}</ol>` : ""}
         ${note ? `<p class="rnote">${note}</p>` : ""}${tbdLinks}</section>`;
     };
-    return `<div class="rhead"><h2>${suit(ev)}${EVENTS[ev].name} Pairs</h2><p>Results will be posted here during the event.</p></div>${PAIRS_2026[ev].map(table).join("")}`;
+    const later = (PAIRS_2026_LATER[ev] || []).filter(([t]) => liveStage(t));
+    const anyLive = L.some((x) => x.rows && x.rows.length);
+    const intro = anyLive && LIVE.updated
+      ? `Last updated ${ptTime(LIVE.updated)} Pacific. Scores appear about 30 minutes after they're played, and this page checks for new ones every few minutes. Numbers in <i>italics</i> are running IMPs for a round still in play.`
+      : "Results will be posted here during the event.";
+    return `<div class="rhead"><h2>${suit(ev)}${EVENTS[ev].name} Pairs</h2><p>${intro}</p></div>${[...later, ...PAIRS_2026[ev]].map(table).join("")}`;
   }
   // Teams: rosters for the player popover
   const roster = {};
@@ -1425,12 +1510,115 @@ function liveResults(ev) {
     if (cap) CAPTAINS[g.name] = { name: cap.name, npc: cap.role === "npc" };
   });
   const D = (window.DRAW || {})[ev], teams = D ? D.teams : P.groups.map((g) => g.name);
-  const cross = `<div class="tblwrap"><table class="x e"><thead><tr><th class="rkh">Rank</th><th class="l">Team</th><th>Total</th>${teams.map((_, j) => `<th data-col="${j}">${j + 1}</th>`).join("")}<th>Bye</th></tr></thead><tbody>${
-    teams.map((a, i) => `<tr data-row="${i}"><td class="rk"></td><td class="l team" data-row="${i}"><span class="no">${i + 1}.</span>${tm(a, roster)}</td><td class="tot"></td>${teams.map((_, j) => `<td data-col="${j}"${i === j ? ' class="self"' : ""}></td>`).join("")}<td></td></tr>`).join("")
+  if (!LIVE) loadLive();
+  const LT = ((LIVE || {}).events || {})[ev] || {}, RR = LT.rr, KO = LT.ko || [];
+  // Round robin cells: VPs once a match is complete, running IMPs (italics) while it's in play
+  const cellOf = (a, b) => ((RR && RR.matches) || []).filter((m) => (m.a === a && m.b === b) || (m.a === b && m.b === a)).map((m) => {
+    const k = m.a === a ? 0 : 1, adj = (m.adj || [0, 0])[k];
+    if (!m.complete) return `<i class="run" title="In play: ${m.played} of ${m.boards} boards">${m.imps[k] ?? 0}–${m.imps[1 - k] ?? 0}</i>`;
+    const note = ((m.notes || [[], []])[k] || []).join("; ");
+    return `<span${note ? ` title="${esc(note)}"` : ""}>${(m.vp[k] + adj).toFixed(2)}${note ? "*" : ""}</span>`;
+  }).join("<br>");
+  const st = {}; ((RR && RR.standings) || []).forEach((x) => (st[x.team] = x));
+  const byeOf = (t) => ((RR && RR.byes) || []).filter((y) => y.team === t).map((y) => Number(y.vp).toFixed(2)).join("<br>");
+  const cross = `<div class="tblwrap"><table class="x ${RR ? "lv" : "e"}"><thead><tr><th class="rkh">Rank</th><th class="l">Team</th><th>Total</th>${teams.map((_, j) => `<th data-col="${j}">${j + 1}</th>`).join("")}<th>Bye</th></tr></thead><tbody>${
+    teams.map((a, i) => `<tr data-row="${i}"><td class="rk">${st[a] ? st[a].rank : ""}</td><td class="l team" data-row="${i}"><span class="no">${i + 1}.</span>${tm(a, roster)}</td><td class="tot">${st[a] ? st[a].total.toFixed(2) : ""}</td>${teams.map((b, j) => `<td data-col="${j}"${i === j ? ' class="self"' : ""}>${i === j ? "" : cellOf(a, b)}</td>`).join("")}<td>${byeOf(a)}</td></tr>`).join("")
   }</tbody></table></div>`;
-  return `<div class="rhead"><h2>${suit(ev)}${EVENTS[ev].name} Teams</h2><p>Results will be posted here during the event. Hover over or tap a team name to see its players.</p></div>
-    <section class="rsec"><h3>${icon("match")}Round robin</h3><div class="rrpair"><div class="rrbox">${cross}<p class="xkey">Teams are listed by team number. Click a row to highlight that team.</p></div>${D ? drawTable(ev, D, roster) : ""}</div>${tbdLinks}</section>
-    ${["USA1", "USA2"].map((pfx) => emptyBracket(pfx, KO_2026[ev][pfx])).join("")}`;
+  const rrNotes = RR && RR.notes && RR.notes.length ? `<p class="xkey">* ${RR.notes.map(esc).join(" · ")}</p>` : "";
+  const brackets = ["USA1", "USA2"].map((pfx) => {
+    const live = KO.filter((k) => k.stage.startsWith(pfx));
+    if (!live.length) return emptyBracket(pfx, KO_2026[ev][pfx]);
+    const full = KO_2026[ev][pfx].map(([name, boards, m]) => live.find((k) => k.stage === `${pfx} ${name}`) ||
+      { stage: `${pfx} ${name}`, boards, matches: Array.from({ length: m }, () => ({ teamA: "TBD", teamB: "TBD", segments: Array.from({ length: boards / 15 }, () => [null, null]), totalA: null, totalB: null })) });
+    return bracket(pfx, { ko: [...full, ...live.filter((k) => !full.includes(k))] }, roster);
+  }).join("");
+  const anyLive = RR || KO.length;
+  const intro = anyLive && LIVE.updated
+    ? `Last updated ${ptTime(LIVE.updated)} Pacific. Scores appear about 30 minutes after they're played, and this page checks for new ones every few minutes. Round robin numbers in <i>italics</i> are IMPs for a match still in play. Hover over or tap a team name to see its players.`
+    : "Results will be posted here during the event. Hover over or tap a team name to see its players.";
+  return `<div class="rhead"><h2>${suit(ev)}${EVENTS[ev].name} Teams</h2><p>${intro}</p></div>
+    <section class="rsec"><h3>${icon("match")}Round robin</h3><div class="rrpair"><div class="rrbox">${cross}<p class="xkey">Teams are listed by team number. Click a row to highlight that team.</p>${rrNotes}</div>${D ? drawTable(ev, D, roster) : ""}</div>${RR && RR.links && RR.links.length ? linkChips([{ label: "LoveBridge", url: RR.links[0].url, kind: "lb" }]) : tbdLinks}</section>
+    ${brackets}`;
+}
+// Boards: every table that played a deal, across events (from LoveBridge, via scoring/boards.py)
+const SUITS = [["♠", "s"], ["♥", "h"], ["♦", "d"], ["♣", "c"]];
+const SUITOF = { S: 0, H: 1, D: 2, C: 3 };
+const card = (r) => r.replace(/T/g, "10");
+const suitSpan = (k) => `<span class="su-${SUITS[k][1]}">${SUITS[k][0]}</span>`;
+function contractHtml(c) {
+  if (!c) return "";
+  if (/^pass/i.test(c)) return "Pass";
+  const m = c.match(/^(\d)(NT?|[SHDC])(.*)$/i);
+  if (!m) return esc(c);
+  const st = m[2].toUpperCase().startsWith("N") ? "NT" : suitSpan(SUITOF[m[2].toUpperCase()]);
+  return `${m[1]}${st}${esc(m[3].toLowerCase())}`;
+}
+const leadHtml = (l) => l && SUITOF[l[0]] !== undefined ? `${suitSpan(SUITOF[l[0]])}${esc(card(l.slice(1)))}` : esc(l || "");
+const VULS = { NONE: "None vul", NORTH_SOUTH: "N-S vul", EAST_WEST: "E-W vul", BOTH: "Both vul", ALL: "Both vul" };
+const SEATS = { N: "North", E: "East", S: "South", W: "West" };
+const signed = (v) => v > 0 ? `+${v}` : `${v}`;
+function dealHtml(d) {
+  const hand = (s) => `<div class="hand ${s.toLowerCase()}"><b>${SEATS[s]}${d.dealer === s ? " (dealer)" : ""}</b>${(d.hands[s] || []).map((h, k) => `${suitSpan(k)} ${h ? card(h).split("").join(" ").replace(/1 0/g, "10") : "—"}`).join("<br>")}</div>`;
+  const comp = d.hands ? `<div class="compass">${["N", "W", "E", "S"].map(hand).join("")}<div class="mid"><strong>Board ${d.n}</strong>${esc(VULS[d.vul] || "")}${d.par !== null && d.par !== undefined ? `<br>Par N-S ${signed(d.par)}` : ""}</div></div>` : "";
+  const dd = d.dd ? `<table class="dd"><caption>Double dummy tricks</caption><thead><tr><th></th>${["N", "S", "E", "W"].map((s) => `<th>${s}</th>`).join("")}</tr></thead><tbody>${[["N", "NT"], ["S", suitSpan(0)], ["H", suitSpan(1)], ["D", suitSpan(2)], ["C", suitSpan(3)]].map(([k, lab]) => `<tr><th>${lab}</th>${["N", "S", "E", "W"].map((s) => { const t = (d.dd[s] || {})[k]; return `<td${t < 7 ? ' class="lo"' : ""}>${t ?? ""}</td>`; }).join("")}</tr>`).join("")}</tbody></table>` : "";
+  return comp || dd ? `<div class="bdeal">${comp}${dd}</div>` : "";
+}
+function renderBoards() {
+  if (!LIVE) loadLive();
+  const v = document.getElementById("rview");
+  const B = ((LIVE || {}).boards || {}).days || [];
+  const head = `<div class="rhead"><h2>${icon("match")} Boards</h2><p>Every table that played each board, across events. Events playing at the same time share boards (the U26 and U21 knockouts, and the U26 Women and U16 pairs), so you can compare them on one screen. A board appears here once every table playing it has finished it.</p></div>`;
+  if (!B.length) { v.innerHTML = head + `<section class="pending"><h2>Boards</h2><p>Boards will appear here during the championships, once every table that plays them has finished.</p></section>`; return; }
+  let day = B.find((x) => x.day === bsel[0]) || B[B.length - 1];
+  let deal = day.deals.find((d) => String(d.id) === String(bsel[1]) && day.day === bsel[0]) || day.deals[0];
+  const dayName = (d) => new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+  const evk = (e) => (e || "").toLowerCase();
+  const rowHtml = (r) => {
+    const k = evk(r.ev), name = EVENTS[k] ? EVENTS[k].name : r.ev;
+    const rd = `R${r.round}${r.room ? ` ${r.room}` : ""}${r.board !== deal.n ? ` · Bd ${r.board}` : ""}`;
+    return `<tr><td class="l ev" style="--c:${EVENTS[k] ? color(k) : "var(--muted)"}"><i></i>${esc(name)}</td><td class="l">${esc(rd)}</td><td class="l">${esc(r.ns)}</td><td class="l">${esc(r.ew)}</td><td>${contractHtml(r.contract)}</td><td>${esc(r.by || "")}</td><td>${leadHtml(r.lead)}</td><td>${r.tricks ?? ""}</td><td class="tot">${signed(r.score)}</td><td class="${r.ximp > 0 ? "pos" : r.ximp < 0 ? "neg" : ""}">${r.ximp === null || r.ximp === undefined ? "" : (r.ximp > 0 ? "+" : "") + r.ximp.toFixed(2)}</td><td><a class="lbl" href="${esc(r.url)}" target="_blank" rel="noopener">LoveBridge ↗</a></td></tr>`;
+  };
+  const evNames = (deal.events || []).map((e) => EVENTS[evk(e)] ? EVENTS[evk(e)].name : e).join(" and ");
+  v.innerHTML = head + `${LIVE.updated ? `<p class="rnote">Last updated ${ptTime(LIVE.updated)} Pacific.</p>` : ""}
+    <div class="blabel">Day</div><nav class="bnav" data-k="day">${B.map((x) => `<button data-day="${x.day}"${x.day === day.day ? ' aria-current="true"' : ""}>${dayName(x.day)}</button>`).join("")}</nav>
+    ${(day.sets || [{ ids: day.deals.map((d) => d.id) }]).map((st) => `<div class="blabel">${st.events ? esc(st.events.map((e) => EVENTS[evk(e)] ? EVENTS[evk(e)].name : e).join(", ")) + (st.start ? ` · ${new Date(st.start).toLocaleTimeString("en-US", { timeZone: "America/Los_Angeles", hour: "numeric", minute: "2-digit" })}` : "") : "Board"}</div><nav class="bnav">${st.ids.map((id) => day.deals.find((d) => d.id === id)).filter(Boolean).map((d) => `<button data-id="${d.id}"${d === deal ? ' aria-current="true"' : ""}>${d.n}</button>`).join("")}</nav>`).join("")}
+    <section class="rsec"><h3>Board ${deal.n} <small>${esc(dayName(day.day))} · ${esc(evNames)} · ${deal.rows.length} results</small></h3>
+    ${dealHtml(deal)}
+    <div class="tblwrap"><table class="st bd"><thead><tr><th class="l">Event</th><th class="l">Round</th><th class="l">North / South</th><th class="l">East / West</th><th>Contract</th><th>By</th><th>Lead</th><th>Tricks</th><th class="tot">N-S score</th><th>Cross-IMPs</th><th></th></tr></thead>
+    <tbody>${deal.rows.map(rowHtml).join("")}</tbody></table></div>
+    <p class="xkey">Cross-IMPs compare each table's score with every other table that played the board, in all events, averaged. They are for comparison only and don't count toward any standings. Bidding and play are on LoveBridge.</p></section>`;
+  const go = (d, n) => { bsel = [d, String(n)]; try { history.replaceState(null, "", "#" + rhash()); } catch {} renderBoards(); };
+  v.querySelectorAll("[data-day]").forEach((b) => b.addEventListener("click", () => { const x = B.find((y) => y.day === b.dataset.day); go(x.day, x.deals[0].id); }));
+  v.querySelectorAll(".bnav [data-id]").forEach((b) => b.addEventListener("click", () => go(day.day, b.dataset.id)));
+}
+// Training Camp page: practice match results (from LoveBridge) and camp materials
+const CAMP_TABS = [["practice", "Practice Matches", "match"], ["suit", "Suit Combo Contest", "star"], ["lessons", "Lesson Materials", "doc"]];
+let campSub = CAMP_TABS.some(([id]) => id === store.get("sajusbc-camp")) ? store.get("sajusbc-camp") : "practice";
+function renderCamp() {
+  const el = document.getElementById("page-camp");
+  if (!LIVE) loadLive();
+  const tabs = `<nav class="rmode" aria-label="Training Camp">${CAMP_TABS.map(([id, n]) => `<button data-id="${id}"${id === campSub ? ' aria-current="true"' : ""}>${n}</button>`).join("")}</nav>`;
+  let body = "";
+  if (campSub === "practice") {
+    const S = (LIVE && LIVE.camp) || [];
+    const day = (d) => d ? new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) : "";
+    const match = (m) => {
+      const run = !m.complete, w = !run && m.imps[0] !== m.imps[1] ? (m.imps[0] > m.imps[1] ? 0 : 1) : -1;
+      const side = (k) => `<td class="l${w === k ? " win" : ""}">${esc(k ? m.b : m.a)}</td><td>${run ? `<i class="run">${m.imps[k] ?? 0}</i>` : m.imps[k]}</td><td>${run ? "" : m.vp[k].toFixed(2)}</td>`;
+      return `<tr>${side(0)}<td class="vs">vs</td>${side(1)}<td class="l">${run ? `In play, ${m.played} of ${m.boards} boards` : `${m.boards} boards`}</td></tr>`;
+    };
+    body = S.length
+      ? S.map((x) => `<section class="rsec"><h3>${icon("match")}${esc(x.title)}${x.day ? ` <small>${day(x.day)}</small>` : ""}</h3>
+          <div class="tblwrap"><table class="st camp"><thead><tr><th class="l">Team</th><th>IMPs</th><th>VPs</th><th></th><th class="l">Team</th><th>IMPs</th><th>VPs</th><th class="l"></th></tr></thead><tbody>${x.matches.map(match).join("") || `<tr><td class="l" colspan="8">No scores yet.</td></tr>`}</tbody></table></div>
+          ${linkChips([{ label: "Watch on LoveBridge", url: x.url, kind: "lb" }])}</section>`).join("")
+      : `<section class="pending"><h2>Practice Matches</h2><p>Practice match results will be posted here during training camp, straight from LoveBridge.</p></section>`;
+    if (S.length && LIVE.updated) body = `<p class="rnote">Last updated ${ptTime(LIVE.updated)} Pacific. Scores appear about 30 minutes after they're played. Numbers in <i>italics</i> are IMPs for a match still in play.</p>` + body;
+  } else {
+    const [, name] = CAMP_TABS.find(([id]) => id === campSub);
+    body = `<section class="pending"><h2>${name}</h2><p>${campSub === "suit" ? "Details and results of the suit combination contest will be posted here during training camp." : "Lesson materials will be posted here during training camp."}</p></section>`;
+  }
+  el.innerHTML = `<div class="rhead"><h2>${icon("camp")} Training Camp</h2><p>Practice matches, the suit combination contest and lesson materials from the 2026 training camp.</p></div>${tabs}${body}`;
+  el.querySelectorAll(".rmode button").forEach((b) => b.addEventListener("click", () => { campSub = b.dataset.id; store.set("sajusbc-camp", campSub); renderCamp(); }));
 }
 // The draw: each team's opponent (by team number) in each round
 function drawTable(ev, D, roster) {
