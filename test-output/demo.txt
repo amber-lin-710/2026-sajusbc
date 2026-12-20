@@ -1,2 +1,5 @@
+u26 rr matches 36 ko [('USA1 Semifinal', 2), ('USA1 Final', 1), ('USA2 Stage 1', 2), ('USA2 Quarterfinal', 2), ('USA2 Semifinal', 1), ('USA2 Final', 1)]
+u21 rr matches 20 ko [('USA1 Semifinal', 2), ('USA1 Final', 2), ('USA2 Final', 1)]
 u16 Qualifier 10 11 12
 u26w Final 7 None 8
+camp sessions [('Day 2 Match', 15), ('Day 3 Match', 15)]
