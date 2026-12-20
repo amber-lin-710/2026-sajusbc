@@ -1,10 +1,19 @@
-# Live pairs results
+# Live results
 
-The results page shows the U16 and U26W pairs standings while play is on.
-A GitHub Action ("Live results") reads the scores from LoveBridge's vugraph,
-scores each round by the Gotard method on the USBF VP scale, adds the
-directors' adjustments, and writes `results-live.json` to the `live-data`
-branch every few minutes. The page reads that file and refreshes itself.
+The results page shows the standings while play is on: the U16 and U26W
+pairs, the U26 and U21 teams (round robin and knockout brackets), and the
+training camp practice matches on the Training Camp page. A GitHub Action
+("Live results") reads the scores from LoveBridge's vugraph every few
+minutes, adds the directors' adjustments, and writes `results-live.json` to
+the `live-data` branch. The page reads that file and refreshes itself.
+
+- Pairs: each round is scored by the Gotard method on the USBF VP scale.
+- Teams round robin: match IMPs and VPs as LoveBridge gives them (its VPs
+  matched every 2024 match that wasn't corrected afterwards).
+- Knockouts: segment scores added up from LoveBridge's board-by-board IMPs.
+  A match goes in the USA1 bracket while both teams are still in it (the
+  round robin's top four, less any team that has lost a USA1 match), and in
+  the stage played that day (`ko_stages` in `config.json`).
 
 Scores reach vugraph 30 minutes after they're played, so the page runs about
 30 minutes behind, plus a few minutes for each update.
@@ -33,11 +42,13 @@ reads only the U16 and U26W rows.
 ## Files
 
 - `pairs_scoring.py`: IMP table, USBF VP scale and Gotard scoring of a round.
+- `teams.py`: team round robins, knockouts and camp practice matches.
 - `lovebridge.py`: reads sessions and board results from LoveBridge.
 - `build_results.py`: builds `results-live.json`, including the U16 carryover.
 - `run_live.py`: the update loop the Action runs.
-- `check_2024.py`: reruns the 2024 U16 and U26W pairs and compares every
-  round, total and carryover with the published 2024 results.
+- `check_2024.py`: reruns the 2024 events and compares them with the
+  published 2024 results: every pairs round, total and carryover, and every
+  team match.
 - `demo_2024.py`, `preview.py`: sample data and screenshots for testing.
 - `live_test.py`: before the event, runs the script on any pairs session in
   play on LoveBridge, to test reading scores while a session is live.
