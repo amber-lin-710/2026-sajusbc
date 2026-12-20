@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261220005500">
+<meta name="build" content="20261220023500">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -910,6 +910,7 @@ const FAQ = [
   ] },
   { h: "Schedule, hotel and contacts", items: [
     { q: "Where is the daily schedule?", a: `<p><b>On the Schedule page.</b> Pick a category to see its full schedule. The U21 round-robin draw is on the Results page.</p>` },
+    { q: "What else can I do if my team is eliminated early?", a: `<p><b>Play at the local bridge club.</b> The ${A("https://paloaltobridge.org/", "Palo Alto Bridge Club")} has games on Tuesday, Dec 29 and Wednesday, Dec 30 at the Bridge Center, 432A Stierlin Road, Mountain View, about 10 minutes from the hotel. Games there need pre-registration, so check the ${A("https://paloaltobridge.org/club-games/", "club's game schedule")} for times and to sign up. Most of its games are half price for students 25 and under.</p><p>The Santa Clara page has more ideas, and the club is on its map.</p>` },
     { q: "How do I book a hotel room?", a: `<p><b>Don't book rooms yourself.</b> USBF emails booking details, and room confirmations have been sent. Families pay their own rooms at the USBF rate. See the ${A("https://usbf.org/2026-sam-amer-jusbc/2026-sam-amer-jusbc-site-hotel-information", "hotel information page")}.</p>` },
     { q: "Who do I contact?", a: `<p><b>It depends on the question:</b></p><ul><li>Junior events and hotel rooms: ${MAIL("amber.y.lin@gmail.com")}</li><li>General USBF questions: ${MAIL("jan@usbf.org")}</li><li>Entry or usbf.org website problems: ${MAIL("al@usbf.org")}</li></ul>` },
   ] },
@@ -953,6 +954,7 @@ const CITY = [
     { n: "Winchester Mystery House", at: "winchester", url: "https://winchestermysteryhouse.com", m: "San Jose · 15 min", t: "Tours of a famously strange 160-room mansion.", h: "Daily tours; evening holiday open house Dec 26–30" },
     { n: "Stanford campus and Cantor Arts Center", at: "cantor", url: "https://museum.stanford.edu/visit", m: "Palo Alto · 25 min", t: "Walk the campus; the Cantor is a free art museum.", h: "Cantor closed Dec 29–31 and Jan 1" },
     { n: "Apple Park Visitor Center", at: "apple", url: "https://www.apple.com/retail/appleparkvisitorcenter/", m: "Cupertino · 15 min", t: "Apple store, café and an AR model of the campus.", h: "Check holiday hours" },
+    { n: "Palo Alto Bridge Club", at: "pabc", url: "https://paloaltobridge.org/club-games/", m: "Mountain View · 10 min", t: "Local bridge games at the Bridge Center, 432A Stierlin Road. Most games are half price for students 25 and under.", h: "Games Tue Dec 29 and Wed Dec 30; pre-register on the club's site" },
     { n: "49ers Museum at Levi's Stadium", at: "levis", url: "https://www.levisstadium.com/visit-the-museum/", m: "Across the street", t: "Football history and interactive exhibits.", h: "Open Jan 2; mostly closed the rest of the week" },
     { n: "San Francisco day trip", url: "https://www.caltrain.com", m: "About 1.5 hours by train", t: "VTA to Mountain View, then Caltrain. Easiest on Dec 28–30." },
   ] },
@@ -977,7 +979,7 @@ const GEO = {
   hyatt: [37.40503, -121.97639], vta: [37.40345, -121.97496], sjc: [37.36333, -121.92934], mvcaltrain: [37.39434, -122.07588],
   tomatina: [37.38856, -121.98378], scsquare: [37.38203, -121.97499], santanarow: [37.32098, -121.9486],
   tech: [37.3314, -121.89016], chm: [37.41425, -122.07746], winchester: [37.31829, -121.95099], cantor: [37.43301, -122.17088],
-  apple: [37.33284, -122.00537], levis: [37.40299, -121.96965],
+  apple: [37.33284, -122.00537], levis: [37.40299, -121.96965], pabc: [37.40080, -122.07784],
   omesv: [37.38096, -121.99955], omesj: [37.31433, -121.85157], tegvf: [37.3258, -121.9457], tegmil: [37.41572, -121.89768], edscap: [37.38227, -121.8951],
 };
 // Google Maps destinations (search text), by item name
@@ -988,7 +990,7 @@ const DIR = {
   "Tomatina": "Tomatina, 3127 Mission College Blvd, Santa Clara, CA", "Bafang Dumpling": "Bafang Dumpling, Santa Clara Square, Santa Clara, CA", "Pacific Catch": "Pacific Catch, Santa Clara Square, Santa Clara, CA", "Gong Cha": "Gong Cha, Santa Clara Square, Santa Clara, CA",
   "Dumpling Time": "Dumpling Time, Santana Row, San Jose, CA", "Ike's Love & Sandwiches": "Ike's Love & Sandwiches, Santana Row, San Jose, CA", "Boba Guys and Smitten Ice Cream": "Santana Row, San Jose, CA",
   "The Tech Interactive": "The Tech Interactive, San Jose, CA", "Computer History Museum": "Computer History Museum, Mountain View, CA", "Winchester Mystery House": "Winchester Mystery House, San Jose, CA",
-  "Stanford campus and Cantor Arts Center": "Cantor Arts Center, Stanford, CA", "Apple Park Visitor Center": "Apple Park Visitor Center, Cupertino, CA", "49ers Museum at Levi's Stadium": "49ers Museum, Levi's Stadium, Santa Clara, CA",
+  "Stanford campus and Cantor Arts Center": "Cantor Arts Center, Stanford, CA", "Apple Park Visitor Center": "Apple Park Visitor Center, Cupertino, CA", "49ers Museum at Levi's Stadium": "49ers Museum, Levi's Stadium, Santa Clara, CA", "Palo Alto Bridge Club": "432A Stierlin Road, Mountain View, CA 94043",
   "Omescape Sunnyvale": "Omescape, 1135 E Arques Ave, Sunnyvale, CA", "Omescape San Jose": "Omescape, 625 Wool Creek Dr, San Jose, CA", "The Escape Game (Valley Fair)": "The Escape Game San Jose, Westfield Valley Fair", "The Escape Game (Great Mall)": "The Escape Game Milpitas, Great Mall", "EDscapade Games": "EDscapade Games, 1150 Murphy Ave, San Jose, CA",
 };
 const gdir = (n) => DIR[n] ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(DIR[n])}` : null;
