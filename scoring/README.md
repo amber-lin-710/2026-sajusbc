@@ -18,15 +18,17 @@ Scores reach vugraph 30 minutes after they're played, so the page runs about
    `{"server": "usbc", "segment": 558391}` (the number after the server name
    in the vugraph address). `python scoring/build_results.py --list Junior`
    lists matching sessions.
-2. Let the script read the "2026 SAJUSBC - Pairs Score Adjustments" sheet:
+2. Let the script read the "2026 SAJUSBC - Score Adjustments" sheet:
    in Google Sheets, Share > General access > Anyone with the link > Viewer.
 3. Check that `active_dates` in `config.json` covers the pairs days.
 
 ## Directors' corrections
 
-Jan and Al enter penalties, footnotes and corrected board scores in the
-"2026 SAJUSBC - Pairs Score Adjustments" sheet. The sheet's "How to use" tab
-explains each column. Changes show at the next update.
+Jan and Al enter penalties, footnotes and corrected board scores for all four
+events in the
+"2026 SAJUSBC - Score Adjustments" sheet. The sheet's "How to use" tab
+explains each column. Pairs changes show at the next update; the script
+reads only the U16 and U26W rows.
 
 ## Files
 

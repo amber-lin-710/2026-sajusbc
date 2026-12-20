@@ -2,7 +2,7 @@
 
 Reads each pairs session from LoveBridge, scores every round by the Gotard
 method (pairs_scoring.py), applies the adjustments and score corrections that
-the directors enter in the "Pairs Score Adjustments" Google Sheet, works out
+the directors enter in the "2026 SAJUSBC - Score Adjustments" Google Sheet, works out
 the U16 carryover into the final the same way as in 2024, and writes
 results-live.json for the event website.
 
@@ -48,6 +48,14 @@ def read_sheet_tab(sheet_id, tab):
         return None
     rows = list(csv.DictReader(io.StringIO(text)))
     return [r for r in rows if (r.get("Status") or "").strip().lower() == "active"]
+
+
+def col(row, *names):
+    """A row's value under the first of these column names that the sheet has."""
+    for n in names:
+        if n in row:
+            return row[n] or ""
+    return ""
 
 
 def num(x):
@@ -204,13 +212,13 @@ def build(config, sessions, fetch=lb.fetch_pairs_session, read_tab=read_sheet_ta
     out = {"events": {}}
     for ev, evc in config["events"].items():
         label = evc.get("label", ev).upper()
-        adjustments = [{"stage": r.get("Stage", "").strip(), "round": int(num(r.get("Round")) or 0),
-                        "pair": r.get("Pair", "").strip(), "vp": num(r.get("VP adjustment")),
+        adjustments = [{"stage": r.get("Stage", "").strip(), "round": int(num(col(r, "Round or segment", "Round")) or 0),
+                        "pair": col(r, "Pair or team", "Pair").strip(), "vp": num(r.get("VP adjustment")),
                         "note": (r.get("Note shown on results page") or "").strip()}
                        for r in adj_rows if (r.get("Event") or "").strip().upper() == label]
-        corrections = [{"stage": r.get("Stage", "").strip(), "round": int(num(r.get("Round")) or 0),
-                        "board": int(num(r.get("Board")) or 0), "ns": r.get("N/S pair", "").strip(),
-                        "ew": r.get("E/W pair", "").strip(), "score": int(num(r.get("Corrected N/S score")) or 0)}
+        corrections = [{"stage": r.get("Stage", "").strip(), "round": int(num(col(r, "Round or segment", "Round")) or 0),
+                        "board": int(num(r.get("Board")) or 0), "ns": col(r, "N/S pair or team", "N/S pair").strip(),
+                        "ew": col(r, "E/W pair or team", "E/W pair").strip(), "score": int(num(r.get("Corrected N/S score")) or 0)}
                        for r in cor_rows if (r.get("Event") or "").strip().upper() == label
                        and num(r.get("Corrected N/S score")) is not None]
         name_of = namer(load_pairs(os.path.join(root, config.get("players_file", "players-data.js")), ev))
