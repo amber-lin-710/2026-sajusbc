@@ -24,6 +24,7 @@ jobs:
       - run: python scoring/demo_2024.py test-output/demo-results-live.json | tee test-output/demo.txt
       - run: python scoring/build_results.py --out test-output/results-live-2026.json | tee test-output/build_2026.txt
       - run: python scoring/build_results.py --list SAJUSBC > test-output/sessions.txt || true
+      - run: python scoring/export_boards_2024.py test-output/boards-2024.json | tee test-output/boards-2024.txt
       - run: python scoring/preview.py test-output/demo-results-live.json test-output
       - name: Save the output on this branch
         run: |
