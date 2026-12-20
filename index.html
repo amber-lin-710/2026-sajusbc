@@ -303,6 +303,9 @@ table.x.e th, table.x.e td, table.x.dr th, table.x.dr td { width: 34px; min-widt
 table.x.e th.l, table.x.e td.l { min-width: 120px; max-width: none; width: auto; padding-inline: 8px; }
 table.x.dr th.l, table.x.dr td.l { min-width: 104px; max-width: none; width: auto; padding-inline: 8px; }
 table.x.e td { height: 30px; }
+table.x.lv th, table.x.lv td { width: 54px; min-width: 54px; max-width: 54px; padding: 5px 5px; }
+table.x.lv th.l, table.x.lv td.l { min-width: 120px; max-width: none; width: auto; padding-inline: 8px; }
+table.x.lv th.rkh, table.x.lv td.rk { width: 40px; min-width: 40px; max-width: 40px; }
 table.x.dr td:not(.l) { text-align: center; }
 table.x.dr td.bye { color: var(--muted); font-size: 11px; background: var(--meal); }
 table.x.dr .d1 { border-left: 3px solid var(--rule); }
@@ -1487,7 +1490,7 @@ function liveResults(ev) {
   }).join("<br>");
   const st = {}; ((RR && RR.standings) || []).forEach((x) => (st[x.team] = x));
   const byeOf = (t) => ((RR && RR.byes) || []).filter((y) => y.team === t).map((y) => Number(y.vp).toFixed(2)).join("<br>");
-  const cross = `<div class="tblwrap"><table class="x e"><thead><tr><th class="rkh">Rank</th><th class="l">Team</th><th>Total</th>${teams.map((_, j) => `<th data-col="${j}">${j + 1}</th>`).join("")}<th>Bye</th></tr></thead><tbody>${
+  const cross = `<div class="tblwrap"><table class="x ${RR ? "lv" : "e"}"><thead><tr><th class="rkh">Rank</th><th class="l">Team</th><th>Total</th>${teams.map((_, j) => `<th data-col="${j}">${j + 1}</th>`).join("")}<th>Bye</th></tr></thead><tbody>${
     teams.map((a, i) => `<tr data-row="${i}"><td class="rk">${st[a] ? st[a].rank : ""}</td><td class="l team" data-row="${i}"><span class="no">${i + 1}.</span>${tm(a, roster)}</td><td class="tot">${st[a] ? st[a].total.toFixed(2) : ""}</td>${teams.map((b, j) => `<td data-col="${j}"${i === j ? ' class="self"' : ""}>${i === j ? "" : cellOf(a, b)}</td>`).join("")}<td>${byeOf(a)}</td></tr>`).join("")
   }</tbody></table></div>`;
   const rrNotes = RR && RR.notes && RR.notes.length ? `<p class="xkey">* ${RR.notes.map(esc).join(" · ")}</p>` : "";
