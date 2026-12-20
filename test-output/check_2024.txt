@@ -4,3 +4,4 @@ u26 round robin match 8 Brezak-Jiang: script [15.75, 6.0], published [14.0]
 u26 round robin match 9 Brezak-Wan: script [0.45, 19.55], published [10.0]
 u21 USA1 Final Ge-Silverstein: script USA1 Final [[49.0, 38.0], [19.0, 53.0], [12.0, 53.0], [29.0, 47.0]], published [[49, 38], [19, 53], [12, 53], [27, 47]]
 teams: checked 70 matches, 4 differ
+cross-IMPs: checked 120 tables, 0 differ
