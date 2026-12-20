@@ -697,9 +697,9 @@ const camp = (ev, end = "18:00") => [
 ];
 // U16 Challenger: session blocks (format depends on sign-ups), everything ends by 5:30pm
 const chalPlay = (label) => [
-  { ev: "chal", s: "10:00", e: "13:15", k: "ko", t: label, n: "Session 1 · format TBD" },
-  { ev: "chal", s: "13:15", e: "14:30", k: "meal", t: "Lunch" },
-  { ev: "chal", s: "14:30", e: "17:30", k: "ko", t: label, n: "Session 2 · format TBD" },
+  { ev: "chal", s: "10:00", e: "13:05", k: "ko", t: label, n: "Session 1 · format TBD" },
+  { ev: "chal", s: "13:05", e: "14:35", k: "meal", t: "Lunch" },
+  { ev: "chal", s: "14:35", e: "17:30", k: "ko", t: label, n: "Session 2 · format TBD" },
   { ev: "chal", s: "18:00", e: "20:00", k: "meal", t: "Dinner" },
 ];
 // Training camp days: the high-level blocks from the camp's Daily Plan
@@ -754,17 +754,17 @@ const U21_MEALS = [["13:00","14:30","Lunch"],["18:35","20:00","Dinner"]];
 const KO = [["10:00","11:45"],["12:00","13:45"],["15:15","17:00"],["17:15","19:00"]];
 const KO_MEALS = [["13:45","15:15","Lunch"],["19:00","20:00","Dinner"]];
 const ko = (ev) => play(ev, KO, "Segment", 1, 15, 1, KO_MEALS);
-// Pairs days (U26 Women and U16 share one schedule): 8-board rounds of 55 min, 15-min breaks,
-// 3 rounds in the morning, lunch 1:15–2:30 (same as the Challenger), 4 rounds in the afternoon
-const W_ROUNDS = [...seq("10:00", 55, 15, 3), ...seq("14:30", 55, 15, 4)];
-const W_MEALS = [["13:15","14:30","Lunch"],["19:00","20:00","Dinner"]];
+// Pairs days (U26 Women and U16 share one schedule): 8-board rounds of 55 min, 10-min breaks,
+// 3 rounds in the morning, 90-minute lunch 1:05–2:35 (same as the Challenger), 4 rounds in the afternoon
+const W_ROUNDS = [...seq("10:00", 55, 10, 3), ...seq("14:35", 55, 10, 4)];
+const W_MEALS = [["13:05","14:35","Lunch"],["19:00","20:00","Dinner"]];
 const U16_ROUNDS = W_ROUNDS;
 const U16_MEALS = W_MEALS;
-// U16 qualifier: 6-board rounds of 45 min, 10-min breaks, 4 rounds in the morning, lunch 1:30–2:45, up to 4 in the afternoon
-const U16Q_ROUNDS = [...seq("10:00", 45, 10, 4), ...seq("14:45", 45, 10, 4)];
-const U16Q_MEALS = [["13:30","14:45","Lunch"],["18:30","20:00","Dinner"]];
-// Thursday: 45-min rounds starting at the same times as the U26 Women (longer breaks between rounds)
-const U16Q_THU = W_ROUNDS.map(([s]) => [s, toT(toMin(s) + 45)]);
+// U16 qualifier: 6-board rounds of 40 min, 10-min breaks, 4 rounds in the morning, 90-minute lunch 1:10–2:40, up to 4 in the afternoon
+const U16Q_ROUNDS = [...seq("10:00", 40, 10, 4), ...seq("14:40", 40, 10, 4)];
+const U16Q_MEALS = [["13:10","14:40","Lunch"],["18:30","20:00","Dinner"]];
+// Thursday: 40-min rounds starting at the same times as the U26 Women (longer breaks between rounds)
+const U16Q_THU = W_ROUNDS.map(([s]) => [s, toT(toMin(s) + 40)]);
 
 const DAYS = [
   { id: "dec26", dow: "Sat", date: "Dec 26", long: "Saturday, December 26",
