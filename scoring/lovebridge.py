@@ -127,6 +127,7 @@ def fetch_pairs_session(ms):
             v = snap.get(f"/pair-frequencies/{mid}/{b}")
             if isinstance(v, list):
                 freqs[b] = v
+    live_boards = len(freqs)
     if not regs:
         regs = get_json(f"/api/archive/registrations/{mid}")
     for b in boards:
@@ -137,4 +138,5 @@ def fetch_pairs_session(ms):
                     "score_ns": (x.get("scores") or {}).get("N-S")}
                    for x in freqs[b] if isinstance(x, dict) and x.get("registrations")]
                for b in boards}
-    return {"status": status, "boards": boards, "registrations": regs or [], "results": results}
+    return {"status": status, "boards": boards, "registrations": regs or [], "results": results,
+            "source": {"live_feed_boards": live_boards, "archive_boards": len(boards) - live_boards}}

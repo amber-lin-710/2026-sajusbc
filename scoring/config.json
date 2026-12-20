@@ -1,5 +1,5 @@
 {
-  "comment": "Fill in each stage's LoveBridge segment number once the event is set up there: it is the number after the server name in the vugraph address, for example usbc/558391.",
+  "comment": "The script finds each event's LoveBridge sessions by name (find): pairs sessions whose tournament name has every word in 'tournament' and whose event name is the label. Stages take the event's segments in order. To set a stage's sessions by hand, add its segment number under segments, for example {\"server\": \"usbc\", \"segment\": 558391}: the number after the server name in the vugraph address.",
   "active_dates": [
     "2026-12-27",
     "2027-01-02"
@@ -25,7 +25,11 @@
             "max_share": 0.2
           }
         }
-      ]
+      ],
+      "find": {
+        "tournament": "2026 Junior USBC",
+        "event": "U16"
+      }
     },
     "u26w": {
       "label": "U26W",
@@ -35,7 +39,11 @@
           "rounds": 21,
           "segments": []
         }
-      ]
+      ],
+      "find": {
+        "tournament": "2026 Junior USBC",
+        "event": "U26W"
+      }
     }
   }
 }

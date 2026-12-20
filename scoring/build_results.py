@@ -94,6 +94,21 @@ def is_phantom(reg):
 
 
 # ---------- scoring one stage ----------
+def find_segments(sessions, find, label):
+    """The event's LoveBridge segments, found by name: pairs sessions whose
+    tournament name has every word in find["tournament"] and whose event name
+    is the event's label (U16, U26W). Earliest segment first."""
+    words = [w.lower() for w in find.get("tournament", "").split()]
+    segs = {}
+    for s in sessions:
+        t = str(s.get("tournamentName", "")).lower()
+        if s.get("type") == "PAIR" and all(w in t for w in words) and \
+                str(s.get("eventName", "")).strip().upper() == find.get("event", label).upper():
+            k = (str(s.get("serverId")), str(s.get("segmentId")))
+            segs[k] = min(segs.get(k, (9e9, "")), (s.get("segmentOrder") or 0, s.get("startDateTime") or ""))
+    return [{"server": k[0], "segment": k[1]} for k in sorted(segs, key=segs.get)]
+
+
 def stage_sessions(sessions, stage):
     want = [(str(s.get("server", "usbc")), str(s["segment"])) for s in stage.get("segments", [])]
     order = {w: k for k, w in enumerate(want)}
@@ -200,7 +215,12 @@ def build(config, sessions, fetch=lb.fetch_pairs_session, read_tab=read_sheet_ta
                        and num(r.get("Corrected N/S score")) is not None]
         name_of = namer(load_pairs(os.path.join(root, config.get("players_file", "players-data.js")), ev))
         stages_out, done = [], {}
-        for st in evc["stages"]:
+        found = find_segments(sessions, evc["find"], label) if evc.get("find") else []
+        for k, st in enumerate(evc["stages"]):
+            if not st.get("segments") and len(evc["stages"]) == 1 and found:
+                st = dict(st, segments=found)  # one stage: every segment, in order (for example one per day)
+            elif not st.get("segments") and k < len(found):
+                st = dict(st, segments=[found[k]])
             rounds, pairs, adj = score_stage(label, st, sessions, name_of, adjustments, corrections, fetch)
             n = st["rounds"]
             complete = [k for k, r in enumerate(rounds) if r and all(v.get("complete") for v in r.values())]

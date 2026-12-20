@@ -11,10 +11,13 @@ Scores reach vugraph 30 minutes after they're played, so the page runs about
 
 ## Before the pairs start
 
-1. In `config.json`, add each stage's LoveBridge segment number under
-   `segments`, for example `{"server": "usbc", "segment": 558391}`. It's the
-   number after the server name in the vugraph address. To list the sessions,
-   run `python scoring/build_results.py --list SAJUSBC`.
+1. Nothing to enter for LoveBridge: the script finds the sessions itself,
+   by tournament name ("2026 ... Junior USBC") and event name (U16, U26W).
+   If LoveBridge names them differently, add each stage's segment number
+   under `segments` in `config.json`, for example
+   `{"server": "usbc", "segment": 558391}` (the number after the server name
+   in the vugraph address). `python scoring/build_results.py --list Junior`
+   lists matching sessions.
 2. Let the script read the "2026 SAJUSBC - Pairs Score Adjustments" sheet:
    in Google Sheets, Share > General access > Anyone with the link > Viewer.
 3. Check that `active_dates` in `config.json` covers the pairs days.
@@ -34,3 +37,5 @@ explains each column. Changes show at the next update.
 - `check_2024.py`: reruns the 2024 U16 and U26W pairs and compares every
   round, total and carryover with the published 2024 results.
 - `demo_2024.py`, `preview.py`: sample data and screenshots for testing.
+- `live_test.py`: before the event, runs the script on any pairs session in
+  play on LoveBridge, to test reading scores while a session is live.
