@@ -1,0 +1,112 @@
+index 200 5277
+scripts ['/assets/index-Bqhf4VUI.js']
+js https://vugraph.lovebridge.com/assets/index-Bqhf4VUI.js 200 938004
+PATH /api/appVersion
+PATH /api/archive/bid-only-team-frequency-board/${e
+PATH /api/archive/bid-only-team-frequency-board/${e.miniSessionId}/${this.actRound}
+PATH /api/archive/bid-only-team-frequency-board/${t.miniSessionId}/${e}
+PATH /api/archive/bid-only-team-frequency-board/${this.screenMiniSession.miniSessionId}/${e}
+PATH /api/archive/board/${this.miniSessionId}/${this.boardNumber}
+PATH /api/archive/boards/${t.miniSessionId}
+PATH /api/archive/boards/${this.screenMiniSession.miniSessionId}
+PATH /api/archive/cache-evict/${e}/${t}
+PATH /api/archive/cross-imps/${e
+PATH /api/archive/cross-imps/${e.miniSessionId}/${this.actRound}
+PATH /api/archive/cross-imps/${this.screenMiniSession.miniSessionId}/${this.round}
+PATH /api/archive/cross-table/${this.miniSession.miniSessionId}/${this.order}
+PATH /api/archive/dds-archive/${a}/${this.battleField.game.registrations.get
+PATH /api/archive/dds-archive/${n}/${this.vueContext.ns}/${this.vueContext.board}/${t}/${s}
+PATH /api/archive/disabled-rounds/${this.screenMiniSession.miniSessionId}/${this.calcTableId}
+PATH /api/archive/knockout-corrections/${this.screenMiniSession.miniSessionId}
+PATH /api/archive/miniSessions
+PATH /api/archive/operators/${this.screenMiniSession.miniSessionId}
+PATH /api/archive/operators/${this.screenMiniSession.miniSessionId}/${this.round}
+PATH /api/archive/pair-bidding-histories/${o.miniSessionId}/${t}/${e}
+PATH /api/archive/pair-bidding-histories/${this.screenMiniSession.miniSessionId}/${this.board}/${e}
+PATH /api/archive/pair-frequencies/${this.miniSessionId}/${this.board}
+PATH /api/archive/pair-frequencies/${this.screenMiniSession.miniSessionId}/${this.board}
+PATH /api/archive/personal-cross-imps/${this.screenMiniSession.miniSessionId}/${this.round}/${this.player1}/${this.player2}
+PATH /api/archive/private-scores/${e.miniSessionId}/${this.registrationId}
+PATH /api/archive/private-scores/${this.miniSessionId}/${t.params.registrationId}
+PATH /api/archive/registrations/${t.miniSessionId}
+PATH /api/archive/roles
+PATH /api/archive/rounds/${t.miniSessionId}
+PATH /api/archive/running-scores/${this.screenMiniSession.miniSessionId}
+PATH /api/archive/running-scores/${this.screenMiniSession.miniSessionId}/${this.actRound}
+PATH /api/archive/score-card-bidding-histories/${this.screenMiniSession.miniSessionId}/${this.calcTableId}/${this.round}/${t}/${e}
+PATH /api/archive/score-card/${e}/${this.calcTableId}/${this.round}
+PATH /api/archive/score-card/${this.miniSessionId}/${this._game.calcTableId}/${this.round}
+PATH /api/archive/search-table/${this.screenMiniSession.miniSessionId}/${e}
+PATH /api/archive/substitutes/${t.miniSessionId}
+PATH /api/archive/system-message/list/${this.miniSessionId}/${this.tableId}
+PATH /api/archive/table-knockout-corrections/${this.miniSessionId}
+PATH /api/archive/tables/${this.screenMiniSession.miniSessionId}/${this.round}
+PATH /api/archive/tables/${this.screenMiniSession.miniSessionId}/${this.screenMiniSession.firstRound}
+PATH /api/archive/team-bidding-histories/${this.screenMiniSession.miniSessionId}/${this.board}/${e}
+PATH /api/archive/team-frequencies/${e
+PATH /api/archive/team-frequencies/${e.miniSessionId}/${this.$store.miniSession.firstBoardOfRound
+PATH /api/archive/team-frequencies/${this.miniSessionId}/${this.board}
+PATH /api/archive/team-frequencies/${this.screenMiniSession.miniSessionId}/${this.board}
+PATH /api/archive/team-results/${this.miniSession.miniSessionId}/${this.registrationId}
+PATH /api/archive/teams/${t.miniSessionId}
+PATH /api/archive/uploadFile
+PATH /api/archive/watch/${this.miniSessionId}/${e}/${this.board}
+PATH /api/archive/watch/${this.miniSessionId}/${this.ns}/${this.board}
+PATH /api/archive/withdraw-count/${this.miniSession.miniSessionId}
+PATH /api/archive/withdraw-count/${this.screenMiniSession.miniSessionId}
+PATH /api/archiveClubEvent/${e}/${t}
+PATH /api/archiveTournament/${e}/${t}
+PATH /api/auth/changeLogin
+PATH /api/auth/changePassword
+PATH /api/auth/check
+PATH /api/auth/login
+PATH /api/auth/logout
+PATH /api/auth/requestPassword
+PATH /api/auth/setPassword
+PATH /api/closeMiniSession/${e}
+PATH /api/commentator/start/${this.miniSessionId}/${
+PATH /api/commentator/start/${this.miniSessionId}/${this.tableId}
+PATH /api/commentator/stop/${this.miniSessionId}/${
+PATH /api/commentator/stop/${this.miniSessionId}/${this.tableId}
+PATH /api/deleteSegment/${e}/${t}
+PATH /api/invite/${this.$parent.miniSession.miniSessionId}/${s}
+PATH /api/minisessions
+PATH /api/moveEvent/${e}/${t}/false
+PATH /api/moveEvent/${e}/${t}/true
+PATH /api/moveSegment/${e}/${t}/false
+PATH /api/moveSegment/${e}/${t}/true
+PATH /api/profile
+PATH /api/reload-events
+PATH /api/shiftOfTimestamps/${this.liveMiniSessionId}
+PATH /api/shiftTimestamp
+PATH /api/stream/start
+PATH /api/stream/stop
+PATH /api/system-message
+PATH /api/upcoming/start-scheduler/${e}
+PATH /api/user/create
+PATH /api/user/disable/${e.id}
+PATH /api/user/enable/${e.id}
+PATH /api/user/list
+PATH /api/viewers/${this.screenMiniSession.miniSessionId}
+PATH /boards/${s.miniSessionId}
+PATH /boards/${t.miniSessionId}
+PATH /screen/${e}
+PATH /screen/${this.miniSession.serverId}/${this.miniSession.segmentId}
+PATH /screen/:miniSessionId
+PATH /screen/:serverId/:segmentId
+PATH /table-knockout-corrections/${this.miniSessionId}
+PATH /tables/${this.screenMiniSession.miniSessionId}
+PATH /tables/${this.screenMiniSession.miniSessionId}/${this.knockoutRound}
+PATH /tables/${this.screenMiniSession.miniSessionId}/${this.round}
+CTX hands ]);else{let c=new Array(0);for(let m in a)a[m].inPlay&&c.push(a[m]);o.push(c)}}return o}}class Di{constructor(t,s){this.hands=new Map;for(let n in R)this.hands.set(R[n],new ig(t[R[n].shortName],R[n]));this.vul=Di.vulnerabilityByBoardNumber(s),th
+CTX hands  m in a)a[m].inPlay&&c.push(a[m]);o.push(c)}}return o}}class Di{constructor(t,s){this.hands=new Map;for(let n in R)this.hands.set(R[n],new ig(t[R[n].shortName],R[n]));this.vul=Di.vulnerabilityByBoardNumber(s),this.directionColors=Di.redsOrGreens
+CTX hands me],R[n]));this.vul=Di.vulnerabilityByBoardNumber(s),this.directionColors=Di.redsOrGreens(this.vul)}hand(t){return this.hands.get(t)}static vulnerabilityByBoardNumber(t){switch(t%16){case 1:case 8:case 11:case 14:return"NONE";case 2:case 5:case 
+CTX hands ll,"Vulnerable:",-1)),i("span",null,g(e.vulnerability),1)])])])])])]),i("div",Jg,[i("div",Zg,[M(h,{frequency:e.boardObj.hands.NORTH},null,8,["frequency"])])])]),i("div",Qg,[i("div",xg,[i("div",eb,[M(h,{frequency:e.boardObj.hands.WEST},null,8,["f
+CTX deal an",null,g(e.board),1)])]),i("li",null,[i("div",qg,[t[5]||(t[5]=i("span",null,"Dealer:",-1)),i("span",null,g(e.boardObj.dealer),1)])]),i("li",null,[i("div",Xg,[t[6]||(t[6]=i("span",null,"Vulnerable:",-1)),i("span",null,g(e.vulnerability),1)])])
+CTX deal v",null,"Dealer:"),i("div",null,"Vulnerable:")],-1)),i("div",null,[i("div",null,g(e.board),1),i("div",null,g(e.boardObj.dealer),1),i("div",null,g(e.vulnerability),1)])])]),e.renderOptimum()?(r(),l("div",Mb,[i("div",Ib,[i("div",Rb,[i("b",null,g(
+CTX deal dy",null,[i("tr",null,[i("td",C$,[i("div",k$,[pe(g(e.boardNumber),1),t[6]||(t[6]=i("br",null,null,-1)),pe(" "+g(e.board.dealer),1),t[7]||(t[7]=i("br",null,null,-1)),pe(" "+g(e.vulnerability),1)])]),i("td",null,[i("div",T$,[e.renderOptimum()?(r(
+CTX deal ",d$,[i("tbody",null,[i("tr",null,[i("td",c$,[pe(g(e.boardNumber),1),t[0]||(t[0]=i("br",null,null,-1)),pe(" "+g(e.board.dealer),1),t[1]||(t[1]=i("br",null,null,-1)),pe(" "+g(e.vulnerability),1)]),e.renderOptimum()?(r(),l("td",h$,[i("table",u$,[
+CTX bidding ,class:"color-diams"},G1={key:3,class:"color-hearts"},Y1={key:4,class:"color-spades"},q1=["innerHTML"],X1={key:0,class:"bidding-history--pass"},J1={key:1,class:"bidding-history--dbl"},Z1={key:2,class:"bidding-history--rdbl"},Q1={key:3},x1={key:2,c
+CTX bidding lor-hearts"},Y1={key:4,class:"color-spades"},q1=["innerHTML"],X1={key:0,class:"bidding-history--pass"},J1={key:1,class:"bidding-history--dbl"},Z1={key:2,class:"bidding-history--rdbl"},Q1={key:3},x1={key:2,class:"bidding-history--alert"},eg=["inner
+CTX bidding es"},q1=["innerHTML"],X1={key:0,class:"bidding-history--pass"},J1={key:1,class:"bidding-history--dbl"},Z1={key:2,class:"bidding-history--rdbl"},Q1={key:3},x1={key:2,class:"bidding-history--alert"},eg=["innerHTML"];function tg(e,t,s,n,o,d){return r
+CTX bidding ry--pass"},J1={key:1,class:"bidding-history--dbl"},Z1={key:2,class:"bidding-history--rdbl"},Q1={key:3},x1={key:2,class:"bidding-history--alert"},eg=["innerHTML"];function tg(e,t,s,n,o,d){return r(),l("div",{class:$([{"bidding-history--has-explanat
