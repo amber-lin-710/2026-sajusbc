@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261220034000">
+<meta name="build" content="20261220034500">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -906,6 +906,7 @@ const FAQ = [
     { q: "What do I need to sign?", a: `<p><b>Two forms, before play starts:</b> the USBF Competitor's Agreement and the Junior Competitor Agreement/Waiver.</p>` },
   ] },
   { h: "Watching", items: [
+    { q: "Where can I read the bulletins?", a: `<p><b>On the USBF website.</b> Suzi Subeck writes the pre-bulletins and a Daily Bulletin for each day of the event. They are posted on the ${A("https://usbf.org/2026-sam-amer-jusbc/2026-sam-amer-jusbc-daily-bulletins", "Daily Bulletins page")}.</p>` },
     { q: "How can I watch?", a: `<p><b>Online, on a delay.</b> Matches will be shown on vugraph. Links will be posted on the Results page and in Announcements once they are set up. In 2024 the matches were on ${A("https://vugraph.lovebridge.com", "LoveBridge")}, delayed 30 minutes.</p>` },
   ] },
   { h: "Schedule, hotel and contacts", items: [
@@ -1067,6 +1068,9 @@ function renderCity() {
 
 // ---------- Announcements (newest first) ----------
 const NEWS = [
+  { date: "Saturday, December 19, 2026", items: [
+    { title: "The first pre-bulletin is out", html: `<p>Suzi Subeck, our Daily Bulletin editor, has published the first pre-bulletin. She will write a bulletin each day of the event, and all of them will be posted on the USBF website.</p><div class="links"><a href="https://usbf.org/2026-sam-amer-jusbc/2026-sam-amer-jusbc-daily-bulletins" target="_blank" rel="noopener">${icon("doc")}Daily Bulletins on usbf.org</a></div>` },
+  ] },
   { date: "Saturday, December 12, 2026", items: [
     { title: "U21 round-robin draw posted", html: `<p>The draw for the U21 Open round robin is on the Results page. U21 is a double round robin; teams with more than four players must line up so that every player plays against each team at least once.</p><p>U26 is a single round robin, so we will not publish its draw ahead of time. Both teams will be blind going in.</p><div class="links"><button class="drawlink" data-draw="u21" style="--c:${color("u21")}">${suit("u21")}U21 Open draw</button></div>` },
     { title: "New FAQ and Santa Clara pages", html: `<p>The FAQ covers the Conditions of Contest, system rules, electronic devices and how to watch. The Santa Clara page has restaurants, things to do and escape rooms near the hotel.</p><p>California's Great America is closed during the event, so it is not an option this year.</p><div class="links"><button class="drawlink" data-page="faq" style="--c:var(--rule)">${icon("help")}FAQ</button><button class="drawlink" data-page="city" style="--c:var(--rule)">${icon("pin")}Santa Clara</button></div>` },
