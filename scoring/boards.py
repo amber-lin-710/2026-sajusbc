@@ -232,9 +232,12 @@ def build_boards(cfg, sessions, pair_name_of=None, fetch_results=fetch_results, 
                     blocked.add(day)
                 unknown.append((day, b, fin, rows))
                 continue
-            g = groups.setdefault(key, {"day": day, "deal": deal_out(d), "n": b, "rows": [], "finished": True, "numbers": set()})
+            g = groups.setdefault(key, {"day": day, "deal": deal_out(d), "n": b, "rows": [], "finished": True, "numbers": set(),
+                                        "first": (ms.get("startDateTime") or "", ms["miniSessionId"], b), "ms": ms})
             g["day"] = min(g["day"], day)
-            g["n"] = min(g["n"], b)
+            first = (ms.get("startDateTime") or "", ms["miniSessionId"], b)
+            if first < g["first"]:  # numbered as in the session that played it first
+                g.update(first=first, n=b, ms=ms)
             g["numbers"].add((day, b))
             g["finished"] = g["finished"] and fin
             g["rows"] += rows
@@ -249,10 +252,20 @@ def build_boards(cfg, sessions, pair_name_of=None, fetch_results=fetch_results, 
             continue
         rows = sorted(g["rows"], key=lambda r: (-r["score"], r["ev"], r["round"], r.get("room", "")))
         cross_imps(rows)
-        days.setdefault(g["day"], []).append(dict(g["deal"], n=g["n"], rows=rows,
+        days.setdefault(g["day"], []).append(dict(g["deal"], n=g["n"], rows=rows, _first=g["first"], _ms=g["ms"],
                                                   events=sorted({r["ev"] for r in rows if r["ev"]})))
     out = []
     for day in sorted(days):
-        deals = sorted(days[day], key=lambda d: (min(r["round"] for r in d["rows"]), d["n"]))
-        out.append({"day": day, "deals": deals})
+        deals = sorted(days[day], key=lambda d: d["_first"])
+        sets = []
+        for i, d in enumerate(deals):
+            ms = d.pop("_ms")
+            d.pop("_first")
+            d["id"] = i + 1
+            sid = ms["miniSessionId"]
+            if not sets or sets[-1]["sid"] != sid:
+                sets.append({"sid": sid, "start": ms.get("startDateTime"), "events": [], "ids": []})
+            sets[-1]["ids"].append(d["id"])
+            sets[-1]["events"] = sorted(set(sets[-1]["events"]) | set(d["events"]))
+        out.append({"day": day, "sets": sets, "deals": deals})
     return {"days": out}

@@ -1567,7 +1567,7 @@ function renderBoards() {
   const head = `<div class="rhead"><h2>${icon("match")} Boards</h2><p>Every table that played each board, across events. Events playing at the same time share boards (the U26 and U21 knockouts, and the U26 Women and U16 pairs), so you can compare them on one screen. A board appears here once every table playing it has finished it.</p></div>`;
   if (!B.length) { v.innerHTML = head + `<section class="pending"><h2>Boards</h2><p>Boards will appear here during the championships, once every table that plays them has finished.</p></section>`; return; }
   let day = B.find((x) => x.day === bsel[0]) || B[B.length - 1];
-  let deal = day.deals.find((d) => String(d.n) === String(bsel[1]) && day.day === bsel[0]) || day.deals[0];
+  let deal = day.deals.find((d) => String(d.id) === String(bsel[1]) && day.day === bsel[0]) || day.deals[0];
   const dayName = (d) => new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
   const evk = (e) => (e || "").toLowerCase();
   const rowHtml = (r) => {
@@ -1578,15 +1578,15 @@ function renderBoards() {
   const evNames = (deal.events || []).map((e) => EVENTS[evk(e)] ? EVENTS[evk(e)].name : e).join(" and ");
   v.innerHTML = head + `${LIVE.updated ? `<p class="rnote">Last updated ${ptTime(LIVE.updated)} Pacific.</p>` : ""}
     <div class="blabel">Day</div><nav class="bnav" data-k="day">${B.map((x) => `<button data-day="${x.day}"${x.day === day.day ? ' aria-current="true"' : ""}>${dayName(x.day)}</button>`).join("")}</nav>
-    <div class="blabel">Board</div><nav class="bnav" data-k="board">${day.deals.map((d) => `<button data-n="${d.n}"${d === deal ? ' aria-current="true"' : ""}>${d.n}</button>`).join("")}</nav>
+    ${(day.sets || [{ ids: day.deals.map((d) => d.id) }]).map((st) => `<div class="blabel">${st.events ? esc(st.events.map((e) => EVENTS[evk(e)] ? EVENTS[evk(e)].name : e).join(", ")) + (st.start ? ` · ${new Date(st.start).toLocaleTimeString("en-US", { timeZone: "America/Los_Angeles", hour: "numeric", minute: "2-digit" })}` : "") : "Board"}</div><nav class="bnav">${st.ids.map((id) => day.deals.find((d) => d.id === id)).filter(Boolean).map((d) => `<button data-id="${d.id}"${d === deal ? ' aria-current="true"' : ""}>${d.n}</button>`).join("")}</nav>`).join("")}
     <section class="rsec"><h3>Board ${deal.n} <small>${esc(dayName(day.day))} · ${esc(evNames)} · ${deal.rows.length} results</small></h3>
     ${dealHtml(deal)}
     <div class="tblwrap"><table class="st bd"><thead><tr><th class="l">Event</th><th class="l">Round</th><th class="l">North / South</th><th class="l">East / West</th><th>Contract</th><th>By</th><th>Lead</th><th>Tricks</th><th class="tot">N-S score</th><th>Cross-IMPs</th><th></th></tr></thead>
     <tbody>${deal.rows.map(rowHtml).join("")}</tbody></table></div>
     <p class="xkey">Cross-IMPs compare each table's score with every other table that played the board, in all events, averaged. They are for comparison only and don't count toward any standings. Bidding and play are on LoveBridge.</p></section>`;
   const go = (d, n) => { bsel = [d, String(n)]; try { history.replaceState(null, "", "#" + rhash()); } catch {} renderBoards(); };
-  v.querySelectorAll("[data-day]").forEach((b) => b.addEventListener("click", () => { const x = B.find((y) => y.day === b.dataset.day); go(x.day, x.deals[0].n); }));
-  v.querySelectorAll("[data-n]").forEach((b) => b.addEventListener("click", () => go(day.day, b.dataset.n)));
+  v.querySelectorAll("[data-day]").forEach((b) => b.addEventListener("click", () => { const x = B.find((y) => y.day === b.dataset.day); go(x.day, x.deals[0].id); }));
+  v.querySelectorAll(".bnav [data-id]").forEach((b) => b.addEventListener("click", () => go(day.day, b.dataset.id)));
 }
 // Training Camp page: practice match results (from LoveBridge) and camp materials
 const CAMP_TABS = [["practice", "Practice Matches", "match"], ["suit", "Suit Combo Contest", "star"], ["lessons", "Lesson Materials", "doc"]];
