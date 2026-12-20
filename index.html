@@ -152,6 +152,40 @@ svg.arrows path.h { fill: var(--rule); opacity: .5; }
 .links a.lb { border: 1.5px solid var(--rule); background: var(--head); color: var(--ink); }
 .links a.lb:hover { background: color-mix(in srgb, var(--rule) 25%, var(--surface)); color: var(--ink); border-color: var(--ink); }
 .links a .ico { width: 15px; height: 15px; }
+.links a.bds { border: 1.5px solid var(--c, var(--rule)); background: var(--surface); color: var(--ink); }
+.links a.bds:hover { background: color-mix(in srgb, var(--c, var(--rule)) 14%, var(--surface)); color: var(--ink); }
+/* 2024 Example: boards of one LoveBridge segment, with the same deal in other events */
+.bback { display: inline-block; margin: 2px 0 8px; font-weight: 600; font-size: 13.5px; color: var(--ink); text-decoration: none; }
+.bback:hover { color: var(--c); }
+.bgrp { display: grid; grid-template-columns: max-content 1fr; gap: 6px 12px; align-items: start; margin: 8px 0 14px; }
+.bgrp > b { font-size: 12px; font-weight: 700; color: var(--muted); padding-top: 7px; white-space: nowrap; }
+.bnav { display: flex; flex-wrap: wrap; gap: 5px; }
+.bnav button { min-width: 34px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 5px 8px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.bnav button[aria-current="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.bdeal { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; margin: 6px 0 14px; }
+.compass { display: grid; grid-template-columns: repeat(3, minmax(86px, auto)); gap: 8px 14px; border: 1px solid var(--line); background: var(--surface); padding: 14px 16px; }
+.compass .hand { font-size: 14px; line-height: 1.45; white-space: nowrap; }
+.compass .hand b { display: block; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.compass .n { grid-column: 2; grid-row: 1; } .compass .w { grid-column: 1; grid-row: 2; } .compass .e { grid-column: 3; grid-row: 2; } .compass .s { grid-column: 2; grid-row: 3; }
+.compass .mid { grid-column: 2; grid-row: 2; align-self: center; justify-self: center; text-align: center; border: 1px solid var(--line); padding: 6px 10px; font-size: 12px; color: var(--muted); }
+.compass .mid strong { display: block; color: var(--ink); font-size: 14px; }
+.su-h, .su-d { color: #c62f3a; }
+table.dd { border-collapse: collapse; font-size: 13px; background: var(--surface); }
+table.dd caption { text-align: left; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-bottom: 4px; }
+table.dd th, table.dd td { border: 1px solid var(--line); padding: 4px 9px; text-align: center; }
+table.dd td.lo { color: var(--muted); }
+table.fq { border-collapse: collapse; font-size: 13px; background: var(--surface); }
+table.fq th, table.fq td { border: 1px solid var(--line); padding: 5px 8px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+table.fq th { background: var(--head); font-size: 12px; text-align: center; }
+table.fq thead tr:last-child th { border-bottom: 3px solid var(--rule); }
+table.fq td.l, table.fq th.l { text-align: left; }
+table.fq td.ev { font-weight: 700; }
+table.fq td.ev i { display: inline-block; width: 8px; height: 8px; margin-right: 6px; background: var(--ec); vertical-align: 1px; }
+table.fq td.rm { border-left: 2px solid var(--rule); }
+table.fq tr.cur td { background: color-mix(in srgb, var(--c) 7%, var(--surface)); }
+table.fq tr.grp td { background: var(--head); font-size: 12px; font-weight: 700; text-align: left; color: var(--muted); }
+table.fq td.w { font-weight: 700; }
+table.fq a { white-space: nowrap; }
 /* Round-robin cross table (like the USBF results sheet): click a team to highlight its row and column */
 table.x { border-collapse: collapse; font-size: 13px; }
 table.x th, table.x td { padding: 5px 8px; border: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; width: 64px; min-width: 64px; max-width: 64px; }
@@ -873,7 +907,10 @@ let page = PAGES.some((p) => p.id === fromHash) ? fromHash : /^(results|example)
 let rsub = ORDER.includes(fromHash.replace(/^(results|example)-/, "")) ? fromHash.replace(/^(results|example)-/, "") : (ORDER.includes(store.get("sajusbc-rsub")) ? store.get("sajusbc-rsub") : "u26");
 // Results sub-menu: 2026 results ("live") or the 2024 example
 let rmode = /^example-/.test(fromHash) ? "example" : "live";
-const rhash = () => (rmode === "example" ? "example-" : "results-") + rsub;
+// Boards view (2024 Example): one LoveBridge segment's boards, kept in the address as #example-u26-boards-558283-usbc_558283_1_1-5
+let bview = null;
+{ const m = fromHash.match(/^example-(\w+?)-boards-(\d+)(?:-([\w]+)-(\d+))?$/); if (m && ORDER.includes(m[1])) { rmode = "example"; rsub = m[1]; page = "results"; bview = { seg: m[2], mid: m[3], b: m[4] }; } }
+const rhash = () => (rmode === "example" ? "example-" : "results-") + rsub + (rmode === "example" && bview ? `-boards-${bview.seg}${bview.mid ? `-${bview.mid}-${bview.b}` : ""}` : "");
 
 function renderSite() {
   const el = document.getElementById("site");
@@ -1174,7 +1211,7 @@ function renderResults() {
   const mode = document.getElementById("rmode");
   mode.innerHTML = [["live", "Results"], ["example", "Results (2024 Example)"]].map(([id, n]) => `<button data-id="${id}"${id === rmode ? ' aria-current="true"' : ""}>${n}</button>`).join("");
   mode.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
-    rmode = b.dataset.id;
+    rmode = b.dataset.id; bview = null;
     try { history.replaceState(null, "", "#" + rhash()); } catch {}
     renderResults();
   }));
@@ -1182,7 +1219,7 @@ function renderResults() {
   const el = document.getElementById("rcats");
   el.innerHTML = ORDER.map((id) => `<button class="tab" role="tab" id="rtab-${id}" aria-selected="${id === rsub}" data-id="${id}" style="--c:${color(id)}"><i aria-hidden="true">${EVENTS[id].suit}\uFE0E</i><b>${EVENTS[id].name}</b><span>${EVENTS[id].sub}</span></button>`).join("");
   el.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => {
-    rsub = b.dataset.id; store.set("sajusbc-rsub", rsub);
+    rsub = b.dataset.id; store.set("sajusbc-rsub", rsub); bview = null;
     try { history.replaceState(null, "", "#" + rhash()); } catch {}
     renderResults();
   }));
@@ -1194,6 +1231,9 @@ function renderResults() {
     markBracketWraps();
   } else if (rsub === "chal" || !R[rsub]) {
     v.innerHTML = `<section class="pending"><h2>${EVENTS[rsub].name}</h2><p>In progress. Check back closer to the event.</p></section>`;
+  } else if (bview) {
+    CAPTAINS = (R.captains || {})[rsub] || {};
+    boardsExample(v, rsub, R[rsub]);
   } else {
     CAPTAINS = (R.captains || {})[rsub] || {};
     v.innerHTML = EVENTS[rsub].sub === "Teams" ? teamsResults(rsub, R[rsub], (R.team_rosters || {})[rsub] || {}) : pairsResults(rsub, R[rsub]);
@@ -1219,7 +1259,13 @@ const playersFor = (team, roster) => {
   return list.join(", ");
 };
 const tm = (team, roster) => `<span class="tm" tabindex="0" data-team="${esc(team)}" data-players="${esc(playersFor(team, roster))}">${esc(team)}</span>`;
-const linkChips = (links) => (links || []).length ? `<div class="links">${links.map((l) => `<a${l.kind === "lb" ? ' class="lb"' : ""} href="${esc(l.url)}" target="_blank" rel="noopener">${icon(l.kind === "lb" ? "match" : "doc")}${esc(l.label)}</a>`).join("")}</div>` : "";
+const linkChips = (links) => (links || []).length ? `<div class="links">${links.map((l) => l.kind === "boards"
+  ? `<a class="bds" href="#example-${l.ev}-boards-${l.seg}" data-boards="${l.seg}">${icon("grid")}${esc(l.label)}</a>`
+  : `<a${l.kind === "lb" ? ' class="lb"' : ""} href="${esc(l.url)}" target="_blank" rel="noopener">${icon(l.kind === "lb" ? "match" : "doc")}${esc(l.label)}</a>`).join("")}</div>` : "";
+// 2024 Example: a Boards button before each LoveBridge button (U26 and U21 for now)
+const BOARDS_EVENTS = ["u26", "u21"];
+const lbSeg = (url) => (String(url || "").match(/lovebridge\.com\/screen\/\w+\/(\d+)/) || [])[1];
+const withBoards = (ev, links) => BOARDS_EVENTS.includes(ev) ? (links || []).flatMap((l) => l.kind === "lb" && lbSeg(l.url) ? [{ label: "Boards", kind: "boards", ev, seg: lbSeg(l.url) }, l] : [l]) : links;
 const f2 = (v) => v === null || v === undefined || v === "" ? "" : Number(v).toFixed(2);
 function crossTable(rr, roster, d) {
   const x = rr.cross;
@@ -1275,7 +1321,7 @@ function bracket(pfx, d, roster) {
   const col = (st, i) => `<div class="bcol" data-i="${i}"><h5>${esc(short(st.stage))}<small>${st.boards} boards · sets of ${st.boards / st.matches[0].segments.length}</small></h5><div class="bstack">${ordered(st, i).map((m) => card(m, i)).join("")}</div></div>`;
   // 4-round brackets (U26 USA2) read as two lines: rounds 1–2, then 3–4
   const lines = stages.length > 3 ? [[0, 1], [2, 3]] : [stages.map((_, i) => i)];
-  const links = stages.map((st) => (st.links || []).length ? `<div class="links"><b>${esc(short(st.stage))}</b>${linkChips(st.links).replace(/^<div class="links">|<\/div>$/g, "")}</div>` : "").join("");
+  const links = stages.map((st) => (st.links || []).length ? `<div class="links"><b>${esc(short(st.stage))}</b>${linkChips(withBoards(BEV, st.links)).replace(/^<div class="links">|<\/div>$/g, "")}</div>` : "").join("");
   return `<section class="rsec brk"><svg class="arrows" aria-hidden="true"></svg><h3>${icon("trophy")}${pfx} bracket</h3>${lines.map((ix) => `<div class="bracket">${ix.map((i) => col(stages[i], i)).join("")}</div>`).join("")}${foot.length ? `<div class="bnotes">${foot.map((n, k) => `<span><sup>${base + k + 1}</sup> ${esc(n)}</span>`).join("")}</div>` : ""}${links}</section>`;
 }
 // Brackets: drop the connector line on the last column of each wrapped line
@@ -1331,17 +1377,124 @@ document.addEventListener("click", (e) => {
     t.querySelectorAll(`[data-col="${i}"]`).forEach((el) => el.classList.add("hlc"));
   }
 });
+let BEV = ""; // the event whose brackets are being drawn (for their Boards buttons)
 function teamsResults(ev, d, roster) {
+  BEV = ev;
   const rr2 = d.rr.rr2;
   const final = (pfx) => [...d.ko].reverse().find((k) => k.stage.startsWith(pfx + " Final"));
   const champ = (pfx) => { const f = final(pfx); if (!f) return ""; const w = f.matches[0].winner; return `<div class="champ"><span class="k">${icon("trophy")}${pfx} winner</span><b>Team ${esc(w)}</b><span>${esc(playersFor(w, roster))}</span></div>`; };
   return `<div class="rhead"><h2>${suit(ev)}${EVENTS[ev].name} Teams</h2><p>Round robins are scored in VPs (20-VP scale); knockouts in IMPs. Totals include any penalties. Hover over or tap a team name to see its players.</p></div>
     <div class="champs">${champ("USA1")}${champ("USA2")}</div>
-    <section class="rsec"><h3>${icon("match")}Round robin${rr2 ? " 2 (final standings)" : ""}</h3>${crossTable(rr2 || d.rr, roster, d)}${linkChips((rr2 || d.rr).links)}</section>
-    ${rr2 ? `<section class="rsec"><h3>${icon("match")}Round robin 1</h3>${crossTable(d.rr, roster, { ko: [] })}${linkChips(d.rr.links)}</section>` : ""}
+    <section class="rsec"><h3>${icon("match")}Round robin${rr2 ? " 2 (final standings)" : ""}</h3>${crossTable(rr2 || d.rr, roster, d)}${linkChips(withBoards(ev, (rr2 || d.rr).links))}</section>
+    ${rr2 ? `<section class="rsec"><h3>${icon("match")}Round robin 1</h3>${crossTable(d.rr, roster, { ko: [] })}${linkChips(withBoards(ev, d.rr.links))}</section>` : ""}
     ${bracket("USA1", d, roster)}
     ${bracket("USA2", d, roster)}`;
 }
+// ---------- 2024 Example: Boards ----------
+// boards-2024.json: the 2024 U26 and U21 boards from LoveBridge (made by scoring/export_boards_2024.py)
+let BOARDS24 = null, boards24Loading = false;
+const SUITS = [["♠", "s"], ["♥", "h"], ["♦", "d"], ["♣", "c"]];
+const SUITOF = { S: 0, H: 1, D: 2, C: 3 };
+const card = (r) => String(r || "").replace(/T/g, "10");
+const suitSpan = (k) => `<span class="su-${SUITS[k][1]}">${SUITS[k][0]}</span>`;
+const contractHtml = (c) => {
+  if (!c) return "";
+  if (/^pass/i.test(c)) return "Pass";
+  const m = c.match(/^(\d)(NT?|[SHDC])(.*)$/i);
+  if (!m) return esc(c);
+  return `${m[1]}${m[2].toUpperCase().startsWith("N") ? "NT" : suitSpan(SUITOF[m[2].toUpperCase()])}${esc(m[3].toLowerCase())}`;
+};
+const leadHtml = (l) => l && SUITOF[l[0]] !== undefined ? `${suitSpan(SUITOF[l[0]])}${esc(card(l.slice(1)))}` : esc(l || "");
+const VULS = { NONE: "None vul", NORTH_SOUTH: "N-S vul", EAST_WEST: "E-W vul", BOTH: "Both vul", ALL: "Both vul" };
+const SEATS = { N: "North", E: "East", S: "South", W: "West" };
+const signed = (v) => v === null || v === undefined ? "" : v > 0 ? `+${v}` : `${v}`;
+function dealHtml(d, n) {
+  const hand = (st) => `<div class="hand ${st.toLowerCase()}"><b>${SEATS[st]}${d.dealer === st ? " (dealer)" : ""}</b>${(d.hands[st] || []).map((h, k) => `${suitSpan(k)} ${h ? card(h).replace(/(10|.)/g, "$1 ").trim() : "—"}`).join("<br>")}</div>`;
+  const comp = d.hands ? `<div class="compass">${["N", "W", "E", "S"].map(hand).join("")}<div class="mid"><strong>Board ${n}</strong>${esc(VULS[d.vul] || "")}${d.par !== null && d.par !== undefined ? `<br>Par N-S ${signed(d.par)}` : ""}</div></div>` : "";
+  const dd = d.dd ? `<table class="dd"><caption>Double dummy tricks</caption><thead><tr><th></th>${["N", "S", "E", "W"].map((x) => `<th>${x}</th>`).join("")}</tr></thead><tbody>${[["N", "NT"], ["S", suitSpan(0)], ["H", suitSpan(1)], ["D", suitSpan(2)], ["C", suitSpan(3)]].map(([k, lab]) => `<tr><th>${lab}</th>${["N", "S", "E", "W"].map((x) => { const t = (d.dd[x] || {})[k]; return `<td${t < 7 ? ' class="lo"' : ""}>${t ?? ""}</td>`; }).join("")}</tr>`).join("")}</tbody></table>` : "";
+  return `<div class="bdeal">${comp}${dd}</div>`;
+}
+function boardsExample(v, ev, d) {
+  if (!BOARDS24) {
+    v.innerHTML = `<p class="rnote">Loading the boards…</p>`;
+    if (!boards24Loading) {
+      boards24Loading = true;
+      fetch("boards-2024.json").then((r) => r.json()).then((x) => { BOARDS24 = x; if (bview) renderResults(); })
+        .catch(() => { v.innerHTML = `<p class="rnote">The boards couldn't be loaded. Please try again.</p>`; })
+        .finally(() => { boards24Loading = false; });
+    }
+    return;
+  }
+  const B = BOARDS24, seg = bview.seg, R = window.RESULTS || {};
+  const back = `<a class="bback" href="#example-${ev}" data-back>← Back to ${esc(EVENTS[ev].name)} results</a>`;
+  const mine = Object.entries(B.sessions).filter(([, x]) => x.seg === seg).sort((a, b) => (a[1].start || "").localeCompare(b[1].start || "") || a[0].localeCompare(b[0]));
+  if (!mine.length) { v.innerHTML = back + `<section class="pending"><h2>Boards</h2><p>No boards for this part of the event.</p></section>`; return; }
+  // Which stages of this event use this LoveBridge segment
+  const own = [];
+  [d.rr, d.rr && d.rr.rr2].filter(Boolean).forEach((r) => (r.links || []).some((l) => lbSeg(l.url) === seg) && !own.includes("Round robin") && own.push("Round robin"));
+  (d.ko || []).forEach((k) => (k.links || []).some((l) => lbSeg(l.url) === seg) && own.push(k.stage));
+  const base = (t) => String(t || "").replace(/\s*\((U\d+\w*)\)\s*$/, "").trim();
+  const evOf = (t, sx) => ((String(t).match(/\((U\d+\w*)\)\s*$/) || [])[1] || ((`${sx.segment || ""} ${sx.event || ""} ${sx.name || ""}`).match(/\b(U\d+W?)\b/i) || [])[1] || "").toLowerCase();
+  const segNo = (sx, b) => (sx.firstRound - 1) + Math.floor((b - sx.first) / sx.bpr) + 1;
+  // Board groups: a match (round robin) or a segment (knockout)
+  const groups = [];
+  mine.forEach(([mid, sx]) => {
+    for (let r = 0; r < sx.rounds; r++) {
+      const nums = Array.from({ length: sx.bpr }, (_, k) => sx.first + r * sx.bpr + k).filter((b) => (B.boards[mid] || {})[b]);
+      if (!nums.length) continue;
+      const day = sx.day ? new Date(sx.day + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) : "";
+      groups.push({ mid, label: sx.ko ? `Segment ${segNo(sx, nums[0])} · ${day}` : `Match ${sx.firstRound + r}`, nums });
+    }
+  });
+  let mid = bview.mid && B.boards[bview.mid] && B.sessions[bview.mid].seg === seg ? bview.mid : groups[0].mid;
+  let bn = bview.mid === mid && B.boards[mid][bview.b] ? Number(bview.b) : groups.find((g) => g.mid === mid).nums[0];
+  const sx = B.sessions[mid], here = B.boards[mid][bn], deal = here.d ? B.deals[here.d] : null;
+  // Every match, in every event, that played this deal
+  const stageOf = (evk, sxx, a, b) => {
+    const E = R[evk] || {};
+    const hit = (E.ko || []).find((k) => (k.links || []).some((l) => lbSeg(l.url) === sxx.seg) && k.matches.some((m) => new Set([m.teamA, m.teamB]).has(a) && new Set([m.teamA, m.teamB]).has(b)));
+    return hit ? hit.stage : sxx.ko ? "Knockout" : "Round robin";
+  };
+  const rows = [];
+  Object.entries(B.boards).forEach(([m2, bb]) => Object.entries(bb).forEach(([b2, x]) => {
+    if (!(m2 === mid && Number(b2) === bn) && (!here.d || x.d !== here.d)) return;
+    const s2 = B.sessions[m2];
+    x.t.forEach(([calc, round, home, vis, onsHome, open, closed, hi, vi]) => {
+      const evk = evOf(home, s2) || evOf(vis, s2), a = base(onsHome ? home : vis), c = base(onsHome ? vis : home);
+      const ia = (onsHome ? hi : vi) || 0, ic = (onsHome ? vi : hi) || 0;
+      const where = s2.ko ? `${stageOf(evk, s2, base(home), base(vis))} · Seg ${segNo(s2, Number(b2))}` : `Round robin · Match ${round}`;
+      rows.push({ evk, where, a, c, open, closed, ia, ic, cur: m2 === mid, board: Number(b2), lb: `https://vugraph.lovebridge.com/screen/${s2.server}/${s2.seg}?screen=score-card&calcTableId=${encodeURIComponent(calc)}&round=${round}` });
+    });
+  }));
+  const order = (r) => [r.cur ? 0 : 1, r.evk === ev ? 0 : 1, r.evk, r.where];
+  rows.sort((p, q) => { const a = order(p), b = order(q); for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] < b[i] ? -1 : 1; return 0; });
+  const room = (x) => x ? `<td class="rm">${contractHtml(x[0])}${x[1] ? ` ${esc(x[1])}` : ""}</td><td>${leadHtml(x[2])}</td><td>${x[0] && !/^pass/i.test(x[0]) && x[3] !== null ? Number(x[0][0]) + 6 + Number(x[3]) : ""}</td><td>${signed(x[4])}</td>` : `<td class="rm"></td><td></td><td></td><td></td>`;
+  const row = (r) => `<tr${r.cur ? ' class="cur"' : ""}><td class="l ev" style="--ec:${EVENTS[r.evk] ? color(r.evk) : "var(--muted)"}"><i></i>${esc(EVENTS[r.evk] ? EVENTS[r.evk].name : r.evk.toUpperCase())}</td><td class="l">${esc(r.where)}${r.board !== bn ? ` · Bd ${r.board}` : ""}</td><td class="l${r.ia > r.ic ? " w" : ""}">${esc(r.a)}</td><td class="l${r.ic > r.ia ? " w" : ""}">${esc(r.c)}</td>${room(r.open)}${room(r.closed)}<td class="rm">${r.ia || r.ic ? `${r.ia}–${r.ic}` : "0–0"}</td><td><a href="${esc(r.lb)}" target="_blank" rel="noopener">LoveBridge ↗</a></td></tr>`;
+  const others = rows.filter((r) => !r.cur), curRows = rows.filter((r) => r.cur);
+  const table = `<div class="tblwrap"><table class="fq"><thead><tr><th class="l" rowspan="2">Event</th><th class="l" rowspan="2">Match</th><th class="l" rowspan="2">N-S in the open room</th><th class="l" rowspan="2">E-W in the open room</th><th colspan="4" class="rm">Open room</th><th colspan="4" class="rm">Closed room</th><th rowspan="2" class="rm">IMPs</th><th rowspan="2"></th></tr>
+    <tr><th class="rm">Contract</th><th>Lead</th><th>Tricks</th><th>N-S</th><th class="rm">Contract</th><th>Lead</th><th>Tricks</th><th>N-S</th></tr></thead>
+    <tbody>${curRows.map(row).join("")}${others.length ? `<tr class="grp"><td colspan="14">Same board in other matches and events</td></tr>${others.map(row).join("")}` : ""}</tbody></table></div>`;
+  const evNames = [...new Set(rows.map((r) => r.evk))].map((k) => EVENTS[k] ? EVENTS[k].name : k.toUpperCase());
+  const nav = groups.map((g) => `<b>${esc(g.label)}</b><div class="bnav">${g.nums.map((n) => `<button data-mid="${g.mid}" data-b="${n}"${g.mid === mid && n === bn ? ' aria-current="true"' : ""}>${n}</button>`).join("")}</div>`).join("");
+  const freqUrl = `https://vugraph.lovebridge.com/screen/${sx.server}/${sx.seg}?screen=frequency&board=${bn}&round=${segNo(sx, bn)}`;
+  v.innerHTML = `${back}<div class="rhead"><h2>${suit(ev)}${esc(EVENTS[ev].name)} · ${esc(own.join(", ") || "Boards")}</h2><p>Every table that played each board, including the other events that played the same deal (${esc(evNames.join(" and "))} on this board). Open a match's score card on LoveBridge for the bidding and play.</p></div>
+    <div class="bgrp">${nav}</div>
+    <section class="rsec"><h3>${icon("grid")}Board ${bn} <small>${esc(groups.find((g) => g.mid === mid && g.nums.includes(bn))?.label || "")}</small></h3>
+    ${deal ? dealHtml(deal, bn) : ""}${table}
+    <p class="xkey">Highlighted rows are the matches in this session. Scores are from North-South's side; IMPs are for the team listed first. Winning team in bold.</p>
+    ${linkChips([{ label: "This board on LoveBridge", url: freqUrl, kind: "lb" }])}</section>`;
+  v.querySelectorAll(".bnav [data-mid]").forEach((b) => b.addEventListener("click", () => { bview = { seg, mid: b.dataset.mid, b: b.dataset.b }; try { history.replaceState(null, "", "#" + rhash()); } catch {} renderResults(); }));
+}
+// Boards buttons and the Back link (2024 Example)
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("a[data-boards], a[data-back]");
+  if (!a) return;
+  e.preventDefault();
+  bview = a.dataset.boards ? { seg: a.dataset.boards } : null;
+  try { history.replaceState(null, "", "#" + rhash()); } catch {}
+  renderResults();
+  document.getElementById("page-results").scrollIntoView({ block: "start" });
+});
 // Popover behaviour: instant on hover/focus, tap to toggle on touch
 (function () {
   const pop = () => document.getElementById("pop");
