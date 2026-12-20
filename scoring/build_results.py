@@ -26,6 +26,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lovebridge as lb  # noqa: E402
 import pairs_scoring as ps  # noqa: E402
 import teams as tm  # noqa: E402
+import boards as bd  # noqa: E402
 
 
 def r2(x):
@@ -283,6 +284,14 @@ def build(config, sessions, fetch=lb.fetch_pairs_session, read_tab=read_sheet_ta
             stages_out.append({"title": st["title"], "rounds": n, "complete_rounds": len(complete),
                                "live_round": (live[0] + 1) if live else None, "rows": rows if rounds or carry else []})
         out["events"][ev] = {"stages": stages_out}
+    if config.get("boards"):
+        namers = {evc.get("label", ev).upper(): namer(load_pairs(os.path.join(root, config.get("players_file", "players-data.js")), ev))
+                  for ev, evc in config["events"].items() if evc.get("type") != "teams"}
+
+        def pair_name_of(ev, rid, res):
+            reg = res["regs"].get(rid) or {}
+            return (namers[ev](reg) if ev in namers else None) or lb.pair_name(reg)
+        out["boards"] = bd.build_boards(config["boards"], sessions, pair_name_of, **config["boards"].get("_fetch", {}))
     if config.get("camp"):
         out["camp"] = tm.build_camp(config["camp"], sessions, fetch=config["camp"].get("_fetch_team") or tm.fetch_team_session)
     return out
@@ -311,7 +320,8 @@ def main():
             old = json.load(open(a.out))
         except Exception:
             old = {}
-    data["updated"] = old.get("updated") if old.get("events") == data["events"] else \
+    same = old.get("events") == data["events"] and old.get("boards") == data.get("boards") and old.get("camp") == data.get("camp")
+    data["updated"] = old.get("updated") if same else \
         datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     with open(a.out, "w") as f:
         json.dump(data, f, separators=(",", ":"))

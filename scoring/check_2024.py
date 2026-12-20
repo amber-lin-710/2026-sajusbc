@@ -126,6 +126,27 @@ def main():
     print(f"checked {checked} numbers, {bad} differ")
     if not folder:
         check_teams(sessions, pub)
+        check_cross_imps(sessions)
+
+
+def check_cross_imps(sessions):
+    """The board view's cross-IMPs, worked out within one 2024 pairs session,
+    against LoveBridge's own cross-IMPs for the same tables."""
+    import boards as bd
+    bad = checked = 0
+    for mid in ("usbc_558391_1_1", "usbc_558373_1_1"):
+        ms = next(s for s in sessions if s["miniSessionId"] == mid)
+        for b in bd.session_boards(ms)[:12]:
+            v = lb.get_json(f"/api/archive/pair-frequencies/{mid}/{b}") or []
+            rows = [{"score": int(x["scores"]["N-S"]), "lb": x["points"]["N-S"]} for x in v
+                    if (x.get("scores") or {}).get("N-S") is not None and x.get("points")]
+            bd.cross_imps(rows)
+            for r in rows:
+                checked += 1
+                if abs(r["ximp"] - r["lb"]) > 0.051:
+                    bad += 1
+                    print(f"cross-IMPs {mid} board {b} score {r['score']}: script {r['ximp']}, LoveBridge {r['lb']}")
+    print(f"cross-IMPs: checked {checked} tables, {bad} differ")
 
 
 if __name__ == "__main__":

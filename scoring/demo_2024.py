@@ -45,6 +45,16 @@ def main():
         s = open(os.path.join(ROOT, "results-data.js")).read()
         pub = json.JSONDecoder().raw_decode(s[s.index("{", s.index("window.RESULTS")):])[0]
         cfg["events"][k]["teams"] = pub[k]["rr"]["cross"]["teams"]
+    import boards as bd
+
+    def demo_results(ms):  # the same boards still in play as above
+        d = bd.fetch_results(dict(ms, status="CLOSED"))
+        if ms["status"] == "LIVE":
+            for b in d["freqs"]:
+                if b >= 37 + 9 - 4:
+                    d["freqs"][b] = d["freqs"][b][:3] if b < 37 + 9 - 2 else []
+        return d
+    cfg["boards"] = {"tournament": "2024 Junior USBC", "_fetch": {"fetch_results": demo_results}}
     data = br.build(cfg, sessions, fetch=fetch, read_tab=lambda sid, tab: DEMO_TABS[tab], root=ROOT)
     data["updated"] = "2026-12-30T22:42:00Z"
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
@@ -55,6 +65,8 @@ def main():
             continue
         for st in e["stages"]:
             print(ev, st["title"], st["complete_rounds"], st["live_round"], len(st["rows"]))
+    print("boards", [(d["day"], len(d["deals"]), sum(len(x["rows"]) for x in d["deals"]),
+                      sum(1 for x in d["deals"] if len(x.get("events", [])) > 1)) for d in data.get("boards", {}).get("days", [])])
     print("camp sessions", [(c["title"], len(c["matches"])) for c in data.get("camp", [])])
 
 

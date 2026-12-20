@@ -321,6 +321,30 @@ table.st.pe i.run, table.x i.run, table.st.camp i.run { color: var(--muted); }
 table.st.camp td.vs { color: var(--muted); font-size: 11.5px; text-align: center; }
 table.st.camp td.win { font-weight: 700; }
 #page-camp .rmode { margin: 0 0 14px; }
+/* Results: board-by-board view across events */
+.bnav { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
+.bnav button { min-width: 34px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 5px 9px; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+.bnav button[aria-current="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.blabel { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-top: 10px; }
+.bdeal { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; margin: 6px 0 16px; }
+.compass { display: grid; grid-template-columns: repeat(3, minmax(88px, auto)); grid-template-rows: auto auto auto; gap: 8px 14px; border: 1px solid var(--line); background: var(--surface); padding: 14px 16px; }
+.compass .hand { font-size: 14px; line-height: 1.45; white-space: nowrap; }
+.compass .hand b { display: block; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.compass .n { grid-column: 2; grid-row: 1; } .compass .w { grid-column: 1; grid-row: 2; } .compass .e { grid-column: 3; grid-row: 2; } .compass .s { grid-column: 2; grid-row: 3; }
+.compass .mid { grid-column: 2; grid-row: 2; align-self: center; justify-self: center; text-align: center; border: 1px solid var(--line); padding: 6px 10px; font-size: 12px; color: var(--muted); }
+.compass .mid strong { display: block; color: var(--ink); font-size: 14px; }
+.su-h, .su-d { color: #c62f3a; }
+@media (prefers-color-scheme: dark) { .su-h, .su-d { color: #f27a82; } }
+table.dd { border-collapse: collapse; font-size: 13px; background: var(--surface); }
+table.dd caption { text-align: left; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-bottom: 4px; }
+table.dd th, table.dd td { border: 1px solid var(--line); padding: 4px 9px; text-align: center; }
+table.dd td.lo { color: var(--muted); }
+table.st.bd td, table.st.bd th { padding-inline: 8px; }
+table.st.bd td.ev { white-space: nowrap; font-weight: 600; }
+table.st.bd td.ev i { display: inline-block; width: 8px; height: 8px; margin-right: 5px; background: var(--c); vertical-align: 1px; }
+table.st.bd td.pos { color: #2a7d3c; } table.st.bd td.neg { color: #c62f3a; }
+@media (prefers-color-scheme: dark) { table.st.bd td.pos { color: #6cc77e; } table.st.bd td.neg { color: #f27a82; } }
+table.st.bd a.lbl { white-space: nowrap; font-size: 12.5px; }
 .rsec h3 small { font-weight: 500; color: var(--muted); margin-left: 6px; font-size: 13px; }
 table.st.pe sup { font-size: 9px; margin-left: 1px; }
 .rnote.fn { padding-left: 18px; margin: 6px 0 0; }
@@ -879,11 +903,13 @@ const PAGES = [
 ];
 const fromHash = location.hash.slice(1) === "hotel" ? "news" : location.hash.slice(1), saved = store.get("sajusbc-cat");
 let current = ids.includes(fromHash) ? fromHash : ids.includes(saved) ? saved : "overview";
-let page = PAGES.some((p) => p.id === fromHash) ? fromHash : /^(results|example)-/.test(fromHash) ? "results" : "schedule";
+let page = PAGES.some((p) => p.id === fromHash) ? fromHash : /^(results-|example-|boards)/.test(fromHash) ? "results" : "schedule";
 let rsub = ORDER.includes(fromHash.replace(/^(results|example)-/, "")) ? fromHash.replace(/^(results|example)-/, "") : (ORDER.includes(store.get("sajusbc-rsub")) ? store.get("sajusbc-rsub") : "u26");
 // Results sub-menu: 2026 results ("live") or the 2024 example
-let rmode = /^example-/.test(fromHash) ? "example" : "live";
-const rhash = () => (rmode === "example" ? "example-" : "results-") + rsub;
+let rmode = /^example-/.test(fromHash) ? "example" : /^boards/.test(fromHash) ? "boards" : "live";
+// Boards view: the chosen day and board, kept in the address as #boards-2026-12-30-5
+let bsel = (fromHash.match(/^boards-(\d{4}-\d\d-\d\d)-(\d+)$/) || []).slice(1);
+const rhash = () => rmode === "boards" ? "boards" + (bsel.length ? `-${bsel[0]}-${bsel[1]}` : "") : (rmode === "example" ? "example-" : "results-") + rsub;
 
 function renderSite() {
   const el = document.getElementById("site");
@@ -1184,7 +1210,7 @@ function renderPast() {
 const fmtN = (v) => v === null || v === undefined ? "" : typeof v === "number" ? (Number.isInteger(v) ? String(v) : v.toFixed(2)) : esc(v);
 function renderResults() {
   const mode = document.getElementById("rmode");
-  mode.innerHTML = [["live", "Results"], ["example", "Results (2024 Example)"]].map(([id, n]) => `<button data-id="${id}"${id === rmode ? ' aria-current="true"' : ""}>${n}</button>`).join("");
+  mode.innerHTML = [["live", "Results"], ["boards", "Boards"], ["example", "Results (2024 Example)"]].map(([id, n]) => `<button data-id="${id}"${id === rmode ? ' aria-current="true"' : ""}>${n}</button>`).join("");
   mode.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
     rmode = b.dataset.id;
     try { history.replaceState(null, "", "#" + rhash()); } catch {}
@@ -1192,6 +1218,8 @@ function renderResults() {
   }));
   document.getElementById("rbanner").hidden = rmode !== "example";
   const el = document.getElementById("rcats");
+  el.hidden = rmode === "boards";
+  if (rmode === "boards") { renderBoards(); return; }
   el.innerHTML = ORDER.map((id) => `<button class="tab" role="tab" id="rtab-${id}" aria-selected="${id === rsub}" data-id="${id}" style="--c:${color(id)}"><i aria-hidden="true">${EVENTS[id].suit}\uFE0E</i><b>${EVENTS[id].name}</b><span>${EVENTS[id].sub}</span></button>`).join("");
   el.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => {
     rsub = b.dataset.id; store.set("sajusbc-rsub", rsub);
@@ -1420,14 +1448,14 @@ const PAIRS_2026_LATER = {
 const LIVE_URL = "https://raw.githubusercontent.com/amber-lin-710/2026-sajusbc/live-data/results-live.json";
 let LIVE = null;
 async function loadLive() {
-  if (!((page === "results" && rmode === "live") || page === "camp") || document.hidden) return;
+  if (!((page === "results" && rmode !== "example") || page === "camp") || document.hidden) return;
   try {
     const r = await fetch(LIVE_URL + "?t=" + Math.floor(Date.now() / 60000), { cache: "no-store" });
     if (!r.ok) return;
     const d = await r.json();
     const changed = !LIVE || d.updated !== LIVE.updated;
     LIVE = d;
-    if (changed && page === "results" && rmode === "live") renderResults();
+    if (changed && page === "results" && rmode !== "example") renderResults();
     if (changed && page === "camp") renderCamp();
   } catch {}
 }
@@ -1508,6 +1536,57 @@ function liveResults(ev) {
   return `<div class="rhead"><h2>${suit(ev)}${EVENTS[ev].name} Teams</h2><p>${intro}</p></div>
     <section class="rsec"><h3>${icon("match")}Round robin</h3><div class="rrpair"><div class="rrbox">${cross}<p class="xkey">Teams are listed by team number. Click a row to highlight that team.</p>${rrNotes}</div>${D ? drawTable(ev, D, roster) : ""}</div>${RR && RR.links && RR.links.length ? linkChips([{ label: "LoveBridge", url: RR.links[0].url, kind: "lb" }]) : tbdLinks}</section>
     ${brackets}`;
+}
+// Boards: every table that played a deal, across events (from LoveBridge, via scoring/boards.py)
+const SUITS = [["♠", "s"], ["♥", "h"], ["♦", "d"], ["♣", "c"]];
+const SUITOF = { S: 0, H: 1, D: 2, C: 3 };
+const card = (r) => r.replace(/T/g, "10");
+const suitSpan = (k) => `<span class="su-${SUITS[k][1]}">${SUITS[k][0]}</span>`;
+function contractHtml(c) {
+  if (!c) return "";
+  if (/^pass/i.test(c)) return "Pass";
+  const m = c.match(/^(\d)(NT?|[SHDC])(.*)$/i);
+  if (!m) return esc(c);
+  const st = m[2].toUpperCase().startsWith("N") ? "NT" : suitSpan(SUITOF[m[2].toUpperCase()]);
+  return `${m[1]}${st}${esc(m[3].toLowerCase())}`;
+}
+const leadHtml = (l) => l && SUITOF[l[0]] !== undefined ? `${suitSpan(SUITOF[l[0]])}${esc(card(l.slice(1)))}` : esc(l || "");
+const VULS = { NONE: "None vul", NORTH_SOUTH: "N-S vul", EAST_WEST: "E-W vul", BOTH: "Both vul", ALL: "Both vul" };
+const SEATS = { N: "North", E: "East", S: "South", W: "West" };
+const signed = (v) => v > 0 ? `+${v}` : `${v}`;
+function dealHtml(d) {
+  const hand = (s) => `<div class="hand ${s.toLowerCase()}"><b>${SEATS[s]}${d.dealer === s ? " (dealer)" : ""}</b>${(d.hands[s] || []).map((h, k) => `${suitSpan(k)} ${h ? card(h).split("").join(" ").replace(/1 0/g, "10") : "—"}`).join("<br>")}</div>`;
+  const comp = d.hands ? `<div class="compass">${["N", "W", "E", "S"].map(hand).join("")}<div class="mid"><strong>Board ${d.n}</strong>${esc(VULS[d.vul] || "")}${d.par !== null && d.par !== undefined ? `<br>Par N-S ${signed(d.par)}` : ""}</div></div>` : "";
+  const dd = d.dd ? `<table class="dd"><caption>Double dummy tricks</caption><thead><tr><th></th>${["N", "S", "E", "W"].map((s) => `<th>${s}</th>`).join("")}</tr></thead><tbody>${[["N", "NT"], ["S", suitSpan(0)], ["H", suitSpan(1)], ["D", suitSpan(2)], ["C", suitSpan(3)]].map(([k, lab]) => `<tr><th>${lab}</th>${["N", "S", "E", "W"].map((s) => { const t = (d.dd[s] || {})[k]; return `<td${t < 7 ? ' class="lo"' : ""}>${t ?? ""}</td>`; }).join("")}</tr>`).join("")}</tbody></table>` : "";
+  return comp || dd ? `<div class="bdeal">${comp}${dd}</div>` : "";
+}
+function renderBoards() {
+  if (!LIVE) loadLive();
+  const v = document.getElementById("rview");
+  const B = ((LIVE || {}).boards || {}).days || [];
+  const head = `<div class="rhead"><h2>${icon("match")} Boards</h2><p>Every table that played each board, across events. Events playing at the same time share boards (the U26 and U21 knockouts, and the U26 Women and U16 pairs), so you can compare them on one screen. A board appears here once every table playing it has finished it.</p></div>`;
+  if (!B.length) { v.innerHTML = head + `<section class="pending"><h2>Boards</h2><p>Boards will appear here during the championships, once every table that plays them has finished.</p></section>`; return; }
+  let day = B.find((x) => x.day === bsel[0]) || B[B.length - 1];
+  let deal = day.deals.find((d) => String(d.n) === String(bsel[1]) && day.day === bsel[0]) || day.deals[0];
+  const dayName = (d) => new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+  const evk = (e) => (e || "").toLowerCase();
+  const rowHtml = (r) => {
+    const k = evk(r.ev), name = EVENTS[k] ? EVENTS[k].name : r.ev;
+    const rd = `R${r.round}${r.room ? ` ${r.room}` : ""}${r.board !== deal.n ? ` · Bd ${r.board}` : ""}`;
+    return `<tr><td class="l ev" style="--c:${EVENTS[k] ? color(k) : "var(--muted)"}"><i></i>${esc(name)}</td><td class="l">${esc(rd)}</td><td class="l">${esc(r.ns)}</td><td class="l">${esc(r.ew)}</td><td>${contractHtml(r.contract)}</td><td>${esc(r.by || "")}</td><td>${leadHtml(r.lead)}</td><td>${r.tricks ?? ""}</td><td class="tot">${signed(r.score)}</td><td class="${r.ximp > 0 ? "pos" : r.ximp < 0 ? "neg" : ""}">${r.ximp === null || r.ximp === undefined ? "" : (r.ximp > 0 ? "+" : "") + r.ximp.toFixed(2)}</td><td><a class="lbl" href="${esc(r.url)}" target="_blank" rel="noopener">LoveBridge ↗</a></td></tr>`;
+  };
+  const evNames = (deal.events || []).map((e) => EVENTS[evk(e)] ? EVENTS[evk(e)].name : e).join(" and ");
+  v.innerHTML = head + `${LIVE.updated ? `<p class="rnote">Last updated ${ptTime(LIVE.updated)} Pacific.</p>` : ""}
+    <div class="blabel">Day</div><nav class="bnav" data-k="day">${B.map((x) => `<button data-day="${x.day}"${x.day === day.day ? ' aria-current="true"' : ""}>${dayName(x.day)}</button>`).join("")}</nav>
+    <div class="blabel">Board</div><nav class="bnav" data-k="board">${day.deals.map((d) => `<button data-n="${d.n}"${d === deal ? ' aria-current="true"' : ""}>${d.n}</button>`).join("")}</nav>
+    <section class="rsec"><h3>Board ${deal.n} <small>${esc(dayName(day.day))} · ${esc(evNames)} · ${deal.rows.length} results</small></h3>
+    ${dealHtml(deal)}
+    <div class="tblwrap"><table class="st bd"><thead><tr><th class="l">Event</th><th class="l">Round</th><th class="l">North / South</th><th class="l">East / West</th><th>Contract</th><th>By</th><th>Lead</th><th>Tricks</th><th class="tot">N-S score</th><th>Cross-IMPs</th><th></th></tr></thead>
+    <tbody>${deal.rows.map(rowHtml).join("")}</tbody></table></div>
+    <p class="xkey">Cross-IMPs compare each table's score with every other table that played the board, in all events, averaged. They are for comparison only and don't count toward any standings. Bidding and play are on LoveBridge.</p></section>`;
+  const go = (d, n) => { bsel = [d, String(n)]; try { history.replaceState(null, "", "#" + rhash()); } catch {} renderBoards(); };
+  v.querySelectorAll("[data-day]").forEach((b) => b.addEventListener("click", () => { const x = B.find((y) => y.day === b.dataset.day); go(x.day, x.deals[0].n); }));
+  v.querySelectorAll("[data-n]").forEach((b) => b.addEventListener("click", () => go(day.day, b.dataset.n)));
 }
 // Training Camp page: practice match results (from LoveBridge) and camp materials
 const CAMP_TABS = [["practice", "Practice Matches", "match"], ["suit", "Suit Combo Contest", "star"], ["lessons", "Lesson Materials", "doc"]];

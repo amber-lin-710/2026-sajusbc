@@ -1,5 +1,5 @@
 {
-  "comment": "The script finds each event's LoveBridge sessions by name (find): pairs sessions whose tournament name has every word in 'tournament' and whose event name is the label. Stages take the event's segments in order. To set a stage's sessions by hand, add its segment number under segments, for example {\"server\": \"usbc\", \"segment\": 558391}: the number after the server name in the vugraph address. Team events: round robin sessions are found by the event label (U26, U21) in the session's names; knockout matches are placed in the bracket by day (ko_stages) and by whether both teams are still in USA1 (the round robin's top usa1_teams teams, less any that have lost a USA1 match). camp finds the training camp practice matches.",
+  "comment": "The script finds each event's LoveBridge sessions by name (find): pairs sessions whose tournament name has every word in 'tournament' and whose event name is the label. Stages take the event's segments in order. To set a stage's sessions by hand, add its segment number under segments, for example {\"server\": \"usbc\", \"segment\": 558391}: the number after the server name in the vugraph address. Team events: round robin sessions are found by the event label (U26, U21) in the session's names; knockout matches are placed in the bracket by day (ko_stages) and by whether both teams are still in USA1 (the round robin's top usa1_teams teams, less any that have lost a USA1 match). camp finds the training camp practice matches. boards: the board-by-board page, across every event in that tournament; a deal shows once every table that plays it has finished it.",
   "active_dates": [
     "2026-12-26",
     "2027-01-02"
@@ -148,5 +148,8 @@
   },
   "camp": {
     "tournament": "2026 Junior Camp Training"
+  },
+  "boards": {
+    "tournament": "2026 Junior USBC"
   }
 }
