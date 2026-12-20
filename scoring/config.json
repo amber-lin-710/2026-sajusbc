@@ -37,7 +37,8 @@
         {
           "title": "Final",
           "rounds": 21,
-          "segments": []
+          "segments": [],
+          "dropin_vp": 10
         }
       ],
       "find": {

@@ -240,6 +240,17 @@ def build(config, sessions, fetch=lb.fetch_pairs_session, read_tab=read_sheet_ta
                     for p in carry:
                         totals[p] = totals.get(p, 0) + carry[p]
                     pairs = sorted(set(pairs) | set(carry))
+            if st.get("dropin_vp") is not None:
+                # A pair that joins after the start gets the average result for each
+                # completed round played before its first round (U26W drop-ins on Day 2).
+                carry = dict(carry or {})
+                for p in pairs:
+                    first = next((k for k, r in enumerate(rounds) if p in r), None)
+                    missed = len([k for k in complete if first is not None and k < first])
+                    if missed:
+                        carry[p] = carry.get(p, 0) + st["dropin_vp"] * missed
+                        totals[p] = totals.get(p, 0) + st["dropin_vp"] * missed
+                carry = carry or None
             ranked = sorted(pairs, key=lambda p: -totals.get(p, 0))
             rows, prev, rank = [], None, 0
             for i, p in enumerate(ranked):
