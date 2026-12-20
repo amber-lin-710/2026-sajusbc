@@ -29,25 +29,29 @@ def get(path):
         return {"_raw": body[:500].decode("utf-8", "replace")}
 
 sessions = get("/api/archive/miniSessions")
-mine = [s for s in (sessions if isinstance(sessions, list) else [])
-        if any(e in json.dumps(s) for e in EVENT_IDS)]
-json.dump({"total_sessions": len(sessions) if isinstance(sessions, list) else None,
-           "sample_session": sessions[0] if isinstance(sessions, list) and sessions else sessions,
-           "matches": mine}, open(os.path.join(OUT, "minisessions.json"), "w"), indent=1)
+sessions = sessions if isinstance(sessions, list) else []
+usb = [x for x in sessions if x.get("serverId") in ("usbc", "usbf")]
+json.dump({"total_sessions": len(sessions), "usbc_usbf_sessions": usb},
+          open(os.path.join(OUT, "minisessions.json"), "w"), indent=1)
 
-for s in mine:
-    mid = s["miniSessionId"]
-    d = {"session": s}
-    for kind in ["boards", "registrations", "rounds", "running-scores", "withdraw-count"]:
-        d[kind] = get(f"/api/archive/{kind}/{mid}")
-    first = s.get("firstRound") or 1
-    last = s.get("lastRound") or first
-    d["cross-imps"] = {r: get(f"/api/archive/cross-imps/{mid}/{r}") for r in range(first, last + 1)}
-    d["tables"] = {r: get(f"/api/archive/tables/{mid}/{r}") for r in range(first, last + 1)}
-    boards = d["boards"] if isinstance(d["boards"], list) else []
-    d["pair-frequencies"] = {b["boardNumber"]: get(f"/api/archive/pair-frequencies/{mid}/{b['boardNumber']}")
-                             for b in boards}
-    json.dump(d, open(os.path.join(OUT, f"ms_{mid}.json"), "w"))
+def nonempty(x):
+    return isinstance(x, list) and len(x) > 0
+
+for seg in EVENT_IDS:
+    for sess in range(1, 4):
+        for mini in range(1, 4):
+            mid = f"usbc_{seg}_{sess}_{mini}"
+            boards = get(f"/api/archive/boards/{mid}")
+            if not nonempty(boards):
+                continue
+            d = {"miniSessionId": mid, "boards": boards}
+            for kind in ["registrations", "running-scores", "withdraw-count"]:
+                d[kind] = get(f"/api/archive/{kind}/{mid}")
+            d["cross-imps"] = {r: get(f"/api/archive/cross-imps/{mid}/{r}") for r in range(0, 13)}
+            d["tables"] = {r: get(f"/api/archive/tables/{mid}/{r}") for r in range(1, 13)}
+            d["pair-frequencies"] = {b["boardNumber"]: get(f"/api/archive/pair-frequencies/{mid}/{b['boardNumber']}")
+                                     for b in boards}
+            json.dump(d, open(os.path.join(OUT, f"ms_{mid}.json"), "w"))
 
 json.dump(log, open(os.path.join(OUT, "log.json"), "w"), indent=1)
 for row in log:
