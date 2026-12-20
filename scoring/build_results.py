@@ -25,6 +25,7 @@ from datetime import datetime, timezone
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lovebridge as lb  # noqa: E402
 import pairs_scoring as ps  # noqa: E402
+import teams as tm  # noqa: E402
 
 
 def r2(x):
@@ -214,6 +215,7 @@ def build(config, sessions, fetch=lb.fetch_pairs_session, read_tab=read_sheet_ta
         label = evc.get("label", ev).upper()
         adjustments = [{"stage": r.get("Stage", "").strip(), "round": int(num(col(r, "Round or segment", "Round")) or 0),
                         "pair": col(r, "Pair or team", "Pair").strip(), "vp": num(r.get("VP adjustment")),
+                        "imp": num(r.get("IMP adjustment")),
                         "note": (r.get("Note shown on results page") or "").strip()}
                        for r in adj_rows if (r.get("Event") or "").strip().upper() == label]
         corrections = [{"stage": r.get("Stage", "").strip(), "round": int(num(col(r, "Round or segment", "Round")) or 0),
@@ -221,6 +223,13 @@ def build(config, sessions, fetch=lb.fetch_pairs_session, read_tab=read_sheet_ta
                         "ew": col(r, "E/W pair or team", "E/W pair").strip(), "score": int(num(r.get("Corrected N/S score")) or 0)}
                        for r in cor_rows if (r.get("Event") or "").strip().upper() == label
                        and num(r.get("Corrected N/S score")) is not None]
+        if evc.get("type") == "teams":
+            site_teams = evc.get("teams") or [g for g, _m in load_pairs(os.path.join(root, config.get("players_file", "players-data.js")), ev)]
+            t_fetch = evc.get("_fetch_team") or tm.fetch_team_session
+            rr = tm.build_rr(label, evc, sessions, site_teams, adjustments, fetch=t_fetch)
+            ko = tm.build_ko(label, evc, sessions, site_teams, adjustments, rr, fetch=t_fetch)
+            out["events"][ev] = {"rr": rr, "ko": ko}
+            continue
         name_of = namer(load_pairs(os.path.join(root, config.get("players_file", "players-data.js")), ev))
         stages_out, done = [], {}
         found = find_segments(sessions, evc["find"], label) if evc.get("find") else []
@@ -274,6 +283,8 @@ def build(config, sessions, fetch=lb.fetch_pairs_session, read_tab=read_sheet_ta
             stages_out.append({"title": st["title"], "rounds": n, "complete_rounds": len(complete),
                                "live_round": (live[0] + 1) if live else None, "rows": rows if rounds or carry else []})
         out["events"][ev] = {"stages": stages_out}
+    if config.get("camp"):
+        out["camp"] = tm.build_camp(config["camp"], sessions, fetch=config["camp"].get("_fetch_team") or tm.fetch_team_session)
     return out
 
 
@@ -305,6 +316,10 @@ def main():
     with open(a.out, "w") as f:
         json.dump(data, f, separators=(",", ":"))
     for ev, e in data["events"].items():
+        if "rr" in e:
+            print(ev, "round robin matches:", len((e["rr"] or {}).get("matches", [])),
+                  "knockout matches:", sum(len(k["matches"]) for k in e["ko"]))
+            continue
         for st in e["stages"]:
             print(ev, st["title"], "complete rounds:", st["complete_rounds"], "live round:", st["live_round"],
                   "pairs:", len(st["rows"]))

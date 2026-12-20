@@ -25,7 +25,6 @@ jobs:
       - run: python scoring/build_results.py --out test-output/results-live-2026.json | tee test-output/build_2026.txt
       - run: python scoring/build_results.py --list SAJUSBC > test-output/sessions.txt || true
       - run: python scoring/preview.py test-output/demo-results-live.json test-output
-      - run: python scoring/probe_teams.py
       - name: Save the output on this branch
         run: |
           git config user.name "SAJUSBC results bot"

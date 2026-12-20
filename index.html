@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261220041819">
+<meta name="build" content="20261220055428">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -314,7 +314,11 @@ table.st.pe th.dh { text-align: center; border-bottom: 1px solid var(--line); }
 table.st.pe .d1, table.st.pe th.dh + th.dh { border-left: 2px solid var(--line); }
 table.st.pe td.l { min-width: 200px; }
 table.st.pe tbody td { height: 32px; }
-table.st.pe i.run { color: var(--muted); }
+table.st.pe i.run, table.x i.run, table.st.camp i.run { color: var(--muted); }
+table.st.camp td.vs { color: var(--muted); font-size: 11.5px; text-align: center; }
+table.st.camp td.win { font-weight: 700; }
+#page-camp .rmode { margin: 0 0 14px; }
+.rsec h3 small { font-weight: 500; color: var(--muted); margin-left: 6px; font-size: 13px; }
 table.st.pe sup { font-size: 9px; margin-left: 1px; }
 .rnote.fn { padding-left: 18px; margin: 6px 0 0; }
 /* Schedule: link to the round-robin draw */
@@ -613,6 +617,8 @@ footer { margin-top: 28px; font-size: 13px; color: var(--muted); }
     <div id="pop" role="tooltip" hidden></div>
   </section>
 
+  <section id="page-camp" hidden></section>
+
   <section id="page-players" hidden>
     <div class="rhead" id="phead"></div>
     <nav class="cats" id="pcats" role="tablist" aria-label="Choose a category"></nav>
@@ -861,6 +867,7 @@ const ids = ["overview", ...ORDER];
 const PAGES = [
   { id: "schedule", name: "Schedule", ic: "cal" },
   { id: "results", name: "Results", ic: "trophy" },
+  { id: "camp", name: "Training Camp", ic: "camp" },
   { id: "players", name: "The Players", ic: "people" },
   { id: "past", name: "Past Events", ic: "history" },
   { id: "news", name: "Announcements", ic: "megaphone" },
@@ -885,6 +892,7 @@ function renderSite() {
   }));
   document.getElementById("page-schedule").hidden = page !== "schedule";
   document.getElementById("page-results").hidden = page !== "results";
+  document.getElementById("page-camp").hidden = page !== "camp";
   document.getElementById("page-past").hidden = page !== "past";
   document.getElementById("page-players").hidden = page !== "players";
   document.getElementById("page-news").hidden = page !== "news";
@@ -894,6 +902,7 @@ function renderSite() {
   if (page === "faq") renderFaq();
   if (page === "city") renderCity();
   if (page === "results") renderResults();
+  if (page === "camp") renderCamp();
   if (page === "past") renderPast();
   if (page === "players") renderPlayers();
 }
@@ -1408,7 +1417,7 @@ const PAIRS_2026_LATER = {
 const LIVE_URL = "https://raw.githubusercontent.com/amber-lin-710/2026-sajusbc/live-data/results-live.json";
 let LIVE = null;
 async function loadLive() {
-  if (page !== "results" || rmode !== "live" || document.hidden) return;
+  if (!((page === "results" && rmode === "live") || page === "camp") || document.hidden) return;
   try {
     const r = await fetch(LIVE_URL + "?t=" + Math.floor(Date.now() / 60000), { cache: "no-store" });
     if (!r.ok) return;
@@ -1416,6 +1425,7 @@ async function loadLive() {
     const changed = !LIVE || d.updated !== LIVE.updated;
     LIVE = d;
     if (changed && page === "results" && rmode === "live") renderResults();
+    if (changed && page === "camp") renderCamp();
   } catch {}
 }
 setTimeout(loadLive, 500);
@@ -1466,12 +1476,64 @@ function liveResults(ev) {
     if (cap) CAPTAINS[g.name] = { name: cap.name, npc: cap.role === "npc" };
   });
   const D = (window.DRAW || {})[ev], teams = D ? D.teams : P.groups.map((g) => g.name);
+  if (!LIVE) loadLive();
+  const LT = ((LIVE || {}).events || {})[ev] || {}, RR = LT.rr, KO = LT.ko || [];
+  // Round robin cells: VPs once a match is complete, running IMPs (italics) while it's in play
+  const cellOf = (a, b) => ((RR && RR.matches) || []).filter((m) => (m.a === a && m.b === b) || (m.a === b && m.b === a)).map((m) => {
+    const k = m.a === a ? 0 : 1, adj = (m.adj || [0, 0])[k];
+    if (!m.complete) return `<i class="run" title="In play: ${m.played} of ${m.boards} boards">${m.imps[k] ?? 0}–${m.imps[1 - k] ?? 0}</i>`;
+    const note = ((m.notes || [[], []])[k] || []).join("; ");
+    return `<span${note ? ` title="${esc(note)}"` : ""}>${(m.vp[k] + adj).toFixed(2)}${note ? "*" : ""}</span>`;
+  }).join("<br>");
+  const st = {}; ((RR && RR.standings) || []).forEach((x) => (st[x.team] = x));
+  const byeOf = (t) => ((RR && RR.byes) || []).filter((y) => y.team === t).map((y) => Number(y.vp).toFixed(2)).join("<br>");
   const cross = `<div class="tblwrap"><table class="x e"><thead><tr><th class="rkh">Rank</th><th class="l">Team</th><th>Total</th>${teams.map((_, j) => `<th data-col="${j}">${j + 1}</th>`).join("")}<th>Bye</th></tr></thead><tbody>${
-    teams.map((a, i) => `<tr data-row="${i}"><td class="rk"></td><td class="l team" data-row="${i}"><span class="no">${i + 1}.</span>${tm(a, roster)}</td><td class="tot"></td>${teams.map((_, j) => `<td data-col="${j}"${i === j ? ' class="self"' : ""}></td>`).join("")}<td></td></tr>`).join("")
+    teams.map((a, i) => `<tr data-row="${i}"><td class="rk">${st[a] ? st[a].rank : ""}</td><td class="l team" data-row="${i}"><span class="no">${i + 1}.</span>${tm(a, roster)}</td><td class="tot">${st[a] ? st[a].total.toFixed(2) : ""}</td>${teams.map((b, j) => `<td data-col="${j}"${i === j ? ' class="self"' : ""}>${i === j ? "" : cellOf(a, b)}</td>`).join("")}<td>${byeOf(a)}</td></tr>`).join("")
   }</tbody></table></div>`;
-  return `<div class="rhead"><h2>${suit(ev)}${EVENTS[ev].name} Teams</h2><p>Results will be posted here during the event. Hover over or tap a team name to see its players.</p></div>
-    <section class="rsec"><h3>${icon("match")}Round robin</h3><div class="rrpair"><div class="rrbox">${cross}<p class="xkey">Teams are listed by team number. Click a row to highlight that team.</p></div>${D ? drawTable(ev, D, roster) : ""}</div>${tbdLinks}</section>
-    ${["USA1", "USA2"].map((pfx) => emptyBracket(pfx, KO_2026[ev][pfx])).join("")}`;
+  const rrNotes = RR && RR.notes && RR.notes.length ? `<p class="xkey">* ${RR.notes.map(esc).join(" · ")}</p>` : "";
+  const brackets = ["USA1", "USA2"].map((pfx) => {
+    const live = KO.filter((k) => k.stage.startsWith(pfx));
+    if (!live.length) return emptyBracket(pfx, KO_2026[ev][pfx]);
+    const full = KO_2026[ev][pfx].map(([name, boards, m]) => live.find((k) => k.stage === `${pfx} ${name}`) ||
+      { stage: `${pfx} ${name}`, boards, matches: Array.from({ length: m }, () => ({ teamA: "TBD", teamB: "TBD", segments: Array.from({ length: boards / 15 }, () => [null, null]), totalA: null, totalB: null })) });
+    return bracket(pfx, { ko: [...full, ...live.filter((k) => !full.includes(k))] }, roster);
+  }).join("");
+  const anyLive = RR || KO.length;
+  const intro = anyLive && LIVE.updated
+    ? `Last updated ${ptTime(LIVE.updated)} Pacific. Scores appear about 30 minutes after they're played, and this page checks for new ones every few minutes. Round robin numbers in <i>italics</i> are IMPs for a match still in play. Hover over or tap a team name to see its players.`
+    : "Results will be posted here during the event. Hover over or tap a team name to see its players.";
+  return `<div class="rhead"><h2>${suit(ev)}${EVENTS[ev].name} Teams</h2><p>${intro}</p></div>
+    <section class="rsec"><h3>${icon("match")}Round robin</h3><div class="rrpair"><div class="rrbox">${cross}<p class="xkey">Teams are listed by team number. Click a row to highlight that team.</p>${rrNotes}</div>${D ? drawTable(ev, D, roster) : ""}</div>${RR && RR.links && RR.links.length ? linkChips([{ label: "LoveBridge", url: RR.links[0].url, kind: "lb" }]) : tbdLinks}</section>
+    ${brackets}`;
+}
+// Training Camp page: practice match results (from LoveBridge) and camp materials
+const CAMP_TABS = [["practice", "Practice Matches", "match"], ["suit", "Suit Combo Contest", "star"], ["lessons", "Lesson Materials", "doc"]];
+let campSub = CAMP_TABS.some(([id]) => id === store.get("sajusbc-camp")) ? store.get("sajusbc-camp") : "practice";
+function renderCamp() {
+  const el = document.getElementById("page-camp");
+  if (!LIVE) loadLive();
+  const tabs = `<nav class="rmode" aria-label="Training Camp">${CAMP_TABS.map(([id, n]) => `<button data-id="${id}"${id === campSub ? ' aria-current="true"' : ""}>${n}</button>`).join("")}</nav>`;
+  let body = "";
+  if (campSub === "practice") {
+    const S = (LIVE && LIVE.camp) || [];
+    const day = (d) => d ? new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) : "";
+    const match = (m) => {
+      const run = !m.complete, w = !run && m.imps[0] !== m.imps[1] ? (m.imps[0] > m.imps[1] ? 0 : 1) : -1;
+      const side = (k) => `<td class="l${w === k ? " win" : ""}">${esc(k ? m.b : m.a)}</td><td>${run ? `<i class="run">${m.imps[k] ?? 0}</i>` : m.imps[k]}</td><td>${run ? "" : m.vp[k].toFixed(2)}</td>`;
+      return `<tr>${side(0)}<td class="vs">vs</td>${side(1)}<td class="l">${run ? `In play, ${m.played} of ${m.boards} boards` : `${m.boards} boards`}</td></tr>`;
+    };
+    body = S.length
+      ? S.map((x) => `<section class="rsec"><h3>${icon("match")}${esc(x.title)}${x.day ? ` <small>${day(x.day)}</small>` : ""}</h3>
+          <div class="tblwrap"><table class="st camp"><thead><tr><th class="l">Team</th><th>IMPs</th><th>VPs</th><th></th><th class="l">Team</th><th>IMPs</th><th>VPs</th><th class="l"></th></tr></thead><tbody>${x.matches.map(match).join("") || `<tr><td class="l" colspan="8">No scores yet.</td></tr>`}</tbody></table></div>
+          ${linkChips([{ label: "Watch on LoveBridge", url: x.url, kind: "lb" }])}</section>`).join("")
+      : `<section class="pending"><h2>Practice Matches</h2><p>Practice match results will be posted here during training camp, straight from LoveBridge.</p></section>`;
+    if (S.length && LIVE.updated) body = `<p class="rnote">Last updated ${ptTime(LIVE.updated)} Pacific. Scores appear about 30 minutes after they're played. Numbers in <i>italics</i> are IMPs for a match still in play.</p>` + body;
+  } else {
+    const [, name] = CAMP_TABS.find(([id]) => id === campSub);
+    body = `<section class="pending"><h2>${name}</h2><p>${campSub === "suit" ? "Details and results of the suit combination contest will be posted here during training camp." : "Lesson materials will be posted here during training camp."}</p></section>`;
+  }
+  el.innerHTML = `<div class="rhead"><h2>${icon("camp")} Training Camp</h2><p>Practice matches, the suit combination contest and lesson materials from the 2026 training camp.</p></div>${tabs}${body}`;
+  el.querySelectorAll(".rmode button").forEach((b) => b.addEventListener("click", () => { campSub = b.dataset.id; store.set("sajusbc-camp", campSub); renderCamp(); }));
 }
 // The draw: each team's opponent (by team number) in each round
 function drawTable(ev, D, roster) {

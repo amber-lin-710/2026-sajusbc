@@ -30,6 +30,57 @@ CONFIG = {"events": {
          "carryover": {"from": "Qualifier", "finalists": 8, "max_share": 0.2, "qualifier_matches": 10, "nonq_total": 384}}]}}}
 
 
+def stg(name, boards, days, bracket):
+    return {"name": name, "boards": boards, "days": days, "bracket": bracket}
+
+
+TEAMS_2024 = {
+    "u26": {"type": "teams", "label": "U26", "tournament": "2024 Junior USBC", "usa1_teams": 4,
+            "ko_stages": [stg("USA1 Semifinal", 60, ["2024-12-30"], "USA1"), stg("USA1 Final", 120, ["2024-12-31", "2025-01-01"], "USA1"),
+                          stg("USA2 Stage 1", 60, ["2024-12-30"], "USA2"), stg("USA2 Quarterfinal", 60, ["2024-12-31"], "USA2"),
+                          stg("USA2 Semifinal", 60, ["2025-01-01"], "USA2"), stg("USA2 Final", 60, ["2025-01-02"], "USA2")]},
+    "u21": {"type": "teams", "label": "U21", "tournament": "2024 Junior USBC", "usa1_teams": 4,
+            "ko_stages": [stg("USA1 Semifinal", 60, ["2024-12-30"], "USA1"), stg("USA1 Final", 60, ["2024-12-31"], "USA1"),
+                          stg("USA2 Semifinal", 60, ["2024-12-31"], "USA2"), stg("USA2 Final", 60, ["2025-01-01"], "USA2")]}}
+
+
+def check_teams(sessions, pub):
+    """Compare 2024 U26 and U21 round robin VPs and knockout segments with results-data.js."""
+    bad = checked = 0
+    for ev, cfg in TEAMS_2024.items():
+        P = pub[ev]
+        rrs = [P["rr"]] + ([P["rr"]["rr2"]] if P["rr"].get("rr2") else [])
+        teams = sorted({t for r in rrs for t in r["cross"]["teams"]})
+        cfg = dict(cfg, teams=teams)
+        out = br.build({"events": {ev: cfg}}, sessions, read_tab=lambda *a: [], root=ROOT)["events"][ev]
+        for m in (out["rr"] or {}).get("matches", []):
+            want = [r["cross"]["vp"].get(m["a"], {}).get(m["b"]) for r in rrs]
+            checked += 1
+            if not m.get("complete") or not any(w is not None and abs(w - m["vp"][0]) < 0.005 for w in want):
+                bad += 1
+                print(f"{ev} round robin match {m['round']} {m['a']}-{m['b']}: script {m.get('vp')}, published {want}")
+        got = {frozenset((x["teamA"], x["teamB"])): (st["stage"], x) for st in out["ko"] for x in st["matches"]}
+        for st in P["ko"]:
+            for x in st["matches"]:
+                checked += 1
+                g = got.get(frozenset((x["teamA"], x["teamB"])))
+                if g is None:
+                    bad += 1
+                    print(f"{ev} {st['stage']} {x['teamA']}-{x['teamB']}: not found by the script")
+                    continue
+                stage, y = g
+                flip = y["teamA"] != x["teamA"]
+                segs = [[b, a] if flip else [a, b] for a, b in y["segments"]]
+                want = [[a, b] for a, b in x["segments"]]
+                same = stage == st["stage"] and all(
+                    w[0] is None or not isinstance(w[1], (int, float)) or (g2[0] == w[0] and g2[1] == w[1])
+                    for w, g2 in zip(want, segs))
+                if not same:
+                    bad += 1
+                    print(f"{ev} {st['stage']} {x['teamA']}-{x['teamB']}: script {stage} {segs}, published {want}")
+    print(f"teams: checked {checked} matches, {bad} differ")
+
+
 def main():
     folder = sys.argv[1] if len(sys.argv) > 1 else None
     sessions = lb.list_sessions()
@@ -73,6 +124,8 @@ def main():
                         bad += 1
                         print(f"{ev} {st['title']} {row['pair']} {what}: script {got}, published {exp}")
     print(f"checked {checked} numbers, {bad} differ")
+    if not folder:
+        check_teams(sessions, pub)
 
 
 if __name__ == "__main__":

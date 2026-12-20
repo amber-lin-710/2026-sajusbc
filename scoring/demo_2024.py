@@ -38,13 +38,24 @@ def main():
                     d["results"][b] = d["results"][b][:3] if b < 37 + 9 - 2 else []
         return d
 
-    data = br.build(CONFIG, sessions, fetch=fetch, read_tab=lambda sid, tab: DEMO_TABS[tab], root=ROOT)
+    from check_2024 import TEAMS_2024
+    cfg = dict(CONFIG, events={**{k: dict(v, teams=None) for k, v in TEAMS_2024.items()}, **CONFIG["events"]},
+               camp={"tournament": "2024 Junior Camp Training"})
+    for k in TEAMS_2024:  # 2024 team names, as on the 2024 round robin
+        s = open(os.path.join(ROOT, "results-data.js")).read()
+        pub = json.JSONDecoder().raw_decode(s[s.index("{", s.index("window.RESULTS")):])[0]
+        cfg["events"][k]["teams"] = pub[k]["rr"]["cross"]["teams"]
+    data = br.build(cfg, sessions, fetch=fetch, read_tab=lambda sid, tab: DEMO_TABS[tab], root=ROOT)
     data["updated"] = "2026-12-30T22:42:00Z"
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     json.dump(data, open(out, "w"), separators=(",", ":"))
     for ev, e in data["events"].items():
+        if "rr" in e:
+            print(ev, "rr matches", len((e["rr"] or {}).get("matches", [])), "ko", [(k["stage"], len(k["matches"])) for k in e["ko"]])
+            continue
         for st in e["stages"]:
             print(ev, st["title"], st["complete_rounds"], st["live_round"], len(st["rows"]))
+    print("camp sessions", [(c["title"], len(c["matches"])) for c in data.get("camp", [])])
 
 
 if __name__ == "__main__":
