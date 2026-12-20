@@ -197,11 +197,10 @@ def build_ko(label, cfg, sessions, site_teams, adjustments, rr, fetch=fetch_team
                 k = (b - first) // bpr
                 t = tabs.setdefault((a, c), {})
                 seg = t.setdefault(seg0 + k, [0, 0, 0])
-                imp = f.get("homeImp")
-                if imp is None or not (f.get("openResult") and f.get("closedResult")):
-                    continue
-                seg[0] += max(imp, 0)
-                seg[1] += max(-imp, 0)
+                if not (f.get("openResult") and f.get("closedResult")):
+                    continue  # board not finished in both rooms yet
+                seg[0] += f.get("homeImp") or 0
+                seg[1] += f.get("visitingImp") or 0
                 seg[2] += 1
         for (a, c), segs in tabs.items():
             key = frozenset((a, c))
