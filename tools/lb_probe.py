@@ -52,6 +52,15 @@ for name, (acct, eid, rounds) in EVENTS.items():
             if st == 200 and len(body) > 50:
                 break
 
+# 3. Short extracts of the app code around its data paths (the full JS stays out of git)
+snips = []
+for fn in sorted(os.listdir(OUT)):
+    if fn.startswith("js_"):
+        body = open(os.path.join(OUT, fn), "rb").read().decode("utf-8", "replace")
+        for m in re.finditer(r"/api/|archive|wss?://|socket", body):
+            snips.append(f"--- {fn} @{m.start()}\n" + body[max(0, m.start() - 250): m.start() + 350])
+with open(os.path.join(OUT, "api_snippets.txt"), "w") as f:
+    f.write("\n".join(snips[:400]))
 with open(os.path.join(OUT, "log.json"), "w") as f:
     json.dump(log, f, indent=1)
 for row in log:

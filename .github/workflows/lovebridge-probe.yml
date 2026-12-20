@@ -3,16 +3,22 @@ on:
   pull_request:
     paths: ["tools/lb_probe.py", ".github/workflows/lovebridge-probe.yml"]
 permissions:
-  contents: read
+  contents: write
 jobs:
   probe:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - run: python3 tools/lb_probe.py
-      - uses: actions/upload-artifact@v4
         with:
-          name: lovebridge-probe
-          path: probe-out/
-          retention-days: 3
+          ref: ${{ github.head_ref }}
+      - run: python3 tools/lb_probe.py
+      - name: Save the probe output on this branch (not on main)
+        run: |
+          mkdir -p probe-data
+          cp probe-out/*.json probe-out/api_snippets.txt probe-data/ 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898710+github-actions[bot]@users.noreply.github.com"
+          git add probe-data
+          git commit -m "Probe output" || echo "nothing to commit"
+          git push origin HEAD:${{ github.head_ref }}
