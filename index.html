@@ -166,10 +166,14 @@ svg.arrows path.h { fill: var(--rule); opacity: .5; }
 .bsel { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: var(--muted); }
 .bsel select { font: inherit; font-size: 14px; font-weight: 600; color: var(--ink); background: var(--surface); border: 1.5px solid var(--ink); border-radius: 0; padding: 6px 30px 6px 10px; cursor: pointer; }
 .bnav { display: flex; flex-wrap: wrap; gap: 5px; }
+.bnav.rnds { gap: 8px 14px; }
+.brnd { display: grid; gap: 4px; }
+.brnd > span { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+.brnd > div { display: flex; gap: 5px; }
 .bnav button { min-width: 34px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 5px 8px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
 .bnav button[aria-current="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
 .bdeal { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; margin: 6px 0 14px; }
-.compass { display: grid; grid-template-columns: repeat(3, minmax(86px, auto)); gap: 8px 14px; border: 1px solid var(--line); background: var(--surface); padding: 14px 16px; }
+.compass { display: grid; grid-template-columns: repeat(3, minmax(132px, auto)); gap: 8px 14px; border: 1px solid var(--line); background: var(--surface); padding: 14px 16px; }
 .compass .hand { font-family: "Roboto Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; font-size: 14px; line-height: 1.45; white-space: pre; }
 .compass .hand b { display: block; font-family: var(--font-body); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .compass .n { grid-column: 2; grid-row: 1; } .compass .w { grid-column: 1; grid-row: 2; } .compass .e { grid-column: 3; grid-row: 2; } .compass .s { grid-column: 2; grid-row: 3; }
@@ -207,15 +211,15 @@ table.fq a { white-space: nowrap; }
 .rsec:has(.fqbox) { grid-template-columns: minmax(0, 1fr); }
 /* Fixed column widths: every Boards table keeps one size from board to board and event to event.
    The table width is the sum of the columns (each width + 16px padding + 1px border). */
-table.fq { table-layout: fixed; width: 1082px; }
-table.fq.fp { width: 884px; }
+table.fq { table-layout: fixed; width: 1094px; }
+table.fq.fp { width: 896px; }
 table.fq td, table.fq th { overflow: hidden; text-overflow: ellipsis; }
 table.fq th:nth-child(1) { width: 170px; } table.fq th:nth-child(2) { width: 50px; }
 table.fq th:nth-child(3), table.fq th:nth-child(4) { width: 190px; }
-table.fq th:nth-child(5) { width: 64px; } table.fq th:nth-child(6) { width: 36px; } table.fq th:nth-child(7) { width: 40px; }
+table.fq th:nth-child(5) { width: 64px; } table.fq th:nth-child(6) { width: 40px; } table.fq th:nth-child(7) { width: 48px; }
 table.fq th:nth-child(8) { width: 48px; } table.fq th:nth-child(9) { width: 38px; } table.fq th:nth-child(10) { width: 86px; }
 table.fq.fp th:nth-child(1) { width: 130px; } table.fq.fp th:nth-child(2), table.fq.fp th:nth-child(3) { width: 190px; }
-table.fq.fp th:nth-child(4) { width: 64px; } table.fq.fp th:nth-child(5) { width: 36px; } table.fq.fp th:nth-child(6) { width: 40px; }
+table.fq.fp th:nth-child(4) { width: 64px; } table.fq.fp th:nth-child(5) { width: 40px; } table.fq.fp th:nth-child(6) { width: 48px; }
 table.fq.fp th:nth-child(7) { width: 48px; } table.fq.fp th:nth-child(8) { width: 50px; }
 .fqtop { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 16px 0 6px; }
 .fqtop h4.fqh { margin: 0; }
@@ -1336,7 +1340,12 @@ const BOARDS_EVENTS = ["u26", "u21"];
 const lbSeg = (url) => (String(url || "").match(/lovebridge\.com\/screen\/\w+\/(\d+)/) || [])[1];
 // Pairs events: one Boards button for each stage, ahead of its hand records (2024 Example only)
 const PAIR_BOARDS_EVENTS = ["u26w", "u16"];
-const withPairBoards = (ev, stage, links) => rmode === "example" && PAIR_BOARDS_EVENTS.includes(ev) ? [{ label: "Boards", kind: "boards", ev, seg: "p" + stage.toLowerCase() }, ...(links || [])] : links;
+const PAIR_LB_2024 = { u26w: { Qualifier: "558313", Final: "558373" }, u16: { Qualifier: "558391", Final: "558456" } };
+const withPairBoards = (ev, stage, links) => {
+  if (rmode !== "example" || !PAIR_BOARDS_EVENTS.includes(ev)) return links;
+  const lbs = (PAIR_LB_2024[ev] || {})[stage];
+  return [{ label: "Boards", kind: "boards", ev, seg: "p" + stage.toLowerCase() }, ...(lbs ? [{ label: "LoveBridge", url: `https://vugraph.lovebridge.com/screen/usbc/${lbs}`, kind: "lb" }] : []), ...(links || [])];
+};
 const withBoards = (ev, links) => BOARDS_EVENTS.includes(ev) ? (links || []).flatMap((l) => l.kind === "lb" && lbSeg(l.url) ? [{ label: "Boards", kind: "boards", ev, seg: lbSeg(l.url) }, l] : [l]) : links;
 const f2 = (v) => v === null || v === undefined || v === "" ? "" : Number(v).toFixed(2);
 function crossTable(rr, roster, d) {
@@ -1482,7 +1491,7 @@ const leadHtml = (l) => l && SUITOF[l[0]] !== undefined ? `${suitSpan(SUITOF[l[0
 const VULS = { NONE: "None vul", NORTH_SOUTH: "N-S vul", EAST_WEST: "E-W vul", BOTH: "Both vul", ALL: "Both vul" };
 const SEATS = { N: "North", E: "East", S: "South", W: "West" };
 const signed = (v) => v === null || v === undefined ? "" : v > 0 ? `+${v}` : `${v}`;
-function dealHtml(d, n) {
+function dealHtml(d, n, after = "") {
   const hand = (st) => `<div class="hand ${st.toLowerCase()}"><b>${SEATS[st]}${d.dealer === st ? " (dealer)" : ""}</b>${(d.hands[st] || []).map((h, k) => `${suitSpan(k)} ${h ? card(h).split("").join(" ") : "—"}`).join("<br>")}</div>`;
   const vul = (side) => ({ N: ["NORTH_SOUTH", "BOTH", "ALL"], S: ["NORTH_SOUTH", "BOTH", "ALL"], E: ["EAST_WEST", "BOTH", "ALL"], W: ["EAST_WEST", "BOTH", "ALL"] })[side].includes(d.vul);
   const TRI = { N: ["1,1 71,1 36,36", 36, 13], E: ["71,1 71,71 36,36", 59, 36], S: ["1,71 71,71 36,36", 36, 59], W: ["1,1 1,71 36,36", 13, 36] };
@@ -1490,7 +1499,25 @@ function dealHtml(d, n) {
   const comp = d.hands ? `<div class="compass">${vbox}${["N", "W", "E", "S"].map(hand).join("")}<div class="ctr" aria-hidden="true"></div></div>` : "";
   const par = d.par !== null && d.par !== undefined ? `<div class="par"><b>Par</b>N-S ${signed(d.par)}</div>` : "";
   const dd = d.dd ? `<table class="dd"><caption>Double dummy tricks</caption><thead><tr><th></th>${["N", "S", "E", "W"].map((x) => `<th>${x}</th>`).join("")}</tr></thead><tbody>${[["N", "NT"], ["S", suitSpan(0)], ["H", suitSpan(1)], ["D", suitSpan(2)], ["C", suitSpan(3)]].map(([k, lab]) => `<tr><th>${lab}</th>${["N", "S", "E", "W"].map((x) => { const t = (d.dd[x] || {})[k]; return `<td${t < 7 ? ' class="lo"' : ""}>${t ?? ""}</td>`; }).join("")}</tr>`).join("")}</tbody></table>` : "";
-  return `<div class="bdeal">${comp}<div class="ddcol">${par}${dd}</div></div>`;
+  return `<div class="bdeal">${comp}<div class="ddcol">${par}${dd}${after}</div></div>`;
+}
+// Boards navigation: a Day dropdown, then that day's rounds or segments, then the board numbers
+const bdDay = (day) => day ? new Date(day + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) : "";
+function boardsNav(groups, gi, bn, roundOf) {
+  const cur = groups[gi], days = [...new Set(groups.map((g) => g.day))];
+  const dayOpts = days.map((dy) => `<option value="${groups.findIndex((g) => g.day === dy)}"${dy === cur.day ? " selected" : ""}>${esc(bdDay(dy))}</option>`).join("");
+  const grpOpts = groups.map((g, i) => [g, i]).filter(([g]) => g.day === cur.day).map(([g, i]) => `<option value="${i}"${i === gi ? " selected" : ""}>${esc(g.label)}</option>`).join("");
+  const btn = (n) => `<button data-mid="${cur.mid}" data-b="${n}"${n === bn ? ' aria-current="true"' : ""}>${n}</button>`;
+  const rounds = [];
+  cur.nums.forEach((n) => { const r = roundOf ? roundOf(n) : 0, last = rounds[rounds.length - 1]; last && last.r === r ? last.nums.push(n) : rounds.push({ r, nums: [n] }); });
+  const buttons = rounds.length > 1
+    ? `<div class="bnav rnds">${rounds.map((x) => `<div class="brnd"><span>Round ${x.r}</span><div>${x.nums.map(btn).join("")}</div></div>`).join("")}</div>`
+    : `<div class="bnav">${cur.nums.map(btn).join("")}</div>`;
+  return `<label class="bsel"><select data-day aria-label="Day">${dayOpts}</select></label><label class="bsel"><select data-group aria-label="${esc(cur.kind)}">${grpOpts}</select></label>${buttons}`;
+}
+function boardsNavEvents(v, groups, go) {
+  v.querySelectorAll(".bnav [data-mid]").forEach((b) => b.addEventListener("click", () => go(b.dataset.mid, b.dataset.b)));
+  ["[data-day]", "[data-group]"].forEach((sel) => v.querySelector(sel)?.addEventListener("change", (e) => { const g = groups[Number(e.target.value)]; go(g.mid, String(g.nums[0])); }));
 }
 // ---------- 2024 Example: pairs Boards ----------
 // boards-pairs-2024.json: the 2024 U26 Women and U16 pairs boards from LoveBridge (made by scoring/export_pairs_boards_2024.py)
@@ -1506,13 +1533,14 @@ function pairsBoardsExample(v, ev, d) {
     }
     return;
   }
-  const B = BOARDSP24, seg = bview.seg, stage = seg === "pfinal" ? "Final" : "Qualifier";
+  const B = BOARDSP24, want = bview.seg === "pfinal" ? "Final" : "Qualifier";
   const back = `<a class="bback" href="#example-${ev}" data-back>← Back to ${esc(EVENTS[ev].name)} results</a>`;
-  const mine = Object.entries(B.sessions).filter(([, x]) => x.stage === stage && x.events.includes(ev)).sort((a, b) => (a[1].start || "").localeCompare(b[1].start || ""));
+  // Every segment of this event, both stages, in order
+  const mine = Object.entries(B.sessions).filter(([, x]) => x.events.includes(ev)).sort((a, b) => (a[1].start || "").localeCompare(b[1].start || ""));
   if (!mine.length) { v.innerHTML = back + `<section class="pending"><h2>Boards</h2><p>No boards for this part of the event.</p></section>`; return; }
-  const dayOf = (sx) => sx.day ? new Date(sx.day + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) : "";
-  const groups = mine.map(([mid, sx]) => ({ mid, label: `Segment ${sx.segNo} · ${dayOf(sx)}`, nums: Object.keys(B.boards[mid] || {}).map(Number).sort((a, b) => a - b) })).filter((g) => g.nums.length);
-  const mid = bview.mid && B.boards[bview.mid] && groups.some((g) => g.mid === bview.mid) ? bview.mid : groups[0].mid;
+  const groups = mine.map(([mid, sx]) => ({ mid, day: sx.day, kind: "Segment", label: `${sx.stage} · Segment ${sx.segNo}`, nums: Object.keys(B.boards[mid] || {}).map(Number).sort((a, b) => a - b) })).filter((g) => g.nums.length);
+  const mid = bview.mid && B.boards[bview.mid] && groups.some((g) => g.mid === bview.mid) ? bview.mid : (groups.find((g) => B.sessions[g.mid].stage === want) || groups[0]).mid;
+  const stage = B.sessions[mid].stage, seg = "p" + stage.toLowerCase();
   const bn = bview.mid === mid && B.boards[mid][bview.b] ? Number(bview.b) : groups.find((g) => g.mid === mid).nums[0];
   const sx = B.sessions[mid], here = B.boards[mid][bn], deal = here.d ? B.deals[here.d] : null;
   // Every table, in every event, that played this deal
@@ -1536,17 +1564,15 @@ function pairsBoardsExample(v, ev, d) {
   };
   const evNames = evOrder.map((k) => EVENTS[k] ? EVENTS[k].name : k.toUpperCase());
   const gi = Math.max(0, groups.findIndex((g) => g.mid === mid)), cur = groups[gi];
-  const nav = `<label class="bsel"><select data-group aria-label="Segment">${groups.map((g, i) => `<option value="${i}"${i === gi ? " selected" : ""}>${esc(g.label)}</option>`).join("")}</select></label>
-    <div class="bnav">${cur.nums.map((n) => `<button data-mid="${cur.mid}" data-b="${n}"${n === bn ? ' aria-current="true"' : ""}>${n}</button>`).join("")}</div>`;
-  const rnd = (sx.firstRound - 1) + Math.floor((bn - sx.first) / sx.bpr) + 1;
+  const roundOf = (n) => (sx.firstRound - 1) + Math.floor((n - sx.first) / sx.bpr) + 1;
+  const nav = boardsNav(groups, gi, bn, roundOf);
+  const rnd = roundOf(bn);
   const freqUrl = `https://vugraph.lovebridge.com/screen/${sx.server}/${sx.seg}?screen=frequency&board=${bn}&round=${rnd}`;
   v.innerHTML = `${back}<div class="rhead"><h2>${suit(ev)}${esc(EVENTS[ev].name)} · ${esc(stage)}</h2><p>Every table that played each board, including the other events that played the same deal (${esc(evNames.join(" and "))} on this board). IMPs are cross-IMPs for North-South.</p></div>
     <div class="bgrp">${nav}</div>
-    <section class="rsec"><h3>${icon("grid")}Board ${bn} <small>${esc(cur.label)}</small></h3>
-    ${deal ? dealHtml(deal, bn) : ""}${evOrder.map(evTable).join("")}
-    ${linkChips([{ label: "This board on LoveBridge", url: freqUrl, kind: "lb" }])}</section>`;
-  v.querySelectorAll(".bnav [data-mid]").forEach((b) => b.addEventListener("click", () => { bview = { seg, mid: b.dataset.mid, b: b.dataset.b }; try { history.replaceState(null, "", "#" + rhash()); } catch {} renderResults(); }));
-  v.querySelector("[data-group]")?.addEventListener("change", (e) => { const g = groups[Number(e.target.value)]; bview = { seg, mid: g.mid, b: String(g.nums[0]) }; try { history.replaceState(null, "", "#" + rhash()); } catch {} renderResults(); });
+    <section class="rsec"><h3>${icon("grid")}Board ${bn} <small>${esc(cur.label)} · Round ${rnd} · ${esc(bdDay(cur.day))}</small></h3>
+    ${deal ? dealHtml(deal, bn, linkChips([{ label: "This board on LoveBridge", url: freqUrl, kind: "lb" }])) : linkChips([{ label: "This board on LoveBridge", url: freqUrl, kind: "lb" }])}${evOrder.map(evTable).join("")}</section>`;
+  boardsNavEvents(v, groups, (m, b) => { bview = { seg: "p" + B.sessions[m].stage.toLowerCase(), mid: m, b }; try { history.replaceState(null, "", "#" + rhash()); } catch {} renderResults(); });
 }
 function boardsExample(v, ev, d) {
   if (/^p/.test(bview.seg)) return pairsBoardsExample(v, ev, d);
@@ -1560,14 +1586,21 @@ function boardsExample(v, ev, d) {
     }
     return;
   }
-  const B = BOARDS24, seg = bview.seg, R = window.RESULTS || {};
+  const B = BOARDS24, R = window.RESULTS || {};
   const back = `<a class="bback" href="#example-${ev}" data-back>← Back to ${esc(EVENTS[ev].name)} results</a>`;
-  const mine = Object.entries(B.sessions).filter(([, x]) => x.seg === seg).sort((a, b) => (a[1].start || "").localeCompare(b[1].start || "") || a[0].localeCompare(b[0]));
+  // Every LoveBridge segment of this event (round robin and knockouts), so the Day dropdown covers the whole event
+  const evSegs = new Set();
+  [d.rr, d.rr && d.rr.rr2, ...(d.ko || [])].filter(Boolean).forEach((x) => (x.links || []).forEach((l) => lbSeg(l.url) && evSegs.add(lbSeg(l.url))));
+  evSegs.add(bview.seg);
+  const mine = Object.entries(B.sessions).filter(([, x]) => evSegs.has(x.seg)).sort((a, b) => (a[1].start || "").localeCompare(b[1].start || "") || a[0].localeCompare(b[0]));
   if (!mine.length) { v.innerHTML = back + `<section class="pending"><h2>Boards</h2><p>No boards for this part of the event.</p></section>`; return; }
-  // Which stages of this event use this LoveBridge segment
-  const own = [];
-  [d.rr, d.rr && d.rr.rr2].filter(Boolean).forEach((r) => (r.links || []).some((l) => lbSeg(l.url) === seg) && !own.includes("Round robin") && own.push("Round robin"));
-  (d.ko || []).forEach((k) => (k.links || []).some((l) => lbSeg(l.url) === seg) && own.push(k.stage));
+  // Which stages of this event use a LoveBridge segment
+  const ownOf = (sg) => {
+    const o = [];
+    [d.rr, d.rr && d.rr.rr2].filter(Boolean).forEach((r) => (r.links || []).some((l) => lbSeg(l.url) === sg) && !o.includes("Round robin") && o.push("Round robin"));
+    (d.ko || []).forEach((k) => (k.links || []).some((l) => lbSeg(l.url) === sg) && o.push(k.stage));
+    return o;
+  };
   const base = (t) => String(t || "").replace(/\s*\((U\d+\w*)\)\s*$/, "").trim();
   const evOf = (t, sx) => ((String(t).match(/\((U\d+\w*)\)\s*$/) || [])[1] || ((`${sx.segment || ""} ${sx.event || ""} ${sx.name || ""}`).match(/\b(U\d+W?)\b/i) || [])[1] || "").toLowerCase();
   const segNo = (sx, b) => (sx.firstRound - 1) + Math.floor((b - sx.first) / sx.bpr) + 1;
@@ -1577,11 +1610,11 @@ function boardsExample(v, ev, d) {
     for (let r = 0; r < sx.rounds; r++) {
       const nums = Array.from({ length: sx.bpr }, (_, k) => sx.first + r * sx.bpr + k).filter((b) => (B.boards[mid] || {})[b]);
       if (!nums.length) continue;
-      const day = sx.day ? new Date(sx.day + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) : "";
-      groups.push({ mid, label: sx.ko ? `Segment ${segNo(sx, nums[0])} · ${day}` : `Match ${sx.firstRound + r}`, nums });
+      groups.push({ mid, day: sx.day, kind: sx.ko ? "Segment" : "Match", label: sx.ko ? `${ownOf(sx.seg).join(", ") || "Knockout"} · Segment ${segNo(sx, nums[0])}` : `Round robin · Match ${sx.firstRound + r}`, nums });
     }
   });
-  let mid = bview.mid && B.boards[bview.mid] && B.sessions[bview.mid].seg === seg ? bview.mid : groups[0].mid;
+  let mid = bview.mid && B.boards[bview.mid] && evSegs.has(B.sessions[bview.mid].seg) ? bview.mid : (groups.find((g) => B.sessions[g.mid].seg === bview.seg) || groups[0]).mid;
+  const seg = B.sessions[mid].seg, own = ownOf(seg);
   let bn = bview.mid === mid && B.boards[mid][bview.b] ? Number(bview.b) : groups.find((g) => g.mid === mid).nums[0];
   const sx = B.sessions[mid], here = B.boards[mid][bn], deal = here.d ? B.deals[here.d] : null;
   // Every match, in every event, that played this deal
@@ -1633,17 +1666,14 @@ function boardsExample(v, ev, d) {
   const evNames = [...new Set(rows.map((r) => r.evk))].map((k) => EVENTS[k] ? EVENTS[k].name : k.toUpperCase());
   // A dropdown for the match (or segment), then that match's board numbers
   const gi = Math.max(0, groups.findIndex((g) => g.mid === mid && g.nums.includes(bn))), cur = groups[gi];
-  const nav = `<label class="bsel"><select data-group aria-label="${sx.ko ? "Segment" : "Match"}">${groups.map((g, i) => `<option value="${i}"${i === gi ? " selected" : ""}>${esc(g.label)}</option>`).join("")}</select></label>
-    <div class="bnav">${cur.nums.map((n) => `<button data-mid="${cur.mid}" data-b="${n}"${n === bn ? ' aria-current="true"' : ""}>${n}</button>`).join("")}</div>`;
+  const nav = boardsNav(groups, gi, bn);
   const freqUrl = `https://vugraph.lovebridge.com/screen/${sx.server}/${sx.seg}?screen=frequency&board=${bn}&round=${segNo(sx, bn)}`;
   v.innerHTML = `${back}<div class="rhead"><h2>${suit(ev)}${esc(EVENTS[ev].name)} · ${esc(own.join(", ") || "Boards")}</h2><p>Every table that played each board, including the other events that played the same deal (${esc(evNames.join(" and "))} on this board). Open a match's score card on LoveBridge for the bidding and play.</p></div>
     <div class="bgrp">${nav}</div>
-    <section class="rsec"><h3>${icon("grid")}Board ${bn} <small>${esc(groups.find((g) => g.mid === mid && g.nums.includes(bn))?.label || "")}</small></h3>
-    ${deal ? dealHtml(deal, bn) : ""}${table}
-    ${linkChips([{ label: "This board on LoveBridge", url: freqUrl, kind: "lb" }])}</section>`;
-  v.querySelectorAll(".bnav [data-mid]").forEach((b) => b.addEventListener("click", () => { bview = { seg, mid: b.dataset.mid, b: b.dataset.b }; try { history.replaceState(null, "", "#" + rhash()); } catch {} renderResults(); }));
+    <section class="rsec"><h3>${icon("grid")}Board ${bn} <small>${esc(cur.label)} · ${esc(bdDay(cur.day))}</small></h3>
+    ${deal ? dealHtml(deal, bn, linkChips([{ label: "This board on LoveBridge", url: freqUrl, kind: "lb" }])) : linkChips([{ label: "This board on LoveBridge", url: freqUrl, kind: "lb" }])}${table}</section>`;
+  boardsNavEvents(v, groups, (m, b) => { bview = { seg: B.sessions[m].seg, mid: m, b }; try { history.replaceState(null, "", "#" + rhash()); } catch {} renderResults(); });
   v.querySelectorAll("[data-sort]").forEach((b) => b.addEventListener("click", () => { boardsSort = b.dataset.sort; renderResults(); }));
-  v.querySelector("[data-group]")?.addEventListener("change", (e) => { const g = groups[Number(e.target.value)]; bview = { seg, mid: g.mid, b: String(g.nums[0]) }; try { history.replaceState(null, "", "#" + rhash()); } catch {} renderResults(); });
 }
 // Boards buttons and the Back link (2024 Example)
 document.addEventListener("click", (e) => {

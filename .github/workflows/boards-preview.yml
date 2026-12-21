@@ -30,7 +30,7 @@ jobs:
           with sync_playwright() as p:
               b = p.chromium.launch()
               for w, tag in [(1280, "desktop"), (390, "phone")]:
-                  for name, h in [("ko1", "example-u26-boards-558283"), ("ko7", "example-u26-boards-558283-usbc_558283_1_1-7"), ("rr", "example-u21-boards-558061"), ("pq", "example-u26w-boards-pqualifier"), ("pq9", "example-u26w-boards-pqualifier-usbc_558313_1_1-9")]:
+                  for name, h in [("ko1", "example-u26-boards-558283"), ("rr", "example-u21-boards-558061"), ("pq", "example-u26w-boards-pqualifier"), ("pq9", "example-u26w-boards-pqualifier-usbc_558313_1_1-9"), ("u16", "example-u16")]:
                       pg = b.new_page(viewport={"width": w, "height": 900})
                       pg.on("pageerror", lambda e: errs.append(str(e)))
                       pg.goto("http://localhost:8123/index.html#" + h)
