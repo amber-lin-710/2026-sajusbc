@@ -1571,6 +1571,18 @@ function boardsExample(v, ev, d) {
     <p class="xkey">Sorted by match, each match has two rows, one for each table. Sorted by score, every table is listed from the highest North-South score down. Scores and IMPs are from North-South's side.</p>
     ${linkChips([{ label: "This board on LoveBridge", url: freqUrl, kind: "lb" }])}</section>`;
   v.querySelectorAll(".bnav [data-mid]").forEach((b) => b.addEventListener("click", () => { bview = { seg, mid: b.dataset.mid, b: b.dataset.b }; try { history.replaceState(null, "", "#" + rhash()); } catch {} renderResults(); }));
+  // Same column widths in every event's table, so the tables line up
+  const tbls = [...v.querySelectorAll("table.fq")];
+  if (tbls.length > 1) {
+    const heads = tbls.map((t) => [...t.querySelectorAll("thead tr:first-child th")]);
+    for (let pass = 0; pass < 2; pass++) {
+      const n = Math.max(...heads.map((h) => h.length));
+      for (let i = 0; i < n; i++) {
+        const w = Math.max(...heads.map((h) => h[i] ? h[i].getBoundingClientRect().width : 0));
+        heads.forEach((h) => { const th = h[i]; if (!th) return; const cs = getComputedStyle(th); const extra = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth); th.style.minWidth = `${Math.ceil(w - extra)}px`; });
+      }
+    }
+  }
   v.querySelectorAll("[data-sort]").forEach((b) => b.addEventListener("click", () => { boardsSort = b.dataset.sort; renderResults(); }));
   v.querySelector("[data-group]")?.addEventListener("change", (e) => { const g = groups[Number(e.target.value)]; bview = { seg, mid: g.mid, b: String(g.nums[0]) }; try { history.replaceState(null, "", "#" + rhash()); } catch {} renderResults(); });
 }
