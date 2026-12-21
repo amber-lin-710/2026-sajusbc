@@ -208,6 +208,11 @@ table.fq a { white-space: nowrap; }
 .tblwrap.fqw { width: fit-content; max-width: 100%; }
 .fqbox { width: fit-content; max-width: 100%; min-width: 0; }
 .rsec:has(.fqbox) { grid-template-columns: minmax(0, 1fr); }
+/* Set column widths, so every event's table lines up (a long name can still widen its own table) */
+table.fq th:nth-child(1) { width: 150px; } table.fq th:nth-child(2) { width: 46px; }
+table.fq th:nth-child(3), table.fq th:nth-child(4) { width: 160px; }
+table.fq th:nth-child(5) { width: 54px; } table.fq th:nth-child(6) { width: 34px; } table.fq th:nth-child(7) { width: 38px; }
+table.fq th:nth-child(8) { width: 40px; } table.fq th:nth-child(9) { width: 34px; } table.fq th:nth-child(10) { width: 84px; }
 .fqtop { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 16px 0 6px; }
 .fqtop h4.fqh { margin: 0; }
 .fqsort { display: inline-flex; align-items: center; gap: 0; font-size: 12px; }
@@ -1579,6 +1584,7 @@ function boardsExample(v, ev, d) {
       const n = Math.max(...heads.map((h) => h.length));
       for (let i = 0; i < n; i++) {
         const w = Math.max(...heads.map((h) => h[i] ? h[i].getBoundingClientRect().width : 0));
+        if (!(w > 0)) continue;
         heads.forEach((h) => { const th = h[i]; if (!th) return; const cs = getComputedStyle(th); const extra = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth); th.style.width = `${Math.ceil(w - extra)}px`; });
       }
     }
