@@ -18,8 +18,9 @@ def short_name(p):
     """First initial and last name, e.g. "J. Smith"."""
     if not isinstance(p, dict):
         return ""
-    first = (p.get("firstName") or p.get("first_name") or "").strip()
     last = (p.get("lastName") or p.get("last_name") or p.get("surname") or "").strip()
+    # LoveBridge keeps the first name in "name" and the last name in "surname"
+    first = (p.get("firstName") or p.get("first_name") or (p.get("name") if last else "") or "").strip()
     if not (first or last):
         full = (p.get("name") or p.get("fullName") or p.get("displayName") or p.get("playerName") or "").strip()
         if "," in full:
