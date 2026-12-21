@@ -1578,7 +1578,7 @@ function boardsExample(v, ev, d) {
       const n = Math.max(...heads.map((h) => h.length));
       for (let i = 0; i < n; i++) {
         const w = Math.max(...heads.map((h) => h[i] ? h[i].getBoundingClientRect().width : 0));
-        heads.forEach((h) => { const th = h[i]; if (!th) return; const cs = getComputedStyle(th); const extra = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth); th.style.minWidth = `${Math.ceil(w - extra)}px`; });
+        heads.forEach((h) => { const th = h[i]; if (!th) return; const cs = getComputedStyle(th); const extra = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth); th.style.width = `${Math.ceil(w - extra)}px`; });
       }
     }
   }
