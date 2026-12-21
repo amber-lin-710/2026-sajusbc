@@ -1,0 +1,18 @@
+frequency fields: ['contract', 'declarer', 'jury', 'juryComment', 'lead', 'percents', 'points', 'registrations', 'replay', 'result', 'scores', 'weightedFrequencies'] scores: {'N-S': 460, 'E-W': -460} points: {'N-S': 1.0, 'E-W': -1.0}
+usbc_558313_1_1 | Stage 1 1/4 | Stage 1 | U26W | events ['U26W'] | stage Qualifier seg 1 | boards 27 tables 135
+usbc_558391_1_1 | Stage 1 1/4 | Stage 1 | U16 | events ['U16'] | stage Qualifier seg 1 | boards 27 tables 162
+usbc_558313_2_1 | Stage 1 2/4 | Stage 1 | U26W | events ['U26W'] | stage Qualifier seg 2 | boards 27 tables 135
+usbc_558391_2_1 | Stage 1 2/4 | Stage 1 | U16 | events ['U16'] | stage Qualifier seg 2 | boards 27 tables 162
+usbc_558313_3_1 | Stage 1 3/4 | Stage 1 | U26W | events ['U26W'] | stage Qualifier seg 3 | boards 27 tables 135
+usbc_558391_3_1 | Stage 1 3/4 | Stage 1 | U16 | events ['U16'] | stage Qualifier seg 3 | boards 27 tables 162
+usbc_558313_4_1 | Stage 1 4/4 | Stage 1 | U26W | events ['U26W'] | stage Qualifier seg 4 | boards 18 tables 90
+usbc_558391_4_1 | Stage 1 4/4 | Stage 1 | U16 | events ['U16'] | stage Qualifier seg 4 | boards 18 tables 108
+usbc_558373_1_1 | Stage 2 1/4 | Stage 2 | U26W | events ['U26W'] | stage Final seg 1 | boards 30 tables 120
+usbc_558456_1_1 | Stage 2 1/4 | Stage 2 | U16 | events ['U16'] | stage Final seg 1 | boards 30 tables 120
+usbc_558373_2_1 | Stage 2 2/4 | Stage 2 | U26W | events ['U26W'] | stage Final seg 2 | boards 30 tables 120
+usbc_558456_2_1 | Stage 2 2/4 | Stage 2 | U16 | events ['U16'] | stage Final seg 2 | boards 30 tables 120
+usbc_558373_3_1 | Stage 2 3/4 | Stage 2 | U26W | events ['U26W'] | stage Final seg 3 | boards 30 tables 120
+usbc_558456_3_1 | Stage 2 3/4 | Stage 2 | U16 | events ['U16'] | stage Final seg 3 | boards 30 tables 120
+usbc_558373_4_1 | Stage 2 4/4 | Stage 2 | U26W | events ['U26W'] | stage Final seg 4 | boards 15 tables 60
+usbc_558456_4_1 | Stage 2 4/4 | Stage 2 | U16 | events ['U16'] | stage Final seg 4 | boards 15 tables 60
+deals 204 bytes 256970
