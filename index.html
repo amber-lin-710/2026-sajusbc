@@ -147,23 +147,18 @@ svg.arrows path.h { fill: var(--rule); opacity: .5; }
 .bnotes sup, .bm sup { font-size: 9px; font-weight: 800; color: var(--accent); margin-left: 1px; }
 .rsec:has(.bracket) .links, .rsec:has(table.x) .links { justify-content: center; }
 .links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13.5px; }
-.links a { display: inline-flex; align-items: center; gap: 6px; padding: 5px 13px; border: 1px solid var(--line); border-radius: 0; background: var(--surface); color: var(--ink); text-decoration: none; font-weight: 600; }
-.links a:hover { border-color: var(--c); color: var(--c); }
-.links a.lb { border: 1.5px solid var(--rule); background: var(--head); color: var(--ink); }
-.links a.lb:hover { background: color-mix(in srgb, var(--rule) 25%, var(--surface)); color: var(--ink); border-color: var(--ink); }
+/* Boards, LoveBridge, Hand Records and the other link buttons all share one look */
+.links a, .hmenu .hbtn { display: inline-flex; align-items: center; gap: 6px; padding: 5px 13px; border: 1.5px solid var(--rule); border-radius: 0; background: var(--surface); color: var(--ink); text-decoration: none; font: inherit; font-weight: 600; cursor: pointer; }
+.links a:hover, .hmenu:hover .hbtn, .hmenu.open .hbtn { background: var(--head); border-color: var(--ink); color: var(--ink); }
 .links a .ico { width: 15px; height: 15px; }
 .hmenu { position: relative; display: inline-block; }
-.hmenu .hbtn { display: inline-flex; align-items: center; gap: 6px; padding: 5px 13px; border: 1px solid var(--line); border-radius: 0; background: var(--surface); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
 .hmenu .hbtn .ico { width: 15px; height: 15px; }
 .hmenu .car { font-size: 10px; color: var(--muted); margin-left: 2px; }
-.hmenu:hover .hbtn, .hmenu.open .hbtn { border-color: var(--c); color: var(--c); }
 .hmenu .hlist { display: none; position: absolute; top: 100%; left: 0; z-index: 30; min-width: 100%; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 6px 18px rgba(0,0,0,.14); text-align: left; }
 .hmenu:hover .hlist, .hmenu:focus-within .hlist, .hmenu.open .hlist { display: grid; }
 .links .hmenu .hlist a { display: block; border: 0; border-bottom: 1px solid var(--line); padding: 7px 13px; font-weight: 600; white-space: nowrap; background: var(--surface); }
 .links .hmenu .hlist a:last-child { border-bottom: 0; }
 .links .hmenu .hlist a:hover { background: var(--head); color: var(--ink); }
-.links a.bds { border: 1.5px solid var(--c, var(--rule)); background: var(--surface); color: var(--ink); }
-.links a.bds:hover { background: color-mix(in srgb, var(--c, var(--rule)) 14%, var(--surface)); color: var(--ink); }
 /* 2024 Example: boards of one LoveBridge segment, with the same deal in other events */
 .bback { display: inline-block; margin: 2px 0 8px; font-weight: 600; font-size: 13.5px; color: var(--ink); text-decoration: none; }
 .bback:hover { color: var(--c); }
