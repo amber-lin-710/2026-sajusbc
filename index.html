@@ -193,7 +193,6 @@ table.fq td.l, table.fq th.l { text-align: left; }
 table.fq td.ev { font-weight: 700; }
 table.fq td.ev i { display: inline-block; width: 8px; height: 8px; margin-right: 6px; background: var(--ec); vertical-align: 1px; }
 table.fq td.rm { border-left: 2px solid var(--rule); }
-table.fq tr.cur td { background: color-mix(in srgb, var(--c) 7%, var(--surface)); }
 table.fq tr.grp td { background: var(--head); font-size: 12px; font-weight: 700; text-align: left; color: var(--muted); }
 table.fq td.w { font-weight: 700; }
 table.fq a { white-space: nowrap; }
@@ -1533,7 +1532,7 @@ function boardsExample(v, ev, d) {
     <div class="bgrp">${nav}</div>
     <section class="rsec"><h3>${icon("grid")}Board ${bn} <small>${esc(groups.find((g) => g.mid === mid && g.nums.includes(bn))?.label || "")}</small></h3>
     ${deal ? dealHtml(deal, bn) : ""}${table}
-    <p class="xkey">Highlighted rows are the matches in this session. Scores are from North-South's side; IMPs are for the team listed first. Winning team in bold.</p>
+    <p class="xkey">Scores are from North-South's side; IMPs are for the team listed first. Winning team in bold.</p>
     ${linkChips([{ label: "This board on LoveBridge", url: freqUrl, kind: "lb" }])}</section>`;
   v.querySelectorAll(".bnav [data-mid]").forEach((b) => b.addEventListener("click", () => { bview = { seg, mid: b.dataset.mid, b: b.dataset.b }; try { history.replaceState(null, "", "#" + rhash()); } catch {} renderResults(); }));
   v.querySelector("[data-group]")?.addEventListener("change", (e) => { const g = groups[Number(e.target.value)]; bview = { seg, mid: g.mid, b: String(g.nums[0]) }; try { history.replaceState(null, "", "#" + rhash()); } catch {} renderResults(); });
