@@ -178,14 +178,13 @@ svg.arrows path.h { fill: var(--rule); opacity: .5; }
 .compass .hand { font-family: "Roboto Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; font-size: 14px; line-height: 1.45; white-space: pre; }
 .compass .hand b { display: block; font-family: var(--font-body); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .compass .n { grid-column: 2; grid-row: 1; } .compass .w { grid-column: 1; grid-row: 2; } .compass .e { grid-column: 3; grid-row: 2; } .compass .s { grid-column: 2; grid-row: 3; }
-/* Vulnerability box: each side is red when that side is vulnerable, white when not */
-.vbox { grid-column: 2; grid-row: 2; align-self: center; justify-self: center; position: relative; width: 74px; height: 74px; border: 1px solid var(--ink); background: var(--surface); font-size: 11px; font-weight: 700; }
-.vbox span { position: absolute; display: flex; align-items: center; justify-content: center; background: #fff; color: var(--ink); }
-.vbox span.v { background: #c62f3a; color: #fff; }
-.vbox .vn { top: 0; left: 0; right: 0; height: 18px; border-bottom: 1px solid var(--ink); }
-.vbox .vs { bottom: 0; left: 0; right: 0; height: 18px; border-top: 1px solid var(--ink); }
-.vbox .vw { top: 18px; bottom: 18px; left: 0; width: 18px; border-right: 1px solid var(--ink); }
-.vbox .ve { top: 18px; bottom: 18px; right: 0; width: 18px; border-left: 1px solid var(--ink); }
+/* Vulnerability box: a square cut by its diagonals; each side's triangle is red when that side is vulnerable */
+.vbox { grid-column: 1; grid-row: 1; align-self: start; justify-self: start; width: 64px; height: 64px; display: block; }
+.compass .ctr { grid-column: 2; grid-row: 2; align-self: center; justify-self: center; width: 72px; height: 72px; border: 1.2px solid #1b1f3b; background: #fff; }
+.vbox polygon { fill: #fff; stroke: #1b1f3b; stroke-width: 1.2; stroke-linejoin: round; }
+.vbox polygon.v { fill: #c62f3a; }
+.vbox text { font: 700 11px var(--font-body); fill: #1b1f3b; text-anchor: middle; dominant-baseline: central; }
+.vbox text.v { fill: #fff; }
 .ddcol { display: flex; flex-direction: column; gap: 8px; }
 .par { font-size: 13px; }
 .par b { font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-right: 6px; }
@@ -1462,8 +1461,9 @@ const signed = (v) => v === null || v === undefined ? "" : v > 0 ? `+${v}` : `${
 function dealHtml(d, n) {
   const hand = (st) => `<div class="hand ${st.toLowerCase()}"><b>${SEATS[st]}${d.dealer === st ? " (dealer)" : ""}</b>${(d.hands[st] || []).map((h, k) => `${suitSpan(k)} ${h ? card(h).split("").join(" ") : "—"}`).join("<br>")}</div>`;
   const vul = (side) => ({ N: ["NORTH_SOUTH", "BOTH", "ALL"], S: ["NORTH_SOUTH", "BOTH", "ALL"], E: ["EAST_WEST", "BOTH", "ALL"], W: ["EAST_WEST", "BOTH", "ALL"] })[side].includes(d.vul);
-  const vbox = `<div class="vbox" role="img" aria-label="${esc(VULS[d.vul] || "")}">${["N", "S", "W", "E"].map((x) => `<span class="v${x.toLowerCase()}${vul(x) ? " v" : ""}">${x}</span>`).join("")}</div>`;
-  const comp = d.hands ? `<div class="compass">${["N", "W", "E", "S"].map(hand).join("")}${vbox}</div>` : "";
+  const TRI = { N: ["1,1 71,1 36,36", 36, 13], E: ["71,1 71,71 36,36", 59, 36], S: ["1,71 71,71 36,36", 36, 59], W: ["1,1 1,71 36,36", 13, 36] };
+  const vbox = `<svg class="vbox" viewBox="0 0 72 72" role="img" aria-label="${esc(VULS[d.vul] || "")}">${["N", "E", "S", "W"].map((x) => `<polygon points="${TRI[x][0]}"${vul(x) ? ' class="v"' : ""}/>`).join("")}${["N", "E", "S", "W"].map((x) => `<text x="${TRI[x][1]}" y="${TRI[x][2]}"${vul(x) ? ' class="v"' : ""}>${x}</text>`).join("")}</svg>`;
+  const comp = d.hands ? `<div class="compass">${vbox}${["N", "W", "E", "S"].map(hand).join("")}<div class="ctr" aria-hidden="true"></div></div>` : "";
   const par = d.par !== null && d.par !== undefined ? `<div class="par"><b>Par</b>N-S ${signed(d.par)}</div>` : "";
   const dd = d.dd ? `<table class="dd"><caption>Double dummy tricks</caption><thead><tr><th></th>${["N", "S", "E", "W"].map((x) => `<th>${x}</th>`).join("")}</tr></thead><tbody>${[["N", "NT"], ["S", suitSpan(0)], ["H", suitSpan(1)], ["D", suitSpan(2)], ["C", suitSpan(3)]].map(([k, lab]) => `<tr><th>${lab}</th>${["N", "S", "E", "W"].map((x) => { const t = (d.dd[x] || {})[k]; return `<td${t < 7 ? ' class="lo"' : ""}>${t ?? ""}</td>`; }).join("")}</tr>`).join("")}</tbody></table>` : "";
   return `<div class="bdeal">${comp}<div class="ddcol">${par}${dd}</div></div>`;
