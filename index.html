@@ -167,8 +167,9 @@ svg.arrows path.h { fill: var(--rule); opacity: .5; }
 /* 2024 Example: boards of one LoveBridge segment, with the same deal in other events */
 .bback { display: inline-block; margin: 2px 0 8px; font-weight: 600; font-size: 13.5px; color: var(--ink); text-decoration: none; }
 .bback:hover { color: var(--c); }
-.bgrp { display: grid; grid-template-columns: max-content 1fr; gap: 6px 12px; align-items: start; margin: 8px 0 14px; }
-.bgrp > b { font-size: 12px; font-weight: 700; color: var(--muted); padding-top: 7px; white-space: nowrap; }
+.bgrp { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 8px 0 14px; }
+.bsel { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: var(--muted); }
+.bsel select { font: inherit; font-size: 14px; font-weight: 600; color: var(--ink); background: var(--surface); border: 1.5px solid var(--ink); border-radius: 0; padding: 6px 30px 6px 10px; cursor: pointer; }
 .bnav { display: flex; flex-wrap: wrap; gap: 5px; }
 .bnav button { min-width: 34px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 5px 8px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
 .bnav button[aria-current="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
@@ -1512,7 +1513,10 @@ function boardsExample(v, ev, d) {
     <tr><th class="rm">Contract</th><th>Lead</th><th>Tricks</th><th>N-S</th><th class="rm">Contract</th><th>Lead</th><th>Tricks</th><th>N-S</th></tr></thead>
     <tbody>${curRows.map(row).join("")}${others.length ? `<tr class="grp"><td colspan="14">Same board in other matches and events</td></tr>${others.map(row).join("")}` : ""}</tbody></table></div>`;
   const evNames = [...new Set(rows.map((r) => r.evk))].map((k) => EVENTS[k] ? EVENTS[k].name : k.toUpperCase());
-  const nav = groups.map((g) => `<b>${esc(g.label)}</b><div class="bnav">${g.nums.map((n) => `<button data-mid="${g.mid}" data-b="${n}"${g.mid === mid && n === bn ? ' aria-current="true"' : ""}>${n}</button>`).join("")}</div>`).join("");
+  // A dropdown for the match (or segment), then that match's board numbers
+  const gi = Math.max(0, groups.findIndex((g) => g.mid === mid && g.nums.includes(bn))), cur = groups[gi];
+  const nav = `<label class="bsel"><select data-group aria-label="${sx.ko ? "Segment" : "Match"}">${groups.map((g, i) => `<option value="${i}"${i === gi ? " selected" : ""}>${esc(g.label)}</option>`).join("")}</select></label>
+    <div class="bnav">${cur.nums.map((n) => `<button data-mid="${cur.mid}" data-b="${n}"${n === bn ? ' aria-current="true"' : ""}>${n}</button>`).join("")}</div>`;
   const freqUrl = `https://vugraph.lovebridge.com/screen/${sx.server}/${sx.seg}?screen=frequency&board=${bn}&round=${segNo(sx, bn)}`;
   v.innerHTML = `${back}<div class="rhead"><h2>${suit(ev)}${esc(EVENTS[ev].name)} · ${esc(own.join(", ") || "Boards")}</h2><p>Every table that played each board, including the other events that played the same deal (${esc(evNames.join(" and "))} on this board). Open a match's score card on LoveBridge for the bidding and play.</p></div>
     <div class="bgrp">${nav}</div>
@@ -1521,6 +1525,7 @@ function boardsExample(v, ev, d) {
     <p class="xkey">Highlighted rows are the matches in this session. Scores are from North-South's side; IMPs are for the team listed first. Winning team in bold.</p>
     ${linkChips([{ label: "This board on LoveBridge", url: freqUrl, kind: "lb" }])}</section>`;
   v.querySelectorAll(".bnav [data-mid]").forEach((b) => b.addEventListener("click", () => { bview = { seg, mid: b.dataset.mid, b: b.dataset.b }; try { history.replaceState(null, "", "#" + rhash()); } catch {} renderResults(); }));
+  v.querySelector("[data-group]")?.addEventListener("change", (e) => { const g = groups[Number(e.target.value)]; bview = { seg, mid: g.mid, b: String(g.nums[0]) }; try { history.replaceState(null, "", "#" + rhash()); } catch {} renderResults(); });
 }
 // Boards buttons and the Back link (2024 Example)
 document.addEventListener("click", (e) => {
