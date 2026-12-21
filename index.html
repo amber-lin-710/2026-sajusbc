@@ -21,7 +21,7 @@ img { max-width: 100%; }
 <script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js" integrity="sha384-GfxBM9x46BaAFxtCq39Fxir8fNZ4VDnwgfi6Kzi5/F1tAFsm0amuuV8kd+Pxzuf/" crossorigin="" defer></script>
 <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js" integrity="sha384-tXYNKOHx4T02jMP7YYCtBxPIv1B5gaA5mcVPBzqMp6d7VzWzxJgI2aWF/nJLrQdS" crossorigin="" defer></script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600..800&family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600..800&family=Figtree:wght@400;600;700&family=Roboto+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: masthead with USBF mark → category tabs → week time-grid for one category (columns = days) on wide screens, day-by-day agenda on phones */
 /* Palette: taken from the USBF mark — raspberry (♥♦) and royal blue (♠♣) on a warm white, deep aubergine ink */
@@ -175,7 +175,7 @@ svg.arrows path.h { fill: var(--rule); opacity: .5; }
 .bnav button[aria-current="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
 .bdeal { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; margin: 6px 0 14px; }
 .compass { display: grid; grid-template-columns: repeat(3, minmax(86px, auto)); gap: 8px 14px; border: 1px solid var(--line); background: var(--surface); padding: 14px 16px; }
-.compass .hand { font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; font-size: 14px; line-height: 1.45; white-space: pre; }
+.compass .hand { font-family: "Roboto Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; font-size: 14px; line-height: 1.45; white-space: pre; }
 .compass .hand b { display: block; font-family: var(--font-body); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .compass .n { grid-column: 2; grid-row: 1; } .compass .w { grid-column: 1; grid-row: 2; } .compass .e { grid-column: 3; grid-row: 2; } .compass .s { grid-column: 2; grid-row: 3; }
 /* Vulnerability box: each side is red when that side is vulnerable, white when not */
