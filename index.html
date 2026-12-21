@@ -1552,7 +1552,7 @@ function boardsExample(v, ev, d) {
     const mine = rows.filter((r) => r.evk === k), here = mine.filter((r) => r.cur), more = mine.filter((r) => !r.cur);
     const name = EVENTS[k] ? EVENTS[k].name : k.toUpperCase();
     const sortBtn = (m, label) => `<button type="button" data-sort="${m}" aria-pressed="${boardsSort === m}">${label}</button>`;
-    return `<div class="fqbox"><div class="fqtop"><h4 class="fqh" style="--ec:${EVENTS[k] ? color(k) : "var(--muted)"}"><i></i>${esc(name)}${k !== ev ? " <small>same board</small>" : ""}</h4>
+    return `<div class="fqbox"><div class="fqtop"><h4 class="fqh" style="--ec:${EVENTS[k] ? color(k) : "var(--muted)"}"><i></i>${esc(name)}</h4>
     <div class="fqsort" role="group" aria-label="Sort by"><span>Sort by</span>${sortBtn("match", "Match")}${sortBtn("score", "Score")}</div></div>
     <div class="tblwrap fqw"><table class="fq"><thead><tr><th class="l">Match</th><th class="l">Room</th><th class="l">N-S</th><th class="l">E-W</th><th class="rm">Contract</th><th>Lead</th><th>Tricks</th><th>Score</th><th class="rm">IMPs</th><th></th></tr></thead>
     <tbody>${boardsSort === "score" ? byScore(mine) : `${here.map(row).join("")}${here.length && more.length ? `<tr class="grp"><td colspan="10">Other matches that played this board</td></tr>` : ""}${more.map(row).join("")}`}</tbody></table></div></div>`;
@@ -1568,7 +1568,6 @@ function boardsExample(v, ev, d) {
     <div class="bgrp">${nav}</div>
     <section class="rsec"><h3>${icon("grid")}Board ${bn} <small>${esc(groups.find((g) => g.mid === mid && g.nums.includes(bn))?.label || "")}</small></h3>
     ${deal ? dealHtml(deal, bn) : ""}${table}
-    <p class="xkey">Sorted by match, each match has two rows, one for each table. Sorted by score, every table is listed from the highest North-South score down. Scores and IMPs are from North-South's side.</p>
     ${linkChips([{ label: "This board on LoveBridge", url: freqUrl, kind: "lb" }])}</section>`;
   v.querySelectorAll(".bnav [data-mid]").forEach((b) => b.addEventListener("click", () => { bview = { seg, mid: b.dataset.mid, b: b.dataset.b }; try { history.replaceState(null, "", "#" + rhash()); } catch {} renderResults(); }));
   // Same column widths in every event's table, so the tables line up
