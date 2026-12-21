@@ -152,6 +152,16 @@ svg.arrows path.h { fill: var(--rule); opacity: .5; }
 .links a.lb { border: 1.5px solid var(--rule); background: var(--head); color: var(--ink); }
 .links a.lb:hover { background: color-mix(in srgb, var(--rule) 25%, var(--surface)); color: var(--ink); border-color: var(--ink); }
 .links a .ico { width: 15px; height: 15px; }
+.hmenu { position: relative; display: inline-block; }
+.hmenu .hbtn { display: inline-flex; align-items: center; gap: 6px; padding: 5px 13px; border: 1px solid var(--line); border-radius: 0; background: var(--surface); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+.hmenu .hbtn .ico { width: 15px; height: 15px; }
+.hmenu .car { font-size: 10px; color: var(--muted); margin-left: 2px; }
+.hmenu:hover .hbtn, .hmenu.open .hbtn { border-color: var(--c); color: var(--c); }
+.hmenu .hlist { display: none; position: absolute; top: 100%; left: 0; z-index: 30; min-width: 100%; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 6px 18px rgba(0,0,0,.14); text-align: left; }
+.hmenu:hover .hlist, .hmenu:focus-within .hlist, .hmenu.open .hlist { display: grid; }
+.links .hmenu .hlist a { display: block; border: 0; border-bottom: 1px solid var(--line); padding: 7px 13px; font-weight: 600; white-space: nowrap; background: var(--surface); }
+.links .hmenu .hlist a:last-child { border-bottom: 0; }
+.links .hmenu .hlist a:hover { background: var(--head); color: var(--ink); }
 .links a.bds { border: 1.5px solid var(--c, var(--rule)); background: var(--surface); color: var(--ink); }
 .links a.bds:hover { background: color-mix(in srgb, var(--c, var(--rule)) 14%, var(--surface)); color: var(--ink); }
 /* 2024 Example: boards of one LoveBridge segment, with the same deal in other events */
@@ -1259,9 +1269,36 @@ const playersFor = (team, roster) => {
   return list.join(", ");
 };
 const tm = (team, roster) => `<span class="tm" tabindex="0" data-team="${esc(team)}" data-players="${esc(playersFor(team, roster))}">${esc(team)}</span>`;
-const linkChips = (links) => (links || []).length ? `<div class="links">${links.map((l) => l.kind === "boards"
+// Link buttons. Two or more hand records become one "Hand Records" button with a menu (hover, or tap)
+const isHands = (l) => l.kind !== "lb" && l.kind !== "boards" && /^hands?\b/i.test(l.label || "");
+const handLabel = (t) => {
+  t = String(t).replace(/^hands?\s*/i, "").replace(/^(final|qualifier)\s+/i, "")
+    .replace(/^M(\d+)[–-](\d+)$/, "Matches $1–$2").replace(/^M(\d+)$/, "Match $1").replace(/^Q(\d)$/, "Quarter $1").replace(/\bseg\b/i, "segment");
+  return t.charAt(0).toUpperCase() + t.slice(1);
+};
+const linkChip = (l) => l.kind === "boards"
   ? `<a class="bds" href="#example-${l.ev}-boards-${l.seg}" data-boards="${l.seg}">${icon("grid")}${esc(l.label)}</a>`
-  : `<a${l.kind === "lb" ? ' class="lb"' : ""} href="${esc(l.url)}" target="_blank" rel="noopener">${icon(l.kind === "lb" ? "match" : "doc")}${esc(l.label)}</a>`).join("")}</div>` : "";
+  : `<a${l.kind === "lb" ? ' class="lb"' : ""} href="${esc(l.url)}" target="_blank" rel="noopener">${icon(l.kind === "lb" ? "match" : "doc")}${esc(l.label)}</a>`;
+const linkChips = (links) => {
+  links = links || [];
+  if (!links.length) return "";
+  const hands = links.filter(isHands);
+  let out = "", done = false;
+  links.forEach((l) => {
+    if (hands.length > 1 && isHands(l)) {
+      if (done) return;
+      done = true;
+      out += `<div class="hmenu"><button type="button" class="hbtn" aria-haspopup="true" aria-expanded="false">${icon("doc")}Hand Records<span class="car" aria-hidden="true">▾</span></button><div class="hlist" role="menu">${hands.map((h) => `<a role="menuitem" href="${esc(h.url)}" target="_blank" rel="noopener">${esc(handLabel(h.label))}</a>`).join("")}</div></div>`;
+    } else out += linkChip(l);
+  });
+  return `<div class="links">${out}</div>`;
+};
+// Tap to open or close a Hand Records menu (hover opens it with a mouse)
+document.addEventListener("click", (e) => {
+  const b = e.target.closest(".hmenu .hbtn");
+  document.querySelectorAll(".hmenu.open").forEach((m) => { if (!b || m !== b.parentElement) { m.classList.remove("open"); m.querySelector(".hbtn").setAttribute("aria-expanded", "false"); } });
+  if (b) { const m = b.parentElement, on = m.classList.toggle("open"); b.setAttribute("aria-expanded", on ? "true" : "false"); }
+});
 // 2024 Example: a Boards button before each LoveBridge button (U26 and U21 for now)
 const BOARDS_EVENTS = ["u26", "u21"];
 const lbSeg = (url) => (String(url || "").match(/lovebridge\.com\/screen\/\w+\/(\d+)/) || [])[1];
