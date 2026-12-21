@@ -1,4 +1,4 @@
-player fields: ['bye', 'name', 'playerId', 'surname'] -> Ge
+player fields: ['bye', 'name', 'playerId', 'surname'] -> B. Ge
 usbc_558061_1_1 U21 1/10 U21 Round Robin 10 boards 20 matches
 usbc_557961_1_1 U26 1/9 U26 Round Robin 10 boards 40 matches
 usbc_558061_2_1 U21 2/10 U21 Round Robin 10 boards 20 matches
@@ -30,8 +30,8 @@ usbc_558290_2_1 Day 3 2/2 Day 3 Knockout 30 boards 60 matches
 usbc_558293_4_1 U26 USA1 Final 4/4 U26 USA1 Final Knockout 30 boards 30 matches
 usbc_558298_1_1 U26 USA2 Final 1/2 U26 USA2 Final Knockout 30 boards 30 matches
 usbc_558298_2_1 U26 USA2 Final 2/2 U26 USA2 Final Knockout 30 boards 30 matches
-deals 340 bytes 382579
+deals 340 bytes 417241
 rows 1460 with all four pairs named 1442
-Ge v He ['Zhang – Ge', 'Yao – Gong', 'He – He', 'Gong – Ge']
-Hoagland v Silverstein ['Shih – Fu', 'Pahk – Haas', 'Boge – Derman', 'White – Jiang']
-Ge v He ['Zhang – Ge', 'Yao – Gong', 'He – He', 'Gong – Ge']
+Ge v He ['B. Zhang – K. Ge', 'J. Yao – N. Gong', 'E. He – E. He', 'A. Gong – B. Ge']
+Hoagland v Silverstein ['A. Shih – J. Fu', 'S. Pahk – M. Haas', 'J. Boge – E. Derman', 'E. White – O. Jiang']
+Ge v He ['B. Zhang – K. Ge', 'J. Yao – N. Gong', 'E. He – E. He', 'A. Gong – B. Ge']
