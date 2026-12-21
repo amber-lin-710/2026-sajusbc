@@ -36,6 +36,11 @@ jobs:
                       pg.goto("http://localhost:8123/index.html#" + h)
                       pg.wait_for_timeout(2500)
                       pg.screenshot(path=f"preview/{name}-{tag}.png", full_page=True)
+                      if name == "ko":
+                          pg.click("[data-sort=score]")
+                          pg.wait_for_timeout(800)
+                          pg.screenshot(path=f"preview/ko-score-{tag}.png", full_page=True)
+                          pg.click("[data-sort=match]")
                       pg.close()
               b.close()
           srv.terminate()
