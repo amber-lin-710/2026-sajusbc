@@ -869,7 +869,7 @@ const DAYS = [
       ...campDay1("u16"), ...arrive("u26w"),
       ...["u26", "u21"].map((ev) => ({ ...span("20:00", "22:00", "Optional: U21/U26 mentor review", "", true), ev })),
       { ...span("20:00", "22:00", "Optional: U16 suit combo quiz", "Prize: $100 Uber Eats gift card", true), ev: "u16" },
-      { ...span("20:00", "22:00", "Optional: Join U16 suit combo quiz", "Prize: $100 Uber Eats gift card", true), ev: "u26w" },
+      { ...span("20:00", "22:00", "Optional: Join U16 suit combo quiz", "Prize: $100 Uber Eats gift card", true), ev: "u26w", notOverview: true },
     ] },
   { id: "dec29", dow: "Tue", date: "Dec 29", long: "Tuesday, December 29",
     label: { u26: "Round robin\n5 × 10 boards", u21: "Round robin\n7 × 8 boards", u26w: "Training camp", u16: "Training camp", chal: "Arrivals day" },
@@ -1538,7 +1538,13 @@ function pairsBoardsExample(v, ev, d) {
   // Every segment of this event, both stages, in order
   const mine = Object.entries(B.sessions).filter(([, x]) => x.events.includes(ev)).sort((a, b) => (a[1].start || "").localeCompare(b[1].start || ""));
   if (!mine.length) { v.innerHTML = back + `<section class="pending"><h2>Boards</h2><p>No boards for this part of the event.</p></section>`; return; }
-  const groups = mine.map(([mid, sx]) => ({ mid, day: sx.day, kind: "Segment", label: `${sx.stage} · Segment ${sx.segNo}`, nums: Object.keys(B.boards[mid] || {}).map(Number).sort((a, b) => a - b) })).filter((g) => g.nums.length);
+  // Each day's segments are named by time of day: the first is the morning, the second the afternoon
+  const partOf = (mid, sx) => {
+    const same = Object.entries(B.sessions).filter(([, y]) => y.day === sx.day && y.events.some((e) => sx.events.includes(e))).sort((a, b) => (a[1].start || "").localeCompare(b[1].start || ""));
+    const i = same.findIndex(([m]) => m === mid);
+    return ["Morning", "Afternoon", "Evening"][i] || `Session ${i + 1}`;
+  };
+  const groups = mine.map(([mid, sx]) => ({ mid, day: sx.day, kind: "Session", label: `${sx.stage} · ${partOf(mid, sx)}`, nums: Object.keys(B.boards[mid] || {}).map(Number).sort((a, b) => a - b) })).filter((g) => g.nums.length);
   const mid = bview.mid && B.boards[bview.mid] && groups.some((g) => g.mid === bview.mid) ? bview.mid : (groups.find((g) => B.sessions[g.mid].stage === want) || groups[0]).mid;
   const stage = B.sessions[mid].stage, seg = "p" + stage.toLowerCase();
   const bn = bview.mid === mid && B.boards[mid][bview.b] ? Number(bview.b) : groups.find((g) => g.mid === mid).nums[0];
@@ -1548,7 +1554,7 @@ function pairsBoardsExample(v, ev, d) {
   Object.entries(B.boards).forEach(([m2, bb]) => Object.entries(bb).forEach(([b2, x]) => {
     if (!(m2 === mid && Number(b2) === bn) && (!here.d || x.d !== here.d)) return;
     const s2 = B.sessions[m2];
-    x.t.forEach(([ns, ew, contract, decl, lead, result, score, points, evk]) => rows.push({ evk: evk || s2.events[0], where: `${s2.stage} · Seg ${s2.segNo}${Number(b2) !== bn ? ` · Bd ${b2}` : ""}`, ns, ew, x: [contract, decl, lead, result, score], imp: points }));
+    x.t.forEach(([ns, ew, contract, decl, lead, result, score, points, evk]) => rows.push({ evk: evk || s2.events[0], where: `${s2.stage} · ${partOf(m2, s2)}${Number(b2) !== bn ? ` · Bd ${b2}` : ""}`, ns, ew, x: [contract, decl, lead, result, score], imp: points }));
   }));
   const tricksOf = (x) => x[0] && !/^pass/i.test(x[0]) && x[3] !== null && x[3] !== undefined ? Number(x[0][0]) + 6 + Number(x[3]) : "";
   const impTxt = (v) => v === null || v === undefined ? "" : v > 0 ? `+${v.toFixed(2)}` : v.toFixed(2);
@@ -1559,7 +1565,7 @@ function pairsBoardsExample(v, ev, d) {
   const evTable = (k) => {
     const name = EVENTS[k] ? EVENTS[k].name : k.toUpperCase();
     return `<div class="fqbox"><div class="fqtop"><h4 class="fqh" style="--ec:${EVENTS[k] ? color(k) : "var(--muted)"}"><i></i>${esc(name)}</h4></div>
-    <div class="tblwrap fqw"><table class="fq fp"><thead><tr><th class="l">Segment</th><th class="l">N-S</th><th class="l">E-W</th><th class="rm">Contract</th><th>Lead</th><th>Tricks</th><th>Score</th><th class="rm">IMPs</th></tr></thead>
+    <div class="tblwrap fqw"><table class="fq fp"><thead><tr><th class="l">Session</th><th class="l">N-S</th><th class="l">E-W</th><th class="rm">Contract</th><th>Lead</th><th>Tricks</th><th>Score</th><th class="rm">IMPs</th></tr></thead>
     <tbody>${order(rows.filter((r) => r.evk === k)).map(row).join("")}</tbody></table></div></div>`;
   };
   const evNames = evOrder.map((k) => EVENTS[k] ? EVENTS[k].name : k.toUpperCase());
@@ -1840,8 +1846,11 @@ function renderOverview() {
       if (all) return `<td>${eveRow(iconFor(all), all.t + (all.n ? ` (${all.n})` : ""))}</td>`;
       // category-specific evenings: group by title, list the categories
       const byTitle = {};
-      d.items.filter((i) => i.k === "span").forEach((i) => { (byTitle[i.t] ||= { it: i, evs: [] }).evs.push(EVENTS[i.ev].name); });
-      return `<td>${Object.entries(byTitle).map(([t, v]) => eveRow(iconFor(v.it), `${t} (${v.evs.join(", ")})${v.it.n ? `. ${v.it.n}` : ""}`)).join("")}</td>`;
+      d.items.filter((i) => i.k === "span" && !i.notOverview).forEach((i) => { (byTitle[i.t] ||= { it: i, evs: [], ids: [] }).evs.push(EVENTS[i.ev].name); byTitle[i.t].ids.push(i.ev); });
+      // Leave out the list of categories when the title already names them (e.g. "U21/U26 suit combo contest")
+      const CODE = { u26: "U26", u21: "U21", u26w: "U26W", u16: "U16", chal: "Challenger" };
+      const named = (t, ids) => ids.every((id) => new RegExp(`(^|[^A-Za-z0-9])${CODE[id]}(?![A-Za-z0-9])`).test(t));
+      return `<td>${Object.entries(byTitle).map(([t, v]) => eveRow(iconFor(v.it), `${t}${named(t, v.ids) ? "" : ` (${v.evs.join(", ")})`}${v.it.n ? `. ${v.it.n}` : ""}`)).join("")}</td>`;
     }).join("")
   }</tr>`;
   return `<div class="viewhead"><h2>Week at a glance</h2><p>Select a category to see its full schedule.</p></div>
