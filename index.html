@@ -206,7 +206,8 @@ table.fq tbody tr.m1:not(:first-child) td { border-top: 2px solid var(--rule); }
 table.fq td[rowspan] { vertical-align: middle; }
 table.fq a { white-space: nowrap; }
 .tblwrap.fqw { width: fit-content; max-width: 100%; }
-.fqbox { width: fit-content; max-width: 100%; }
+.fqbox { width: fit-content; max-width: 100%; min-width: 0; }
+.rsec:has(.fqbox) { grid-template-columns: minmax(0, 1fr); }
 .fqtop { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 16px 0 6px; }
 .fqtop h4.fqh { margin: 0; }
 .fqsort { display: inline-flex; align-items: center; gap: 0; font-size: 12px; }
