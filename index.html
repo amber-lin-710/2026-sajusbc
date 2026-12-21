@@ -197,6 +197,10 @@ table.fq tr.cur td { background: color-mix(in srgb, var(--c) 7%, var(--surface))
 table.fq tr.grp td { background: var(--head); font-size: 12px; font-weight: 700; text-align: left; color: var(--muted); }
 table.fq td.w { font-weight: 700; }
 table.fq a { white-space: nowrap; }
+.tblwrap.fqw { width: fit-content; max-width: 100%; }
+h4.fqh { margin: 16px 0 6px; font-size: 14px; font-weight: 700; color: var(--ink); }
+h4.fqh i { display: inline-block; width: 10px; height: 10px; margin-right: 7px; background: var(--ec); vertical-align: 0; }
+h4.fqh small { font-weight: 600; color: var(--muted); margin-left: 4px; font-size: 12px; }
 /* Round-robin cross table (like the USBF results sheet): click a team to highlight its row and column */
 table.x { border-collapse: collapse; font-size: 13px; }
 table.x th, table.x td { padding: 5px 8px; border: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; width: 64px; min-width: 64px; max-width: 64px; }
@@ -1507,11 +1511,18 @@ function boardsExample(v, ev, d) {
   const order = (r) => [r.cur ? 0 : 1, r.evk === ev ? 0 : 1, r.evk, r.where];
   rows.sort((p, q) => { const a = order(p), b = order(q); for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] < b[i] ? -1 : 1; return 0; });
   const room = (x) => x ? `<td class="rm">${contractHtml(x[0])}${x[1] ? ` ${esc(x[1])}` : ""}</td><td>${leadHtml(x[2])}</td><td>${x[0] && !/^pass/i.test(x[0]) && x[3] !== null ? Number(x[0][0]) + 6 + Number(x[3]) : ""}</td><td>${signed(x[4])}</td>` : `<td class="rm"></td><td></td><td></td><td></td>`;
-  const row = (r) => `<tr${r.cur ? ' class="cur"' : ""}><td class="l ev" style="--ec:${EVENTS[r.evk] ? color(r.evk) : "var(--muted)"}"><i></i>${esc(EVENTS[r.evk] ? EVENTS[r.evk].name : r.evk.toUpperCase())}</td><td class="l">${esc(r.where)}${r.board !== bn ? ` · Bd ${r.board}` : ""}</td><td class="l${r.ia > r.ic ? " w" : ""}">${esc(r.a)}</td><td class="l${r.ic > r.ia ? " w" : ""}">${esc(r.c)}</td>${room(r.open)}${room(r.closed)}<td class="rm">${r.ia || r.ic ? `${r.ia}–${r.ic}` : "0–0"}</td><td><a href="${esc(r.lb)}" target="_blank" rel="noopener">LoveBridge ↗</a></td></tr>`;
-  const others = rows.filter((r) => !r.cur), curRows = rows.filter((r) => r.cur);
-  const table = `<div class="tblwrap"><table class="fq"><thead><tr><th class="l" rowspan="2">Event</th><th class="l" rowspan="2">Match</th><th class="l" rowspan="2">N-S in the open room</th><th class="l" rowspan="2">E-W in the open room</th><th colspan="4" class="rm">Open room</th><th colspan="4" class="rm">Closed room</th><th rowspan="2" class="rm">IMPs</th><th rowspan="2"></th></tr>
+  const row = (r) => `<tr${r.cur ? ' class="cur"' : ""}><td class="l">${esc(r.where)}${r.board !== bn ? ` · Bd ${r.board}` : ""}</td><td class="l${r.ia > r.ic ? " w" : ""}">${esc(r.a)}</td><td class="l${r.ic > r.ia ? " w" : ""}">${esc(r.c)}</td>${room(r.open)}${room(r.closed)}<td class="rm">${r.ia || r.ic ? `${r.ia}–${r.ic}` : "0–0"}</td><td><a href="${esc(r.lb)}" target="_blank" rel="noopener">LoveBridge ↗</a></td></tr>`;
+  // One table for each event: this event first, then any other event that played the same deal
+  const evOrder = [...new Set([ev, ...rows.map((r) => r.evk)])].filter((k) => rows.some((r) => r.evk === k));
+  const evTable = (k) => {
+    const mine = rows.filter((r) => r.evk === k), here = mine.filter((r) => r.cur), more = mine.filter((r) => !r.cur);
+    const name = EVENTS[k] ? EVENTS[k].name : k.toUpperCase();
+    return `<h4 class="fqh" style="--ec:${EVENTS[k] ? color(k) : "var(--muted)"}"><i></i>${esc(name)}${k !== ev ? " <small>same board</small>" : ""}</h4>
+    <div class="tblwrap fqw"><table class="fq"><thead><tr><th class="l" rowspan="2">Match</th><th class="l" rowspan="2">N-S in the open room</th><th class="l" rowspan="2">E-W in the open room</th><th colspan="4" class="rm">Open room</th><th colspan="4" class="rm">Closed room</th><th rowspan="2" class="rm">IMPs</th><th rowspan="2"></th></tr>
     <tr><th class="rm">Contract</th><th>Lead</th><th>Tricks</th><th>N-S</th><th class="rm">Contract</th><th>Lead</th><th>Tricks</th><th>N-S</th></tr></thead>
-    <tbody>${curRows.map(row).join("")}${others.length ? `<tr class="grp"><td colspan="14">Same board in other matches and events</td></tr>${others.map(row).join("")}` : ""}</tbody></table></div>`;
+    <tbody>${here.map(row).join("")}${here.length && more.length ? `<tr class="grp"><td colspan="13">Other matches that played this board</td></tr>` : ""}${more.map(row).join("")}</tbody></table></div>`;
+  };
+  const table = evOrder.map(evTable).join("");
   const evNames = [...new Set(rows.map((r) => r.evk))].map((k) => EVENTS[k] ? EVENTS[k].name : k.toUpperCase());
   // A dropdown for the match (or segment), then that match's board numbers
   const gi = Math.max(0, groups.findIndex((g) => g.mid === mid && g.nums.includes(bn))), cur = groups[gi];
