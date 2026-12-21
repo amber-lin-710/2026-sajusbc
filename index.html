@@ -202,9 +202,24 @@ table.fq td.ev { font-weight: 700; }
 table.fq td.ev i { display: inline-block; width: 8px; height: 8px; margin-right: 6px; background: var(--ec); vertical-align: 1px; }
 table.fq td.rm { border-left: 2px solid var(--rule); }
 table.fq tr.grp td { background: var(--head); font-size: 12px; font-weight: 700; text-align: left; color: var(--muted); }
-table.fq td.pl { line-height: 1.5; }
+table.fq tbody tr.m1:not(:first-child) td { border-top: 2px solid var(--rule); }
+table.fq td[rowspan] { vertical-align: middle; }
 table.fq a { white-space: nowrap; }
 .tblwrap.fqw { width: fit-content; max-width: 100%; }
+.fqbox { width: fit-content; max-width: 100%; min-width: 0; }
+.rsec:has(.fqbox) { grid-template-columns: minmax(0, 1fr); }
+/* Set column widths, so every event's table lines up (a long name can still widen its own table) */
+table.fq th:nth-child(1) { width: 150px; } table.fq th:nth-child(2) { width: 46px; }
+table.fq th:nth-child(3), table.fq th:nth-child(4) { width: 175px; }
+table.fq th:nth-child(5) { width: 54px; } table.fq th:nth-child(6) { width: 34px; } table.fq th:nth-child(7) { width: 38px; }
+table.fq th:nth-child(8) { width: 40px; } table.fq th:nth-child(9) { width: 34px; } table.fq th:nth-child(10) { width: 84px; }
+.fqtop { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 16px 0 6px; }
+.fqtop h4.fqh { margin: 0; }
+.fqsort { display: inline-flex; align-items: center; gap: 0; font-size: 12px; }
+.fqsort span { color: var(--muted); font-weight: 600; margin-right: 8px; }
+.fqsort button { border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 4px 10px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+.fqsort button + button { border-left: 0; }
+.fqsort button[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
 h4.fqh { margin: 16px 0 6px; font-size: 14px; font-weight: 700; color: var(--ink); }
 h4.fqh i { display: inline-block; width: 10px; height: 10px; margin-right: 7px; background: var(--ec); vertical-align: 0; }
 h4.fqh small { font-weight: 600; color: var(--muted); margin-left: 4px; font-size: 12px; }
@@ -1442,7 +1457,7 @@ function teamsResults(ev, d, roster) {
 }
 // ---------- 2024 Example: Boards ----------
 // boards-2024.json: the 2024 U26 and U21 boards from LoveBridge (made by scoring/export_boards_2024.py)
-let BOARDS24 = null, boards24Loading = false;
+let BOARDS24 = null, boards24Loading = false, boardsSort = "match";
 const SUITS = [["♠", "s"], ["♥", "h"], ["♦", "d"], ["♣", "c"]];
 const SUITOF = { S: 0, H: 1, D: 2, C: 3 };
 const card = (r) => String(r || "").replace(/10/g, "T");
@@ -1524,18 +1539,29 @@ function boardsExample(v, ev, d) {
   const order = (r) => [r.cur ? 0 : 1, r.evk === ev ? 0 : 1, r.evk, r.where];
   rows.sort((p, q) => { const a = order(p), b = order(q); for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] < b[i] ? -1 : 1; return 0; });
   const room = (x) => x ? `<td class="rm">${contractHtml(x[0])}${x[1] ? ` ${esc(x[1])}` : ""}</td><td>${leadHtml(x[2])}</td><td>${x[0] && !/^pass/i.test(x[0]) && x[3] !== null ? Number(x[0][0]) + 6 + Number(x[3]) : ""}</td><td>${signed(x[4])}</td>` : `<td class="rm"></td><td></td><td></td><td></td>`;
-  // A seat column: the pair in the open room, then the pair in the closed room (team names if LoveBridge has no lineup)
-  const seatCell = (pairs, openTeam, closedTeam) => `<td class="l pl">${esc(pairs[0] || openTeam)}<br>${esc(pairs[1] || closedTeam)}</td>`;
-  const row = (r) => `<tr${r.cur ? ' class="cur"' : ""}><td class="l">${esc(r.where)}${r.board !== bn ? ` · Bd ${r.board}` : ""}</td>${seatCell(r.ns, r.a, r.c)}${seatCell(r.ew, r.c, r.a)}${room(r.open)}${room(r.closed)}<td class="rm">${r.ia || r.ic ? `${r.ia}–${r.ic}` : "0–0"}</td><td><a href="${esc(r.lb)}" target="_blank" rel="noopener">LoveBridge ↗</a></td></tr>`;
+  // Each table of a match: its pairs (team names if LoveBridge has no lineup), result, and IMPs to N-S
+  const tablesOf = (r) => {
+    const net = (r.ia || 0) - (r.ic || 0), where = `${r.where}${r.board !== bn ? ` · Bd ${r.board}` : ""}`;
+    return [{ where, room: "Open", ns: r.ns[0] || r.a, ew: r.ew[0] || r.c, x: r.open, imp: net, lb: r.lb },
+            { where, room: "Closed", ns: r.ns[1] || r.c, ew: r.ew[1] || r.a, x: r.closed, imp: -net, lb: r.lb }];
+  };
+  const lbLink = (t) => `<a href="${esc(t.lb)}" target="_blank" rel="noopener">LoveBridge ↗</a>`;
+  const cells = (t) => `<td class="l">${t.room}</td><td class="l">${esc(t.ns)}</td><td class="l">${esc(t.ew)}</td>${room(t.x)}<td class="rm">${signed(t.imp)}</td>`;
+  // By match: two rows for each match, one for each table
+  const row = (r) => { const [o, c] = tablesOf(r); return `<tr class="m1"><td class="l" rowspan="2">${esc(o.where)}</td>${cells(o)}<td rowspan="2">${lbLink(o)}</td></tr><tr class="m2">${cells(c)}</tr>`; };
+  // By score: every table on its own row, highest N-S score first
+  const scoreOf = (t) => t.x && t.x[4] !== null && t.x[4] !== undefined ? Number(t.x[4]) : -Infinity;
+  const byScore = (list) => list.flatMap(tablesOf).sort((p, q) => scoreOf(q) - scoreOf(p)).map((t) => `<tr class="sc"><td class="l">${esc(t.where)}</td>${cells(t)}<td>${lbLink(t)}</td></tr>`).join("");
   // One table for each event: this event first, then any other event that played the same deal
   const evOrder = [...new Set([ev, ...rows.map((r) => r.evk)])].filter((k) => rows.some((r) => r.evk === k));
   const evTable = (k) => {
     const mine = rows.filter((r) => r.evk === k), here = mine.filter((r) => r.cur), more = mine.filter((r) => !r.cur);
     const name = EVENTS[k] ? EVENTS[k].name : k.toUpperCase();
-    return `<h4 class="fqh" style="--ec:${EVENTS[k] ? color(k) : "var(--muted)"}"><i></i>${esc(name)}${k !== ev ? " <small>same board</small>" : ""}</h4>
-    <div class="tblwrap fqw"><table class="fq"><thead><tr><th class="l" rowspan="2">Match</th><th class="l" rowspan="2">N-S</th><th class="l" rowspan="2">E-W</th><th colspan="4" class="rm">Open room</th><th colspan="4" class="rm">Closed room</th><th rowspan="2" class="rm">IMPs</th><th rowspan="2"></th></tr>
-    <tr><th class="rm">Contract</th><th>Lead</th><th>Tricks</th><th>N-S</th><th class="rm">Contract</th><th>Lead</th><th>Tricks</th><th>N-S</th></tr></thead>
-    <tbody>${here.map(row).join("")}${here.length && more.length ? `<tr class="grp"><td colspan="13">Other matches that played this board</td></tr>` : ""}${more.map(row).join("")}</tbody></table></div>`;
+    const sortBtn = (m, label) => `<button type="button" data-sort="${m}" aria-pressed="${boardsSort === m}">${label}</button>`;
+    return `<div class="fqbox"><div class="fqtop"><h4 class="fqh" style="--ec:${EVENTS[k] ? color(k) : "var(--muted)"}"><i></i>${esc(name)}</h4>
+    <div class="fqsort" role="group" aria-label="Sort by"><span>Sort by</span>${sortBtn("match", "Match")}${sortBtn("score", "Score")}</div></div>
+    <div class="tblwrap fqw"><table class="fq"><thead><tr><th class="l">Match</th><th class="l">Room</th><th class="l">N-S</th><th class="l">E-W</th><th class="rm">Contract</th><th>Lead</th><th>Tricks</th><th>Score</th><th class="rm">IMPs</th><th></th></tr></thead>
+    <tbody>${boardsSort === "score" ? byScore(mine) : `${here.map(row).join("")}${here.length && more.length ? `<tr class="grp"><td colspan="10">Other matches that played this board</td></tr>` : ""}${more.map(row).join("")}`}</tbody></table></div></div>`;
   };
   const table = evOrder.map(evTable).join("");
   const evNames = [...new Set(rows.map((r) => r.evk))].map((k) => EVENTS[k] ? EVENTS[k].name : k.toUpperCase());
@@ -1548,9 +1574,9 @@ function boardsExample(v, ev, d) {
     <div class="bgrp">${nav}</div>
     <section class="rsec"><h3>${icon("grid")}Board ${bn} <small>${esc(groups.find((g) => g.mid === mid && g.nums.includes(bn))?.label || "")}</small></h3>
     ${deal ? dealHtml(deal, bn) : ""}${table}
-    <p class="xkey">In the N-S and E-W columns, the open room's pair is on top and the closed room's below. Scores are from North-South's side; IMPs are for the open room's N-S team, then its E-W team.</p>
     ${linkChips([{ label: "This board on LoveBridge", url: freqUrl, kind: "lb" }])}</section>`;
   v.querySelectorAll(".bnav [data-mid]").forEach((b) => b.addEventListener("click", () => { bview = { seg, mid: b.dataset.mid, b: b.dataset.b }; try { history.replaceState(null, "", "#" + rhash()); } catch {} renderResults(); }));
+  v.querySelectorAll("[data-sort]").forEach((b) => b.addEventListener("click", () => { boardsSort = b.dataset.sort; renderResults(); }));
   v.querySelector("[data-group]")?.addEventListener("change", (e) => { const g = groups[Number(e.target.value)]; bview = { seg, mid: g.mid, b: String(g.nums[0]) }; try { history.replaceState(null, "", "#" + rhash()); } catch {} renderResults(); });
 }
 // Boards buttons and the Back link (2024 Example)
