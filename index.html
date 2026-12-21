@@ -781,6 +781,7 @@ const campDay2 = (ev, end = "18:00") => [
   ...MEALS(ev, undefined, end),
 ];
 // Numbered play: slots, label prefix, first number, boards each, first board, meals
+// Board numbers restart at 1 each day: LoveBridge can't number boards above 99
 function play(ev, slots, prefix, first, bpr, b0, meals) {
   return slots.map(([s, e], i) => {
     const a = b0 + i * bpr;
@@ -873,9 +874,9 @@ const DAYS = [
     label: { u26: "USA1 Final (2/2)\nUSA2 SF", u21: "USA2 Final", u26w: "Final (2/3)\nDrop-ins OK", u16: "Final (1/2)", chal: "Day (1/2)\nU16 drop-ins OK" },
     count: { u26: "2 + 2 teams", u21: "2 teams", u26w: "8 pairs", u16: "8 pairs", chal: "Pairs TBD" },
     items: [
-      ...play("u26", KO, "Segment", 5, 15, 61, KO_MEALS),
+      ...play("u26", KO, "Segment", 5, 15, 1, KO_MEALS),
       ...ko("u21"),
-      ...play("u26w", W_ROUNDS, "Round", 8, 8, 57, W_MEALS),
+      ...play("u26w", W_ROUNDS, "Round", 8, 8, 1, W_MEALS),
       ...play("u16", U16_ROUNDS, "Round", 1, 8, 1, U16_MEALS),
       ...chalPlay("Challenger (1/2)"),
       MENTOR(),
@@ -885,8 +886,8 @@ const DAYS = [
     count: { u26: "2 teams", u26w: "8 pairs", u16: "8 pairs", chal: "Pairs TBD" },
     items: [
       ...ko("u26"),
-      ...play("u26w", W_ROUNDS, "Round", 15, 8, 113, W_MEALS),
-      ...play("u16", U16_ROUNDS, "Round", 8, 8, 57, U16_MEALS),
+      ...play("u26w", W_ROUNDS, "Round", 15, 8, 1, W_MEALS),
+      ...play("u16", U16_ROUNDS, "Round", 8, 8, 1, U16_MEALS),
       ...chalPlay("Challenger (2/2)"),
       MENTOR(),
     ] },
