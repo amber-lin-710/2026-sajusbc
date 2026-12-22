@@ -1624,17 +1624,24 @@ function boardsExample(v, ev, d) {
   const evOf = (t, sx) => ((String(t).match(/\((U\d+\w*)\)\s*$/) || [])[1] || ((`${sx.segment || ""} ${sx.event || ""} ${sx.name || ""}`).match(/\b(U\d+W?)\b/i) || [])[1] || "").toLowerCase();
   const segNo = (sx, b) => (sx.firstRound - 1) + Math.floor((b - sx.first) / sx.bpr) + 1;
   // Board groups: a match (round robin) or a segment (knockout)
-  const groups = [];
+  const allGroups = [];
   mine.forEach(([mid, sx]) => {
     for (let r = 0; r < sx.rounds; r++) {
       const nums = Array.from({ length: sx.bpr }, (_, k) => sx.first + r * sx.bpr + k).filter((b) => (B.boards[mid] || {})[b]);
       if (!nums.length) continue;
-      groups.push({ mid, day: sx.day, kind: sx.ko ? "Segment" : "Match", short: sx.ko ? `${ownOf(sx.seg).join(", ") || "Knockout"} · Seg ${segNo(sx, nums[0])}` : `Match ${sx.firstRound + r}`, label: sx.ko ? `${ownOf(sx.seg).join(", ") || "Knockout"} · Segment ${segNo(sx, nums[0])}` : `Round robin · Match ${sx.firstRound + r}`, nums });
+      allGroups.push({ mid, day: sx.day, kind: sx.ko ? "Segment" : "Match", short: sx.ko ? `${ownOf(sx.seg).join(", ") || "Knockout"} · Seg ${segNo(sx, nums[0])}` : `Match ${sx.firstRound + r}`, label: sx.ko ? `${ownOf(sx.seg).join(", ") || "Knockout"} · Segment ${segNo(sx, nums[0])}` : `Round robin · Match ${sx.firstRound + r}`, nums });
     }
   });
-  let mid = bview.mid && B.boards[bview.mid] && evSegs.has(B.sessions[bview.mid].seg) ? bview.mid : (groups.find((g) => B.sessions[g.mid].seg === bview.seg) || groups[0]).mid;
+  let mid = bview.mid && B.boards[bview.mid] && evSegs.has(B.sessions[bview.mid].seg) ? bview.mid : (allGroups.find((g) => B.sessions[g.mid].seg === bview.seg) || allGroups[0]).mid;
   const seg = B.sessions[mid].seg, own = ownOf(seg);
-  let bn = bview.mid === mid && B.boards[mid][bview.b] ? Number(bview.b) : groups.find((g) => g.mid === mid).nums[0];
+  let bn = bview.mid === mid && B.boards[mid][bview.b] ? Number(bview.b) : allGroups.find((g) => g.mid === mid).nums[0];
+  // Knockout stages that played the same boards on a day share one group, named Segment 1, 2, 3… for that day
+  const dealKey = (g) => g.day + "|" + g.nums.map((n) => (B.boards[g.mid][n] || {}).d || `${g.mid}:${n}`).join(",");
+  const byKey = new Map(), groups = [];
+  allGroups.forEach((g) => { const k = dealKey(g); if (!byKey.has(k)) { byKey.set(k, g); groups.push(g); } });
+  const koNo = {};
+  groups.forEach((g) => { if (g.kind !== "Segment") return; koNo[g.day] = (koNo[g.day] || 0) + 1; g.short = `Segment ${koNo[g.day]}`; g.label = `Knockout · Segment ${koNo[g.day]}`; });
+  { const og = allGroups.find((g) => g.mid === mid && g.nums.includes(bn)); const ng = og && byKey.get(dealKey(og)); if (ng && ng !== og) { bn = ng.nums[og.nums.indexOf(bn)]; mid = ng.mid; } }
   const sx = B.sessions[mid], here = B.boards[mid][bn], deal = here.d ? B.deals[here.d] : null;
   // Every match, in every event, that played this deal
   const stageOf = (evk, sxx, a, b) => {
