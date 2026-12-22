@@ -166,9 +166,10 @@ svg.arrows path.h { fill: var(--rule); opacity: .5; }
 .bsel { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: var(--muted); }
 .bsel select { font: inherit; font-size: 14px; font-weight: 600; color: var(--ink); background: var(--surface); border: 1.5px solid var(--ink); border-radius: 0; padding: 6px 30px 6px 10px; cursor: pointer; }
 .bnav { display: flex; flex-wrap: wrap; gap: 5px; }
-.bnav.rnds { gap: 8px 14px; }
+.bnav.rnds { gap: 8px 16px; flex-wrap: nowrap; overflow-x: auto; flex: 1 1 100%; max-width: 100%; padding-bottom: 6px; scrollbar-width: thin; position: relative; min-width: 0; }
+.bnav.rnds > .brnd { flex: 0 0 auto; }
 .brnd { display: grid; gap: 4px; }
-.brnd > span { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+.brnd > span { white-space: nowrap;  font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 2px; }
 .brnd > div { display: flex; gap: 5px; }
 .bnav button { min-width: 34px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 5px 8px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
 .bnav button[aria-current="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
@@ -1514,21 +1515,20 @@ function dealHtml(d, n, after = "") {
 }
 // Boards navigation: a Day dropdown, then that day's rounds or segments, then the board numbers
 const bdDay = (day) => day ? new Date(day + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) : "";
-function boardsNav(groups, gi, bn, roundOf) {
+// Day dropdown, then every board that day in one scrolling row, grouped by round, match or segment
+function boardsNav(groups, gi, bn) {
   const cur = groups[gi], days = [...new Set(groups.map((g) => g.day))];
   const dayOpts = days.map((dy) => `<option value="${groups.findIndex((g) => g.day === dy)}"${dy === cur.day ? " selected" : ""}>${esc(bdDay(dy))}</option>`).join("");
-  const grpOpts = groups.map((g, i) => [g, i]).filter(([g]) => g.day === cur.day).map(([g, i]) => `<option value="${i}"${i === gi ? " selected" : ""}>${esc(g.label)}</option>`).join("");
-  const btn = (n) => `<button data-mid="${cur.mid}" data-b="${n}"${n === bn ? ' aria-current="true"' : ""}>${n}</button>`;
-  const rounds = [];
-  cur.nums.forEach((n) => { const r = roundOf ? roundOf(n) : 0, last = rounds[rounds.length - 1]; last && last.r === r ? last.nums.push(n) : rounds.push({ r, nums: [n] }); });
-  const buttons = rounds.length > 1
-    ? `<div class="bnav rnds">${rounds.map((x) => `<div class="brnd"><span>Round ${x.r}</span><div>${x.nums.map(btn).join("")}</div></div>`).join("")}</div>`
-    : `<div class="bnav">${cur.nums.map(btn).join("")}</div>`;
-  return `<label class="bsel"><select data-day aria-label="Day">${dayOpts}</select></label><label class="bsel"><select data-group aria-label="${esc(cur.kind)}">${grpOpts}</select></label>${buttons}`;
+  const parts = groups.filter((g) => g.day === cur.day).flatMap((g) => (g.parts || [{ label: g.short || g.label, nums: g.nums }]).map((p) => ({ ...p, mid: g.mid })));
+  const btn = (m, n) => `<button data-mid="${m}" data-b="${n}"${m === cur.mid && n === bn ? ' aria-current="true"' : ""}>${n}</button>`;
+  return `<label class="bsel"><select data-day aria-label="Day">${dayOpts}</select></label><div class="bnav rnds">${parts.map((p) => `<div class="brnd"><span>${esc(p.label)}</span><div>${p.nums.map((n) => btn(p.mid, n)).join("")}</div></div>`).join("")}</div>`;
 }
 function boardsNavEvents(v, groups, go) {
   v.querySelectorAll(".bnav [data-mid]").forEach((b) => b.addEventListener("click", () => go(b.dataset.mid, b.dataset.b)));
-  ["[data-day]", "[data-group]"].forEach((sel) => v.querySelector(sel)?.addEventListener("change", (e) => { const g = groups[Number(e.target.value)]; go(g.mid, String(g.nums[0])); }));
+  v.querySelector("[data-day]")?.addEventListener("change", (e) => { const g = groups[Number(e.target.value)]; go(g.mid, String(g.nums[0])); });
+  // Keep the chosen board in view when the row scrolls
+  const nav = v.querySelector(".bnav"), on = nav && nav.querySelector('[aria-current="true"]');
+  if (on && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = Math.max(0, on.offsetLeft - nav.offsetLeft - nav.clientWidth / 2 + on.offsetWidth / 2);
 }
 // ---------- 2024 Example: pairs Boards ----------
 // boards-pairs-2024.json: the 2024 U26 Women and U16 pairs boards from LoveBridge (made by scoring/export_pairs_boards_2024.py)
@@ -1555,7 +1555,12 @@ function pairsBoardsExample(v, ev, d) {
     const i = same.findIndex(([m]) => m === mid);
     return ["Morning", "Afternoon", "Evening"][i] || `Session ${i + 1}`;
   };
-  const groups = mine.map(([mid, sx]) => ({ mid, day: sx.day, kind: "Session", label: `${sx.stage} · ${partOf(mid, sx)}`, nums: Object.keys(B.boards[mid] || {}).map(Number).sort((a, b) => a - b) })).filter((g) => g.nums.length);
+  const roundIn = (sx, n) => (sx.firstRound - 1) + Math.floor((n - sx.first) / sx.bpr) + 1;
+  const groups = mine.map(([mid, sx]) => {
+    const nums = Object.keys(B.boards[mid] || {}).map(Number).sort((a, b) => a - b), parts = [];
+    nums.forEach((n) => { const r = roundIn(sx, n), last = parts[parts.length - 1]; last && last.r === r ? last.nums.push(n) : parts.push({ r, label: `Round ${r}`, nums: [n] }); });
+    return { mid, day: sx.day, kind: "Session", label: `${sx.stage} · ${partOf(mid, sx)}`, nums, parts };
+  }).filter((g) => g.nums.length);
   const mid = bview.mid && B.boards[bview.mid] && groups.some((g) => g.mid === bview.mid) ? bview.mid : (groups.find((g) => B.sessions[g.mid].stage === want) || groups[0]).mid;
   const stage = B.sessions[mid].stage, seg = "p" + stage.toLowerCase();
   const bn = bview.mid === mid && B.boards[mid][bview.b] ? Number(bview.b) : groups.find((g) => g.mid === mid).nums[0];
@@ -1578,8 +1583,8 @@ function pairsBoardsExample(v, ev, d) {
   const table = `<div class="fqbox"><div class="tblwrap fqw"><table class="fq fp"><thead><tr><th class="l">Session</th><th class="l">N-S</th><th class="l">E-W</th><th class="rm">Contract</th><th>Lead</th><th>Tricks</th><th>Score</th><th class="rm">X-IMPs</th></tr></thead>
     <tbody>${evOrder.map((k) => evHead(k, 8) + order(rows.filter((r) => r.evk === k)).map(row).join("")).join("")}</tbody></table></div></div>`;
   const gi = Math.max(0, groups.findIndex((g) => g.mid === mid)), cur = groups[gi];
-  const roundOf = (n) => (sx.firstRound - 1) + Math.floor((n - sx.first) / sx.bpr) + 1;
-  const nav = boardsNav(groups, gi, bn, roundOf);
+  const roundOf = (n) => roundIn(sx, n);
+  const nav = boardsNav(groups, gi, bn);
   const rnd = roundOf(bn);
   const freqUrl = `https://vugraph.lovebridge.com/screen/${sx.server}/${sx.seg}?screen=frequency&board=${bn}&round=${rnd}`;
   v.innerHTML = `${back}<div class="rhead"><h2>${suit(ev)}${esc(EVENTS[ev].name)} · ${esc(stage)}</h2></div>
@@ -1624,7 +1629,7 @@ function boardsExample(v, ev, d) {
     for (let r = 0; r < sx.rounds; r++) {
       const nums = Array.from({ length: sx.bpr }, (_, k) => sx.first + r * sx.bpr + k).filter((b) => (B.boards[mid] || {})[b]);
       if (!nums.length) continue;
-      groups.push({ mid, day: sx.day, kind: sx.ko ? "Segment" : "Match", label: sx.ko ? `${ownOf(sx.seg).join(", ") || "Knockout"} · Segment ${segNo(sx, nums[0])}` : `Round robin · Match ${sx.firstRound + r}`, nums });
+      groups.push({ mid, day: sx.day, kind: sx.ko ? "Segment" : "Match", short: sx.ko ? `${ownOf(sx.seg).join(", ") || "Knockout"} · Seg ${segNo(sx, nums[0])}` : `Match ${sx.firstRound + r}`, label: sx.ko ? `${ownOf(sx.seg).join(", ") || "Knockout"} · Segment ${segNo(sx, nums[0])}` : `Round robin · Match ${sx.firstRound + r}`, nums });
     }
   });
   let mid = bview.mid && B.boards[bview.mid] && evSegs.has(B.sessions[bview.mid].seg) ? bview.mid : (groups.find((g) => B.sessions[g.mid].seg === bview.seg) || groups[0]).mid;
