@@ -1658,7 +1658,7 @@ function boardsExample(v, ev, d) {
       const ia = (onsHome ? hi : vi) || 0, ic = (onsHome ? vi : hi) || 0;
       const where = s2.ko ? `${stageOf(evk, s2, base(home), base(vis))} · Seg ${segNo(s2, Number(b2))}` : `Round robin · Match ${round}`;
       const [ons, oew, cns, cew] = seats || [];
-      rows.push({ evk, where, a, c, ns: [ons, cns], ew: [oew, cew], open, closed, ia, ic, cur: m2 === mid, board: Number(b2), lb: `https://vugraph.lovebridge.com/screen/${s2.server}/${s2.seg}?screen=score-card&calcTableId=${encodeURIComponent(calc)}&round=${round}` });
+      rows.push({ evk, where, a, c, ns: [ons, cns], ew: [oew, cew], open, closed, ia, ic, cur: m2 === mid || s2.day === sx.day, board: Number(b2), lb: `https://vugraph.lovebridge.com/screen/${s2.server}/${s2.seg}?screen=score-card&calcTableId=${encodeURIComponent(calc)}&round=${round}` });
     });
   }));
   const order = (r) => [r.cur ? 0 : 1, r.evk === ev ? 0 : 1, r.evk, r.where];
