@@ -1558,7 +1558,7 @@ function pairsBoardsExample(v, ev, d) {
   const roundIn = (sx, n) => (sx.firstRound - 1) + Math.floor((n - sx.first) / sx.bpr) + 1;
   const groups = mine.map(([mid, sx]) => {
     const nums = Object.keys(B.boards[mid] || {}).map(Number).sort((a, b) => a - b), parts = [];
-    nums.forEach((n) => { const r = roundIn(sx, n), last = parts[parts.length - 1]; last && last.r === r ? last.nums.push(n) : parts.push({ r, label: `Round ${r}`, nums: [n] }); });
+    nums.forEach((n) => { const r = roundIn(sx, n), last = parts[parts.length - 1]; last && last.r === r ? last.nums.push(n) : parts.push({ r, label: `${partOf(mid, sx)} · Round ${r}`, nums: [n] }); });
     return { mid, day: sx.day, kind: "Session", label: `${sx.stage} · ${partOf(mid, sx)}`, nums, parts };
   }).filter((g) => g.nums.length);
   const mid = bview.mid && B.boards[bview.mid] && groups.some((g) => g.mid === bview.mid) ? bview.mid : (groups.find((g) => B.sessions[g.mid].stage === want) || groups[0]).mid;
