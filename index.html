@@ -175,6 +175,7 @@ svg.arrows path.h { fill: var(--rule); opacity: .5; }
 .bdeal { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; margin: 6px 0 14px; }
 .compass { display: grid; grid-template-columns: repeat(3, minmax(132px, auto)); gap: 8px 14px; border: 1px solid var(--line); background: var(--surface); padding: 14px 16px; }
 .compass .hand { font-family: "Roboto Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; font-size: 14px; line-height: 1.45; white-space: pre; }
+.compass .hand span[class^="su-"] { display: inline-block; width: 1.25ch; text-align: center; font-family: "Segoe UI Symbol", "Apple Symbols", "DejaVu Sans", sans-serif; font-variant-emoji: text; }
 .compass .hand b { display: block; font-family: var(--font-body); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .compass .n { grid-column: 2; grid-row: 1; } .compass .w { grid-column: 1; grid-row: 2; } .compass .e { grid-column: 3; grid-row: 2; } .compass .s { grid-column: 2; grid-row: 3; }
 /* Vulnerability box: a square cut by its diagonals; each side's triangle is red when that side is vulnerable */
@@ -202,6 +203,9 @@ table.fq .dcl { display: inline-block; width: 1.3em; text-align: center; }
 table.fq td.ev { font-weight: 700; }
 table.fq td.ev i { display: inline-block; width: 8px; height: 8px; margin-right: 6px; background: var(--ec); vertical-align: 1px; }
 table.fq td.rm { border-left: 2px solid var(--rule); }
+table.fq tr.evh td { background: var(--surface); text-align: left; font-size: 13.5px; font-weight: 700; color: var(--ink); padding-top: 9px; padding-bottom: 7px; }
+table.fq tr.evh td i { display: inline-block; width: 10px; height: 10px; margin-right: 7px; background: var(--ec); vertical-align: 0; }
+table.fq tbody tr.evh:not(:first-child) td { border-top: 3px solid var(--rule); }
 table.fq tr.grp td { background: var(--head); font-size: 12px; font-weight: 700; text-align: left; color: var(--muted); }
 table.fq tbody tr.m1:not(:first-child) td { border-top: 2px solid var(--rule); }
 table.fq td[rowspan] { vertical-align: middle; }
@@ -211,18 +215,19 @@ table.fq a { white-space: nowrap; }
 .rsec:has(.fqbox) { grid-template-columns: minmax(0, 1fr); }
 /* Fixed column widths: every Boards table keeps one size from board to board and event to event.
    The table width is the sum of the columns (each width + 16px padding + 1px border). */
-table.fq { table-layout: fixed; width: 1094px; }
-table.fq.fp { width: 896px; }
+table.fq { table-layout: fixed; width: 1166px; }
 table.fq td, table.fq th { overflow: hidden; text-overflow: ellipsis; }
 table.fq th:nth-child(1) { width: 170px; } table.fq th:nth-child(2) { width: 50px; }
 table.fq th:nth-child(3), table.fq th:nth-child(4) { width: 190px; }
 table.fq th:nth-child(5) { width: 64px; } table.fq th:nth-child(6) { width: 40px; } table.fq th:nth-child(7) { width: 48px; }
-table.fq th:nth-child(8) { width: 48px; } table.fq th:nth-child(9) { width: 38px; } table.fq th:nth-child(10) { width: 86px; }
+table.fq th:nth-child(8) { width: 48px; } table.fq th:nth-child(9) { width: 38px; } table.fq th:nth-child(10) { width: 56px; } table.fq th:nth-child(11) { width: 86px; }
 table.fq.fp th:nth-child(1) { width: 130px; } table.fq.fp th:nth-child(2), table.fq.fp th:nth-child(3) { width: 190px; }
 table.fq.fp th:nth-child(4) { width: 64px; } table.fq.fp th:nth-child(5) { width: 40px; } table.fq.fp th:nth-child(6) { width: 48px; }
-table.fq.fp th:nth-child(7) { width: 48px; } table.fq.fp th:nth-child(8) { width: 50px; }
+table.fq.fp th:nth-child(7) { width: 48px; } table.fq.fp th:nth-child(8) { width: 56px; }
+table.fq.fp { width: 902px; }
 .fqtop { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 16px 0 6px; }
 .fqtop h4.fqh { margin: 0; }
+.fqtop.fqend { justify-content: flex-end; margin-top: 4px; }
 .fqsort { display: inline-flex; align-items: center; gap: 0; font-size: 12px; }
 .fqsort span { color: var(--muted); font-weight: 600; margin-right: 8px; }
 .fqsort button { border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 4px 10px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
@@ -257,6 +262,7 @@ table.x td.tot.q2 { color: var(--muted); }
 table.x tbody tr.hl td, table.x tbody tr td.hlc, table.x thead th.hlc { background: color-mix(in srgb, var(--c) 22%, var(--surface)); }
 table.x tbody tr.hl td.self { background: color-mix(in srgb, var(--c) 34%, var(--surface)); }
 .xkey { margin: 0 auto; font-size: 12.5px; color: var(--muted); }
+.xkey.xclick { margin-top: 4px; color: var(--ink); font-weight: 600; }
 .xkey b.q1 { color: var(--c); } .xkey b.q2 { color: var(--muted); }
 /* Instant player popover (positioned by script so scroll containers don't clip it) */
 .tm[data-team] { cursor: help; text-decoration: underline dotted color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: 3px; }
@@ -1370,7 +1376,7 @@ function crossTable(rr, roster, d) {
   const table = `<div class="tblwrap"><table class="x"><thead><tr><th class="rkh">Rank</th><th class="l">Team</th><th>Total</th>${carry ? "<th>Carry</th>" : ""}${x.teams.map((t, j) => `<th data-col="${j}">${esc(no(t))}</th>`).join("")}${hasBye ? "<th>Bye</th>" : ""}</tr></thead><tbody>${
     x.teams.map((a, i) => `<tr data-row="${i}"${i > 0 && q(a) !== q(x.teams[i - 1]) ? ' class="gs"' : ""}><td class="rk">${(byTeam[a] || [])[ci("rank")] ?? ""}</td><td class="l team" data-row="${i}"><span class="no">${esc(no(a))}.</span>${tm(a, roster)}</td><td class="tot ${q(a)}">${f2((byTeam[a] || [])[ci("total_vp")])}</td>${carry ? `<td>${f2((byTeam[a] || [])[ci("carryover_vp_from_rr1")])}</td>` : ""}${x.teams.map((b, j) => cell(a, b, j)).join("")}${hasBye ? `<td>${f2((x.bye || {})[a])}</td>` : ""}</tr>`).join("")
   }</tbody></table></div>`;
-  const key = `<p class="xkey">Teams are listed in finishing order; column numbers are team numbers. Each box shows the row team's VPs with the IMP score underneath; click an IMP score to open that match on LoveBridge. ${usa1.size ? '<b class="q1">Colored totals</b> qualified for the USA1 knockout' : ""}${usa2.size ? ', <b class="q2">grey totals</b> for USA2' : ""}. Thick lines separate the qualifiers for each knockout. Click anywhere in a row to highlight that team.</p>`;
+  const key = `<p class="xkey">Teams are listed in finishing order; column numbers are team numbers. Each box shows the row team's VPs with the IMP score underneath. ${usa1.size ? '<b class="q1">Colored totals</b> qualified for the USA1 knockout' : ""}${usa2.size ? ', <b class="q2">grey totals</b> for USA2' : ""}. Thick lines separate the qualifiers for each knockout. Click anywhere in a row to highlight that team.</p><p class="xkey xclick">Click an IMP score to open that match's score card on LoveBridge.</p>`;
   return table + key;
 }
 function bracket(pfx, d, roster) {
@@ -1474,7 +1480,12 @@ function teamsResults(ev, d, roster) {
 // ---------- 2024 Example: Boards ----------
 // boards-2024.json: the 2024 U26 and U21 boards from LoveBridge (made by scoring/export_boards_2024.py)
 let BOARDS24 = null, boards24Loading = false, boardsSort = "match";
-const SUITS = [["♠", "s"], ["♥", "h"], ["♦", "d"], ["♣", "c"]];
+const SUITS = [["♠\uFE0E", "s"], ["♥\uFE0E", "h"], ["♦\uFE0E", "d"], ["♣\uFE0E", "c"]];
+// IMP scale (WBF) and cross-IMPs: the average IMPs a score wins against every other score
+const IMPSCALE = [20, 50, 90, 130, 170, 220, 270, 320, 370, 430, 500, 600, 750, 900, 1100, 1300, 1500, 1750, 2000, 2250, 2500, 3000, 3500, 4000];
+const impOf = (d) => { const n = IMPSCALE.filter((t) => Math.abs(d) >= t).length; return d < 0 ? -n : n; };
+const xImp = (s, all) => { if (s === null || s === undefined) return null; const o = all.filter((x) => x !== null && x !== undefined); if (o.length < 2) return null; let t = 0, seen = false; o.forEach((x) => { if (!seen && x === s) { seen = true; return; } t += impOf(s - x); }); return t / (o.length - 1); };
+const xImpTxt = (v) => v === null || v === undefined ? "" : v > 0 ? `+${v.toFixed(2)}` : v.toFixed(2);
 const SUITOF = { S: 0, H: 1, D: 2, C: 3 };
 const card = (r) => String(r || "").replace(/10/g, "T");
 const suitSpan = (k) => `<span class="su-${SUITS[k][1]}">${SUITS[k][0]}</span>`;
@@ -1562,22 +1573,19 @@ function pairsBoardsExample(v, ev, d) {
   const order = (list) => [...list].sort((p, q) => scoreOf(q) - scoreOf(p) || String(p.ns).localeCompare(String(q.ns)));
   const row = (r) => `<tr class="sc"><td class="l">${esc(r.where)}</td><td class="l">${esc(r.ns)}</td><td class="l">${esc(r.ew)}</td><td class="rm">${contractHtml(r.x[0])}${declHtml(r.x[1])}</td><td>${leadHtml(r.x[2])}</td><td>${tricksOf(r.x)}</td><td>${signed(r.x[4])}</td><td class="rm">${impTxt(r.imp)}</td></tr>`;
   const evOrder = [...new Set([ev, ...rows.map((r) => r.evk)])].filter((k) => rows.some((r) => r.evk === k));
-  const evTable = (k) => {
-    const name = EVENTS[k] ? EVENTS[k].name : k.toUpperCase();
-    return `<div class="fqbox"><div class="fqtop"><h4 class="fqh" style="--ec:${EVENTS[k] ? color(k) : "var(--muted)"}"><i></i>${esc(name)}</h4></div>
-    <div class="tblwrap fqw"><table class="fq fp"><thead><tr><th class="l">Session</th><th class="l">N-S</th><th class="l">E-W</th><th class="rm">Contract</th><th>Lead</th><th>Tricks</th><th>Score</th><th class="rm">IMPs</th></tr></thead>
-    <tbody>${order(rows.filter((r) => r.evk === k)).map(row).join("")}</tbody></table></div></div>`;
-  };
-  const evNames = evOrder.map((k) => EVENTS[k] ? EVENTS[k].name : k.toUpperCase());
+  // One table for every event that played the deal, with a header row for each event
+  const evHead = (k, n) => `<tr class="evh"><td colspan="${n}" style="--ec:${EVENTS[k] ? color(k) : "var(--muted)"}"><i></i>${esc(EVENTS[k] ? EVENTS[k].name : k.toUpperCase())}</td></tr>`;
+  const table = `<div class="fqbox"><div class="tblwrap fqw"><table class="fq fp"><thead><tr><th class="l">Session</th><th class="l">N-S</th><th class="l">E-W</th><th class="rm">Contract</th><th>Lead</th><th>Tricks</th><th>Score</th><th class="rm">X-IMPs</th></tr></thead>
+    <tbody>${evOrder.map((k) => evHead(k, 8) + order(rows.filter((r) => r.evk === k)).map(row).join("")).join("")}</tbody></table></div></div>`;
   const gi = Math.max(0, groups.findIndex((g) => g.mid === mid)), cur = groups[gi];
   const roundOf = (n) => (sx.firstRound - 1) + Math.floor((n - sx.first) / sx.bpr) + 1;
   const nav = boardsNav(groups, gi, bn, roundOf);
   const rnd = roundOf(bn);
   const freqUrl = `https://vugraph.lovebridge.com/screen/${sx.server}/${sx.seg}?screen=frequency&board=${bn}&round=${rnd}`;
-  v.innerHTML = `${back}<div class="rhead"><h2>${suit(ev)}${esc(EVENTS[ev].name)} · ${esc(stage)}</h2><p>Every table that played each board, including the other events that played the same deal (${esc(evNames.join(" and "))} on this board). IMPs are cross-IMPs for North-South.</p></div>
+  v.innerHTML = `${back}<div class="rhead"><h2>${suit(ev)}${esc(EVENTS[ev].name)} · ${esc(stage)}</h2></div>
     <div class="bgrp">${nav}</div>
     <section class="rsec"><h3>${icon("grid")}Board ${bn} <small>${esc(cur.label)} · Round ${rnd} · ${esc(bdDay(cur.day))}</small></h3>
-    ${deal ? dealHtml(deal, bn, linkChips([{ label: "This board on LoveBridge", url: freqUrl, kind: "lb" }])) : linkChips([{ label: "This board on LoveBridge", url: freqUrl, kind: "lb" }])}${evOrder.map(evTable).join("")}</section>`;
+    ${deal ? dealHtml(deal, bn, linkChips([{ label: "This board on LoveBridge", url: freqUrl, kind: "lb" }])) : linkChips([{ label: "This board on LoveBridge", url: freqUrl, kind: "lb" }])}${table}</section>`;
   boardsNavEvents(v, groups, (m, b) => { bview = { seg: "p" + B.sessions[m].stage.toLowerCase(), mid: m, b }; try { history.replaceState(null, "", "#" + rhash()); } catch {} renderResults(); });
 }
 function boardsExample(v, ev, d) {
@@ -1644,37 +1652,39 @@ function boardsExample(v, ev, d) {
   const order = (r) => [r.cur ? 0 : 1, r.evk === ev ? 0 : 1, r.evk, r.where];
   rows.sort((p, q) => { const a = order(p), b = order(q); for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] < b[i] ? -1 : 1; return 0; });
   const room = (x) => x ? `<td class="rm">${contractHtml(x[0])}${declHtml(x[1])}</td><td>${leadHtml(x[2])}</td><td>${x[0] && !/^pass/i.test(x[0]) && x[3] !== null ? Number(x[0][0]) + 6 + Number(x[3]) : ""}</td><td>${signed(x[4])}</td>` : `<td class="rm"></td><td></td><td></td><td></td>`;
+  // Every N-S score in each event, for cross-IMPs
+  const xAll = {};
+  rows.forEach((r) => [r.open, r.closed].forEach((x) => { if (x && x[4] !== null && x[4] !== undefined) (xAll[r.evk] = xAll[r.evk] || []).push(Number(x[4])); }));
   // Each table of a match: its pairs (team names if LoveBridge has no lineup), result, and IMPs to N-S
   const tablesOf = (r) => {
     const net = (r.ia || 0) - (r.ic || 0), where = `${r.where}${r.board !== bn ? ` · Bd ${r.board}` : ""}`;
-    return [{ where, room: "Open", ns: r.ns[0] || r.a, ew: r.ew[0] || r.c, x: r.open, imp: net, lb: r.lb },
-            { where, room: "Closed", ns: r.ns[1] || r.c, ew: r.ew[1] || r.a, x: r.closed, imp: -net, lb: r.lb }];
+    const sc = (x) => x && x[4] !== null && x[4] !== undefined ? Number(x[4]) : null, all = xAll[r.evk] || [];
+    return [{ where, room: "Open", ns: r.ns[0] || r.a, ew: r.ew[0] || r.c, x: r.open, imp: net, xi: xImp(sc(r.open), all), lb: r.lb },
+            { where, room: "Closed", ns: r.ns[1] || r.c, ew: r.ew[1] || r.a, x: r.closed, imp: -net, xi: xImp(sc(r.closed), all), lb: r.lb }];
   };
   const lbLink = (t) => `<a href="${esc(t.lb)}" target="_blank" rel="noopener">LoveBridge ↗</a>`;
-  const cells = (t) => `<td class="l">${t.room}</td><td class="l">${esc(t.ns)}</td><td class="l">${esc(t.ew)}</td>${room(t.x)}<td class="rm">${signed(t.imp)}</td>`;
+  const cells = (t) => `<td class="l">${t.room}</td><td class="l">${esc(t.ns)}</td><td class="l">${esc(t.ew)}</td>${room(t.x)}<td class="rm">${signed(t.imp)}</td><td>${xImpTxt(t.xi)}</td>`;
   // By match: two rows for each match, one for each table
   const row = (r) => { const [o, c] = tablesOf(r); return `<tr class="m1"><td class="l" rowspan="2">${esc(o.where)}</td>${cells(o)}<td rowspan="2">${lbLink(o)}</td></tr><tr class="m2">${cells(c)}</tr>`; };
   // By score: every table on its own row, highest N-S score first
   const scoreOf = (t) => t.x && t.x[4] !== null && t.x[4] !== undefined ? Number(t.x[4]) : -Infinity;
   const byScore = (list) => list.flatMap(tablesOf).sort((p, q) => scoreOf(q) - scoreOf(p)).map((t) => `<tr class="sc"><td class="l">${esc(t.where)}</td>${cells(t)}<td>${lbLink(t)}</td></tr>`).join("");
-  // One table for each event: this event first, then any other event that played the same deal
+  // One table for every event that played the deal (this event first), with a header row for each event
   const evOrder = [...new Set([ev, ...rows.map((r) => r.evk)])].filter((k) => rows.some((r) => r.evk === k));
-  const evTable = (k) => {
+  const evHead = (k) => `<tr class="evh"><td colspan="11" style="--ec:${EVENTS[k] ? color(k) : "var(--muted)"}"><i></i>${esc(EVENTS[k] ? EVENTS[k].name : k.toUpperCase())}</td></tr>`;
+  const evBody = (k) => {
     const mine = rows.filter((r) => r.evk === k), here = mine.filter((r) => r.cur), more = mine.filter((r) => !r.cur);
-    const name = EVENTS[k] ? EVENTS[k].name : k.toUpperCase();
-    const sortBtn = (m, label) => `<button type="button" data-sort="${m}" aria-pressed="${boardsSort === m}">${label}</button>`;
-    return `<div class="fqbox"><div class="fqtop"><h4 class="fqh" style="--ec:${EVENTS[k] ? color(k) : "var(--muted)"}"><i></i>${esc(name)}</h4>
-    <div class="fqsort" role="group" aria-label="Sort by"><span>Sort by</span>${sortBtn("match", "Match")}${sortBtn("score", "Score")}</div></div>
-    <div class="tblwrap fqw"><table class="fq"><thead><tr><th class="l">Match</th><th class="l">Room</th><th class="l">N-S</th><th class="l">E-W</th><th class="rm">Contract</th><th>Lead</th><th>Tricks</th><th>Score</th><th class="rm">IMPs</th><th></th></tr></thead>
-    <tbody>${boardsSort === "score" ? byScore(mine) : `${here.map(row).join("")}${here.length && more.length ? `<tr class="grp"><td colspan="10">Other matches that played this board</td></tr>` : ""}${more.map(row).join("")}`}</tbody></table></div></div>`;
+    return evHead(k) + (boardsSort === "score" ? byScore(mine) : `${here.map(row).join("")}${here.length && more.length ? `<tr class="grp"><td colspan="11">Other matches that played this board</td></tr>` : ""}${more.map(row).join("")}`);
   };
-  const table = evOrder.map(evTable).join("");
-  const evNames = [...new Set(rows.map((r) => r.evk))].map((k) => EVENTS[k] ? EVENTS[k].name : k.toUpperCase());
+  const sortBtn = (m, label) => `<button type="button" data-sort="${m}" aria-pressed="${boardsSort === m}">${label}</button>`;
+  const table = `<div class="fqbox"><div class="fqtop fqend"><div class="fqsort" role="group" aria-label="Sort by"><span>Sort by</span>${sortBtn("match", "Match")}${sortBtn("score", "Score")}</div></div>
+    <div class="tblwrap fqw"><table class="fq"><thead><tr><th class="l">Match</th><th class="l">Room</th><th class="l">N-S</th><th class="l">E-W</th><th class="rm">Contract</th><th>Lead</th><th>Tricks</th><th>Score</th><th class="rm">IMPs</th><th>X-IMPs</th><th></th></tr></thead>
+    <tbody>${evOrder.map(evBody).join("")}</tbody></table></div></div>`;
   // A dropdown for the match (or segment), then that match's board numbers
   const gi = Math.max(0, groups.findIndex((g) => g.mid === mid && g.nums.includes(bn))), cur = groups[gi];
   const nav = boardsNav(groups, gi, bn);
   const freqUrl = `https://vugraph.lovebridge.com/screen/${sx.server}/${sx.seg}?screen=frequency&board=${bn}&round=${segNo(sx, bn)}`;
-  v.innerHTML = `${back}<div class="rhead"><h2>${suit(ev)}${esc(EVENTS[ev].name)} · ${esc(own.join(", ") || "Boards")}</h2><p>Every table that played each board, including the other events that played the same deal (${esc(evNames.join(" and "))} on this board). Open a match's score card on LoveBridge for the bidding and play.</p></div>
+  v.innerHTML = `${back}<div class="rhead"><h2>${suit(ev)}${esc(EVENTS[ev].name)} · ${esc(own.join(", ") || "Boards")}</h2></div>
     <div class="bgrp">${nav}</div>
     <section class="rsec"><h3>${icon("grid")}Board ${bn} <small>${esc(cur.label)} · ${esc(bdDay(cur.day))}</small></h3>
     ${deal ? dealHtml(deal, bn, linkChips([{ label: "This board on LoveBridge", url: freqUrl, kind: "lb" }])) : linkChips([{ label: "This board on LoveBridge", url: freqUrl, kind: "lb" }])}${table}</section>`;
