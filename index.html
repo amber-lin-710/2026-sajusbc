@@ -717,7 +717,7 @@ footer { margin-top: 28px; font-size: 13px; color: var(--muted); }
 <script src="draw-data.js?v=5b14b1e4"></script>
 <script>
 const EVENTS = {
-  u26:  { name: "U26 Open", sub: "Teams", suit: "♠" },
+  u26:  { name: "Mitch Dunitz U26 Open", plain: "U26 Open", sub: "Teams", suit: "♠" },
   u21:  { name: "U21 Open", sub: "Teams", suit: "♣" },
   u26w: { name: "U26 Women", sub: "Pairs", suit: "♦" },
   u16:  { name: "U16 Open", sub: "Pairs", suit: "♥" },
@@ -865,7 +865,7 @@ const DAYS = [
     label: { u26: "Training camp", u21: "Training camp", u16: "Arrivals day" },
     count: { u26: "11 teams", u21: "7 teams" },
     items: [...campSun("u26"), ...campSun("u21"), ...arrive("u16"),
-      ...["u26", "u21"].map((ev) => ({ ...span("20:00", "22:00", "Optional: U21/U26 suit combo contest (multiple choice)", "Prize: $100 Uber Eats gift card", true), ev })),
+      ...["u26", "u21"].map((ev) => ({ ...span("20:00", "22:00", "Optional: U21 and Mitch Dunitz U26 suit combo contest (multiple choice)", "Prize: $100 Uber Eats gift card", true), ev })),
     ] },
   { id: "dec28", dow: "Mon", date: "Dec 28", long: "Monday, December 28",
     label: { u26: "Round robin\n6 × 10 boards", u21: "Round robin\n7 × 8 boards", u26w: "Arrivals day", u16: "Training camp" },
@@ -874,7 +874,7 @@ const DAYS = [
       ...play("u26", U26_RR, "Match", 1, 10, 1, U26_MEALS),
       ...play("u21", U21_RR, "Match", 1, 8, 1, U21_MEALS),
       ...campDay1("u16"), ...arrive("u26w"),
-      ...["u26", "u21"].map((ev) => ({ ...span("20:00", "22:00", "Optional: U21/U26 mentor review", "", true), ev })),
+      ...["u26", "u21"].map((ev) => ({ ...span("20:00", "22:00", "Optional: U21 and Mitch Dunitz U26 mentor review", "", true), ev })),
       { ...span("20:00", "22:00", "Optional: U16 suit combo quiz", "Prize: $100 Uber Eats gift card", true), ev: "u16" },
       { ...span("20:00", "22:00", "Optional: Join U16 suit combo quiz", "Prize: $100 Uber Eats gift card", true), ev: "u26w", notOverview: true },
     ] },
@@ -993,7 +993,7 @@ const A = (url, label) => `<a href="${url}" target="_blank" rel="noopener">${lab
 const MAIL = (e) => `<a href="mailto:${e}">${e}</a>`;
 const FAQ = [
   { h: "Rules", items: [
-    { q: "Where are the Conditions of Contest?", a: `<p><b>Two documents, linked here.</b> The ${A("https://docs.google.com/document/d/1u-wwrO-wNUmkQCj5mmMEEXt0PSsOpkKfLqZOJbbG6mM/edit?tab=t.0", "2026 Sam Amer JUSBC Conditions of Contest")} cover the U26 Open, U21 Open, U26 Women and U16 Open. They are read together with the ${A("https://docs.google.com/document/d/1CLqqW9aE-dnsPHgUZdH-UAct_9RWCusjqGi2vLSujbQ/edit?usp=sharing", "USBF 2026 General Conditions of Contest")}.</p>` },
+    { q: "Where are the Conditions of Contest?", a: `<p><b>Two documents, linked here.</b> The ${A("https://docs.google.com/document/d/1u-wwrO-wNUmkQCj5mmMEEXt0PSsOpkKfLqZOJbbG6mM/edit?tab=t.0", "2026 Sam Amer JUSBC Conditions of Contest")} cover the Mitch Dunitz U26 Open, U21 Open, U26 Women and U16 Open. They are read together with the ${A("https://docs.google.com/document/d/1CLqqW9aE-dnsPHgUZdH-UAct_9RWCusjqGi2vLSujbQ/edit?usp=sharing", "USBF 2026 General Conditions of Contest")}.</p>` },
     { q: "What system rules apply?", a: `<p><b>ACBL Open+ Convention Chart.</b> Play is under the ${A("https://usbf.org/docs/COC/CONVENTION-CHARTS-For-USBF.pdf", "ACBL Open+ Convention Chart")}. Each pair submits a System Summary Form on usbf.org at least two weeks before the event (log in, then User Menu → Create/Edit SSF) and links an ACBL convention card to it. See the ${A("https://usbf.org/system-regunations-2/system-summary-form-guidelines", "System Summary Form guidelines")}.</p>` },
     { q: "Can I bring my phone into the playing room?", a: `<p><b>No.</b> Phones, laptops, tablets, earbuds, smartwatches and smart rings are not allowed in the playing room. Health aids and devices pre-approved by the director are fine. Staff may do random checks.</p><ul><li>First offense: 3 VP (round robin and pairs) or 10 IMPs (knockouts). If a second member of the same team or pair is also caught, the team or pair is eliminated.</li><li>Second offense: 9 VP or 30 IMPs.</li><li>Third offense: elimination.</li></ul>` },
     { q: "What do I need to sign?", a: `<p><b>Two forms, before play starts:</b> the USBF Competitor's Agreement and the Junior Competitor Agreement/Waiver.</p>` },
@@ -1167,7 +1167,7 @@ const NEWS = [
   { date: "Saturday, December 12, 2026", items: [
     { title: "U21 round-robin draw posted", html: `<p>The draw for the U21 Open round robin is on the Results page. U21 is a double round robin; teams with more than four players must line up so that every player plays against each team at least once.</p><p>U26 is a single round robin, so we will not publish its draw ahead of time. Both teams will be blind going in.</p><div class="links"><button class="drawlink" data-draw="u21" style="--c:${color("u21")}">${suit("u21")}U21 Open draw</button></div>` },
     { title: "New FAQ and Santa Clara pages", html: `<p>The FAQ covers the Conditions of Contest, system rules, electronic devices and how to watch. The Santa Clara page has restaurants, things to do and escape rooms near the hotel.</p><p>California's Great America is closed during the event, so it is not an option this year.</p><div class="links"><button class="drawlink" data-page="faq" style="--c:var(--rule)">${icon("help")}FAQ</button><button class="drawlink" data-page="city" style="--c:var(--rule)">${icon("pin")}Santa Clara</button></div>` },
-    { title: "The trophies and medals have arrived!", html: `<p>The event winners of each category will have their names engraved on a perpetual trophy, which will live in the Palo Alto Bridge Club.</p><p>1st and 2nd place teams in the U26 and U21 events and 1st, 2nd, and 3rd place pairs in the U26 Women and U16 events will be awarded individual medals.</p><div class="nphotos"><figure class="nphoto"><img src="photos/news/trophies-2026-12-12.jpg" alt="The 2026 Sam Amer JUSBC trophies" loading="lazy"><figcaption>Trophies. Engravings have not been added yet.</figcaption></figure><figure class="nphoto"><img src="photos/news/medals-2026-12-13.jpg" alt="Gold, silver and bronze USBF medals on red, white and blue ribbons" loading="lazy"><figcaption>Gold, silver and bronze medals.</figcaption></figure></div>` },
+    { title: "The trophies and medals have arrived!", html: `<p>The event winners of each category will have their names engraved on a perpetual trophy, which will live in the Palo Alto Bridge Club.</p><p>1st and 2nd place teams in the Mitch Dunitz U26 Open and U21 Open events and 1st, 2nd, and 3rd place pairs in the U26 Women and U16 events will be awarded individual medals.</p><div class="nphotos"><figure class="nphoto"><img src="photos/news/trophies-2026-12-12.jpg" alt="The 2026 Sam Amer JUSBC trophies" loading="lazy"><figcaption>Trophies. Engravings have not been added yet.</figcaption></figure><figure class="nphoto"><img src="photos/news/medals-2026-12-13.jpg" alt="Gold, silver and bronze USBF medals on red, white and blue ribbons" loading="lazy"><figcaption>Gold, silver and bronze medals.</figcaption></figure></div>` },
     { title: "Hotel room confirmations sent", html: `<p>Hotel room confirmations have been sent out. If you have any questions, please email <a href="mailto:amber.y.lin@gmail.com">amber.y.lin@gmail.com</a>.</p>` },
   ] },
 ];
@@ -1217,15 +1217,15 @@ const MENTORS = ["Tom Carmichael", "Chris Chen", "Steve Chen", "Will Duan", "Cor
 const MEDAL_PLACE = { Gold: 1, Silver: 2, Bronze: 3 };
 function renderPast() {
   const P = window.PAST || [], F = window.PAST_FEATURE, el = document.getElementById("page-past");
-  const evName = (c) => c.ev ? EVENTS[c.ev].name : c.name;
+  const evName = (c) => c.ev ? (EVENTS[c.ev].plain || EVENTS[c.ev].name) : c.name;
   // Featured cycle: 2024 JUSBC -> 2025 World Youth Championships
   const tally = { Gold: 0, Silver: 0, Bronze: 0 };
   F.medals.forEach((m) => tally[m.medal]++);
   // Hero: championship logo, then the medal count, then the four medal teams in a 2 × 2 grid
   const medalsHtml = `<div class="hero">${F.logo ? `<img class="hlogo2" src="${esc(F.logo.src)}" alt="${esc(F.logo.alt)}">` : ""}
     <div class="hcount">${["Gold", "Silver", "Bronze"].filter((m) => tally[m]).map((m) => `<div>${medal(MEDAL_PLACE[m])}<b>${tally[m]}</b><span>${m}</span></div>`).join("")}</div>
-    <ul class="hmed">${F.medals.map((m) => `<li style="--c:${color(m.ev)}">${medal(MEDAL_PLACE[m.medal])}<span><b>${suit(m.ev)}${EVENTS[m.ev].name} ${esc(m.team)}</b><small>${m.medal} medal</small></span></li>`).join("")}</ul></div>`;
-  const winner = (w) => `<figure class="wcard" style="--c:${color(w.ev)}">${w.photo ? `<img src="${esc(w.photo)}" alt="${esc(`${EVENTS[w.ev].name} ${w.label}: ${w.names}`)}" loading="lazy">` : `<div class="wph"><span>${suit(w.ev)}</span>Photo coming soon</div>`}<figcaption><span class="wk">${suit(w.ev)}${EVENTS[w.ev].name} · ${esc(w.label)}</span><b>${esc(w.title)}</b><span class="wn">${esc(w.names)}</span>${w.medal ? `<span class="wm">${medal(MEDAL_PLACE[w.medal])}Won ${w.medal.toLowerCase()} at the 2025 World Youth Championships</span>` : ""}${w.photo ? `<small>${w.world_photo ? "At the 2025 World Youth Championships" : ""}${w.credit ? ` · Photo: ${esc(w.credit)}` : ""}</small>` : ""}</figcaption></figure>`;
+    <ul class="hmed">${F.medals.map((m) => `<li style="--c:${color(m.ev)}">${medal(MEDAL_PLACE[m.medal])}<span><b>${suit(m.ev)}${EVENTS[m.ev].plain || EVENTS[m.ev].name} ${esc(m.team)}</b><small>${m.medal} medal</small></span></li>`).join("")}</ul></div>`;
+  const winner = (w) => `<figure class="wcard" style="--c:${color(w.ev)}">${w.photo ? `<img src="${esc(w.photo)}" alt="${esc(`${EVENTS[w.ev].plain || EVENTS[w.ev].name} ${w.label}: ${w.names}`)}" loading="lazy">` : `<div class="wph"><span>${suit(w.ev)}</span>Photo coming soon</div>`}<figcaption><span class="wk">${suit(w.ev)}${EVENTS[w.ev].name} · ${esc(w.label)}</span><b>${esc(w.title)}</b><span class="wn">${esc(w.names)}</span>${w.medal ? `<span class="wm">${medal(MEDAL_PLACE[w.medal])}Won ${w.medal.toLowerCase()} at the 2025 World Youth Championships</span>` : ""}${w.photo ? `<small>${w.world_photo ? "At the 2025 World Youth Championships" : ""}${w.credit ? ` · Photo: ${esc(w.credit)}` : ""}</small>` : ""}</figcaption></figure>`;
   const shots = [F.team_photo.src, ...F.camp];
   const gallery = `<div class="photos"><figure class="teamshot"><button class="gph" data-i="0" aria-label="Open the Team USA photo"><img src="${esc(F.team_photo.src)}" alt="${esc(F.team_photo.caption)}"></button><figcaption>${esc(F.team_photo.caption)} · Photo: ${esc(F.team_photo.credit)}</figcaption></figure>
     <div class="gallery">${F.camp.map((src, i) => `<button class="gph" data-i="${i + 1}" aria-label="Open photo ${i + 1} of ${F.camp.length}"><img src="${esc(src)}" alt="" loading="lazy"></button>`).join("")}<p class="gcap">From the ${esc(F.event)}</p>${F.album ? `<div class="gcap">${linkChips([{ label: "See all photos in the Google Drive album", url: F.album, kind: "doc" }])}</div>` : ""}</div></div>`;
