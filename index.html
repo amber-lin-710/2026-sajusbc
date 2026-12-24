@@ -874,9 +874,9 @@ const DAYS = [
       ...play("u26", U26_RR, "Match", 1, 10, 1, U26_MEALS),
       ...play("u21", U21_RR, "Match", 1, 8, 1, U21_MEALS),
       ...campDay1("u16"), ...arrive("u26w"),
-      ...["u26", "u21"].map((ev) => ({ ...span("20:00", "22:00", "Optional: U21 and Mitch Dunitz U26 mentor review", "", true), ev })),
-      { ...span("20:00", "22:00", "Optional: U16 suit combo quiz", "Prize: $100 Uber Eats gift card", true), ev: "u16" },
-      { ...span("20:00", "22:00", "Optional: Join U16 suit combo quiz", "Prize: $100 Uber Eats gift card", true), ev: "u26w", notOverview: true },
+      { ...span("20:00", "21:00", "Optional: U16 suit combo quiz", "Prize: $100 Uber Eats gift card", true), ev: "u16" },
+      { ...span("20:00", "21:00", "Optional: Join U16 suit combo quiz", "Prize: $100 Uber Eats gift card", true), ev: "u26w", notOverview: true },
+      ...["u26", "u21", "u26w", "u16"].map((ev) => ({ ...span("21:00", "22:00", "Honoring Mitch Dunitz", ""), ev, noCats: true })),
     ] },
   { id: "dec29", dow: "Tue", date: "Dec 29", long: "Tuesday, December 29",
     label: { u26: "Round robin\n5 × 10 boards", u21: "Round robin\n7 × 8 boards", u26w: "Training camp", u16: "Training camp", chal: "Arrivals day" },
@@ -1872,7 +1872,7 @@ function renderOverview() {
       // Leave out the list of categories when the title already names them (e.g. "U21/U26 suit combo contest")
       const CODE = { u26: "U26", u21: "U21", u26w: "U26W", u16: "U16", chal: "Challenger" };
       const named = (t, ids) => ids.every((id) => new RegExp(`(^|[^A-Za-z0-9])${CODE[id]}(?![A-Za-z0-9])`).test(t));
-      return `<td>${Object.entries(byTitle).map(([t, v]) => eveRow(iconFor(v.it), `${t}${named(t, v.ids) ? "" : ` (${v.evs.join(", ")})`}${v.it.n ? `. ${v.it.n}` : ""}`)).join("")}</td>`;
+      return `<td>${Object.entries(byTitle).map(([t, v]) => eveRow(iconFor(v.it), `${t}${named(t, v.ids) || v.it.noCats ? "" : ` (${v.evs.join(", ")})`}${v.it.n ? `. ${v.it.n}` : ""}`)).join("")}</td>`;
     }).join("")
   }</tr>`;
   return `<div class="viewhead"><h2>Week at a glance</h2><p>Select a category to see its full schedule.</p></div>
