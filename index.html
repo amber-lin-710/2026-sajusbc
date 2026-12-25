@@ -829,6 +829,8 @@ function play(ev, slots, prefix, first, bpr, b0, meals) {
 const arrive = (ev) => [{ ev, s: "12:00", e: "18:00", k: "arrive", t: "Arrivals", n: "Hotel check-in from 4pm" }];
 const span = (s, e, t, n, soft) => ({ ev: "all", s, e, k: "span", t, n, soft });
 const MENTOR = () => span("20:00", "22:00", "Optional mentor review", "", true);
+// Dinner runs to 9pm (Monday and Tuesday), except for categories with something at 8pm
+const lateDinner = (items, skip = []) => items.map((x) => x.k === "meal" && x.t === "Dinner" && !skip.includes(x.ev) ? { ...x, e: "21:00" } : x);
 
 // Teams round robin
 // Teams days: U26 and knockout afternoons start at 3:15pm (90-minute lunch), ending about 7pm
@@ -870,23 +872,23 @@ const DAYS = [
   { id: "dec28", dow: "Mon", date: "Dec 28", long: "Monday, December 28",
     label: { u26: "Round robin\n6 × 10 boards", u21: "Round robin\n7 × 8 boards", u26w: "Arrivals day", u16: "Training camp" },
     count: { u26: "11 teams", u21: "7 teams", u16: "16 pairs" },
-    items: [
+    items: lateDinner([
       ...play("u26", U26_RR, "Match", 1, 10, 1, U26_MEALS),
       ...play("u21", U21_RR, "Match", 1, 8, 1, U21_MEALS),
       ...campDay1("u16"), ...arrive("u26w"),
       { ...span("20:00", "21:00", "Optional: U16 suit combo quiz", "Prize: $100 Uber Eats gift card", true), ev: "u16" },
       { ...span("20:00", "21:00", "Optional: Join U16 suit combo quiz", "Prize: $100 Uber Eats gift card", true), ev: "u26w", notOverview: true },
       ...["u26", "u21", "u26w", "u16"].map((ev) => ({ ...span("21:00", "22:00", "Honoring Mitch Dunitz", ""), ev, noCats: true })),
-    ] },
+    ], ["u16"]) },
   { id: "dec29", dow: "Tue", date: "Dec 29", long: "Tuesday, December 29",
     label: { u26: "Round robin\n5 × 10 boards", u21: "Round robin\n7 × 8 boards", u26w: "Training camp", u16: "Training camp", chal: "Arrivals day" },
     count: { u26: "11 teams", u21: "7 teams", u26w: "8 pairs", u16: "16 pairs" },
-    items: [
+    items: lateDinner([
       ...play("u26", U26_RR.slice(0, 5), "Match", 7, 10, 1, [["13:45","15:15","Lunch"],["17:45","20:00","Dinner"]]),
       ...play("u21", U21_RR, "Match", 8, 8, 1, U21_MEALS),
       ...campDay2("u26w"), ...campDay2("u16"), ...arrive("chal"),
-      span("20:00", "22:00", "Crazy Bridge"),
-    ] },
+      span("21:00", "22:00", "Crazy Bridge"),
+    ]) },
   { id: "dec30", dow: "Wed", date: "Dec 30", long: "Wednesday, December 30",
     label: { u26: "USA1 SF\nUSA2 Stage 1", u21: "USA1 SF", u26w: "Training camp", u16: "Qualifier (1/2)", chal: "Training camp" },
     count: { u26: "4 + 4 teams", u21: "4 teams", u26w: "8 pairs", u16: "16 pairs", chal: "Pairs TBD" },
