@@ -1291,7 +1291,7 @@ function renderCamp() {
   const mentors = [...new Set(rows.map((r) => r.mentor))].sort((a, b) => a === UNASSIGNED ? 1 : b === UNASSIGNED ? -1 : a.split(" ").pop().localeCompare(b.split(" ").pop()) || a.localeCompare(b));
   const matches = [...new Set(rows.map((r) => r.match).filter(Boolean))].sort();
   const cols = csub === "coaching"
-    ? [["player", "Player"], ["with", "Coaching group"], ["mentor", "Coach / Mentor"], ["cat", "Category"]]
+    ? [["player", "Player"], ["mentor", "Coach / Mentor"], ["cat", "Category"]]
     : [["match", "Match group"], ["player", "Player"], ["with", "Teammates"], ["mentor", "Coach / Mentor"], ["vs", "Opponents"]];
   const v = document.getElementById("cview");
   v.innerHTML = `<div class="ctools">
@@ -1307,7 +1307,7 @@ function renderCamp() {
   const draw = () => {
     const q = st.q.trim().toLowerCase();
     let list = rows.filter((r) => (!st.mentor || r.mentor === st.mentor) && (!st.match || r.match === st.match)
-      && (!q || [r.player, r.mentor, r.cat, strip(r.with), strip(r.vs || ""), csub === "practice" && r.match ? "match " + r.match : ""].some((x) => String(x || "").toLowerCase().includes(q))));
+      && (!q || [r.player, r.mentor, r.cat, csub === "practice" ? strip(r.with) : "", strip(r.vs || ""), csub === "practice" && r.match ? "match " + r.match : ""].some((x) => String(x || "").toLowerCase().includes(q))));
     if (st.sort) {
       const key = (r) => st.sort === "mentor" ? (r.mentor === UNASSIGNED ? "\uffff" : r.mentor.split(" ").pop() + " " + r.mentor) : strip(r[st.sort] || "\uffff");
       list = [...list].sort((a, b) => key(a).localeCompare(key(b)) * st.dir || a.order - b.order);
