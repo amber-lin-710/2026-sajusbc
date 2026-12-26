@@ -1280,7 +1280,7 @@ function campRows(tab) {
 }
 function renderCamp() {
   const C = window.CAMP || { coaching: [], practice: [] };
-  document.getElementById("chead").innerHTML = `<h2>${icon("camp")} Training Camp</h2><p>Sunday, December 27 is the training camp day for the U21 and Mitch Dunitz U26. Find a player to see their group and mentor, or pick a mentor or match group to see everyone in it.</p>`;
+  document.getElementById("chead").innerHTML = `<h2>${icon("camp")} Training Camp</h2><p>Sunday, December 27 is the training camp day for the U21 and Mitch Dunitz U26. Find a player to see their group and mentor, or pick a mentor${csub === "practice" ? " or match group" : ""} to see everyone in it.</p>`;
   const nav = document.getElementById("ccats");
   const count = (id) => id === "coaching" ? `${C.coaching.length} groups` : `${new Set(C.practice.map((t) => t.match)).size} matches`;
   nav.innerHTML = CAMP_TABS.map((t) => `<button class="tab" role="tab" aria-selected="${t.id === csub}" data-id="${t.id}" style="--c:var(--ink)"><i aria-hidden="true">${icon(t.id === "coaching" ? "people" : "match")}</i><b>${t.name}</b><span>${count(t.id)}</span></button>`).join("");
@@ -1289,13 +1289,13 @@ function renderCamp() {
   const mentors = [...new Set(rows.map((r) => r.mentor))].sort((a, b) => a === UNASSIGNED ? 1 : b === UNASSIGNED ? -1 : a.split(" ").pop().localeCompare(b.split(" ").pop()) || a.localeCompare(b));
   const matches = [...new Set(rows.map((r) => r.match).filter(Boolean))].sort();
   const cols = csub === "coaching"
-    ? [["player", "Player"], ["with", "Coaching group"], ["mentor", "Coach / Mentor"], ["cat", "Category"], ["match", "Match group"]]
+    ? [["player", "Player"], ["with", "Coaching group"], ["mentor", "Coach / Mentor"], ["cat", "Category"]]
     : [["match", "Match group"], ["player", "Player"], ["with", "Teammates"], ["mentor", "Coach / Mentor"], ["vs", "Opponents"]];
   const v = document.getElementById("cview");
   v.innerHTML = `<div class="ctools">
       <label>Search<input type="search" id="cq" placeholder="Player or mentor" value="${esc(st.q)}" autocomplete="off"></label>
       <label>Mentor<select id="cmentor"><option value="">All mentors</option>${mentors.map((m) => `<option${m === st.mentor ? " selected" : ""}>${esc(m)}</option>`).join("")}</select></label>
-      <label>Match group<select id="cmatch"><option value="">All groups</option>${matches.map((m) => `<option value="${m}"${m === st.match ? " selected" : ""}>Match ${m}</option>`).join("")}</select></label>
+      ${csub === "coaching" ? "" : `<label>Match group<select id="cmatch"><option value="">All groups</option>${matches.map((m) => `<option value="${m}"${m === st.match ? " selected" : ""}>Match ${m}</option>`).join("")}</select></label>`}
       <button type="button" class="cclear" id="cclear">Clear</button>
       <span class="ccount" id="ccount" aria-live="polite"></span>
     </div>
@@ -1305,7 +1305,7 @@ function renderCamp() {
   const draw = () => {
     const q = st.q.trim().toLowerCase();
     let list = rows.filter((r) => (!st.mentor || r.mentor === st.mentor) && (!st.match || r.match === st.match)
-      && (!q || [r.player, r.mentor, r.cat, strip(r.with), strip(r.vs || ""), r.match ? "match " + r.match : ""].some((x) => String(x || "").toLowerCase().includes(q))));
+      && (!q || [r.player, r.mentor, r.cat, strip(r.with), strip(r.vs || ""), csub === "practice" && r.match ? "match " + r.match : ""].some((x) => String(x || "").toLowerCase().includes(q))));
     if (st.sort) {
       const key = (r) => st.sort === "mentor" ? (r.mentor === UNASSIGNED ? "\uffff" : r.mentor.split(" ").pop() + " " + r.mentor) : strip(r[st.sort] || "\uffff");
       list = [...list].sort((a, b) => key(a).localeCompare(key(b)) * st.dir || a.order - b.order);
@@ -1327,7 +1327,7 @@ function renderCamp() {
   };
   v.querySelector("#cq").addEventListener("input", (e) => { st.q = e.target.value; draw(); });
   v.querySelector("#cmentor").addEventListener("change", (e) => { st.mentor = e.target.value; draw(); });
-  v.querySelector("#cmatch").addEventListener("change", (e) => { st.match = e.target.value; draw(); });
+  v.querySelector("#cmatch")?.addEventListener("change", (e) => { st.match = e.target.value; draw(); });
   v.querySelector("#cclear").addEventListener("click", () => { Object.assign(st, { q: "", mentor: "", match: "" }); renderCamp(); });
   v.querySelectorAll("th[data-k]").forEach((th) => th.querySelector("button").addEventListener("click", () => {
     const k = th.dataset.k;
