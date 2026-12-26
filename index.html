@@ -829,8 +829,8 @@ function play(ev, slots, prefix, first, bpr, b0, meals) {
 const arrive = (ev) => [{ ev, s: "12:00", e: "18:00", k: "arrive", t: "Arrivals", n: "Hotel check-in from 4pm" }];
 const span = (s, e, t, n, soft) => ({ ev: "all", s, e, k: "span", t, n, soft });
 const MENTOR = () => span("20:00", "22:00", "Optional mentor review", "", true);
-// Dinner runs to 9pm on Monday, except for categories with something at 8pm
-const lateDinner = (items, skip = []) => items.map((x) => x.k === "meal" && x.t === "Dinner" && !skip.includes(x.ev) ? { ...x, e: "21:00" } : x);
+// Monday Dec 28 only: U21 and U26 dinner runs to 9pm (before Honoring Mitch Dunitz)
+const lateDinner = (items, only) => items.map((x) => x.k === "meal" && x.t === "Dinner" && only.includes(x.ev) ? { ...x, e: "21:00" } : x);
 
 // Teams round robin
 // Teams days: U26 and knockout afternoons start at 3:15pm (90-minute lunch), ending about 7pm
@@ -879,7 +879,7 @@ const DAYS = [
       { ...span("20:00", "21:00", "Optional: U16 suit combo quiz", "Prize: $100 Uber Eats gift card", true), ev: "u16" },
       { ...span("20:00", "21:00", "Optional: Join U16 suit combo quiz", "Prize: $100 Uber Eats gift card", true), ev: "u26w", notOverview: true },
       ...["u26", "u21", "u26w", "u16"].map((ev) => ({ ...span("21:00", "22:00", "Honoring Mitch Dunitz", ""), ev, noCats: true })),
-    ], ["u16"]) },
+    ], ["u26", "u21"]) },
   { id: "dec29", dow: "Tue", date: "Dec 29", long: "Tuesday, December 29",
     label: { u26: "Round robin\n5 × 10 boards", u21: "Round robin\n7 × 8 boards", u26w: "Training camp", u16: "Training camp", chal: "Arrivals day" },
     count: { u26: "11 teams", u21: "7 teams", u26w: "8 pairs", u16: "16 pairs" },
