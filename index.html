@@ -423,6 +423,29 @@ table.st.pe tbody td { height: 32px; }
 .person .role { font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--c); }
 .pfoot { margin-top: 14px; }
 .mentors { margin-top: 4px; }
+/* Training Camp tables */
+.ctools { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: end; margin-bottom: 12px; }
+.ctools label { display: grid; gap: 3px; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.ctools input, .ctools select { font: inherit; font-size: 14px; font-weight: 600; color: var(--ink); background: var(--surface); border: 1.5px solid var(--ink); border-radius: 0; padding: 6px 10px; }
+.ctools input { width: 220px; max-width: 70vw; }
+.ctools .ccount { font-size: 12.5px; color: var(--muted); padding-bottom: 8px; }
+.ctools button.cclear { font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); background: none; border: 1px solid var(--line); padding: 6px 10px; cursor: pointer; }
+.cwrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); }
+table.camp { border-collapse: collapse; font-size: 14px; width: 100%; min-width: 620px; }
+table.camp th, table.camp td { border-bottom: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+table.camp th { background: var(--head); font-size: 12px; font-weight: 700; border-bottom: 3px solid var(--rule); white-space: nowrap; }
+table.camp th button { all: unset; cursor: pointer; }
+table.camp th button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+table.camp th button::after { content: " \2195"; color: var(--muted); font-weight: 400; }
+table.camp th[aria-sort="ascending"] button::after { content: " \2191"; color: var(--ink); }
+table.camp th[aria-sort="descending"] button::after { content: " \2193"; color: var(--ink); }
+table.camp td.pl { font-weight: 700; white-space: nowrap; }
+table.camp td.mg { font-weight: 700; text-align: center; }
+table.camp td.with { color: var(--muted); font-size: 13px; }
+table.camp .na { color: var(--muted); font-style: italic; font-weight: 400; }
+table.camp tbody tr:nth-child(even) td { background: var(--zebra, transparent); }
+table.camp td button.cf { all: unset; cursor: pointer; border-bottom: 1px dotted var(--rule); }
+table.camp td button.cf:hover { color: var(--accent); }
 .mentors h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-family: var(--font-display); font-size: 19px; }
 .mentors > p { margin: 0 0 12px; color: var(--muted); font-size: 13.5px; max-width: 90ch; }
 .mentors ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; }
@@ -702,6 +725,12 @@ footer { margin-top: 28px; font-size: 13px; color: var(--muted); }
     <div id="pview"></div>
   </section>
 
+  <section id="page-camp" hidden>
+    <div class="rhead" id="chead"></div>
+    <nav class="cats" id="ccats" role="tablist" aria-label="Choose a training camp table"></nav>
+    <div id="cview"></div>
+  </section>
+
   <section id="page-past" hidden></section>
 
   <section id="page-news" hidden></section>
@@ -715,6 +744,7 @@ footer { margin-top: 28px; font-size: 13px; color: var(--muted); }
 <script src="past-data.js?v=082a1c4a"></script>
 <script src="results-data.js?v=402ca9cc"></script>
 <script src="draw-data.js?v=5b14b1e4"></script>
+<script src="camp-data.js?v=20261226a"></script>
 <script>
 const EVENTS = {
   u26:  { name: "Mitch Dunitz U26 Open", plain: "U26 Open", sub: "Teams", suit: "♠" },
@@ -793,8 +823,8 @@ const cb = (ev, s, e, t, n, k = "camp") => ({ ev, s, e, k, t, n });
 const MEALS = (ev, lunch = ["13:00", "14:30"], dinner = "18:00") => [cb(ev, lunch[0], lunch[1], "Lunch", "", "meal"), cb(ev, dinner, "20:00", "Dinner", "", "meal")];
 // Sunday: U26 and U21 (their only camp day)
 const campSun = (ev) => [
-  cb(ev, "10:00", "11:15", "Group session", "Welcome, tournament prep, bridge ethics, & bridge club example"),
-  cb(ev, "11:20", "13:00", "Partnership coaching", ""),
+  cb(ev, "10:00", "11:10", "Group session", "Welcome, tournament prep, bridge ethics, & bridge club example"),
+  cb(ev, "11:15", "13:00", "Partnership coaching", ""),
   cb(ev, "14:30", "15:10", "Group session", "Make Your Own Luck / Non-technical plays"),
   cb(ev, "15:15", "18:00", "Practice match", "Team match & review · 10–12 boards"),
   ...MEALS(ev),
@@ -951,6 +981,7 @@ const PAGES = [
   { id: "schedule", name: "Schedule", ic: "cal" },
   { id: "results", name: "Results", ic: "trophy" },
   { id: "players", name: "The Players", ic: "people" },
+  { id: "camp", name: "Training Camp", ic: "camp" },
   { id: "past", name: "Past Events", ic: "history" },
   { id: "news", name: "Announcements", ic: "megaphone" },
   { id: "faq", name: "FAQ", ic: "help" },
@@ -958,7 +989,7 @@ const PAGES = [
 ];
 const fromHash = location.hash.slice(1) === "hotel" ? "news" : location.hash.slice(1), saved = store.get("sajusbc-cat");
 let current = ids.includes(fromHash) ? fromHash : ids.includes(saved) ? saved : "overview";
-let page = PAGES.some((p) => p.id === fromHash) ? fromHash : /^(results|example)-/.test(fromHash) ? "results" : "schedule";
+let page = PAGES.some((p) => p.id === fromHash) ? fromHash : /^(results|example)-/.test(fromHash) ? "results" : /^camp-/.test(fromHash) ? "camp" : "schedule";
 let rsub = ORDER.includes(fromHash.replace(/^(results|example)-/, "")) ? fromHash.replace(/^(results|example)-/, "") : (ORDER.includes(store.get("sajusbc-rsub")) ? store.get("sajusbc-rsub") : "u26");
 // Results sub-menu: 2026 results ("live") or the 2024 example
 let rmode = /^example-/.test(fromHash) ? "example" : "live";
@@ -972,13 +1003,14 @@ function renderSite() {
   el.innerHTML = PAGES.map((p) => `<button class="sitetab" id="site-${p.id}" data-id="${p.id}"${p.id === page ? ' aria-current="page"' : ""}${p.ev ? ` style="--c:${color(p.ev)}"` : ""}>${p.ev ? suit(p.ev) : icon(p.ic)}${p.name}</button>`).join("");
   el.querySelectorAll(".sitetab").forEach((b) => b.addEventListener("click", () => {
     page = b.dataset.id;
-    try { history.replaceState(null, "", "#" + (page === "schedule" ? current : page === "results" ? rhash() : page)); } catch {}
+    try { history.replaceState(null, "", "#" + (page === "schedule" ? current : page === "results" ? rhash() : page === "camp" ? "camp-" + csub : page)); } catch {}
     renderSite();
   }));
   document.getElementById("page-schedule").hidden = page !== "schedule";
   document.getElementById("page-results").hidden = page !== "results";
   document.getElementById("page-past").hidden = page !== "past";
   document.getElementById("page-players").hidden = page !== "players";
+  document.getElementById("page-camp").hidden = page !== "camp";
   document.getElementById("page-news").hidden = page !== "news";
   document.getElementById("page-faq").hidden = page !== "faq";
   document.getElementById("page-city").hidden = page !== "city";
@@ -988,6 +1020,7 @@ function renderSite() {
   if (page === "results") renderResults();
   if (page === "past") renderPast();
   if (page === "players") renderPlayers();
+  if (page === "camp") renderCamp();
 }
 
 // ---------- FAQ ----------
@@ -1214,6 +1247,95 @@ function renderPlayers() {
 }
 // Sorted by last name
 const MENTORS = ["Tom Carmichael", "Chris Chen", "Steve Chen", "Will Duan", "Cornelius Duffie", "Xin Ge", "Barry Goren", "Adam Kaplan", "Alex Kolesnik", "Max Krawczyk", "Ed Lechner", "Amber Lin", "Cheryl Mandala", "Chip Martel", "Jane McLaughlin", "Anant Rathi", "Debbie Rosenberg", "Kevin Rosenberg", "Michael Rosenberg", "Aaron Silverstein", "Will Watson"];
+
+// ---------- Training Camp ----------
+// Tables come from camp-data.js. One row per player; search, filter by mentor and match group, sort by any column.
+const CAMP_TABS = [
+  { id: "coaching", name: "U21/U26 Partnership Coaching", sub: "Groups and mentors" },
+  { id: "practice", name: "U21/U26 Practice Match", sub: "Teams and mentors" },
+];
+let csub = (() => { const h = location.hash.slice(1).replace(/^camp-/, ""); return CAMP_TABS.some((t) => t.id === h) ? h : CAMP_TABS.some((t) => t.id === store.get("sajusbc-csub")) ? store.get("sajusbc-csub") : "coaching"; })();
+const cstate = { coaching: { q: "", mentor: "", match: "", sort: null, dir: 1 }, practice: { q: "", mentor: "", match: "", sort: null, dir: 1 } };
+const UNASSIGNED = "Not yet assigned";
+function campRows(tab) {
+  const C = window.CAMP || { coaching: [], practice: [] };
+  const matchOf = {};
+  C.practice.forEach((t) => t.players.forEach((p) => { if (p !== "MENTOR") matchOf[p] = t.match; }));
+  const seat = (p) => (p === "MENTOR" ? '<span class="na">Mentor</span>' : esc(p));
+  const rows = [];
+  if (tab === "coaching") {
+    C.coaching.forEach((g, gi) => g.players.forEach((p) => rows.push({
+      order: gi * 10 + rows.length % 10, player: p, cat: g.cat, mentor: g.mentor || UNASSIGNED, match: matchOf[p] || "",
+      with: g.players.filter((o) => o !== p).map(seat).join(", "),
+    })));
+  } else {
+    C.practice.forEach((t, ti) => t.players.forEach((p) => { if (p !== "MENTOR") rows.push({
+      order: ti, player: p, match: t.match, mentor: t.mentor || UNASSIGNED,
+      with: t.players.filter((o) => o !== p).map(seat).join(", "),
+      vs: C.practice.filter((o) => o.match === t.match && o !== t).flatMap((o) => o.players).map(seat).join(", "),
+    }); }));
+  }
+  rows.forEach((r, i) => (r.order = i));
+  return rows;
+}
+function renderCamp() {
+  const C = window.CAMP || { coaching: [], practice: [] };
+  document.getElementById("chead").innerHTML = `<h2>${icon("camp")} Training Camp</h2><p>Sunday, December 27 is the training camp day for the U21 and Mitch Dunitz U26. Find a player to see their group and mentor, or pick a mentor or match group to see everyone in it.</p>`;
+  const nav = document.getElementById("ccats");
+  const count = (id) => id === "coaching" ? `${C.coaching.length} groups` : `${new Set(C.practice.map((t) => t.match)).size} matches`;
+  nav.innerHTML = CAMP_TABS.map((t) => `<button class="tab" role="tab" aria-selected="${t.id === csub}" data-id="${t.id}" style="--c:var(--ink)"><i aria-hidden="true">${icon(t.id === "coaching" ? "people" : "match")}</i><b>${t.name}</b><span>${count(t.id)}</span></button>`).join("");
+  nav.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => { csub = b.dataset.id; store.set("sajusbc-csub", csub); try { history.replaceState(null, "", "#camp-" + csub); } catch {} renderCamp(); }));
+  const st = cstate[csub], rows = campRows(csub);
+  const mentors = [...new Set(rows.map((r) => r.mentor))].sort((a, b) => a === UNASSIGNED ? 1 : b === UNASSIGNED ? -1 : a.split(" ").pop().localeCompare(b.split(" ").pop()) || a.localeCompare(b));
+  const matches = [...new Set(rows.map((r) => r.match).filter(Boolean))].sort();
+  const cols = csub === "coaching"
+    ? [["player", "Player"], ["with", "Coaching group"], ["mentor", "Coach / Mentor"], ["cat", "Category"], ["match", "Match group"]]
+    : [["match", "Match group"], ["player", "Player"], ["with", "Teammates"], ["mentor", "Coach / Mentor"], ["vs", "Opponents"]];
+  const v = document.getElementById("cview");
+  v.innerHTML = `<div class="ctools">
+      <label>Search<input type="search" id="cq" placeholder="Player or mentor" value="${esc(st.q)}" autocomplete="off"></label>
+      <label>Mentor<select id="cmentor"><option value="">All mentors</option>${mentors.map((m) => `<option${m === st.mentor ? " selected" : ""}>${esc(m)}</option>`).join("")}</select></label>
+      <label>Match group<select id="cmatch"><option value="">All groups</option>${matches.map((m) => `<option value="${m}"${m === st.match ? " selected" : ""}>Match ${m}</option>`).join("")}</select></label>
+      <button type="button" class="cclear" id="cclear">Clear</button>
+      <span class="ccount" id="ccount" aria-live="polite"></span>
+    </div>
+    <div class="cwrap"><table class="camp"><thead><tr>${cols.map(([k, h]) => `<th scope="col" data-k="${k}"${st.sort === k ? ` aria-sort="${st.dir > 0 ? "ascending" : "descending"}"` : ""}><button type="button">${h}</button></th>`).join("")}</tr></thead><tbody id="cbody"></tbody></table></div>
+    <p class="rnote pfoot">From the training camp plan. "Not yet assigned" means no mentor is listed yet; "Mentor" in a team is a seat a mentor fills.</p>`;
+  const strip = (h) => String(h).replace(/<[^>]+>/g, "");
+  const draw = () => {
+    const q = st.q.trim().toLowerCase();
+    let list = rows.filter((r) => (!st.mentor || r.mentor === st.mentor) && (!st.match || r.match === st.match)
+      && (!q || [r.player, r.mentor, r.cat, strip(r.with), strip(r.vs || ""), r.match ? "match " + r.match : ""].some((x) => String(x || "").toLowerCase().includes(q))));
+    if (st.sort) {
+      const key = (r) => st.sort === "mentor" ? (r.mentor === UNASSIGNED ? "\uffff" : r.mentor.split(" ").pop() + " " + r.mentor) : strip(r[st.sort] || "\uffff");
+      list = [...list].sort((a, b) => key(a).localeCompare(key(b)) * st.dir || a.order - b.order);
+    }
+    const cell = (r, k) => {
+      if (k === "player") return `<td class="pl">${esc(r.player)}</td>`;
+      if (k === "with" || k === "vs") return `<td class="with">${r[k] || ""}</td>`;
+      if (k === "mentor") return r.mentor === UNASSIGNED ? `<td><span class="na">${UNASSIGNED}</span></td>` : `<td><button type="button" class="cf" data-mentor="${esc(r.mentor)}" title="Show only ${esc(r.mentor)}">${esc(r.mentor)}</button></td>`;
+      if (k === "match") return r.match ? `<td class="mg"><button type="button" class="cf" data-match="${r.match}" title="Show only match ${r.match}">${r.match}</button></td>` : `<td class="mg"><span class="na">–</span></td>`;
+      return `<td>${esc(r[k])}</td>`;
+    };
+    document.getElementById("cbody").innerHTML = list.length ? list.map((r) => `<tr>${cols.map(([k]) => cell(r, k)).join("")}</tr>`).join("") : `<tr><td colspan="${cols.length}" class="na">No players match.</td></tr>`;
+    document.getElementById("ccount").textContent = `${list.length} of ${rows.length} players`;
+    v.querySelectorAll("#cbody .cf").forEach((b) => b.addEventListener("click", () => {
+      if (b.dataset.mentor) { st.mentor = b.dataset.mentor; v.querySelector("#cmentor").value = st.mentor; }
+      if (b.dataset.match) { st.match = b.dataset.match; v.querySelector("#cmatch").value = st.match; }
+      draw();
+    }));
+  };
+  v.querySelector("#cq").addEventListener("input", (e) => { st.q = e.target.value; draw(); });
+  v.querySelector("#cmentor").addEventListener("change", (e) => { st.mentor = e.target.value; draw(); });
+  v.querySelector("#cmatch").addEventListener("change", (e) => { st.match = e.target.value; draw(); });
+  v.querySelector("#cclear").addEventListener("click", () => { Object.assign(st, { q: "", mentor: "", match: "" }); renderCamp(); });
+  v.querySelectorAll("th[data-k]").forEach((th) => th.querySelector("button").addEventListener("click", () => {
+    const k = th.dataset.k;
+    if (st.sort === k) st.dir = -st.dir; else { st.sort = k; st.dir = 1; }
+    renderCamp();
+  }));
+  draw();
+}
 
 // ---------- Past JUSBCs ----------
 const MEDAL_PLACE = { Gold: 1, Silver: 2, Bronze: 3 };
