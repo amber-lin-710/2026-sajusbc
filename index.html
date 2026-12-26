@@ -989,7 +989,7 @@ const PAGES = [
 ];
 const fromHash = location.hash.slice(1) === "hotel" ? "news" : location.hash.slice(1), saved = store.get("sajusbc-cat");
 let current = ids.includes(fromHash) ? fromHash : ids.includes(saved) ? saved : "overview";
-let page = PAGES.some((p) => p.id === fromHash) ? fromHash : /^(results|example)-/.test(fromHash) ? "results" : /^camp-/.test(fromHash) ? "camp" : "schedule";
+let page = PAGES.some((p) => p.id === fromHash) ? fromHash : /^(results|example)-/.test(fromHash) ? "results" : /^camp-(partnership|practice-match)$/.test(fromHash) ? "camp" : "schedule";
 let rsub = ORDER.includes(fromHash.replace(/^(results|example)-/, "")) ? fromHash.replace(/^(results|example)-/, "") : (ORDER.includes(store.get("sajusbc-rsub")) ? store.get("sajusbc-rsub") : "u26");
 // Results sub-menu: 2026 results ("live") or the 2024 example
 let rmode = /^example-/.test(fromHash) ? "example" : "live";
@@ -1254,9 +1254,9 @@ const CAMP_TABS = [
   { id: "coaching", slug: "partnership", name: "U21/U26 Partnership Coaching", sub: "Groups and mentors" },
   { id: "practice", slug: "practice-match", name: "U21/U26 Practice Match", sub: "Teams and mentors" },
 ];
-// Address of each sub-tab: #camp-partnership, #camp-practice-match (the older #camp-coaching / #camp-practice still open them)
+// Address of each sub-tab: #camp-partnership, #camp-practice-match
 const campHash = (id) => "camp-" + CAMP_TABS.find((t) => t.id === id).slug;
-let csub = (() => { const h = location.hash.slice(1).replace(/^camp-/, ""), t = CAMP_TABS.find((x) => x.slug === h || x.id === h); return t ? t.id : CAMP_TABS.some((t) => t.id === store.get("sajusbc-csub")) ? store.get("sajusbc-csub") : "coaching"; })();
+let csub = (() => { const h = location.hash.slice(1).replace(/^camp-/, ""), t = CAMP_TABS.find((x) => x.slug === h); return t ? t.id : CAMP_TABS.some((t) => t.id === store.get("sajusbc-csub")) ? store.get("sajusbc-csub") : "coaching"; })();
 const cstate = { coaching: { q: "", mentor: "", match: "", sort: null, dir: 1 }, practice: { q: "", mentor: "", match: "", sort: null, dir: 1 } };
 const UNASSIGNED = "Not yet assigned";
 function campRows(tab) {
