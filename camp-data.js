@@ -1,14 +1,14 @@
 // Training Camp: U21/U26 partnership coaching groups and practice team matches.
-// From the camp planning doc, tab "Day 1 Team Match / Partnerships" (Dec 26, 2026).
+// From the camp planning doc, tab "Day 1 Team Match / Partnerships" (Dec 26, 2026), with Amber's later changes.
 // mentor: "" = not yet assigned. "MENTOR" in players = a seat a mentor fills.
 window.CAMP = {
   coaching: [
     { cat: "Precision", mentor: "Kevin Rosenberg", players: ["Jonathan Yue", "Rory Xiao", "Kayden Ge", "Brian Zhang", "Andrew Chen", "Charlie Chen"] },
     { cat: "U26", mentor: "Debbie Rosenberg", players: ["Jasmine Bakhshi", "Kyra Helmbold", "Caroline Zhao", "Ava Donnellan"] },
     { cat: "U26", mentor: "Chip Martel", players: ["Katie Hwang", "Ivy Cheng", "Nicole Qian", "Helen Chow"] },
-    { cat: "U26", mentor: "Chris Chen", players: ["Sivan Garteiz", "Sarah Craig", "Alexander Osborn", "Alexandra Deschenes", "Mil Xu", "Jingyi (Virginia) Fu"] },
+    { cat: "U26", mentor: "Chris Chen", players: ["Sarah Craig", "Alexandra Deschenes", "Mil Xu", "Jingyi (Virginia) Fu"] },
     { cat: "U26", mentor: "Michael Rosenberg", players: ["Michael Haas", "Sam Pahk", "Nathan Gong", "Brandon Ge", "Arthur Gong"] },
-    { cat: "U26", mentor: "Will Watson", players: ["Chase Lefevre", "Justin Turcotte", "Alex Han", "Stephen Viray"] },
+    { cat: "U26/Precision", mentor: "Will Watson", players: ["Chase Lefevre", "Justin Turcotte", "Alex Han", "Stephen Viray", "Sivan Garteiz", "Alexander Osborn"] },
     { cat: "U26", mentor: "Cornelius Duffie", players: ["Jonah McDonald", "Hank Hsu", "Yuhan Li", "Michael Zheng"] },
     { cat: "U26", mentor: "Steve Chen", players: ["Zihao Sun", "Mohan Xu", "Boren Guan", "Boyce Liao", "Yizhou Liu", "Haoqing Chen"] },
     { cat: "U26", mentor: "Aaron Silverstein", players: ["Michael Xu", "Michael Hu", "Ethan Derman", "Avery Silverstein", "Jack Boge", "Philip Wang"] },
