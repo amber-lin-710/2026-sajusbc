@@ -1003,7 +1003,7 @@ function renderSite() {
   el.innerHTML = PAGES.map((p) => `<button class="sitetab" id="site-${p.id}" data-id="${p.id}"${p.id === page ? ' aria-current="page"' : ""}${p.ev ? ` style="--c:${color(p.ev)}"` : ""}>${p.ev ? suit(p.ev) : icon(p.ic)}${p.name}</button>`).join("");
   el.querySelectorAll(".sitetab").forEach((b) => b.addEventListener("click", () => {
     page = b.dataset.id;
-    try { history.replaceState(null, "", "#" + (page === "schedule" ? current : page === "results" ? rhash() : page === "camp" ? "camp-" + csub : page)); } catch {}
+    try { history.replaceState(null, "", "#" + (page === "schedule" ? current : page === "results" ? rhash() : page === "camp" ? campHash(csub) : page)); } catch {}
     renderSite();
   }));
   document.getElementById("page-schedule").hidden = page !== "schedule";
@@ -1251,10 +1251,12 @@ const MENTORS = ["Tom Carmichael", "Chris Chen", "Steve Chen", "Will Duan", "Cor
 // ---------- Training Camp ----------
 // Tables come from camp-data.js. One row per player; search, filter by mentor and match group, sort by any column.
 const CAMP_TABS = [
-  { id: "coaching", name: "U21/U26 Partnership Coaching", sub: "Groups and mentors" },
-  { id: "practice", name: "U21/U26 Practice Match", sub: "Teams and mentors" },
+  { id: "coaching", slug: "partnership", name: "U21/U26 Partnership Coaching", sub: "Groups and mentors" },
+  { id: "practice", slug: "practice-match", name: "U21/U26 Practice Match", sub: "Teams and mentors" },
 ];
-let csub = (() => { const h = location.hash.slice(1).replace(/^camp-/, ""); return CAMP_TABS.some((t) => t.id === h) ? h : CAMP_TABS.some((t) => t.id === store.get("sajusbc-csub")) ? store.get("sajusbc-csub") : "coaching"; })();
+// Address of each sub-tab: #camp-partnership, #camp-practice-match (the older #camp-coaching / #camp-practice still open them)
+const campHash = (id) => "camp-" + CAMP_TABS.find((t) => t.id === id).slug;
+let csub = (() => { const h = location.hash.slice(1).replace(/^camp-/, ""), t = CAMP_TABS.find((x) => x.slug === h || x.id === h); return t ? t.id : CAMP_TABS.some((t) => t.id === store.get("sajusbc-csub")) ? store.get("sajusbc-csub") : "coaching"; })();
 const cstate = { coaching: { q: "", mentor: "", match: "", sort: null, dir: 1 }, practice: { q: "", mentor: "", match: "", sort: null, dir: 1 } };
 const UNASSIGNED = "Not yet assigned";
 function campRows(tab) {
@@ -1284,7 +1286,7 @@ function renderCamp() {
   const nav = document.getElementById("ccats");
   const count = (id) => id === "coaching" ? `${C.coaching.length} groups` : `${new Set(C.practice.map((t) => t.match)).size} matches`;
   nav.innerHTML = CAMP_TABS.map((t) => `<button class="tab" role="tab" aria-selected="${t.id === csub}" data-id="${t.id}" style="--c:var(--ink)"><i aria-hidden="true">${icon(t.id === "coaching" ? "people" : "match")}</i><b>${t.name}</b><span>${count(t.id)}</span></button>`).join("");
-  nav.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => { csub = b.dataset.id; store.set("sajusbc-csub", csub); try { history.replaceState(null, "", "#camp-" + csub); } catch {} renderCamp(); }));
+  nav.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => { csub = b.dataset.id; store.set("sajusbc-csub", csub); try { history.replaceState(null, "", "#" + campHash(csub)); } catch {} renderCamp(); }));
   const st = cstate[csub], rows = campRows(csub);
   const mentors = [...new Set(rows.map((r) => r.mentor))].sort((a, b) => a === UNASSIGNED ? 1 : b === UNASSIGNED ? -1 : a.split(" ").pop().localeCompare(b.split(" ").pop()) || a.localeCompare(b));
   const matches = [...new Set(rows.map((r) => r.match).filter(Boolean))].sort();
