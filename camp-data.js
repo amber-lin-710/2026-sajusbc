@@ -6,7 +6,7 @@ window.CAMP = {
     { cat: "Precision", mentor: "Kevin Rosenberg", players: ["Jonathan Yue", "Rory Xiao", "Kayden Ge", "Brian Zhang", "Andrew Chen", "Charlie Chen"] },
     { cat: "U26", mentor: "Debbie Rosenberg", players: ["Jasmine Bakhshi", "Kyra Helmbold", "Caroline Zhao", "Ava Donnellan"] },
     { cat: "U26", mentor: "Chip Martel", players: ["Katie Hwang", "Ivy Cheng", "Nicole Qian", "Helen Chow"] },
-    { cat: "U26", mentor: "Chris Chen", players: ["Sarah Craig", "Alexandra Deschenes", "Mil Xu", "Jingyi (Virginia) Fu"] },
+    { cat: "U26", mentor: "Chris Chen", players: ["Sarah Craig", "Alexandra Deschenes", "Mil Xu", "Virginia Fu"] },
     { cat: "U26", mentor: "Michael Rosenberg", players: ["Michael Haas", "Sam Pahk", "Nathan Gong", "Brandon Ge", "Arthur Gong"] },
     { cat: "U26/Precision", mentor: "Will Watson", players: ["Chase Lefevre", "Justin Turcotte", "Alex Han", "Stephen Viray", "Sivan Garteiz", "Alexander Osborn"] },
     { cat: "U26", mentor: "Cornelius Duffie", players: ["Jonah McDonald", "Hank Hsu", "Yuhan Li", "Michael Zheng"] },
@@ -39,7 +39,7 @@ window.CAMP = {
     { match: "H", mentor: "Will Duan", players: ["Fuyao Ling", "Yuze Li", "Leyi Chen", "Jessica Yao"] },
     { match: "I", mentor: "Anant Rathi", players: ["Lee Blocher", "Zinnia Meyer", "Brandon Wolpert", "Ella Su"] },
     { match: "I", mentor: "Alex Kolesnik", players: ["Adam Hemmer", "Alex Xu", "Brady Lin", "Jackson Zhou"] },
-    { match: "J", mentor: "Xin Ge", players: ["Cameron Kubera", "Yonatan Ben Melech", "Michael Yang", "Jingyi (Virginia) Fu"] },
+    { match: "J", mentor: "Xin Ge", players: ["Cameron Kubera", "Yonatan Ben Melech", "Michael Yang", "Virginia Fu"] },
     { match: "J", mentor: "Xin Ge", players: ["Sean Song", "Jeffrey Zhang", "James Fu", "Steven Xing"] },
   ],
 };
