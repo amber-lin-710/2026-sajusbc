@@ -749,7 +749,7 @@ footer { margin-top: 28px; font-size: 13px; color: var(--muted); }
 <script src="past-data.js?v=082a1c4a"></script>
 <script src="results-data.js?v=402ca9cc"></script>
 <script src="draw-data.js?v=5b14b1e4"></script>
-<script src="camp-data.js?v=20261226c"></script>
+<script src="camp-data.js?v=20261227a"></script>
 <script>
 const EVENTS = {
   u26:  { name: "Mitch Dunitz U26 Open", plain: "U26 Open", sub: "Teams", suit: "♠" },
@@ -829,7 +829,7 @@ const cb = (ev, s, e, t, n, k = "camp") => ({ ev, s, e, k, t, n });
 const MEALS = (ev, lunch = ["13:00", "14:30"], dinner = "18:00") => [cb(ev, lunch[0], lunch[1], "Lunch", "", "meal"), cb(ev, dinner, "20:00", "Dinner", "", "meal")];
 // Sunday: U26 and U21 (their only camp day)
 const campSun = (ev) => [
-  cb(ev, "10:00", "11:10", "Group session", "Welcome, tournament prep, bridge ethics, & bridge club example"),
+  cb(ev, "10:00", "11:10", "Group session", "Welcome, tournament prep, & bridge club example"),
   cb(ev, "11:15", "13:00", "Partnership coaching", ""),
   cb(ev, "14:30", "15:10", "Group session", "Make Your Own Luck / Non-technical plays"),
   cb(ev, "15:15", "18:00", "Practice match", "Team match & review · 10 boards"),
@@ -1221,6 +1221,9 @@ function renderCity() {
 
 // ---------- Announcements (newest first) ----------
 const NEWS = [
+  { date: "Thursday, December 24, 2026", items: [
+    { title: "Remembering Mitch Dunitz", html: `<p>We are devastated to share that Mitch Dunitz passed away this week. Many juniors knew Mitch as a mentor, an NPC, or the person who helped their college bridge club get started. He was also a world champion who somehow found hours every week to mentor and support juniors, and he made an incredible impact on junior and collegiate bridge.</p><p>Here is how we will honor Mitch at the event:</p><ul><li><b>The Mitch Dunitz U26 Open.</b> The USBF Board and Junior Committee have named the U26 Open in Mitch's honor, starting this year.</li><li><b>Memorial space.</b> The hotel will have a memorial space for Mitch for the whole event, with cards where you can write a note or a favorite memory. We'll share the cards with his family afterward. If you have photos of Mitch, please email them to <a href="mailto:amber.y.lin@gmail.com">amber.y.lin@gmail.com</a> and we'll print them for the memorial space.</li><li><b>Sharing stories.</b> On Monday, December 28 at 9pm, we'll get together at the hotel to share our favorite Mitch stories. Everyone is welcome.</li></ul><p>Mitch loved high-level bridge, growing the game by supporting juniors, and having a good time with the bridge community. Play well, promote bridge, and have fun in his honor.</p><div class="links"><a href="https://usbf.org/2026-sam-amer-jusbc/u26-selection-trial-named-for-mitch-dunitz" target="_blank" rel="noopener">${icon("doc")}USBF: U26 named for Mitch Dunitz</a><a href="https://bridgewinners.com/article/view/mitch-dunitz-19562026/" target="_blank" rel="noopener">${icon("doc")}Bridgewinners article</a></div>` },
+  ] },
   { date: "Saturday, December 19, 2026", items: [
     { title: "The first pre-bulletin is out", html: `<p>Suzi Subeck, our Daily Bulletin editor, has published the first pre-bulletin. She will write a bulletin each day of the event, and all of them will be posted on the USBF website.</p><div class="links"><a href="https://usbf.org/2026-sam-amer-jusbc/2026-sam-amer-jusbc-daily-bulletins" target="_blank" rel="noopener">${icon("doc")}Daily Bulletins on usbf.org</a></div>` },
   ] },
@@ -1327,7 +1330,7 @@ function renderCamp() {
       <span class="ccount" id="ccount" aria-live="polite"></span>
     </div>
     <div class="cwrap"><table class="camp"><thead><tr>${cols.map(([k, h]) => `<th scope="col" data-k="${k}"${st.sort === k ? ` aria-sort="${st.dir > 0 ? "ascending" : "descending"}"` : ""}><button type="button">${h}</button></th>`).join("")}</tr></thead><tbody id="cbody"></tbody></table></div>
-    <p class="rnote pfoot">From the training camp plan. "Not yet assigned" means no mentor is listed yet; "Mentor" in a team is a seat a mentor fills.</p>`;
+    <p class="rnote pfoot">From the training camp plan.</p>`;
   const strip = (h) => String(h).replace(/<[^>]+>/g, "");
   const draw = () => {
     const q = st.q.trim().toLowerCase();

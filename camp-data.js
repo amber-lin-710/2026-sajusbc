@@ -36,10 +36,10 @@ window.CAMP = {
     { match: "G", mentor: "Steve Chen", players: ["Jonah McDonald", "Yuhan Li", "Hank Hsu", "Michael Zheng"] },
     { match: "G", mentor: "Steve Chen", players: ["Zihao Sun", "Mohan Xu", "Boren Guan", "Boyce Liao"] },
     { match: "H", mentor: "Will Duan", players: ["Sivan Garteiz", "Sarah Craig", "Alexander Osborn", "Alexandra Deschenes"] },
-    { match: "H", mentor: "Will Duan", players: ["Fuyao Ling", "Yuze Li", "Jingyi (Virginia) Fu", "MENTOR"] },
+    { match: "H", mentor: "Will Duan", players: ["Fuyao Ling", "Yuze Li", "Leyi Chen", "Jessica Yao"] },
     { match: "I", mentor: "Anant Rathi", players: ["Lee Blocher", "Zinnia Meyer", "Brandon Wolpert", "Ella Su"] },
     { match: "I", mentor: "Alex Kolesnik", players: ["Adam Hemmer", "Alex Xu", "Brady Lin", "Jackson Zhou"] },
-    { match: "J", mentor: "Xin Ge", players: ["Cameron Kubera", "Yonatan Ben Melech", "Michael Yang", "MENTOR"] },
+    { match: "J", mentor: "Xin Ge", players: ["Cameron Kubera", "Yonatan Ben Melech", "Michael Yang", "Jingyi (Virginia) Fu"] },
     { match: "J", mentor: "Xin Ge", players: ["Sean Song", "Jeffrey Zhang", "James Fu", "Steven Xing"] },
   ],
 };
