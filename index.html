@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261228042000">
+<meta name="build" content="20261228050000">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -431,45 +431,7 @@ table.st.pe tbody td { height: 32px; }
 .person .role { font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--c); }
 .pfoot { margin-top: 14px; }
 .mentors { margin-top: 4px; }
-/* Play by play viewer (from the grading site: BBO hand viewer layout) */
-.pvbox { display: grid; gap: 8px; margin-top: 8px; max-width: 760px; }
-.pvbox h4 { margin: 0; font-size: 15px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.pvbox h4 select { font-size: 13px; padding: 4px 26px 4px 8px; max-width: 420px; }
-.pv-table { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; background: #0b6b1f; padding: 6px; }
-.pv-hand { background: #d4d4d4; min-height: 128px; }
-.pv-hname { display: flex; align-items: stretch; font-size: 13px; background: #f0f0f0; }
-.pv-seat { background: #2f6aa0; color: #fff; padding: 1px 8px; font-weight: 700; }
-.pv-seat.pv-vul { background: #cc0000; }
-.pv-pname { flex: 1; padding: 1px 6px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pv-turn .pv-pname { background: #ffcc00; }
-.pv-tag { font-size: 10px; align-self: center; background: #e4e6f6; color: #13136e; padding: 0 4px; margin-right: 3px; }
-.pv-cards { padding: 3px 8px 5px; }
-.pv-hs { font-family: "Roboto Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 20px; line-height: 1.25; white-space: nowrap; color: #111; }
-.pv-hs .pv-su { display: inline-block; width: 1.3em; }
-.pv-H, .pv-D { color: #cc0000; } .pv-S, .pv-C { color: #111; }
-.pv-pl { color: #8a8a8a; }
-.pv-h-N { grid-column: 2; grid-row: 1; } .pv-h-W { grid-column: 1; grid-row: 2; } .pv-h-E { grid-column: 3; grid-row: 2; } .pv-h-S { grid-column: 2; grid-row: 3; }
-.pv-bbox { grid-column: 1; grid-row: 1; align-self: start; justify-self: start; text-align: center; background: #9ccccc; border: 3px solid #fff; padding: 3px 12px; font-size: 13px; color: #111; }
-.pv-bno { font-size: 32px; line-height: 1.1; font-weight: 600; }
-.pv-auction { grid-column: 3; grid-row: 1; background: #9ccccc; align-self: stretch; color: #111; }
-.pv-auction table { border-collapse: collapse; width: 100%; }
-.pv-auction th { background: #fff; font-weight: 600; font-size: 14px; padding: 1px; }
-.pv-auction th.pv-vul { background: #cc0000; color: #fff; }
-.pv-auction td { text-align: center; padding: 1px 2px; font-family: "Roboto Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 15px; width: 25%; white-space: nowrap; }
-.pv-x { color: #cc0000; font-weight: 700; } .pv-xx { color: #1f5fae; font-weight: 700; }
-.pv-center { grid-column: 2; grid-row: 2; position: relative; min-height: 128px; }
-.pv-tc { position: absolute; background: #fff; color: #111; padding: 2px 7px; font-size: 19px; font-family: "Roboto Mono", ui-monospace, Menlo, Consolas, monospace; box-shadow: 0 1px 3px rgba(0,0,0,.4); }
-.pv-tc-N { top: 4px; left: 50%; transform: translateX(-50%); } .pv-tc-S { bottom: 4px; left: 50%; transform: translateX(-50%); }
-.pv-tc-W { left: 4px; top: 50%; transform: translateY(-50%); } .pv-tc-E { right: 4px; top: 50%; transform: translateY(-50%); }
-.pv-score { grid-column: 3; grid-row: 3; align-self: end; background: #9ccccc; color: #111; padding: 4px 8px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-.pv-controls { display: flex; gap: 6px; align-items: center; justify-content: center; flex-wrap: wrap; }
-.pv-controls button { font-size: 16px; min-width: 38px; padding: 3px 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
-.pv-controls button:hover { border-color: var(--ink); background: var(--head); }
-.pv-controls .pv-tgl { font-size: 13px; min-width: 0; margin-left: 10px; }
-.pv-controls .pv-tgl.on { background: #bdbdbd; color: #111; border-color: #8a8a8a; }
-.pv-where { min-width: 140px; text-align: center; font-size: 13px; color: var(--muted); }
-.pv-claim { margin: 0; text-align: center; }
-@media (max-width: 600px) { .pv-hs { font-size: 15px; } .pv-cards { padding: 2px 4px; } .pv-table { gap: 3px; padding: 3px; } .pv-hand, .pv-center { min-height: 104px; } .pv-tc { font-size: 15px; padding: 1px 4px; } .pv-bno { font-size: 24px; } .pv-auction td { font-size: 12px; } }
+.cplay { text-decoration: none; display: inline-block; }
 /* Training Camp: practice match results */
 table.fq.cx { table-layout: auto; width: auto; }
 table.fq.cx th { width: auto !important; }
@@ -1436,76 +1398,20 @@ function renderCamp() {
 // ---------- Training Camp: practice match results ----------
 // camp-results-data.js: the Dec 27 practice match from LoveBridge (PBN). Tables k and k+10 are the open and closed rooms of one match:
 // team 1 = open N-S + closed E-W, team 2 = open E-W + closed N-S. IMPs, cross-IMPs and the board view work like the Results tab's Boards pages.
-// Play by play for one table: the grading site's hand viewer (BBO layout), stepping through the auction and every card.
-const PV = { ORDER: ["N", "E", "S", "W"], SUITS: ["S", "H", "D", "C"], RANKS: "23456789TJQKA", SYM: { S: "♠\uFE0E", H: "♥\uFE0E", D: "♦\uFE0E", C: "♣\uFE0E" } };
-const pvNext = (seat, n = 1) => PV.ORDER[(PV.ORDER.indexOf(seat) + n + 400) % 4];
-const pvSide = (seat) => (seat === "N" || seat === "S" ? "NS" : "EW");
-const pvSuit = (s) => s === "N" ? "NT" : `<span class="pv-su pv-${s}">${PV.SYM[s]}</span>`;
-const pvCall = (c) => c === "P" ? "Pass" : c === "X" ? '<span class="pv-x">X</span>' : c === "XX" ? '<span class="pv-xx">XX</span>' : `${c[0]}${pvSuit(c[1])}`;
-const PV_VUL = { NONE: "None", NORTH_SOUTH: "NS", EAST_WEST: "EW", BOTH: "Both" };
-function pvState(hands, cards, step, contract, declarer) {
-  const strain = contract ? contract[1] : "N", played = cards.slice(0, step), tricks = [];
-  let leader = declarer ? pvNext(declarer) : null, ns = 0, ew = 0;
-  for (let i = 0; i + 4 <= played.length; i += 4) {
-    const tr = played.slice(i, i + 4);
-    let best = 0;
-    tr.forEach((c, j) => { const b = tr[best]; if (c[0] === b[0]) { if (PV.RANKS.indexOf(c[1]) > PV.RANKS.indexOf(b[1])) best = j; } else if (strain !== "N" && c[0] === strain) best = j; });
-    const winner = pvNext(leader, best);
-    tricks.push({ leader, cards: tr, winner });
-    pvSide(winner) === "NS" ? ns++ : ew++;
-    leader = winner;
-  }
-  const rest = played.slice(tricks.length * 4);
-  const shown = rest.length ? { leader, cards: rest } : tricks.length ? tricks[tricks.length - 1] : null;
-  const gone = {};
-  PV.ORDER.forEach((s) => { gone[s] = { S: "", H: "", D: "", C: "" }; });
-  let who = declarer ? pvNext(declarer) : null;
-  played.forEach((c, i) => { if (i % 4 === 0 && i) who = tricks[i / 4 - 1].winner; gone[pvNext(who, i % 4)][c[0]] += c[1]; });
-  const toPlay = step < cards.length ? (rest.length ? pvNext(leader, rest.length) : leader) : null;
-  return { gone, shown, ns, ew, toPlay };
-}
-function playViewer(deal, bn, t, tb, step, showPlayed) {
+// Play by play: a BBO hand viewer link for one table (BBO's viewer has double dummy built in).
+// LIN: names S,W,N,E; deal from the dealer code (1 S, 2 W, 3 N, 4 E) with S, W, N hands; then calls, cards and any claim.
+function bboLink(deal, bn, tb) {
   const [calls, cardStr, total] = (tb.p || {})[bn] || ["", "", null];
-  const row = tb.b[bn] || [], contract = row[0] && !/^pass/i.test(row[0]) ? row[0].replace(/^(\d)NT?/, "$1N") : "", declarer = row[1] || "";
-  const cards = cardStr ? cardStr.split(" ") : [], auction = calls ? calls.split(" ") : [];
-  step = Math.max(0, Math.min(step, cards.length));
-  const ps = pvState(deal.hands, cards, step, contract, declarer), vul = PV_VUL[deal.vul] || "None";
-  const vulOf = (s) => vul === "Both" || vul === pvSide(s);
-  const SI = { S: 0, H: 1, D: 2, C: 3 };
-  const names = { N: tb.ns[0], S: tb.ns[1], E: tb.ew[0], W: tb.ew[1] };
-  const ranks = (seat, s) => { const all = card(deal.hands[seat][SI[s]] || ""), g = ps.gone[seat][s]; return showPlayed ? [...all].map((r) => g.includes(r) ? `<span class="pv-pl">${r}</span>` : r).join("") : [...all].filter((r) => !g.includes(r)).join(""); };
-  const hand = (seat) => {
-    const tag = [seat === declarer ? "Declarer" : "", declarer && seat === pvNext(declarer, 2) ? "Dummy" : ""].filter(Boolean);
-    return `<div class="pv-hand pv-h-${seat}${ps.toPlay === seat ? " pv-turn" : ""}"><div class="pv-hname"><span class="pv-seat${vulOf(seat) ? " pv-vul" : ""}">${seat}</span><span class="pv-pname">${esc(names[seat] || "")}</span>${tag.map((x) => `<span class="pv-tag">${x}</span>`).join("")}</div>
-      <div class="pv-cards">${PV.SUITS.map((s) => `<div class="pv-hs">${pvSuit(s)}<span>${ranks(seat, s)}</span></div>`).join("")}</div></div>`;
-  };
-  const trick = ps.shown ? ps.shown.cards.map((c, i) => `<div class="pv-tc pv-tc-${pvNext(ps.shown.leader, i)}">${pvSuit(c[0])}${c[1]}</div>`).join("") : "";
-  const cols = ["W", "N", "E", "S"], cells = Array(cols.indexOf(deal.dealer)).fill("<td></td>").concat(auction.map((c) => `<td>${pvCall(c)}</td>`));
-  let rows = "";
-  for (let i = 0; i < cells.length; i += 4) rows += `<tr>${cells.slice(i, i + 4).join("")}</tr>`;
-  const where = !cards.length ? "No play recorded" : step ? `Trick ${Math.ceil(step / 4)}, card ${((step - 1) % 4) + 1}` : "Opening lead next";
-  const res = contract && row[3] !== null && row[3] !== undefined ? (row[3] === 0 ? "=" : row[3] > 0 ? `+${row[3]}` : `${row[3]}`) : "";
-  const result = contract ? `${contract[0]}${pvSuit(contract[1])}${contract.slice(2)} by ${SEATS[declarer]}, ${res}` : "Passed out";
-  const claim = cards.length && cards.length < 52 && step === cards.length && total !== null ? `<p class="rnote pv-claim">Play stopped here by claim or agreement: declarer took ${total} tricks.</p>` : "";
-  return `<div class="pv-table">
-      <div class="pv-bbox"><div>Dealer ${SEATS[deal.dealer]}</div><div class="pv-bno">${bn}</div><div>Vul: ${vul}</div></div>
-      ${hand("N")}
-      <div class="pv-auction"><table><thead><tr>${cols.map((c) => `<th${vulOf(c) ? ' class="pv-vul"' : ""}>${c}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>
-      ${hand("W")}<div class="pv-center">${trick}</div>${hand("E")}${hand("S")}
-      <div class="pv-score"><b>${result}</b><div>NS ${ps.ns} · EW ${ps.ew}</div></div>
-    </div>
-    <div class="pv-controls">
-      <button type="button" data-pv="start" title="Before the opening lead" aria-label="Before the opening lead">⏮</button>
-      <button type="button" data-pv="prevtrick" title="Previous trick" aria-label="Previous trick">«</button>
-      <button type="button" data-pv="prev" title="Back one (←)" aria-label="Back one">‹</button>
-      <span class="pv-where">${where}</span>
-      <button type="button" data-pv="next" title="Forward one (→)" aria-label="Forward one">›</button>
-      <button type="button" data-pv="nexttrick" title="Next trick" aria-label="Next trick">»</button>
-      <button type="button" data-pv="end" title="End of play" aria-label="End of play">⏭</button>
-      <button type="button" class="pv-tgl${showPlayed ? " on" : ""}" data-pv="toggle" aria-pressed="${showPlayed}" title="Keep played cards in the hands, greyed">Show played cards</button>
-    </div>${claim}`;
+  const h = (seat) => ["S", "H", "D", "C"].map((x, k) => x + (deal.hands[seat][k] || "")).join("");
+  const names = { N: tb.ns[0], S: tb.ns[1], E: tb.ew[0], W: tb.ew[1] }, clean = (n) => String(n || "").replace(/[|,]/g, " ");
+  let s = `pn|${["S", "W", "N", "E"].map((x) => clean(names[x])).join(",")}|st||md|${{ S: 1, W: 2, N: 3, E: 4 }[deal.dealer]}${h("S")},${h("W")},${h("N")}|sv|${{ NONE: "o", NORTH_SOUTH: "n", EAST_WEST: "e", BOTH: "b" }[deal.vul] || "o"}|ah|Board ${bn}|`;
+  (calls ? calls.split(" ") : []).forEach((c) => { s += `mb|${c === "P" ? "p" : c === "X" ? "d" : c === "XX" ? "r" : c}|`; });
+  const cards = cardStr ? cardStr.split(" ") : [];
+  for (let i = 0; i < cards.length; i += 4) s += cards.slice(i, i + 4).map((c) => `pc|${c}|`).join("") + (i + 4 <= cards.length ? "pg||" : "");
+  if (cards.length < 52 && total !== null && total !== undefined) s += `mc|${total}|`;
+  return "https://www.bridgebase.com/tools/handviewer.html?lin=" + encodeURIComponent(s);
 }
-const cres = { q: "", board: 1, sort: "match", card: null, play: null, step: 0, showPlayed: (() => { try { return localStorage.getItem("sajusbc-showPlayed") !== "0"; } catch { return true; } })() };
+const cres = { q: "", board: 1, sort: "match", card: null };
 function campResults(v) {
   const C = window.CAMP_RESULTS;
   if (!C) { v.innerHTML = `<section class="pending"><h2>Results</h2><p>Results will be posted here after the match.</p></section>`; return; }
@@ -1545,7 +1451,7 @@ function campResults(v) {
   const bn = BN.includes(Number(st.board)) ? Number(st.board) : BN[0], deal = C.deals[bn];
   const nav = `<div class="bnav">${BN.map((n) => `<button data-b="${n}"${n === bn ? ' aria-current="true"' : ""}>${n}</button>`).join("")}</div>`;
   const tbl = (t, room, imp) => { const x = T[t].b[bn], s = nsOf(t, bn); return { t, room, ns: T[t].ns, ew: T[t].ew, x, imp, xi: xImp(s, allNS[bn]), s: s === null ? -Infinity : s }; };
-  const cells = (r) => `<td class="l">${r.room} · ${r.t}</td><td class="l">${pr(r.ns)}</td><td class="l">${pr(r.ew)}</td>${roomCells(r.x)}<td class="rm">${signed(r.imp)}</td><td>${xImpTxt(r.xi)}</td><td><button type="button" class="cfq" data-play="${r.t}" aria-expanded="${st.play === r.t}">${st.play === r.t ? "Showing" : "Play"}</button></td>`;
+  const cells = (r) => `<td class="l">${r.room} · ${r.t}</td><td class="l">${pr(r.ns)}</td><td class="l">${pr(r.ew)}</td>${roomCells(r.x)}<td class="rm">${signed(r.imp)}</td><td>${xImpTxt(r.xi)}</td><td><a class="cfq cplay" href="${esc(bboLink(deal, bn, T[r.t]))}" target="_blank" rel="noopener" title="Open this table in BBO's hand viewer">Play</a></td>`;
   let body;
   if (st.sort === "score") {
     body = mine.flatMap((m) => [tbl(m.open, "Open", m.bd[bn]), tbl(m.closed, "Closed", -m.bd[bn])]).sort((a, b) => b.s - a.s).map((r) => `<tr class="sc">${cells(r)}</tr>`).join("");
@@ -1556,15 +1462,6 @@ function campResults(v) {
   const boardTable = `<div class="fqbox"><div class="fqtop fqend"><div class="fqsort" role="group" aria-label="Sort by"><span>Sort by</span>${sortBtn("match", "Match")}${sortBtn("score", "Score")}</div></div>
     <div class="tblwrap fqw"><table class="fq cx"><thead><tr><th class="l">Table</th><th class="l">N-S</th><th class="l">E-W</th><th class="rm">Contract</th><th>Lead</th><th>Tricks</th><th>Score</th><th class="rm">IMPs</th><th>X-IMPs</th><th>Play by play</th></tr></thead>
     <tbody>${body || `<tr><td colspan="10" class="na">No players match.</td></tr>`}</tbody></table></div></div>`;
-  // Play by play for the chosen table, under the board's results; the table stays chosen when the board changes
-  const nT = Object.keys(T).length, half2 = nT / 2;
-  const roomOf = (t) => (t <= half2 ? "Open" : "Closed");
-  const pvHead = (t) => `<h4>Play by play · Board ${bn} · Table ${t} (${roomOf(t)})
-      <button type="button" class="cfq" data-pvt="${t === 1 ? nT : t - 1}" title="Previous table" aria-label="Previous table">‹</button>
-      <label class="bsel"><select data-pvsel aria-label="Table">${Object.keys(T).map(Number).sort((a, b) => a - b).map((k) => `<option value="${k}"${k === t ? " selected" : ""}>Table ${k} (${roomOf(k)}): ${esc(T[k].ns.join(" & "))} vs ${esc(T[k].ew.join(" & "))}</option>`).join("")}</select></label>
-      <button type="button" class="cfq" data-pvt="${t === nT ? 1 : t + 1}" title="Next table" aria-label="Next table">›</button>
-      <button type="button" class="cfq" data-pvclose>Close</button></h4>`;
-  const pvBox = st.play && T[st.play] ? `<div class="pvbox" id="pvbox">${pvHead(st.play)}<div id="pvbody">${playViewer(deal, bn, st.play, T[st.play], st.step, st.showPlayed)}</div></div>` : "";
   const vulTxt = VULS[deal.vul] || "";
   const pbn = C.pbn ? linkChips([{ label: "Download the PBN file", url: C.pbn, kind: "doc" }]) : "";
   v.innerHTML = `<div class="ctools">
@@ -1573,7 +1470,7 @@ function campResults(v) {
     </div>
     <section class="rsec"><h3>${icon("trophy")}Match results</h3><p class="rnote">10 boards, scored in IMPs. Tables 1–10 were the open room and tables 11–20 the closed room, with the same boards. Open a score card to see both rooms on every board.</p>${matchTable}</section>
     <section class="rsec" id="crboards"><h3>${icon("grid")}Board ${bn} <small>Dealer ${SEATS[deal.dealer]} · ${esc(vulTxt)}</small></h3>${nav}
-      ${dealHtml(deal, bn)}${boardTable}${pvBox}<p class="rnote">IMPs compare the two tables of a match, from N-S's side. X-IMPs compare each N-S score with all 20 tables.</p></section>
+      ${dealHtml(deal, bn)}${boardTable}<p class="rnote">IMPs compare the two tables of a match, from N-S's side. X-IMPs compare each N-S score with all 20 tables. Play opens that table in BBO's hand viewer in a new tab.</p></section>
     ${pbn}<p class="rnote pfoot">From the LoveBridge results (PBN sent by McKenzie Myers on Dec 27). Double-dummy tricks and par worked out from the deals.</p>`;
   const rerender = () => campResults(v);
   v.querySelector("#crq").addEventListener("input", (e) => { st.q = e.target.value; const pos = e.target.selectionStart; rerender(); const i = v.querySelector("#crq"); i.focus(); try { i.setSelectionRange(pos, pos); } catch {} });
@@ -1583,37 +1480,7 @@ function campResults(v) {
   v.querySelectorAll(".bnav [data-b]").forEach((b) => b.addEventListener("click", () => { st.board = Number(b.dataset.b); rerender(); }));
   v.querySelectorAll(".cbd").forEach((b) => b.addEventListener("click", () => goBoard(Number(b.dataset.b))));
   v.querySelectorAll("[data-sort]").forEach((b) => b.addEventListener("click", () => { st.sort = b.dataset.sort; rerender(); }));
-  // Play by play: open a table, step through it, switch tables
-  const pvShow = () => v.querySelector("#pvbox")?.scrollIntoView({ block: "nearest" });
-  const openPlay = (t) => { st.play = t; st.step = 0; rerender(); pvShow(); };
-  v.querySelectorAll("[data-play]").forEach((b) => b.addEventListener("click", () => { const t = Number(b.dataset.play); if (st.play === t) { st.play = null; rerender(); } else openPlay(t); }));
-  v.querySelectorAll("[data-pvt]").forEach((b) => b.addEventListener("click", () => openPlay(Number(b.dataset.pvt))));
-  v.querySelector("[data-pvsel]")?.addEventListener("change", (e) => openPlay(Number(e.target.value)));
-  v.querySelector("[data-pvclose]")?.addEventListener("click", () => { st.play = null; rerender(); });
-  pvWire(v);
 }
-// Steps the open play-by-play viewer (buttons and the arrow keys); redraws only the viewer
-function pvMove(how) {
-  const st = cres, C = window.CAMP_RESULTS, body = document.getElementById("pvbody");
-  if (!C || !st.play || !body) return;
-  const bn = C.boards.includes(Number(st.board)) ? Number(st.board) : C.boards[0], tb = C.tables[st.play];
-  const max = (((tb.p || {})[bn] || [])[1] || "").split(" ").filter(Boolean).length, n = st.step;
-  if (how === "next") st.step = Math.min(max, n + 1);
-  else if (how === "prev") st.step = Math.max(0, n - 1);
-  else if (how === "start") st.step = 0;
-  else if (how === "end") st.step = max;
-  else if (how === "nexttrick") st.step = Math.min(max, (Math.floor(n / 4) + 1) * 4);
-  else if (how === "prevtrick") st.step = Math.max(0, (Math.ceil(n / 4) - 1) * 4);
-  else if (how === "toggle") { st.showPlayed = !st.showPlayed; try { localStorage.setItem("sajusbc-showPlayed", st.showPlayed ? "1" : "0"); } catch {} }
-  body.innerHTML = playViewer(C.deals[bn], bn, st.play, tb, st.step, st.showPlayed);
-  pvWire(body);
-}
-function pvWire(root) { root.querySelectorAll("[data-pv]").forEach((b) => b.addEventListener("click", () => pvMove(b.dataset.pv))); }
-document.addEventListener("keydown", (e) => {
-  if (!cres.play || !document.getElementById("pvbody") || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
-  if (e.key === "ArrowRight") { pvMove("next"); e.preventDefault(); }
-  if (e.key === "ArrowLeft") { pvMove("prev"); e.preventDefault(); }
-});
 
 // ---------- Past JUSBCs ----------
 const MEDAL_PLACE = { Gold: 1, Silver: 2, Bronze: 3 };
