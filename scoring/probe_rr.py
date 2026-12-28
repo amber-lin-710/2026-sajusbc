@@ -1,18 +1,14 @@
 import json, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lovebridge as lb
-ss = [s for s in lb.list_sessions() if "JUSBC" in str(s.get("tournamentName", ""))]
-out = {"sessions": ss, "tables": {}}
-for s in ss:
-    mid = s["miniSessionId"]
-    fr = s.get("firstRound", 1) or 1
-    rounds = list(range(fr, fr + (s.get("numberOfRounds") or 1)))
-    snap = {}
+want = {"usbc_940816_2_1": range(9, 17), "usbc_940816_3_1": range(17, 25), "usbc_940803_2_1": range(11, 21)}
+out = {}
+for mid, bs in want.items():
+    dests = [f"/team-frequencies/{mid}/{b}" for b in bs] + [f"/registrations/{mid}", f"/session/{mid}", f"/miniSession/{mid}"]
     try:
-        snap = lb.snapshots([f"/tables/{mid}/{r}" for r in rounds] + [f"/tables/{mid}/{r}" for r in range(1, 4)], timeout=30)
+        snap = lb.snapshots(dests, timeout=40)
     except Exception as e:
         snap = {"error": str(e)}
-    arch = {r: lb.get_json(f"/api/archive/tables/{mid}/{r}") for r in range(1, 4)}
-    out["tables"][mid] = {"snap": snap, "archive": arch}
-json.dump(out, open("probe/rr.json", "w"), indent=1, default=str)
-print(len(ss))
+    arch = {b: lb.get_json(f"/api/archive/team-frequencies/{mid}/{b}") for b in bs}
+    out[mid] = {"snap": snap, "archive": arch}
+json.dump(out, open("probe/freq.json", "w"), indent=1, default=str)
