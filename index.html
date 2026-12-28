@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261228054500">
+<meta name="build" content="20261228055500">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -779,7 +779,7 @@ footer { margin-top: 28px; font-size: 13px; color: var(--muted); }
 <script src="results-data.js?v=402ca9cc"></script>
 <script src="draw-data.js?v=5b14b1e4"></script>
 <script src="camp-data.js?v=20261227a"></script>
-<script src="camp-results-data.js?v=20261228b"></script>
+<script src="camp-results-data.js?v=20261228c"></script>
 <script>
 const EVENTS = {
   u26:  { name: "Mitch Dunitz U26 Open", plain: "U26 Open", sub: "Teams", suit: "♠" },
@@ -1409,8 +1409,8 @@ function bboLink(deal, bn, tb) {
   const h = (seat) => ["S", "H", "D", "C"].map((x, k) => x + (deal.hands[seat][k] || "")).join("");
   const names = { N: tb.ns[0], S: tb.ns[1], E: tb.ew[0], W: tb.ew[1] }, clean = (n) => String(n || "").replace(/[|,]/g, " ");
   let s = `pn|${["S", "W", "N", "E"].map((x) => clean(names[x])).join(",")}|st||md|${{ S: 1, W: 2, N: 3, E: 4 }[deal.dealer]}${h("S")},${h("W")},${h("N")}|sv|${{ NONE: "o", NORTH_SOUTH: "n", EAST_WEST: "e", BOTH: "b" }[deal.vul] || "o"}|ah|Board ${bn}|`;
-  // Alerts and their explanations, when the file has them, show in BBO's viewer as alerted calls
-  (calls ? calls.split(" ") : []).forEach((c, i) => { const al = (alerts || [])[i]; s += `mb|${c === "P" ? "p" : c === "X" ? "d" : c === "XX" ? "r" : c}${al ? "!" : ""}|${al ? `an|${String(al).replace(/\|/g, "/")}|` : ""}`; });
+    // Each entry: 0, or [alerted 1/0, explanation]. An explanation shows in BBO's viewer even when the call wasn't alerted.
+  (calls ? calls.split(" ") : []).forEach((c, i) => { const x = (alerts || [])[i], al = Array.isArray(x) ? x[0] : !!x, ex = Array.isArray(x) ? x[1] : (typeof x === "string" ? x : ""); s += `mb|${c === "P" ? "p" : c === "X" ? "d" : c === "XX" ? "r" : c}${al ? "!" : ""}|${ex ? `an|${String(ex).replace(/[|]/g, "/")}|` : ""}`; });
   const cards = cardStr ? cardStr.split(" ") : [];
   for (let i = 0; i < cards.length; i += 4) s += cards.slice(i, i + 4).map((c) => `pc|${c}|`).join("") + (i + 4 <= cards.length ? "pg||" : "");
   if (cards.length < 52 && total !== null && total !== undefined) s += `mc|${total}|`;
