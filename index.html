@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261228052000">
+<meta name="build" content="20261228053000">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -432,6 +432,9 @@ table.st.pe tbody td { height: 32px; }
 .pfoot { margin-top: 14px; }
 .mentors { margin-top: 4px; }
 table.fq td.cplaytd { text-align: center; }
+.ctools .cdl { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--navy); background: color-mix(in srgb, var(--navy) var(--tint), var(--surface)); border: 1px solid color-mix(in srgb, var(--navy) 35%, var(--surface)); border-radius: 4px; padding: 7px 12px; text-decoration: none; }
+.ctools .cdl:hover { background: var(--navy); color: var(--surface); }
+.ctools .cdl svg { width: 15px; height: 15px; }
 .cfq.cplay { display: inline-block; background: color-mix(in srgb, var(--navy) var(--tint), var(--surface)); border-color: color-mix(in srgb, var(--navy) 35%, var(--surface)); color: var(--navy); text-decoration: underline; text-underline-offset: 2px; border-radius: 4px; }
 .cfq.cplay:hover { background: var(--navy); color: var(--surface); }
 /* Training Camp: practice match results */
@@ -1469,11 +1472,12 @@ function campResults(v) {
   v.innerHTML = `<div class="ctools">
       <label>Search<input type="search" id="crq" placeholder="Player" value="${esc(st.q)}" autocomplete="off"></label>
       <button type="button" class="cclear" id="crclear">Clear</button>
+      <a class="cdl" href="docs/2026-u21-u26-practice-match-dec27-hand-record.pdf" download target="_blank" rel="noopener">${icon("doc")}Download Hand Record PDF</a>
     </div>
     <section class="rsec"><h3>${icon("trophy")}Match results</h3><p class="rnote">10 boards, scored in IMPs. Tables 1–10 were the open room and tables 11–20 the closed room, with the same boards. Open a score card to see both rooms on every board.</p>${matchTable}</section>
     <section class="rsec" id="crboards"><h3>${icon("grid")}Board ${bn} <small>Dealer ${SEATS[deal.dealer]} · ${esc(vulTxt)}</small></h3>${nav}
       ${dealHtml(deal, bn)}${boardTable}<p class="rnote">IMPs compare the two tables of a match, from N-S's side. X-IMPs compare each N-S score with all 20 tables. Play opens that table in BBO's hand viewer in a new tab.</p></section>
-    ${pbn}<p class="rnote pfoot">From the LoveBridge results (PBN sent by McKenzie Myers on Dec 27). Double-dummy tricks and par worked out from the deals.</p>`;
+    ${pbn}`;
   const rerender = () => campResults(v);
   v.querySelector("#crq").addEventListener("input", (e) => { st.q = e.target.value; const pos = e.target.selectionStart; rerender(); const i = v.querySelector("#crq"); i.focus(); try { i.setSelectionRange(pos, pos); } catch {} });
   v.querySelector("#crclear").addEventListener("click", () => { st.q = ""; rerender(); });
