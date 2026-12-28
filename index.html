@@ -396,6 +396,12 @@ details.fq summary:hover { color: var(--ev-u26); }
 .rrstack table.x.dr th, .rrstack table.x.dr td { width: auto; min-width: 0; max-width: none; }
 .rrstack table.x.dr th.l, .rrstack table.x.dr td.l { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 table.x.dr.rr td.bye { font-size: 11px; }
+table.x.dr.rr td { font-size: 12px; padding-inline: 2px; }
+table.x.dr.rr td.tot { font-weight: 700; }
+table.x i.run { color: var(--muted); }
+table.x.lv th, table.x.lv td { width: 54px; min-width: 54px; max-width: 54px; padding: 5px 4px; font-size: 12.5px; }
+table.x.lv th.l, table.x.lv td.l { min-width: 120px; max-width: none; width: auto; padding-inline: 8px; }
+table.x.lv th.rkh, table.x.lv td.rk { width: 40px; min-width: 40px; max-width: 40px; }
 table.x.dr td.byes { text-align: center; font-size: 12px; color: var(--muted); }
 /* Empty round-robin table beside the draw */
 .rrpair { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 16px 22px; }
@@ -2076,6 +2082,24 @@ const PAIRS_2026 = {
   u16:  [["Qualifier", null, [["Wed Dec 30", 8], ["Thu Dec 31", 7]]]],
 };
 const tbdLinks = `<div class="links">${[["match", "LoveBridge (TBD)"], ["doc", "Hand Records (TBD)"]].map(([ic, l]) => `<span class="tbd">${icon(ic)}${l}</span>`).join("")}</div>`;
+// Live results, written every few minutes by scoring/run_live.py (GitHub Action "Live results") to the live-data branch
+const LIVE_URL = "https://raw.githubusercontent.com/amber-lin-710/2026-sajusbc/live-data/results-live.json";
+let LIVE = null;
+async function loadLive() {
+  if (page !== "results" || rmode !== "live" || document.hidden) return;
+  try {
+    const r = await fetch(LIVE_URL + "?t=" + Math.floor(Date.now() / 60000), { cache: "no-store" });
+    if (!r.ok) return;
+    const d = await r.json();
+    const changed = !LIVE || d.updated !== LIVE.updated;
+    LIVE = d;
+    if (changed && page === "results" && rmode === "live") renderResults();
+  } catch {}
+}
+setTimeout(loadLive, 300);
+setInterval(loadLive, 2 * 60 * 1000);
+document.addEventListener("visibilitychange", loadLive);
+const ptTime = (iso) => new Date(iso).toLocaleString("en-US", { timeZone: "America/Los_Angeles", weekday: "short", hour: "numeric", minute: "2-digit" });
 function liveResults(ev) {
   const P = (window.PLAYERS || {})[ev] || { groups: [] };
   if (ev === "chal") return `<section class="pending"><h2>${EVENTS[ev].name}</h2><p>The format depends on the number of pairs and will be announced later. Results will be posted here during the event.</p></section>`;
@@ -2101,24 +2125,41 @@ function liveResults(ev) {
     if (cap) CAPTAINS[g.name] = { name: cap.name, npc: cap.role === "npc" };
   });
   const D = (window.DRAW || {})[ev], teams = D ? D.teams : P.groups.map((g) => g.name);
-  const cross = `<div class="tblwrap"><table class="x e"><thead><tr><th class="rkh">Rank</th><th class="l">Team</th><th>Total</th>${teams.map((_, j) => `<th data-col="${j}">${j + 1}</th>`).join("")}<th>Bye</th></tr></thead><tbody>${
-    teams.map((a, i) => `<tr data-row="${i}"><td class="rk"></td><td class="l team" data-row="${i}"><span class="no">${i + 1}.</span>${tm(a, roster)}</td><td class="tot"></td>${teams.map((_, j) => `<td data-col="${j}"${i === j ? ' class="self"' : ""}></td>`).join("")}<td></td></tr>`).join("")
+  if (!LIVE) loadLive();
+  const RR = ((((LIVE || {}).events || {})[ev]) || {}).rr;
+  const st = {}; ((RR && RR.standings) || []).forEach((x) => (st[x.team] = x));
+  // One team's side of a match: VPs once it's complete, running IMPs (italics) while it's in play
+  const side = (m, t) => {
+    const k = m.a === t ? 0 : 1, adj = (m.adj || [0, 0])[k], note = ((m.notes || [[], []])[k] || []).join("; ");
+    if (!m.complete) return m.played ? `<i class="run" title="In play: ${m.played} of ${m.boards} boards">${m.imps[k] ?? 0}–${m.imps[1 - k] ?? 0}</i>` : "";
+    return `<span${note ? ` title="${esc(note)}"` : ""}>${(m.vp[k] + adj).toFixed(2)}${note ? "*" : ""}</span>`;
+  };
+  const matchesOf = (t) => ((RR && RR.matches) || []).filter((m) => m.a === t || m.b === t);
+  const cellOf = (a, b) => matchesOf(a).filter((m) => m.a === b || m.b === b).map((m) => side(m, a)).join("<br>");
+  const byeOf = (t) => ((RR && RR.byes) || []).filter((y) => y.team === t).map((y) => Number(y.vp).toFixed(2)).join("<br>");
+  const live = RR ? { st, cell: (t, r) => { const m = matchesOf(t).find((x) => x.round === r); return m ? side(m, t) : null; } } : null;
+  const cross = `<div class="tblwrap"><table class="x ${RR ? "lv" : "e"}"><thead><tr><th class="rkh">Rank</th><th class="l">Team</th><th>Total</th>${teams.map((_, j) => `<th data-col="${j}">${j + 1}</th>`).join("")}<th>Bye</th></tr></thead><tbody>${
+    teams.map((a, i) => `<tr data-row="${i}"><td class="rk">${st[a] ? st[a].rank : ""}</td><td class="l team" data-row="${i}"><span class="no">${i + 1}.</span>${tm(a, roster)}</td><td class="tot">${st[a] ? st[a].total.toFixed(2) : ""}</td>${teams.map((b, j) => `<td data-col="${j}"${i === j ? ' class="self"' : ""}>${i === j ? "" : cellOf(a, b)}</td>`).join("")}<td>${byeOf(a)}</td></tr>`).join("")
   }</tbody></table></div>`;
-  return `<div class="rhead"><h2>${suit(ev)}${EVENTS[ev].name} Teams</h2><p>Results will be posted here during the event. Hover over or tap a team name to see its players.</p></div>
-    <section class="rsec"><h3>${icon("match")}Round robin</h3>${D ? `<div class="rrstack">${rrRoundsTable(D, roster)}${drawTable(ev, D, roster)}</div>` : `<div class="rrpair"><div class="rrbox">${cross}<p class="xkey">Teams are listed by team number. Click a row to highlight that team.</p></div></div>`}${tbdLinks}</section>
+  const notes = RR && RR.notes && RR.notes.length ? `<p class="xkey">* ${RR.notes.map(esc).join(" · ")}</p>` : "";
+  const key = RR ? `<p class="xkey">Numbers in <i>italics</i> are IMPs for a match still in play.</p>${notes}` : "";
+  const intro = RR && LIVE.updated ? `Last updated ${ptTime(LIVE.updated)} Pacific. Hover over or tap a team name to see its players.` : "Results will be posted here during the event. Hover over or tap a team name to see its players.";
+  const links = RR && RR.links && RR.links.length ? linkChips([{ label: "LoveBridge", url: RR.links[RR.links.length - 1].url, kind: "lb" }]) : tbdLinks;
+  return `<div class="rhead"><h2>${suit(ev)}${EVENTS[ev].name} Teams</h2><p>${intro}</p></div>
+    <section class="rsec"><h3>${icon("match")}Round robin</h3>${D ? `<div class="rrstack">${rrRoundsTable(D, roster, live)}${key}${drawTable(ev, D, roster)}</div>` : `<div class="rrpair"><div class="rrbox">${cross}<p class="xkey">Teams are listed by team number. Click a row to highlight that team.</p>${key}</div></div>`}${links}</section>
     ${["USA1", "USA2"].map((pfx) => emptyBracket(pfx, KO_2026[ev][pfx])).join("")}`;
 }
 // Round-robin results by round, laid out column for column like the draw below it
-const RR_W = { team: 160, round: 34, tail: 96 };
+const RR_W = { team: 160, round: 42, tail: 96 };
 const rrColgroup = (R, tail) => `<colgroup><col style="width:${RR_W.team}px">${`<col style="width:${RR_W.round}px">`.repeat(R)}${tail.map((w) => `<col style="width:${w}px">`).join("")}</colgroup>`;
 const rrWidth = (R) => RR_W.team + R * RR_W.round + RR_W.tail;
-function rrRoundsTable(D, roster) {
+function rrRoundsTable(D, roster, live) {
   const R = D.rounds.length, firsts = D.days.reduce((a, d) => [...a, a[a.length - 1] + d.n], [0]);
   const d1 = (k) => (firsts.includes(k) && k ? " d1" : "");
   const bye = D.teams.map((_, i) => D.rounds.map((rd) => rd.bye === i + 1));
   return `<div class="rrbox"><div class="tblwrap"><table class="x dr rr" style="width:${rrWidth(R)}px">${rrColgroup(R, [52, 44])}<thead><tr><th class="l" rowspan="2">Results</th>${D.days.map((d, k) => `<th colspan="${d.n}"${k ? ' class="d1"' : ""}>${esc(d.label)}</th>`).join("")}<th rowspan="2">Total</th><th rowspan="2">Rank</th></tr>
     <tr>${Array.from({ length: R }, (_, k) => `<th${d1(k) ? ' class="d1"' : ""}>R${k + 1}</th>`).join("")}</tr></thead><tbody>${
-    D.teams.map((t, i) => `<tr data-row="${i}"><td class="l team"><span class="no">${i + 1}.</span>${tm(t, roster)}</td>${bye[i].map((b, k) => `<td class="${b ? "bye" : ""}${d1(k)}">${b ? "Bye" : ""}</td>`).join("")}<td class="tot"></td><td class="rk"></td></tr>`).join("")
+    D.teams.map((t, i) => `<tr data-row="${i}"><td class="l team"><span class="no">${i + 1}.</span>${tm(t, roster)}</td>${bye[i].map((b, k) => `<td class="${b ? "bye" : ""}${d1(k)}">${b ? "Bye" : live ? live.cell(t, k + 1) || "" : ""}</td>`).join("")}<td class="tot">${live && live.st[t] ? live.st[t].total.toFixed(2) : ""}</td><td class="rk">${live && live.st[t] ? live.st[t].rank : ""}</td></tr>`).join("")
   }</tbody></table></div></div>`;
 }
 // The draw: each team's opponent (by team number) in each round
