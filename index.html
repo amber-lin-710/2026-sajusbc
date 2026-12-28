@@ -308,6 +308,11 @@ table.st td.rk { font-weight: 700; color: var(--c); }
 /* Floor plan */
 .fmap { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--line); }
 .fmaplink { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+details.ffold > summary { cursor: pointer; list-style: none; }
+details.ffold > summary::-webkit-details-marker { display: none; }
+details.ffold > summary h3::after { content: "+"; margin-left: 4px; font-weight: 400; color: var(--muted); }
+details.ffold[open] > summary h3::after { content: "−"; }
+details.ffold[open] > summary { margin-bottom: 4px; }
 /* Santa Clara guide + FAQ */
 .notice { border: 1px solid var(--line); border-left: 4px solid var(--ev-u16); background: var(--surface); padding: 12px 16px; margin: 0 0 16px; max-width: 90ch; }
 .notice b { display: block; margin-bottom: 2px; }
@@ -1037,14 +1042,15 @@ const FLOOR = [
   { id: "floor-1", h: "Mon 12/28 – Tue 12/29", img: "maps/floor-plan-1.png" },
   { id: "floor-2", h: "Wed 12/30 – Thu 12/31", img: "maps/floor-plan-2.png" },
   { id: "floor-3", h: "Fri 1/1 – Sat 1/2", img: "maps/floor-plan-3.png" },
+  { id: "floor-sun", h: "Sun 12/27", img: "maps/floor-plan-sun.png", v: "07324fe8", fold: true },
 ];
 function renderFloor() {
   const el = document.getElementById("page-floor");
   if (el.dataset.done) return;
   el.dataset.done = "1";
   el.innerHTML = `<div class="rhead"><h2>${icon("map")} Floor Plan</h2><p>Mezzanine level of the Hyatt Regency Santa Clara. Room uses change during the week, so there is one map for each stage.</p><div class="links"><a class="fmaplink" href="https://drive.google.com/file/d/1KKnU9T4c41t-xKfuw_eOc-BPxNBn4-TW/view" target="_blank" rel="noopener">${icon("doc")}Printable PDF (all 3 maps)</a></div></div>
-    <nav class="jump" aria-label="Sections">${FLOOR.map((f) => `<button type="button" data-jump="${f.id}">${esc(f.h)}</button>`).join("")}</nav>
-    ${FLOOR.map((f) => `<section class="gsec" id="${f.id}"><h3>${icon("cal")} ${esc(f.h)}</h3><a href="${f.img}?v=80c4e351" target="_blank" rel="noopener"><img class="fmap" src="${f.img}?v=80c4e351" alt="Mezzanine floor plan, ${esc(f.h)}" loading="lazy"></a></section>`).join("")}`;
+    <nav class="jump" aria-label="Sections">${FLOOR.filter((f) => !f.fold).map((f) => `<button type="button" data-jump="${f.id}">${esc(f.h)}</button>`).join("")}</nav>
+    ${FLOOR.map((f) => { const img = `<a href="${f.img}?v=${f.v || "80c4e351"}" target="_blank" rel="noopener"><img class="fmap" src="${f.img}?v=${f.v || "80c4e351"}" alt="Mezzanine floor plan, ${esc(f.h)}" loading="lazy"></a>`; return f.fold ? `<details class="gsec ffold" id="${f.id}"><summary><h3>${icon("cal")} ${esc(f.h)}</h3></summary>${img}</details>` : `<section class="gsec" id="${f.id}"><h3>${icon("cal")} ${esc(f.h)}</h3>${img}</section>`; }).join("")}`;
   el.querySelectorAll("[data-jump]").forEach((b) => b.addEventListener("click", () => document.getElementById(b.dataset.jump)?.scrollIntoView({ behavior: "smooth", block: "start" })));
 }
 
