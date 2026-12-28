@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261228030000">
+<meta name="build" content="20261228031500">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -433,7 +433,7 @@ table.st.pe tbody td { height: 32px; }
 .mentors { margin-top: 4px; }
 /* Training Camp: practice match results */
 table.fq.cres td .ctm { display: grid; gap: 2px; }
-table.fq.cres td .ctm span { white-space: normal; }
+table.fq.cres td .ctm span { white-space: nowrap; }
 table.fq.cres tr.win td { background: color-mix(in srgb, var(--ink) 6%, var(--surface)); }
 table.fq.cres tr.win td.tot { font-weight: 800; }
 table.fq.cres td.tot { font-size: 15px; font-weight: 600; }
@@ -1429,7 +1429,7 @@ function campResults(v) {
     return `<tr class="m1${w1 ? " win" : ""}"><td class="l" rowspan="2">${tablesTxt(m)}</td><td class="l">${teamTxt(m.t1)}</td><td class="tot">${m.a}</td><td rowspan="2" class="ccard"><button type="button" class="cfq" data-card="${m.open}" aria-expanded="${open}">${open ? "Hide" : "Score card"}</button></td></tr>
       <tr class="m2${w2 ? " win" : ""}"><td class="l">${teamTxt2(m.t2)}</td><td class="tot">${m.b}</td></tr>${open ? scoreCard(m) : ""}`;
   }).join("");
-  const matchTable = `<div class="tblwrap fqw"><table class="fq cres"><thead><tr><th class="l">Match</th><th class="l">Team</th><th>IMPs</th><th></th></tr></thead><tbody>${matchRows || `<tr><td colspan="4" class="na">No players match.</td></tr>`}</tbody></table></div>`;
+  const matchTable = `<div class="fqbox"><div class="tblwrap fqw"><table class="fq cres"><thead><tr><th class="l">Match</th><th class="l">Team</th><th>IMPs</th><th></th></tr></thead><tbody>${matchRows || `<tr><td colspan="4" class="na">No players match.</td></tr>`}</tbody></table></div></div>`;
   // Pairs ranked by cross-IMPs
   const pairRows = pairs.filter((p) => hit(p.names)).map((p) => `<tr><td class="rk">${p.rank}</td><td class="l">${pr(p.names)}</td><td>${p.t} ${p.dir === "ns" ? "N-S" : "E-W"}</td>${p.per.map((y) => `<td>${y === null ? "" : (y > 0 ? "+" : "") + y.toFixed(1)}</td>`).join("")}<td class="tot">${xImpTxt(p.tot)}</td></tr>`).join("");
   const pairTable = `<div class="tblwrap"><table class="st"><thead><tr><th>Rank</th><th class="l">Pair</th><th>Table</th>${BN.map((n) => `<th>B${n}</th>`).join("")}<th class="tot">Total</th></tr></thead><tbody>${pairRows || `<tr><td colspan="${BN.length + 4}" class="na">No players match.</td></tr>`}</tbody></table></div>`;
