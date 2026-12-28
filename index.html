@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261228031500">
+<meta name="build" content="20261228033000">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -432,7 +432,10 @@ table.st.pe tbody td { height: 32px; }
 .pfoot { margin-top: 14px; }
 .mentors { margin-top: 4px; }
 /* Training Camp: practice match results */
-table.fq.cres td .ctm { display: grid; gap: 2px; }
+table.fq.cx { table-layout: auto; width: auto; }
+table.fq.cx th { width: auto !important; }
+table.fq.cx td, table.fq.cx th { overflow: visible; }
+table.fq.cres td .ctm { display: grid; gap: 2px; text-align: left; }
 table.fq.cres td .ctm span { white-space: nowrap; }
 table.fq.cres tr.win td { background: color-mix(in srgb, var(--ink) 6%, var(--surface)); }
 table.fq.cres tr.win td.tot { font-weight: 800; }
@@ -1421,7 +1424,7 @@ function campResults(v) {
   // Score card of one match: both rooms on every board
   const tricks = (x) => x && x[0] && !/^pass/i.test(x[0]) && x[3] !== null && x[3] !== undefined ? Number(x[0][0]) + 6 + Number(x[3]) : "";
   const roomCells = (x) => x ? `<td class="rm">${contractHtml(x[0])}${declHtml(x[1])}</td><td>${leadHtml(x[2])}</td><td>${tricks(x)}</td><td>${signed(x[4])}</td>` : `<td class="rm"></td><td></td><td></td><td></td>`;
-  const scoreCard = (m) => `<tr class="cardrow"><td colspan="5"><div class="tblwrap fqw"><table class="fq"><thead><tr><th rowspan="2">Board</th><th colspan="4" class="rm">Open room (table ${m.open})</th><th colspan="4" class="rm">Closed room (table ${m.closed})</th><th colspan="2" class="rm">IMPs</th></tr><tr><th class="rm">Contract</th><th>Lead</th><th>Tricks</th><th>N-S</th><th class="rm">Contract</th><th>Lead</th><th>Tricks</th><th>N-S</th><th class="rm">Team 1</th><th>Team 2</th></tr></thead><tbody>${
+  const scoreCard = (m) => `<tr class="cardrow"><td colspan="5"><div class="tblwrap fqw"><table class="fq cx"><thead><tr><th rowspan="2">Board</th><th colspan="4" class="rm">Open room (table ${m.open})</th><th colspan="4" class="rm">Closed room (table ${m.closed})</th><th colspan="2" class="rm">IMPs</th></tr><tr><th class="rm">Contract</th><th>Lead</th><th>Tricks</th><th>N-S</th><th class="rm">Contract</th><th>Lead</th><th>Tricks</th><th>N-S</th><th class="rm">Team 1</th><th>Team 2</th></tr></thead><tbody>${
     BN.map((n) => `<tr class="sc"><td><button type="button" class="cbd" data-b="${n}" title="Show board ${n}">${n}</button></td>${roomCells(T[m.open].b[n])}${roomCells(T[m.closed].b[n])}<td class="rm">${m.bd[n] > 0 ? m.bd[n] : ""}</td><td>${m.bd[n] < 0 ? -m.bd[n] : ""}</td></tr>`).join("")
   }<tr class="sc ctot"><td class="l" colspan="9">Total</td><td class="rm">${m.a}</td><td>${m.b}</td></tr></tbody></table></div></td></tr>`;
   const matchRows = mine.map((m) => {
@@ -1429,7 +1432,7 @@ function campResults(v) {
     return `<tr class="m1${w1 ? " win" : ""}"><td class="l" rowspan="2">${tablesTxt(m)}</td><td class="l">${teamTxt(m.t1)}</td><td class="tot">${m.a}</td><td rowspan="2" class="ccard"><button type="button" class="cfq" data-card="${m.open}" aria-expanded="${open}">${open ? "Hide" : "Score card"}</button></td></tr>
       <tr class="m2${w2 ? " win" : ""}"><td class="l">${teamTxt2(m.t2)}</td><td class="tot">${m.b}</td></tr>${open ? scoreCard(m) : ""}`;
   }).join("");
-  const matchTable = `<div class="fqbox"><div class="tblwrap fqw"><table class="fq cres"><thead><tr><th class="l">Match</th><th class="l">Team</th><th>IMPs</th><th></th></tr></thead><tbody>${matchRows || `<tr><td colspan="4" class="na">No players match.</td></tr>`}</tbody></table></div></div>`;
+  const matchTable = `<div class="fqbox"><div class="tblwrap fqw"><table class="fq cx cres"><thead><tr><th class="l">Match</th><th class="l">Team</th><th>IMPs</th><th></th></tr></thead><tbody>${matchRows || `<tr><td colspan="4" class="na">No players match.</td></tr>`}</tbody></table></div></div>`;
   // Pairs ranked by cross-IMPs
   const pairRows = pairs.filter((p) => hit(p.names)).map((p) => `<tr><td class="rk">${p.rank}</td><td class="l">${pr(p.names)}</td><td>${p.t} ${p.dir === "ns" ? "N-S" : "E-W"}</td>${p.per.map((y) => `<td>${y === null ? "" : (y > 0 ? "+" : "") + y.toFixed(1)}</td>`).join("")}<td class="tot">${xImpTxt(p.tot)}</td></tr>`).join("");
   const pairTable = `<div class="tblwrap"><table class="st"><thead><tr><th>Rank</th><th class="l">Pair</th><th>Table</th>${BN.map((n) => `<th>B${n}</th>`).join("")}<th class="tot">Total</th></tr></thead><tbody>${pairRows || `<tr><td colspan="${BN.length + 4}" class="na">No players match.</td></tr>`}</tbody></table></div>`;
@@ -1446,7 +1449,7 @@ function campResults(v) {
   }
   const sortBtn = (k, label) => `<button type="button" data-sort="${k}" aria-pressed="${st.sort === k}">${label}</button>`;
   const boardTable = `<div class="fqbox"><div class="fqtop fqend"><div class="fqsort" role="group" aria-label="Sort by"><span>Sort by</span>${sortBtn("match", "Match")}${sortBtn("score", "Score")}</div></div>
-    <div class="tblwrap fqw"><table class="fq"><thead><tr><th class="l">Table</th><th class="l">N-S</th><th class="l">E-W</th><th class="rm">Contract</th><th>Lead</th><th>Tricks</th><th>Score</th><th class="rm">IMPs</th><th>X-IMPs</th></tr></thead>
+    <div class="tblwrap fqw"><table class="fq cx"><thead><tr><th class="l">Table</th><th class="l">N-S</th><th class="l">E-W</th><th class="rm">Contract</th><th>Lead</th><th>Tricks</th><th>Score</th><th class="rm">IMPs</th><th>X-IMPs</th></tr></thead>
     <tbody>${body || `<tr><td colspan="9" class="na">No players match.</td></tr>`}</tbody></table></div></div>`;
   const vulTxt = VULS[deal.vul] || "";
   const pbn = C.pbn ? linkChips([{ label: "Download the PBN file", url: C.pbn, kind: "doc" }]) : "";
