@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261228051000">
+<meta name="build" content="20261228031300">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -431,7 +431,9 @@ table.st.pe tbody td { height: 32px; }
 .person .role { font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--c); }
 .pfoot { margin-top: 14px; }
 .mentors { margin-top: 4px; }
-.cplay { text-decoration: none; display: inline-block; }
+table.fq td.cplaytd { text-align: center; }
+.cfq.cplay { display: inline-block; background: color-mix(in srgb, var(--navy) var(--tint), var(--surface)); border-color: color-mix(in srgb, var(--navy) 35%, var(--surface)); color: var(--navy); text-decoration: underline; text-underline-offset: 2px; border-radius: 4px; }
+.cfq.cplay:hover { background: var(--navy); color: var(--surface); }
 /* Training Camp: practice match results */
 table.fq.cx { table-layout: auto; width: auto; }
 table.fq.cx th { width: auto !important; }
@@ -1452,7 +1454,7 @@ function campResults(v) {
   const bn = BN.includes(Number(st.board)) ? Number(st.board) : BN[0], deal = C.deals[bn];
   const nav = `<div class="bnav">${BN.map((n) => `<button data-b="${n}"${n === bn ? ' aria-current="true"' : ""}>${n}</button>`).join("")}</div>`;
   const tbl = (t, room, imp) => { const x = T[t].b[bn], s = nsOf(t, bn); return { t, room, ns: T[t].ns, ew: T[t].ew, x, imp, xi: xImp(s, allNS[bn]), s: s === null ? -Infinity : s }; };
-  const cells = (r) => `<td class="l">${r.room} · ${r.t}</td><td class="l">${pr(r.ns)}</td><td class="l">${pr(r.ew)}</td>${roomCells(r.x)}<td class="rm">${signed(r.imp)}</td><td>${xImpTxt(r.xi)}</td><td><a class="cfq cplay" href="${esc(bboLink(deal, bn, T[r.t]))}" target="_blank" rel="noopener" title="Open this table in BBO's hand viewer">Play</a></td>`;
+  const cells = (r) => `<td class="l">${r.room} · ${r.t}</td><td class="l">${pr(r.ns)}</td><td class="l">${pr(r.ew)}</td>${roomCells(r.x)}<td class="rm">${signed(r.imp)}</td><td>${xImpTxt(r.xi)}</td><td class="cplaytd"><a class="cfq cplay" href="${esc(bboLink(deal, bn, T[r.t]))}" target="_blank" rel="noopener" title="Open this table in BBO's hand viewer">Play</a></td>`;
   let body;
   if (st.sort === "score") {
     body = mine.flatMap((m) => [tbl(m.open, "Open", m.bd[bn]), tbl(m.closed, "Closed", -m.bd[bn])]).sort((a, b) => b.s - a.s).map((r) => `<tr class="sc">${cells(r)}</tr>`).join("");
@@ -1461,7 +1463,7 @@ function campResults(v) {
   }
   const sortBtn = (k, label) => `<button type="button" data-sort="${k}" aria-pressed="${st.sort === k}">${label}</button>`;
   const boardTable = `<div class="fqbox"><div class="fqtop fqend"><div class="fqsort" role="group" aria-label="Sort by"><span>Sort by</span>${sortBtn("match", "Match")}${sortBtn("score", "Score")}</div></div>
-    <div class="tblwrap fqw"><table class="fq cx"><thead><tr><th class="l">Table</th><th class="l">N-S</th><th class="l">E-W</th><th class="rm">Contract</th><th>Lead</th><th>Tricks</th><th>Score</th><th class="rm">IMPs</th><th>X-IMPs</th><th>Play by play</th></tr></thead>
+    <div class="tblwrap fqw"><table class="fq cx"><thead><tr><th class="l">Table</th><th class="l">N-S</th><th class="l">E-W</th><th class="rm">Contract</th><th>Lead</th><th>Tricks</th><th>Score</th><th class="rm">IMPs</th><th>X-IMPs</th><th>BBO Handviewer Link</th></tr></thead>
     <tbody>${body || `<tr><td colspan="10" class="na">No players match.</td></tr>`}</tbody></table></div></div>`;
   const vulTxt = VULS[deal.vul] || "";
   const pbn = C.pbn ? linkChips([{ label: "Download the PBN file", url: C.pbn, kind: "doc" }]) : "";
