@@ -1039,7 +1039,7 @@ function renderSite() {
 
 // ---------- Floor plan ----------
 const FLOOR = [
-  { id: "floor-1", h: "Mon 12/28 – Tue 12/29", img: "maps/floor-plan-1.png" },
+  { id: "floor-1", h: "Mon 12/28 – Tue 12/29", img: "maps/floor-plan-1.png", v: "d8ced02c" },
   { id: "floor-2", h: "Wed 12/30 – Thu 12/31", img: "maps/floor-plan-2.png" },
   { id: "floor-3", h: "Fri 1/1 – Sat 1/2", img: "maps/floor-plan-3.png" },
   { id: "floor-sun", h: "Sun 12/27", img: "maps/floor-plan-sun.png", v: "07324fe8", fold: true },
@@ -1048,7 +1048,7 @@ function renderFloor() {
   const el = document.getElementById("page-floor");
   if (el.dataset.done) return;
   el.dataset.done = "1";
-  el.innerHTML = `<div class="rhead"><h2>${icon("map")} Floor Plan</h2><p>Mezzanine level of the Hyatt Regency Santa Clara. Room uses change during the week, so there is one map for each stage.</p><div class="links"><a class="fmaplink" href="https://drive.google.com/file/d/1KKnU9T4c41t-xKfuw_eOc-BPxNBn4-TW/view" target="_blank" rel="noopener">${icon("doc")}Printable PDF (all 3 maps)</a></div></div>
+  el.innerHTML = `<div class="rhead"><h2>${icon("map")} Floor Plan</h2><p>Mezzanine level of the Hyatt Regency Santa Clara. Room uses change during the week, so there is one map for each stage.</p><div class="links"><a class="fmaplink" href="https://drive.google.com/file/d/1AAwYvLJM1e-8PFvPB-yyF8gKpglcOkCn/view" target="_blank" rel="noopener">${icon("doc")}Printable PDF (all 3 maps)</a></div></div>
     <nav class="jump" aria-label="Sections">${FLOOR.filter((f) => !f.fold).map((f) => `<button type="button" data-jump="${f.id}">${esc(f.h)}</button>`).join("")}</nav>
     ${FLOOR.map((f) => { const img = `<a href="${f.img}?v=${f.v || "80c4e351"}" target="_blank" rel="noopener"><img class="fmap" src="${f.img}?v=${f.v || "80c4e351"}" alt="Mezzanine floor plan, ${esc(f.h)}" loading="lazy"></a>`; return f.fold ? `<details class="gsec ffold" id="${f.id}"><summary><h3>${icon("cal")} ${esc(f.h)}</h3></summary>${img}</details>` : `<section class="gsec" id="${f.id}"><h3>${icon("cal")} ${esc(f.h)}</h3>${img}</section>`; }).join("")}`;
   el.querySelectorAll("[data-jump]").forEach((b) => b.addEventListener("click", () => document.getElementById(b.dataset.jump)?.scrollIntoView({ behavior: "smooth", block: "start" })));
