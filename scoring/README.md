@@ -1,0 +1,54 @@
+# Live results
+
+The results page shows the standings while play is on: the U16 and U26W
+pairs, the U26 and U21 teams (round robin and knockout brackets), and the
+training camp practice matches on the Training Camp page. A GitHub Action
+("Live results") reads the scores from LoveBridge's vugraph every few
+minutes, adds the directors' adjustments, and writes `results-live.json` to
+the `live-data` branch. The page reads that file and refreshes itself.
+
+- Pairs: each round is scored by the Gotard method on the USBF VP scale.
+- Teams round robin: match IMPs and VPs as LoveBridge gives them (its VPs
+  matched every 2024 match that wasn't corrected afterwards).
+- Knockouts: segment scores added up from LoveBridge's board-by-board IMPs.
+  A match goes in the USA1 bracket while both teams are still in it (the
+  round robin's top four, less any team that has lost a USA1 match), and in
+  the stage played that day (`ko_stages` in `config.json`).
+
+Scores reach vugraph 30 minutes after they're played, so the page runs about
+30 minutes behind, plus a few minutes for each update.
+
+## Before the pairs start
+
+1. Nothing to enter for LoveBridge: the script finds the sessions itself,
+   by tournament name ("2026 ... Junior USBC") and event name (U16, U26W).
+   If LoveBridge names them differently, add each stage's segment number
+   under `segments` in `config.json`, for example
+   `{"server": "usbc", "segment": 558391}` (the number after the server name
+   in the vugraph address). `python scoring/build_results.py --list Junior`
+   lists matching sessions.
+2. Let the script read the "2026 SAJUSBC - Score Adjustments" sheet:
+   in Google Sheets, Share > General access > Anyone with the link > Viewer.
+3. Check that `active_dates` in `config.json` covers the pairs days.
+
+## Directors' corrections
+
+Jan and Al enter penalties, footnotes and corrected board scores for all four
+events in the
+"2026 SAJUSBC - Score Adjustments" sheet. The sheet's "How to use" tab
+explains each column. Pairs changes show at the next update; the script
+reads only the U16 and U26W rows.
+
+## Files
+
+- `pairs_scoring.py`: IMP table, USBF VP scale and Gotard scoring of a round.
+- `teams.py`: team round robins, knockouts and camp practice matches.
+- `lovebridge.py`: reads sessions and board results from LoveBridge.
+- `build_results.py`: builds `results-live.json`, including the U16 carryover.
+- `run_live.py`: the update loop the Action runs.
+- `check_2024.py`: reruns the 2024 events and compares them with the
+  published 2024 results: every pairs round, total and carryover, and every
+  team match.
+- `demo_2024.py`, `preview.py`: sample data and screenshots for testing.
+- `live_test.py`: before the event, runs the script on any pairs session in
+  play on LoveBridge, to test reading scores while a session is live.
