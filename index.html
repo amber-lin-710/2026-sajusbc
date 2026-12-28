@@ -1026,7 +1026,7 @@ const PAGES = [
 ];
 const fromHash = location.hash.slice(1) === "hotel" ? "news" : location.hash.slice(1), saved = store.get("sajusbc-cat");
 let current = ids.includes(fromHash) ? fromHash : ids.includes(saved) ? saved : "overview";
-let page = PAGES.some((p) => p.id === fromHash) ? fromHash : /^(results|example)-/.test(fromHash) ? "results" : /^camp-(partnership|practice-match|practice-results)$/.test(fromHash) ? "camp" : "schedule";
+let page = PAGES.some((p) => p.id === fromHash) ? fromHash : /^(results|example)-/.test(fromHash) ? "results" : /^camp-(partnership|practice-match|practice-results|materials)$/.test(fromHash) ? "camp" : "schedule";
 let rsub = ORDER.includes(fromHash.replace(/^(results|example)-/, "")) ? fromHash.replace(/^(results|example)-/, "") : (ORDER.includes(store.get("sajusbc-rsub")) ? store.get("sajusbc-rsub") : "u26");
 // Results sub-menu: 2026 results ("live") or the 2024 example
 let rmode = /^example-/.test(fromHash) ? "example" : "live";
@@ -1333,7 +1333,7 @@ const CAMP_MATERIALS = [
 function campMaterials(v) {
   v.innerHTML = CAMP_MATERIALS.map((g) => `<section class="gsec"><h3>${icon("doc")} ${esc(g.h)}</h3><div class="gitems">${g.items.map((it) => `<div class="gitem"><h4><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.n)}</a></h4><span class="meta">${esc(it.m)}</span></div>`).join("")}</div></section>`).join("");
 }
-// Address of each sub-tab: #camp-partnership, #camp-practice-results (old #camp-practice-match links open the results)
+// Address of each sub-tab: #camp-partnership, #camp-practice-results, #camp-materials (old #camp-practice-match links open the results)
 const campHash = (id) => "camp-" + CAMP_TABS.find((t) => t.id === id).slug;
 let csub = (() => { const h = location.hash.slice(1).replace(/^camp-/, "").replace(/^practice-match$/, "practice-results"), t = CAMP_TABS.find((x) => x.slug === h); return t ? t.id : CAMP_TABS.some((t) => t.id === store.get("sajusbc-csub")) ? store.get("sajusbc-csub") : "coaching"; })();
 const cstate = { results: {}, coaching: { q: "", mentor: "", match: "", sort: null, dir: 1 }, practice: { q: "", mentor: "", match: "", sort: null, dir: 1 } };
