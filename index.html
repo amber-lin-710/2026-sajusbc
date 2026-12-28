@@ -1321,7 +1321,7 @@ const CAMP_MATERIALS = [
     { n: "Non-technical Plays & Falsecards", m: "Slides (PDF)", url: DRIVE("1QjR5zVYu9-IA58qLlUECfsM_PVqutdt7") },
   ] },
   { h: "Partnership discussion", items: [
-    { n: "U21/U26 Leads & Carding: Partnership Discussion Guide", m: "PDF", url: DRIVE("1fSoqly3Q3oIE1PaMom1USsN_JF9feNvu") },
+    { n: "U21/U26 Leads & Carding:\nPartnership Discussion Guide", m: "PDF", url: DRIVE("1fSoqly3Q3oIE1PaMom1USsN_JF9feNvu") },
   ] },
   { h: "Match Game exercises", items: [
     { n: "Match Game: U21/U26", m: "PDF", url: DRIVE("1NWbrztsNzVyFq9PAjf-dc-R5vwOrbnYT") },
@@ -1331,7 +1331,7 @@ const CAMP_MATERIALS = [
   ] },
 ];
 function campMaterials(v) {
-  v.innerHTML = CAMP_MATERIALS.map((g) => `<section class="gsec"><h3>${icon("doc")} ${esc(g.h)}</h3><div class="gitems">${g.items.map((it) => `<div class="gitem"><h4><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.n)}</a></h4><span class="meta">${esc(it.m)}</span></div>`).join("")}</div></section>`).join("");
+  v.innerHTML = CAMP_MATERIALS.map((g) => `<section class="gsec"><h3>${icon("doc")} ${esc(g.h)}</h3><div class="gitems">${g.items.map((it) => `<div class="gitem"><h4><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.n).replace(/\n/g, "<br>")}</a></h4><span class="meta">${esc(it.m)}</span></div>`).join("")}</div></section>`).join("");
 }
 // Address of each sub-tab: #camp-partnership, #camp-practice-results, #camp-materials (old #camp-practice-match links open the results)
 const campHash = (id) => "camp-" + CAMP_TABS.find((t) => t.id === id).slug;
