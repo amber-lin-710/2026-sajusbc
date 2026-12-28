@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261228055500">
+<meta name="build" content="20261228061500">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -1341,7 +1341,7 @@ function campRows(tab) {
 }
 function renderCamp() {
   const C = window.CAMP || { coaching: [], practice: [] };
-  document.getElementById("chead").innerHTML = `<h2>${icon("camp")} Training Camp</h2><p>${csub === "results" ? "Results of the U21 and Mitch Dunitz U26 practice match on Sunday, December 27. Search for a player to see their match, pick a board to see every table's result, or open a match's score card." : `Sunday, December 27 is the training camp day for the U21 and Mitch Dunitz U26. Find a player to see their group and mentor, or pick a mentor${csub === "practice" ? " or match group" : ""} to see everyone in it.`}</p>`;
+  document.getElementById("chead").innerHTML = `<h2>${icon("camp")} Training Camp</h2><p>${csub === "results" ? "Results of the U21 and Mitch Dunitz U26 practice match on Sunday, December 27." : `Sunday, December 27 is the training camp day for the U21 and Mitch Dunitz U26. Find a player to see their group and mentor, or pick a mentor${csub === "practice" ? " or match group" : ""} to see everyone in it.`}</p>`;
   const nav = document.getElementById("ccats");
   const count = (id) => id === "coaching" ? `${C.coaching.length} groups` : id === "results" ? (window.CAMP_RESULTS ? `${window.CAMP_RESULTS.matches.length} matches · ${window.CAMP_RESULTS.boards.length} boards` : "Coming soon") : `${new Set(C.practice.map((t) => t.match)).size} matches`;
   nav.innerHTML = CAMP_TABS.map((t) => `<button class="tab" role="tab" aria-selected="${t.id === csub}" data-id="${t.id}" style="--c:var(--ink)"><i aria-hidden="true">${icon(t.id === "coaching" ? "people" : t.id === "results" ? "trophy" : "match")}</i><b>${t.name}</b><span>${count(t.id)}</span></button>`).join("");
