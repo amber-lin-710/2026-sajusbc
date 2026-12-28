@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261220034500">
+<meta name="build" content="20261228030000">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -431,6 +431,18 @@ table.st.pe tbody td { height: 32px; }
 .person .role { font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--c); }
 .pfoot { margin-top: 14px; }
 .mentors { margin-top: 4px; }
+/* Training Camp: practice match results */
+table.fq.cres td .ctm { display: grid; gap: 2px; }
+table.fq.cres td .ctm span { white-space: normal; }
+table.fq.cres tr.win td { background: color-mix(in srgb, var(--ink) 6%, var(--surface)); }
+table.fq.cres tr.win td.tot { font-weight: 800; }
+table.fq.cres td.tot { font-size: 15px; font-weight: 600; }
+table.fq.cres td.ccard { vertical-align: middle; }
+table.fq.cres tr.cardrow > td { background: var(--head); padding: 10px; text-align: left; }
+table.fq tr.ctot td { font-weight: 700; border-top: 2px solid var(--rule); }
+.cfq, .cbd { border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 4px 10px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+.cfq[aria-expanded="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.cbd { min-width: 30px; padding: 3px 6px; }
 /* Training Camp tables */
 .ctools { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: end; margin-bottom: 12px; }
 .ctools label { display: grid; gap: 3px; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
@@ -755,6 +767,7 @@ footer { margin-top: 28px; font-size: 13px; color: var(--muted); }
 <script src="results-data.js?v=402ca9cc"></script>
 <script src="draw-data.js?v=5b14b1e4"></script>
 <script src="camp-data.js?v=20261227a"></script>
+<script src="camp-results-data.js?v=20261228a"></script>
 <script>
 const EVENTS = {
   u26:  { name: "Mitch Dunitz U26 Open", plain: "U26 Open", sub: "Teams", suit: "♠" },
@@ -1001,7 +1014,7 @@ const PAGES = [
 ];
 const fromHash = location.hash.slice(1) === "hotel" ? "news" : location.hash.slice(1), saved = store.get("sajusbc-cat");
 let current = ids.includes(fromHash) ? fromHash : ids.includes(saved) ? saved : "overview";
-let page = PAGES.some((p) => p.id === fromHash) ? fromHash : /^(results|example)-/.test(fromHash) ? "results" : /^camp-(partnership|practice-match)$/.test(fromHash) ? "camp" : "schedule";
+let page = PAGES.some((p) => p.id === fromHash) ? fromHash : /^(results|example)-/.test(fromHash) ? "results" : /^camp-(partnership|practice-match|practice-results)$/.test(fromHash) ? "camp" : "schedule";
 let rsub = ORDER.includes(fromHash.replace(/^(results|example)-/, "")) ? fromHash.replace(/^(results|example)-/, "") : (ORDER.includes(store.get("sajusbc-rsub")) ? store.get("sajusbc-rsub") : "u26");
 // Results sub-menu: 2026 results ("live") or the 2024 example
 let rmode = /^example-/.test(fromHash) ? "example" : "live";
@@ -1287,11 +1300,12 @@ const MENTORS = ["Tom Carmichael", "Chris Chen", "Steve Chen", "Will Duan", "Cor
 const CAMP_TABS = [
   { id: "coaching", slug: "partnership", name: "U21/U26 Partnership Coaching", sub: "Groups and mentors" },
   { id: "practice", slug: "practice-match", name: "U21/U26 Practice Match", sub: "Teams and mentors" },
+  { id: "results", slug: "practice-results", name: "U21/U26 Practice Match Results", sub: "Scores and boards" },
 ];
-// Address of each sub-tab: #camp-partnership, #camp-practice-match
+// Address of each sub-tab: #camp-partnership, #camp-practice-match, #camp-practice-results
 const campHash = (id) => "camp-" + CAMP_TABS.find((t) => t.id === id).slug;
 let csub = (() => { const h = location.hash.slice(1).replace(/^camp-/, ""), t = CAMP_TABS.find((x) => x.slug === h); return t ? t.id : CAMP_TABS.some((t) => t.id === store.get("sajusbc-csub")) ? store.get("sajusbc-csub") : "coaching"; })();
-const cstate = { coaching: { q: "", mentor: "", match: "", sort: null, dir: 1 }, practice: { q: "", mentor: "", match: "", sort: null, dir: 1 } };
+const cstate = { results: {}, coaching: { q: "", mentor: "", match: "", sort: null, dir: 1 }, practice: { q: "", mentor: "", match: "", sort: null, dir: 1 } };
 const UNASSIGNED = "Not yet assigned";
 function campRows(tab) {
   const C = window.CAMP || { coaching: [], practice: [] };
@@ -1316,11 +1330,12 @@ function campRows(tab) {
 }
 function renderCamp() {
   const C = window.CAMP || { coaching: [], practice: [] };
-  document.getElementById("chead").innerHTML = `<h2>${icon("camp")} Training Camp</h2><p>Sunday, December 27 is the training camp day for the U21 and Mitch Dunitz U26. Find a player to see their group and mentor, or pick a mentor${csub === "practice" ? " or match group" : ""} to see everyone in it.</p>`;
+  document.getElementById("chead").innerHTML = `<h2>${icon("camp")} Training Camp</h2><p>${csub === "results" ? "Results of the U21 and Mitch Dunitz U26 practice match on Sunday, December 27. Search for a player to see their match, pick a board to see every table's result, or open a match's score card." : `Sunday, December 27 is the training camp day for the U21 and Mitch Dunitz U26. Find a player to see their group and mentor, or pick a mentor${csub === "practice" ? " or match group" : ""} to see everyone in it.`}</p>`;
   const nav = document.getElementById("ccats");
-  const count = (id) => id === "coaching" ? `${C.coaching.length} groups` : `${new Set(C.practice.map((t) => t.match)).size} matches`;
-  nav.innerHTML = CAMP_TABS.map((t) => `<button class="tab" role="tab" aria-selected="${t.id === csub}" data-id="${t.id}" style="--c:var(--ink)"><i aria-hidden="true">${icon(t.id === "coaching" ? "people" : "match")}</i><b>${t.name}</b><span>${count(t.id)}</span></button>`).join("");
+  const count = (id) => id === "coaching" ? `${C.coaching.length} groups` : id === "results" ? (window.CAMP_RESULTS ? `${window.CAMP_RESULTS.matches.length} matches · ${window.CAMP_RESULTS.boards.length} boards` : "Coming soon") : `${new Set(C.practice.map((t) => t.match)).size} matches`;
+  nav.innerHTML = CAMP_TABS.map((t) => `<button class="tab" role="tab" aria-selected="${t.id === csub}" data-id="${t.id}" style="--c:var(--ink)"><i aria-hidden="true">${icon(t.id === "coaching" ? "people" : t.id === "results" ? "trophy" : "match")}</i><b>${t.name}</b><span>${count(t.id)}</span></button>`).join("");
   nav.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => { csub = b.dataset.id; store.set("sajusbc-csub", csub); try { history.replaceState(null, "", "#" + campHash(csub)); } catch {} renderCamp(); }));
+  if (csub === "results") return campResults(document.getElementById("cview"));
   const st = cstate[csub], rows = campRows(csub);
   const mentors = [...new Set(rows.map((r) => r.mentor))].sort((a, b) => a === UNASSIGNED ? 1 : b === UNASSIGNED ? -1 : a.split(" ").pop().localeCompare(b.split(" ").pop()) || a.localeCompare(b));
   const matches = [...new Set(rows.map((r) => r.match).filter(Boolean))].sort();
@@ -1371,6 +1386,87 @@ function renderCamp() {
     renderCamp();
   }));
   draw();
+}
+
+// ---------- Training Camp: practice match results ----------
+// camp-results-data.js: the Dec 27 practice match from LoveBridge (PBN). Tables k and k+10 are the open and closed rooms of one match:
+// team 1 = open N-S + closed E-W, team 2 = open E-W + closed N-S. IMPs, cross-IMPs and the board view work like the Results tab's Boards pages.
+const cres = { q: "", board: 1, sort: "match", card: null };
+function campResults(v) {
+  const C = window.CAMP_RESULTS;
+  if (!C) { v.innerHTML = `<section class="pending"><h2>Results</h2><p>Results will be posted here after the match.</p></section>`; return; }
+  const T = C.tables, BN = C.boards, st = cres;
+  const pr = (p) => p.map(esc).join(" &amp; ");
+  const nsOf = (t, n) => { const x = (T[t].b[n] || [])[4]; return x === null || x === undefined ? null : Number(x); };
+  const M = C.matches.map((m) => {
+    let a = 0, b = 0; const bd = {};
+    BN.forEach((n) => { const o = nsOf(m.open, n), c = nsOf(m.closed, n), x = o === null || c === null ? 0 : impOf(o - c); bd[n] = x; if (x > 0) a += x; else b -= x; });
+    return { ...m, t1: [T[m.open].ns, T[m.closed].ew], t2: [T[m.open].ew, T[m.closed].ns], a, b, bd };
+  });
+  // Cross-IMPs on each board, for every pair, against all 20 tables
+  const allNS = Object.fromEntries(BN.map((n) => [n, Object.keys(T).map((t) => nsOf(t, n))]));
+  const pairs = [];
+  Object.entries(T).forEach(([t, x]) => ["ns", "ew"].forEach((dir) => {
+    const per = BN.map((n) => { const v = xImp(nsOf(t, n), allNS[n]); return v === null ? null : dir === "ns" ? v : -v; });
+    pairs.push({ t: Number(t), dir, names: x[dir], per, tot: per.reduce((s, y) => s + (y || 0), 0) });
+  }));
+  pairs.sort((p, q) => q.tot - p.tot);
+  pairs.forEach((p, i) => (p.rank = i > 0 && Math.abs(p.tot - pairs[i - 1].tot) < 1e-9 ? pairs[i - 1].rank : i + 1));
+  const q = st.q.trim().toLowerCase();
+  const hit = (names) => !q || names.some((n) => n.toLowerCase().includes(q));
+  const tablesTxt = (m) => `Tables ${m.open} &amp; ${m.closed}`;
+  const teamTxt = (t) => `<span class="ctm"><span>Open N-S: <b>${pr(t[0])}</b></span><span>Closed E-W: <b>${pr(t[1])}</b></span></span>`;
+  const teamTxt2 = (t) => `<span class="ctm"><span>Open E-W: <b>${pr(t[0])}</b></span><span>Closed N-S: <b>${pr(t[1])}</b></span></span>`;
+  const mine = M.filter((m) => hit([...m.t1.flat(), ...m.t2.flat()]));
+  // Score card of one match: both rooms on every board
+  const tricks = (x) => x && x[0] && !/^pass/i.test(x[0]) && x[3] !== null && x[3] !== undefined ? Number(x[0][0]) + 6 + Number(x[3]) : "";
+  const roomCells = (x) => x ? `<td class="rm">${contractHtml(x[0])}${declHtml(x[1])}</td><td>${leadHtml(x[2])}</td><td>${tricks(x)}</td><td>${signed(x[4])}</td>` : `<td class="rm"></td><td></td><td></td><td></td>`;
+  const scoreCard = (m) => `<tr class="cardrow"><td colspan="5"><div class="tblwrap fqw"><table class="fq"><thead><tr><th rowspan="2">Board</th><th colspan="4" class="rm">Open room (table ${m.open})</th><th colspan="4" class="rm">Closed room (table ${m.closed})</th><th colspan="2" class="rm">IMPs</th></tr><tr><th class="rm">Contract</th><th>Lead</th><th>Tricks</th><th>N-S</th><th class="rm">Contract</th><th>Lead</th><th>Tricks</th><th>N-S</th><th class="rm">Team 1</th><th>Team 2</th></tr></thead><tbody>${
+    BN.map((n) => `<tr class="sc"><td><button type="button" class="cbd" data-b="${n}" title="Show board ${n}">${n}</button></td>${roomCells(T[m.open].b[n])}${roomCells(T[m.closed].b[n])}<td class="rm">${m.bd[n] > 0 ? m.bd[n] : ""}</td><td>${m.bd[n] < 0 ? -m.bd[n] : ""}</td></tr>`).join("")
+  }<tr class="sc ctot"><td class="l" colspan="9">Total</td><td class="rm">${m.a}</td><td>${m.b}</td></tr></tbody></table></div></td></tr>`;
+  const matchRows = mine.map((m) => {
+    const w1 = m.a > m.b, w2 = m.b > m.a, open = st.card === m.open;
+    return `<tr class="m1${w1 ? " win" : ""}"><td class="l" rowspan="2">${tablesTxt(m)}</td><td class="l">${teamTxt(m.t1)}</td><td class="tot">${m.a}</td><td rowspan="2" class="ccard"><button type="button" class="cfq" data-card="${m.open}" aria-expanded="${open}">${open ? "Hide" : "Score card"}</button></td></tr>
+      <tr class="m2${w2 ? " win" : ""}"><td class="l">${teamTxt2(m.t2)}</td><td class="tot">${m.b}</td></tr>${open ? scoreCard(m) : ""}`;
+  }).join("");
+  const matchTable = `<div class="tblwrap fqw"><table class="fq cres"><thead><tr><th class="l">Match</th><th class="l">Team</th><th>IMPs</th><th></th></tr></thead><tbody>${matchRows || `<tr><td colspan="4" class="na">No players match.</td></tr>`}</tbody></table></div>`;
+  // Pairs ranked by cross-IMPs
+  const pairRows = pairs.filter((p) => hit(p.names)).map((p) => `<tr><td class="rk">${p.rank}</td><td class="l">${pr(p.names)}</td><td>${p.t} ${p.dir === "ns" ? "N-S" : "E-W"}</td>${p.per.map((y) => `<td>${y === null ? "" : (y > 0 ? "+" : "") + y.toFixed(1)}</td>`).join("")}<td class="tot">${xImpTxt(p.tot)}</td></tr>`).join("");
+  const pairTable = `<div class="tblwrap"><table class="st"><thead><tr><th>Rank</th><th class="l">Pair</th><th>Table</th>${BN.map((n) => `<th>B${n}</th>`).join("")}<th class="tot">Total</th></tr></thead><tbody>${pairRows || `<tr><td colspan="${BN.length + 4}" class="na">No players match.</td></tr>`}</tbody></table></div>`;
+  // Boards: the deal, then every table's result
+  const bn = BN.includes(Number(st.board)) ? Number(st.board) : BN[0], deal = C.deals[bn];
+  const nav = `<div class="bnav">${BN.map((n) => `<button data-b="${n}"${n === bn ? ' aria-current="true"' : ""}>${n}</button>`).join("")}</div>`;
+  const tbl = (t, room, imp) => { const x = T[t].b[bn], s = nsOf(t, bn); return { t, room, ns: T[t].ns, ew: T[t].ew, x, imp, xi: xImp(s, allNS[bn]), s: s === null ? -Infinity : s }; };
+  const cells = (r) => `<td class="l">${r.room} · ${r.t}</td><td class="l">${pr(r.ns)}</td><td class="l">${pr(r.ew)}</td>${roomCells(r.x)}<td class="rm">${signed(r.imp)}</td><td>${xImpTxt(r.xi)}</td>`;
+  let body;
+  if (st.sort === "score") {
+    body = mine.flatMap((m) => [tbl(m.open, "Open", m.bd[bn]), tbl(m.closed, "Closed", -m.bd[bn])]).sort((a, b) => b.s - a.s).map((r) => `<tr class="sc">${cells(r)}</tr>`).join("");
+  } else {
+    body = mine.map((m) => { const o = tbl(m.open, "Open", m.bd[bn]), c = tbl(m.closed, "Closed", -m.bd[bn]); return `<tr class="m1">${cells(o)}</tr><tr class="m2">${cells(c)}</tr>`; }).join("");
+  }
+  const sortBtn = (k, label) => `<button type="button" data-sort="${k}" aria-pressed="${st.sort === k}">${label}</button>`;
+  const boardTable = `<div class="fqbox"><div class="fqtop fqend"><div class="fqsort" role="group" aria-label="Sort by"><span>Sort by</span>${sortBtn("match", "Match")}${sortBtn("score", "Score")}</div></div>
+    <div class="tblwrap fqw"><table class="fq"><thead><tr><th class="l">Table</th><th class="l">N-S</th><th class="l">E-W</th><th class="rm">Contract</th><th>Lead</th><th>Tricks</th><th>Score</th><th class="rm">IMPs</th><th>X-IMPs</th></tr></thead>
+    <tbody>${body || `<tr><td colspan="9" class="na">No players match.</td></tr>`}</tbody></table></div></div>`;
+  const vulTxt = VULS[deal.vul] || "";
+  const pbn = C.pbn ? linkChips([{ label: "Download the PBN file", url: C.pbn, kind: "doc" }]) : "";
+  v.innerHTML = `<div class="ctools">
+      <label>Search<input type="search" id="crq" placeholder="Player" value="${esc(st.q)}" autocomplete="off"></label>
+      <button type="button" class="cclear" id="crclear">Clear</button>
+    </div>
+    <section class="rsec"><h3>${icon("trophy")}Match results</h3><p class="rnote">10 boards, scored in IMPs. Tables 1–10 were the open room and tables 11–20 the closed room, with the same boards. Open a score card to see both rooms on every board.</p>${matchTable}</section>
+    <section class="rsec" id="crboards"><h3>${icon("grid")}Board ${bn} <small>Dealer ${SEATS[deal.dealer]} · ${esc(vulTxt)}</small></h3>${nav}
+      ${dealHtml(deal, bn)}${boardTable}<p class="rnote">IMPs compare the two tables of a match, from N-S's side. X-IMPs compare each N-S score with all 20 tables.</p></section>
+    <section class="rsec"><h3>${icon("match")}Pairs by cross-IMPs</h3><p class="rnote">Every pair's results compared with all 20 tables on each board (E-W totals from E-W's side). Just for fun; the match results above are the team scores.</p>${pairTable}</section>
+    ${pbn}<p class="rnote pfoot">From the LoveBridge results (PBN sent by McKenzie Myers on Dec 27). Double-dummy tricks and par worked out from the deals.</p>`;
+  const rerender = () => campResults(v);
+  v.querySelector("#crq").addEventListener("input", (e) => { st.q = e.target.value; const pos = e.target.selectionStart; rerender(); const i = v.querySelector("#crq"); i.focus(); try { i.setSelectionRange(pos, pos); } catch {} });
+  v.querySelector("#crclear").addEventListener("click", () => { st.q = ""; rerender(); });
+  v.querySelectorAll("[data-card]").forEach((b) => b.addEventListener("click", () => { const k = Number(b.dataset.card); st.card = st.card === k ? null : k; rerender(); }));
+  const goBoard = (n) => { st.board = n; rerender(); v.querySelector("#crboards").scrollIntoView({ block: "start" }); };
+  v.querySelectorAll(".bnav [data-b]").forEach((b) => b.addEventListener("click", () => { st.board = Number(b.dataset.b); rerender(); }));
+  v.querySelectorAll(".cbd").forEach((b) => b.addEventListener("click", () => goBoard(Number(b.dataset.b))));
+  v.querySelectorAll("[data-sort]").forEach((b) => b.addEventListener("click", () => { st.sort = b.dataset.sort; rerender(); }));
 }
 
 // ---------- Past JUSBCs ----------

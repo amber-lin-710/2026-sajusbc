@@ -1,0 +1,8141 @@
+% PBN 2.1
+% EXPORT
+%
+% <META  name=Generator                  content="LoveBridge">
+% <META  name=Version                    content="0.9">
+% <META  name=Author                     content="www.lovebridge.com">
+%
+% <META  name=Signature                  content="Lovebridge - U26 U21 Practice Match">
+% <META  name=Created                    content="2026-12-27 18:31:14">
+%
+% <META  name=ContestDate                content="2026-12-27">
+% <META  name=ContestName                content="U26 U21 Practice Match">
+% <META  name=ContestType                content="2">
+% <META  name=ScoringType                content="IMP">
+% <META  name=Barometer                  content="Y">
+% <META  name=TableCount                 content="20">
+% <META  name=PairCount                  content="40">
+% <META  name=PhantomCount               content="0">
+% <META  name=BoardCount                 content="10">
+% <META  name=RoundCount                 content="1">
+% <META  name=BoardCountSession          content="10">
+% <META  name=BoardCountSessionMax       content="10">
+% <META  name=Average                    content="1600.0">
+% <META  name=ContestID                  content="">
+% <META  name=CRMultiSession             content="1">
+% <META  name=CRMultiSessionID           content="">
+% <META  name=CRSession                  content="1">
+% <META  name=CRSessionCount             content="1">
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "1"]
+[Board "1"]
+[West "Ethan Derman"]
+[North "Rory Xiao"]
+[East "Avery Silverstein"]
+[South "Jonathan Yue"]
+[Dealer "N"]
+[Vulnerable "None"]
+[Deal "N:KQJT32.J4.KJT.J3 74.AKQ2.8754.AQ8 5.T763.962.97642 A986.985.AQ3.KT5"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "3N"]
+[Result "9"]
+[Score "NS -400"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+1S X Pass 3NT
+Pass Pass Pass
+[Play "N"]
+SK S4 S5 S6
+SQ S7 C7 SA
+H4 HQ H7 H5
+HJ HK H3 H8
+DT HA H6 H9
+C3 CA C2 C5
+CJ CQ C4 CT
+S2 C8 C6 CK
+ST H2 HT S8
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "10"]
+[Board "1"]
+[West "Michael Yang"]
+[North "Cameron Kubera"]
+[East "Virginia Fu"]
+[South "Yonatan Ben Melech"]
+[Dealer "N"]
+[Vulnerable "None"]
+[Deal "N:KQJT32.J4.KJT.J3 74.AKQ2.8754.AQ8 5.T763.962.97642 A986.985.AQ3.KT5"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "1N"]
+[Result "8"]
+[Score "NS -120"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+1S X Pass 1NT
+Pass Pass Pass
+[Play "N"]
+SK S4 S5 S6
+ST S7 C6 SA
+H4 HQ H3 H9
+HJ HK H6 H5
+C3 HA H7 H8
+CJ CA C2 C5
+S2 C8 C9 CK
+DT CQ C4 CT
+DK D4 D2 DQ
+SQ D5 D6 S8
+SJ D7 D9 S9
+S3 H2 C7 D3
+DJ D8 HT DA
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "11"]
+[Board "1"]
+[West "Arthur Gong"]
+[North "Brian Zhang"]
+[East "Yizhou Liu"]
+[South "Kayden Ge"]
+[Dealer "N"]
+[Vulnerable "None"]
+[Deal "N:KQJT32.J4.KJT.J3 74.AKQ2.8754.AQ8 5.T763.962.97642 A986.985.AQ3.KT5"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "3N"]
+[Result "9"]
+[Score "NS -400"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+1S X Pass 3NT
+Pass Pass Pass
+[Play "N"]
+SK S4 S5 S6
+SJ S7 C7 S8
+ST D4 C2 SA
+H4 HA H3 H5
+HJ HK H6 H8
+C3 HQ H7 H9
+CJ CA C4 C5
+DJ CQ C6 CK
+S2 C8 C9 CT
+SQ D5 HT S9
+S3 H2 D2 D3
+DT D7 D6 DQ
+DK D8 D9 DA
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "12"]
+[Board "1"]
+[West "Nathan Gong"]
+[North "Michael Haas"]
+[East "Brandon Ge"]
+[South "Sam Pahk"]
+[Dealer "N"]
+[Vulnerable "None"]
+[Deal "N:KQJT32.J4.KJT.J3 74.AKQ2.8754.AQ8 5.T763.962.97642 A986.985.AQ3.KT5"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "1SX"]
+[Result "6"]
+[Score "NS -100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+1S X Pass Pass
+Pass
+[Play "E"]
+HA H3 H9 HJ
+HK H6 H8 H4
+HQ H7 H5 S2
+S4 S5 SA SK
+CQ C2 C5 C3
+CA C4 CT CJ
+C8 C9 CK S3
+S7 D2 S6 SQ
+H2 C6 S8 SJ
+D4 C7 S9 ST
+D5 D6 DQ DJ
+D7 D9 DA DK
+D8 HT D3 DT
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "13"]
+[Board "1"]
+[West "Eric Xiao"]
+[North "Katie Hwang"]
+[East "Jeff Xiao"]
+[South "Ivy Cheng"]
+[Dealer "N"]
+[Vulnerable "None"]
+[Deal "N:KQJT32.J4.KJT.J3 74.AKQ2.8754.AQ8 5.T763.962.97642 A986.985.AQ3.KT5"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "3N"]
+[Result "9"]
+[Score "NS -400"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+1S X Pass 3NT
+Pass Pass Pass
+[Play "N"]
+SK S4 S5 S6
+SQ S7 C6 S8
+SJ D4 D6 SA
+H4 HA H3 H5
+HJ HK H6 H8
+DJ HQ H7 H9
+C3 CA C2 C5
+CJ CQ C4 CT
+S2 C8 C9 CK
+ST - - S9
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "14"]
+[Board "1"]
+[West "Kyra Helmbold"]
+[North "Caroline Zhao"]
+[East "Ava Donnellan"]
+[South "Jasmine Bakhshi"]
+[Dealer "N"]
+[Vulnerable "None"]
+[Deal "N:KQJT32.J4.KJT.J3 74.AKQ2.8754.AQ8 5.T763.962.97642 A986.985.AQ3.KT5"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "3N"]
+[Result "8"]
+[Score "NS 50"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+1S X Pass 2S
+X Pass Pass 3NT
+Pass Pass Pass
+[Play "N"]
+SK S4 S5 S6
+SQ S7 D9 SA
+H4 HA H3 H5
+HJ HK H6 H8
+S3 HQ H7 H9
+DK D4 D2 DQ
+SJ D5 C7 S8
+ST D7 C6 S9
+S2 D8 C2 D3
+DJ - - -
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "15"]
+[Board "1"]
+[West "Keith Lin"]
+[North "Michael Hoagland"]
+[East "Kyle Lin"]
+[South "Nathan Kasperkiewicz"]
+[Dealer "N"]
+[Vulnerable "None"]
+[Deal "N:KQJT32.J4.KJT.J3 74.AKQ2.8754.AQ8 5.T763.962.97642 A986.985.AQ3.KT5"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "3N"]
+[Result "8"]
+[Score "NS 50"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+1S X Pass 2NT
+Pass 3NT Pass Pass
+Pass
+[Play "N"]
+SK S4 S5 S6
+SQ S7 D9 S8
+SJ D4 D2 SA
+H4 HA H3 H5
+HJ HK H6 H8
+DT HQ H7 H9
+C3 C8 C9 CK
+CJ CA C2 C5
+S2 CQ C4 CT
+DK D8 D6 DQ
+ST H2 HT S9
+S3 D5 C7 D3
+DJ D7 C6 DA
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "16"]
+[Board "1"]
+[West "Stephen Viray"]
+[North "Elan Ravishankar"]
+[East "Justin Turcotte"]
+[South "Lanhao Zhao"]
+[Dealer "N"]
+[Vulnerable "None"]
+[Deal "N:KQJT32.J4.KJT.J3 74.AKQ2.8754.AQ8 5.T763.962.97642 A986.985.AQ3.KT5"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "3N"]
+[Result "7"]
+[Score "NS 100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+1S X Pass 3NT
+Pass Pass Pass
+[Play "N"]
+SK S4 S5 SA
+HJ HA H7 H5
+H4 HK H3 H8
+CJ C8 C2 CK
+C3 CA C4 C5
+DT HQ H6 H9
+DK D4 D2 DQ
+SQ S7 C6 S6
+SJ D5 C7 S8
+ST D7 C9 S9
+S3 D8 D6 D3
+S2 H2 D9 CT
+DJ CQ HT DA
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "17"]
+[Board "1"]
+[West "Zihao Sun"]
+[North "Bo-yu Liao"]
+[East "Boren Guan"]
+[South "Mohan Xu"]
+[Dealer "N"]
+[Vulnerable "None"]
+[Deal "N:KQJT32.J4.KJT.J3 74.AKQ2.8754.AQ8 5.T763.962.97642 A986.985.AQ3.KT5"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "3N"]
+[Result "6"]
+[Score "NS 150"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+1S X Pass 1NT
+2S X Pass 3NT
+Pass Pass Pass
+[Play "N"]
+SK S4 S5 S6
+SQ S7 C2 S8
+SJ D4 D2 SA
+H4 HQ H3 H5
+HJ HA H6 H8
+DJ HK H7 H9
+C3 H2 HT D3
+DK D5 D9 DQ
+ST D7 D6 S9
+S3 D8 C4 C5
+S2 C8 C6 CT
+CJ CQ C7 CK
+DT CA C9 DA
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "18"]
+[Board "1"]
+[West "Jessica Yao"]
+[North "Yuze Li"]
+[East "Leyi Chen"]
+[South "Fuyao Ling"]
+[Dealer "N"]
+[Vulnerable "None"]
+[Deal "N:KQJT32.J4.KJT.J3 74.AKQ2.8754.AQ8 5.T763.962.97642 A986.985.AQ3.KT5"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "1S"]
+[Result "6"]
+[Score "NS -50"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+1S Pass Pass Pass
+[Play "E"]
+HA H3 H8 H4
+HK H6 H5 HJ
+S4 S5 SA S2
+H2 H7 H9 S3
+S7 HT S6 SK
+HQ C2 S8 SQ
+D7 C4 S9 SJ
+CQ C6 C5 CJ
+D4 D2 DA DT
+C8 C7 CK C3
+CA C9 CT ST
+D5 D6 D3 DK
+D8 D9 DQ DJ
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "19"]
+[Board "1"]
+[West "Alex Xu"]
+[North "Brady Lin"]
+[East "Jackson Zhou"]
+[South "Adam Hemmer"]
+[Dealer "N"]
+[Vulnerable "None"]
+[Deal "N:KQJT32.J4.KJT.J3 74.AKQ2.8754.AQ8 5.T763.962.97642 A986.985.AQ3.KT5"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "3N"]
+[Result "8"]
+[Score "NS 50"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+1S X Pass 2NT
+Pass 3NT Pass Pass
+Pass
+[Play "N"]
+SK S4 S5 S6
+SQ S7 D9 SA
+H4 HA H3 H9
+HJ HK H6 H5
+C3 HQ H7 H8
+CJ H2 HT S8
+DT D4 D6 DA
+DJ C8 C2 CK
+S2 CA C4 C5
+S3 CQ C6 CT
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "2"]
+[Board "1"]
+[West "Jack Boge"]
+[North "Michael Xu"]
+[East "Philip Wang"]
+[South "Michael Hu"]
+[Dealer "N"]
+[Vulnerable "None"]
+[Deal "N:KQJT32.J4.KJT.J3 74.AKQ2.8754.AQ8 5.T763.962.97642 A986.985.AQ3.KT5"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "3N"]
+[Result "8"]
+[Score "NS 50"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+1S X Pass 3NT
+Pass Pass Pass
+[Play "N"]
+SQ S4 S5 S6
+ST S7 C7 S8
+SJ D4 C2 SA
+H4 HA H3 H5
+HJ HK H7 H8
+C3 CA C4 C5
+CJ CQ C6 CT
+DJ C8 C9 CK
+S2 HQ HT H9
+DT D8 D6 DA
+- - - S9
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "20"]
+[Board "1"]
+[West "James Fu"]
+[North "Sean Song"]
+[East "Steven Xing"]
+[South "Jeffrey Zhang"]
+[Dealer "N"]
+[Vulnerable "None"]
+[Deal "N:KQJT32.J4.KJT.J3 74.AKQ2.8754.AQ8 5.T763.962.97642 A986.985.AQ3.KT5"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "3N"]
+[Result "8"]
+[Score "NS 50"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+1S 1NT Pass 3NT
+Pass Pass Pass
+[Play "S"]
+H3 H8 HJ HQ
+D2 DQ DK D4
+S5 S6 SK S4
+D6 S8 SQ S7
+C2 SA SJ D5
+H6 H5 H4 HK
+C4 CK C3 C8
+H7 H9 S2 HA
+C6 C5 CJ CQ
+D9 DA DT D7
+C7 CT S3 CA
+C9 D3 DJ D8
+HT S9 ST H2
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "3"]
+[Board "1"]
+[West "Helen Chow"]
+[North "Andrew Chen"]
+[East "Nicole Qian"]
+[South "Charlie Chen"]
+[Dealer "N"]
+[Vulnerable "None"]
+[Deal "N:KQJT32.J4.KJT.J3 74.AKQ2.8754.AQ8 5.T763.962.97642 A986.985.AQ3.KT5"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "3N"]
+[Result "8"]
+[Score "NS 50"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+1S X Pass 3NT
+Pass Pass Pass
+[Play "N"]
+SK S4 S5 S6
+SJ S7 C7 SA
+H4 HA H3 H8
+HJ HK H6 H5
+DT HQ H7 H9
+C3 C8 C9 CK
+CJ CA C2 C5
+S2 CQ C4 CT
+- D4 D2 DQ
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "4"]
+[Board "1"]
+[West "Alex Shih"]
+[North "Kai Eckert"]
+[East "Vasilis Vasilakis"]
+[South "Matthew Rippin"]
+[Dealer "N"]
+[Vulnerable "None"]
+[Deal "N:KQJT32.J4.KJT.J3 74.AKQ2.8754.AQ8 5.T763.962.97642 A986.985.AQ3.KT5"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "3N"]
+[Result "6"]
+[Score "NS 150"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+2S X Pass 3NT
+Pass Pass Pass
+[Play "N"]
+SK S4 S5 S6
+SJ S7 D6 SA
+H4 HA H3 H5
+DJ D8 D2 DA
+HJ HK H6 H9
+CJ HQ H7 H8
+DK D4 D9 DQ
+SQ H2 C7 S8
+ST D5 HT S9
+S3 D7 C2 C5
+S2 C8 C4 D3
+DT CQ C6 CT
+C3 CA C9 CK
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "5"]
+[Board "1"]
+[West "Vasisht Ganesh"]
+[North "Weilong Shen"]
+[East "Michael He"]
+[South "Lixin Zheng"]
+[Dealer "N"]
+[Vulnerable "None"]
+[Deal "N:KQJT32.J4.KJT.J3 74.AKQ2.8754.AQ8 5.T763.962.97642 A986.985.AQ3.KT5"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "3N"]
+[Result "8"]
+[Score "NS 50"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+1S X Pass 2NT
+Pass 3NT Pass Pass
+Pass
+[Play "N"]
+SK S4 S5 S6
+SJ S7 D2 SA
+H4 HA H3 H5
+HJ HK H6 H8
+DJ HQ H7 H9
+C3 CA C2 C5
+CJ C8 C9 CK
+S2 CQ C4 CT
+DK D4 D6 DQ
+SQ D5 C6 S8
+ST D7 D9 S9
+S3 D8 C7 D3
+DT H2 HT DA
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "6"]
+[Board "1"]
+[West "Haoqing Chen"]
+[North "Chase Lefevre"]
+[East "Mil Xu"]
+[South "Alex Han"]
+[Dealer "N"]
+[Vulnerable "None"]
+[Deal "N:KQJT32.J4.KJT.J3 74.AKQ2.8754.AQ8 5.T763.962.97642 A986.985.AQ3.KT5"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "3N"]
+[Result "8"]
+[Score "NS 50"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+1S X Pass 3NT
+Pass Pass Pass
+[Play "N"]
+SK S4 S5 SA
+H4 HA H3 H5
+HJ HK H6 H9
+S2 HQ H7 H8
+DK D4 D6 DQ
+SQ S7 C7 S6
+SJ H2 D9 S8
+ST D5 D2 S9
+S3 D7 HT C5
+DJ D8 C2 DA
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "7"]
+[Board "1"]
+[West "Michael Zheng"]
+[North "Jonah McDonald"]
+[East "Hank Hsu"]
+[South "Yuhan Li"]
+[Dealer "N"]
+[Vulnerable "None"]
+[Deal "N:KQJT32.J4.KJT.J3 74.AKQ2.8754.AQ8 5.T763.962.97642 A986.985.AQ3.KT5"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "3N"]
+[Result "8"]
+[Score "NS 50"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+1S X Pass 3NT
+Pass Pass Pass
+[Play "N"]
+SK S4 S5 S6
+SQ S7 C7 SA
+H4 HA H6 H5
+HJ HK H7 H8
+DT HQ H3 H9
+C3 C8 C2 CK
+CJ CQ C4 C5
+S2 CA C6 CT
+S3 H2 HT D3
+ST D4 C9 S8
+DK D5 D2 DQ
+SJ D7 D6 S9
+DJ D8 D9 DA
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "8"]
+[Board "1"]
+[West "Alexandra Deschenes"]
+[North "Alexander Osborn"]
+[East "Sarah Craig"]
+[South "Sivan Garteiz"]
+[Dealer "N"]
+[Vulnerable "None"]
+[Deal "N:KQJT32.J4.KJT.J3 74.AKQ2.8754.AQ8 5.T763.962.97642 A986.985.AQ3.KT5"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "3N"]
+[Result "8"]
+[Score "NS 50"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+1S 1NT Pass 3NT
+Pass Pass Pass
+[Play "S"]
+S5 S6 ST S4
+D2 SA SK S7
+H6 H5 H4 HA
+C9 CK C3 C8
+H3 H8 HJ HK
+D6 DA DT D4
+C2 C5 CJ CA
+C4 CT DJ CQ
+H7 H9 S2 HQ
+D9 DQ DK D5
+C6 S8 SQ H2
+C7 S9 SJ D7
+HT D3 S3 D8
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "9"]
+[Board "1"]
+[West "Zinnia Meyer"]
+[North "Lee Blocher"]
+[East "Ella Su"]
+[South "Brandon Wolpert"]
+[Dealer "N"]
+[Vulnerable "None"]
+[Deal "N:KQJT32.J4.KJT.J3 74.AKQ2.8754.AQ8 5.T763.962.97642 A986.985.AQ3.KT5"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "4H"]
+[Result "8"]
+[Score "NS 100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+1S X Pass 2S
+3S Pass Pass X
+Pass 4H Pass Pass
+Pass
+[Play "S"]
+S5 SA S2 S7
+H3 H5 H4 HA
+D6 DQ DK D4
+D2 S6 SK S4
+H6 S8 SQ H2
+D9 DA DT D5
+H7 H9 HJ HK
+C4 D3 DJ D8
+C2 S9 SJ HQ
+C9 CK C3 C8
+C6 C5 CJ CA
+HT CT S3 D7
+C7 H8 ST CQ
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "1"]
+[Board "2"]
+[West "Ethan Derman"]
+[North "Rory Xiao"]
+[East "Avery Silverstein"]
+[South "Jonathan Yue"]
+[Dealer "E"]
+[Vulnerable "NS"]
+[Deal "E:KJT976.4.Q984.85 AQ8.AQT5.KJ6.T43 42.9832.75.AKQ72 53.KJ76.AT32.J96"]
+[Scoring "IMP"]
+[Declarer "S"]
+[Contract "4H"]
+[Result "10"]
+[Score "NS 620"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+2D 2NT Pass 3C
+Pass 3H Pass 4H
+Pass Pass Pass
+[Play "W"]
+CK C6 C5 C4
+CA C9 C8 CT
+CQ CJ S6 C3
+S4 S5 SK SA
+H2 HK H4 H5
+H3 H6 S7 HA
+S2 S3 S9 SQ
+C2 H7 ST S8
+D5 D2 D4 DJ
+H8 - - HQ
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "10"]
+[Board "2"]
+[West "Michael Yang"]
+[North "Cameron Kubera"]
+[East "Virginia Fu"]
+[South "Yonatan Ben Melech"]
+[Dealer "E"]
+[Vulnerable "NS"]
+[Deal "E:KJT976.4.Q984.85 AQ8.AQT5.KJ6.T43 42.9832.75.AKQ72 53.KJ76.AT32.J96"]
+[Scoring "IMP"]
+[Declarer "S"]
+[Contract "4H"]
+[Result "9"]
+[Score "NS -100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+2S 2NT 3S X
+Pass 4H Pass Pass
+Pass
+[Play "W"]
+S4 S3 SK SA
+S2 S5 S6 SQ
+D5 H6 S7 S8
+H2 HK H4 H5
+H3 H7 S9 HA
+D7 D2 D4 DK
+H8 D3 DQ DJ
+CQ C6 C5 C4
+CK C9 C8 CT
+CA CJ D8 C3
+C2 HJ ST D6
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "11"]
+[Board "2"]
+[West "Arthur Gong"]
+[North "Brian Zhang"]
+[East "Yizhou Liu"]
+[South "Kayden Ge"]
+[Dealer "E"]
+[Vulnerable "NS"]
+[Deal "E:KJT976.4.Q984.85 AQ8.AQT5.KJ6.T43 42.9832.75.AKQ72 53.KJ76.AT32.J96"]
+[Scoring "IMP"]
+[Declarer "S"]
+[Contract "4H"]
+[Result "10"]
+[Score "NS 620"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+2S 2NT Pass 3C
+Pass 3H Pass 4H
+Pass Pass Pass
+[Play "W"]
+CA C6 C5 C4
+CQ C9 C8 CT
+CK CJ SJ C3
+S4 S5 SK SA
+H3 H6 H4 HA
+H2 HK S6 H5
+S2 S3 S9 SQ
+D5 HJ ST S8
+H8 H7 D8 HQ
+H9 D2 S7 HT
+D7 DA D4 D6
+C2 D3 D9 DJ
+C7 DT DQ DK
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "12"]
+[Board "2"]
+[West "Nathan Gong"]
+[North "Michael Haas"]
+[East "Brandon Ge"]
+[South "Sam Pahk"]
+[Dealer "E"]
+[Vulnerable "NS"]
+[Deal "E:KJT976.4.Q984.85 AQ8.AQT5.KJ6.T43 42.9832.75.AKQ72 53.KJ76.AT32.J96"]
+[Scoring "IMP"]
+[Declarer "S"]
+[Contract "4H"]
+[Result "10"]
+[Score "NS 620"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+2S 2NT Pass 3C
+Pass 3H Pass 4H
+Pass Pass Pass
+[Play "W"]
+CA C6 C5 CT
+CQ C9 C8 C3
+CK CJ SJ C4
+S4 S3 SK SA
+H2 H6 H4 HA
+H3 HK S6 H5
+S2 S5 S9 SQ
+D5 HJ S7 S8
+H8 H7 ST HQ
+H9 D2 D4 HT
+D7 DA D8 D6
+C2 D3 D9 DJ
+C7 DT DQ DK
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "13"]
+[Board "2"]
+[West "Eric Xiao"]
+[North "Katie Hwang"]
+[East "Jeff Xiao"]
+[South "Ivy Cheng"]
+[Dealer "E"]
+[Vulnerable "NS"]
+[Deal "E:KJT976.4.Q984.85 AQ8.AQT5.KJ6.T43 42.9832.75.AKQ72 53.KJ76.AT32.J96"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "4H"]
+[Result "9"]
+[Score "NS -100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+3S X Pass 4H
+Pass Pass Pass
+[Play "E"]
+D8 D6 D7 DT
+H4 HA H2 H6
+S6 HQ H3 H7
+D4 DK D5 D2
+DQ DJ H8 D3
+C8 C3 CK C6
+C5 C4 CA CJ
+SJ CT CQ C9
+S7 H5 H9 HK
+D9 S8 C7 DA
+S9 SQ S2 S3
+ST HT C2 HJ
+SK SA S4 S5
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "14"]
+[Board "2"]
+[West "Kyra Helmbold"]
+[North "Caroline Zhao"]
+[East "Ava Donnellan"]
+[South "Jasmine Bakhshi"]
+[Dealer "E"]
+[Vulnerable "NS"]
+[Deal "E:KJT976.4.Q984.85 AQ8.AQT5.KJ6.T43 42.9832.75.AKQ72 53.KJ76.AT32.J96"]
+[Scoring "IMP"]
+[Declarer "S"]
+[Contract "3N"]
+[Result "8"]
+[Score "NS -100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+2S 2NT Pass 3NT
+Pass Pass Pass
+[Play "W"]
+CA C6 C8 C3
+CK C9 C5 C4
+CQ CJ S7 CT
+C7 D2 S9 S8
+C2 S3 S6 D6
+D7 D3 D8 DJ
+D5 DT D4 DK
+S2 S5 ST SA
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "15"]
+[Board "2"]
+[West "Keith Lin"]
+[North "Michael Hoagland"]
+[East "Kyle Lin"]
+[South "Nathan Kasperkiewicz"]
+[Dealer "E"]
+[Vulnerable "NS"]
+[Deal "E:KJT976.4.Q984.85 AQ8.AQT5.KJ6.T43 42.9832.75.AKQ72 53.KJ76.AT32.J96"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "2SX"]
+[Result "7"]
+[Score "NS 100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+2D X 2H X
+2S X Pass Pass
+Pass
+[Play "S"]
+HA H2 H6 H4
+H5 H8 HK S6
+DK D5 D2 DQ
+S8 S2 S3 S9
+D6 D7 DT D4
+SQ S4 S5 S7
+DJ H3 D3 D8
+HQ H9 H7 ST
+SA C2 HJ SJ
+HT C7 C6 SK
+C3 CQ C9 C8
+C4 CK CJ C5
+CT CA DA D9
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "16"]
+[Board "2"]
+[West "Stephen Viray"]
+[North "Elan Ravishankar"]
+[East "Justin Turcotte"]
+[South "Lanhao Zhao"]
+[Dealer "E"]
+[Vulnerable "NS"]
+[Deal "E:KJT976.4.Q984.85 AQ8.AQT5.KJ6.T43 42.9832.75.AKQ72 53.KJ76.AT32.J96"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "3S"]
+[Result "9"]
+[Score "NS -140"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+3S Pass Pass Pass
+[Play "S"]
+CT CA C6 C5
+C3 CK C9 C8
+C4 CQ CJ H4
+D6 D5 DA D4
+DJ D7 D2 D8
+DK S4 D3 D9
+SQ S2 S5 SJ
+HA H2 H6 S6
+S8 H3 S3 S9
+SA H8 H7 SK
+HT H9 HK S7
+H5 C2 HJ ST
+HQ C7 DT DQ
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "17"]
+[Board "2"]
+[West "Zihao Sun"]
+[North "Bo-yu Liao"]
+[East "Boren Guan"]
+[South "Mohan Xu"]
+[Dealer "E"]
+[Vulnerable "NS"]
+[Deal "E:KJT976.4.Q984.85 AQ8.AQT5.KJ6.T43 42.9832.75.AKQ72 53.KJ76.AT32.J96"]
+[Scoring "IMP"]
+[Declarer "S"]
+[Contract "4H"]
+[Result "10"]
+[Score "NS 620"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+2S 2NT Pass 3C
+Pass 3H Pass 4H
+Pass Pass Pass
+[Play "W"]
+CA C6 C5 CT
+CK C9 C8 C4
+CQ CJ S9 C3
+D7 D2 D4 DJ
+H3 H6 H4 HA
+H8 HK S6 H5
+H2 HJ S7 HT
+H9 H7 D8 HQ
+D5 D3 D9 DK
+C2 DA DQ D6
+C7 DT ST S8
+S4 S3 SJ SQ
+S2 S5 SK SA
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "18"]
+[Board "2"]
+[West "Jessica Yao"]
+[North "Yuze Li"]
+[East "Leyi Chen"]
+[South "Fuyao Ling"]
+[Dealer "E"]
+[Vulnerable "NS"]
+[Deal "E:KJT976.4.Q984.85 AQ8.AQT5.KJ6.T43 42.9832.75.AKQ72 53.KJ76.AT32.J96"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "4H"]
+[Result "8"]
+[Score "NS -200"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+2S X Pass 3H
+Pass 4H Pass Pass
+Pass
+[Play "E"]
+SJ SQ S4 S3
+DQ D6 D5 DT
+SK SA S2 S5
+H4 H5 H2 HK
+S6 HA H3 H6
+D4 DK D7 D2
+D9 DJ H8 D3
+C8 C3 CA C6
+C5 C4 CK C9
+S7 HQ H9 H7
+S9 HT C2 HJ
+D8 S8 C7 DA
+ST CT CQ CJ
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "19"]
+[Board "2"]
+[West "Alex Xu"]
+[North "Brady Lin"]
+[East "Jackson Zhou"]
+[South "Adam Hemmer"]
+[Dealer "E"]
+[Vulnerable "NS"]
+[Deal "E:KJT976.4.Q984.85 AQ8.AQT5.KJ6.T43 42.9832.75.AKQ72 53.KJ76.AT32.J96"]
+[Scoring "IMP"]
+[Declarer "S"]
+[Contract "3N"]
+[Result "8"]
+[Score "NS -100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+2D X 2H 3D
+Pass 3NT Pass Pass
+Pass
+[Play "W"]
+CK C6 C8 C3
+CA C9 C5 C4
+CQ CJ H4 CT
+C7 S5 S6 S8
+C2 D2 S7 D6
+D7 D3 D4 DJ
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "2"]
+[Board "2"]
+[West "Jack Boge"]
+[North "Michael Xu"]
+[East "Philip Wang"]
+[South "Michael Hu"]
+[Dealer "E"]
+[Vulnerable "NS"]
+[Deal "E:KJT976.4.Q984.85 AQ8.AQT5.KJ6.T43 42.9832.75.AKQ72 53.KJ76.AT32.J96"]
+[Scoring "IMP"]
+[Declarer "S"]
+[Contract "4H"]
+[Result "10"]
+[Score "NS 620"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+2D 2NT Pass 3C
+Pass 3H Pass 4H
+Pass Pass Pass
+[Play "W"]
+CA C6 C5 CT
+CK C9 C8 C4
+CQ CJ SJ C3
+S4 S5 SK SA
+H2 HJ H4 H5
+H3 H6 S6 HA
+S2 S3 S7 SQ
+D5 HK ST S8
+H8 H7 D4 HQ
+H9 D2 D8 HT
+D7 DA D9 D6
+C2 DT DQ DK
+C7 D3 S9 DJ
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "20"]
+[Board "2"]
+[West "James Fu"]
+[North "Sean Song"]
+[East "Steven Xing"]
+[South "Jeffrey Zhang"]
+[Dealer "E"]
+[Vulnerable "NS"]
+[Deal "E:KJT976.4.Q984.85 AQ8.AQT5.KJ6.T43 42.9832.75.AKQ72 53.KJ76.AT32.J96"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "4S"]
+[Result "8"]
+[Score "NS 100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+2S 2NT 3S Pass
+4S Pass Pass Pass
+[Play "S"]
+C3 CQ C6 C5
+C4 CK C9 C8
+CT CA CJ H4
+D6 D7 DA D4
+DJ D5 D2 D9
+HA H2 H6 S6
+DK S2 D3 D8
+H5 H3 H7 S7
+S8 H8 DT DQ
+HT H9 HJ S9
+SQ S4 S3 SJ
+HQ C2 HK ST
+SA C7 S5 SK
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "3"]
+[Board "2"]
+[West "Helen Chow"]
+[North "Andrew Chen"]
+[East "Nicole Qian"]
+[South "Charlie Chen"]
+[Dealer "E"]
+[Vulnerable "NS"]
+[Deal "E:KJT976.4.Q984.85 AQ8.AQT5.KJ6.T43 42.9832.75.AKQ72 53.KJ76.AT32.J96"]
+[Scoring "IMP"]
+[Declarer "S"]
+[Contract "3N"]
+[Result "8"]
+[Score "NS -100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+3S 3NT Pass Pass
+Pass
+[Play "W"]
+CA C6 C8 C4
+CK C9 C5 C3
+CQ CJ SJ CT
+C7 D2 S6 S8
+C2 S3 S7 D6
+H9 HJ H4 H5
+S2 S5 S9 SQ
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "4"]
+[Board "2"]
+[West "Alex Shih"]
+[North "Kai Eckert"]
+[East "Vasilis Vasilakis"]
+[South "Matthew Rippin"]
+[Dealer "E"]
+[Vulnerable "NS"]
+[Deal "E:KJT976.4.Q984.85 AQ8.AQT5.KJ6.T43 42.9832.75.AKQ72 53.KJ76.AT32.J96"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "3S"]
+[Result "7"]
+[Score "NS 100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+3S Pass Pass Pass
+[Play "S"]
+C3 CA C9 C8
+C4 CK C6 C5
+CT CQ CJ H4
+DJ D7 D2 D4
+HA H2 H6 S6
+D6 D5 DT D8
+SA S2 S5 SK
+SQ S4 S3 S7
+H5 H3 HK S9
+S8 H8 H7 SJ
+DK H9 D3 D9
+HT C2 HJ ST
+HQ C7 DA DQ
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "5"]
+[Board "2"]
+[West "Vasisht Ganesh"]
+[North "Weilong Shen"]
+[East "Michael He"]
+[South "Lixin Zheng"]
+[Dealer "E"]
+[Vulnerable "NS"]
+[Deal "E:KJT976.4.Q984.85 AQ8.AQT5.KJ6.T43 42.9832.75.AKQ72 53.KJ76.AT32.J96"]
+[Scoring "IMP"]
+[Declarer "S"]
+[Contract "3N"]
+[Result "8"]
+[Score "NS -100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+3S 3NT Pass Pass
+Pass
+[Play "W"]
+CA C6 C8 CT
+CK C9 C5 C3
+CQ CJ ST C4
+C7 S3 S6 S8
+C2 D2 S7 D6
+H9 HK H4 H5
+S2 S5 SJ SQ
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "6"]
+[Board "2"]
+[West "Haoqing Chen"]
+[North "Chase Lefevre"]
+[East "Mil Xu"]
+[South "Alex Han"]
+[Dealer "E"]
+[Vulnerable "NS"]
+[Deal "E:KJT976.4.Q984.85 AQ8.AQT5.KJ6.T43 42.9832.75.AKQ72 53.KJ76.AT32.J96"]
+[Scoring "IMP"]
+[Declarer "S"]
+[Contract "4H"]
+[Result "10"]
+[Score "NS 620"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+2S 2NT Pass 3C
+Pass 3H Pass 4H
+Pass Pass Pass
+[Play "W"]
+CA C6 C8 C4
+CK C9 C5 C3
+CQ CJ S6 CT
+D5 D2 D8 DJ
+H3 H6 H4 HA
+H2 H7 S7 HQ
+H8 HK S9 H5
+S2 S3 SJ SQ
+S4 S5 SK SA
+C2 HJ ST S8
+D7 D3 D9 DK
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "7"]
+[Board "2"]
+[West "Michael Zheng"]
+[North "Jonah McDonald"]
+[East "Hank Hsu"]
+[South "Yuhan Li"]
+[Dealer "E"]
+[Vulnerable "NS"]
+[Deal "E:KJT976.4.Q984.85 AQ8.AQT5.KJ6.T43 42.9832.75.AKQ72 53.KJ76.AT32.J96"]
+[Scoring "IMP"]
+[Declarer "S"]
+[Contract "4H"]
+[Result "10"]
+[Score "NS 620"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+2S 2NT Pass 3C
+Pass 3H Pass 4H
+Pass Pass Pass
+[Play "W"]
+CA C6 C8 C3
+CK C9 C5 C4
+CQ CJ S7 CT
+S4 S3 SK SA
+H2 HJ H4 H5
+H3 H6 S6 HQ
+S2 S5 S9 SQ
+D7 H7 ST S8
+D5 D2 D8 DJ
+H8 HK SJ HA
+H9 D3 D4 HT
+C2 DT D9 DK
+C7 DA DQ D6
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "8"]
+[Board "2"]
+[West "Alexandra Deschenes"]
+[North "Alexander Osborn"]
+[East "Sarah Craig"]
+[South "Sivan Garteiz"]
+[Dealer "E"]
+[Vulnerable "NS"]
+[Deal "E:KJT976.4.Q984.85 AQ8.AQT5.KJ6.T43 42.9832.75.AKQ72 53.KJ76.AT32.J96"]
+[Scoring "IMP"]
+[Declarer "S"]
+[Contract "3N"]
+[Result "7"]
+[Score "NS -200"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+2S 2NT Pass 3NT
+Pass Pass Pass
+[Play "W"]
+CA C6 C8 C3
+CK C9 C5 C4
+CQ CJ D4 CT
+C7 S3 H4 S8
+C2 S5 S6 H5
+S4 D2 SK SQ
+S2 D3 SJ SA
+H2 H6 S7 HA
+H3 H7 S9 HQ
+H8 HK D8 HT
+H9 HJ D9 D6
+D5 DT DQ DK
+D7 DA ST DJ
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "9"]
+[Board "2"]
+[West "Zinnia Meyer"]
+[North "Lee Blocher"]
+[East "Ella Su"]
+[South "Brandon Wolpert"]
+[Dealer "E"]
+[Vulnerable "NS"]
+[Deal "E:KJT976.4.Q984.85 AQ8.AQT5.KJ6.T43 42.9832.75.AKQ72 53.KJ76.AT32.J96"]
+[Scoring "IMP"]
+[Declarer "S"]
+[Contract "4H"]
+[Result "10"]
+[Score "NS 620"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+2S 2NT Pass 3C
+Pass 3H Pass 4H
+Pass Pass Pass
+[Play "W"]
+CA C6 C5 CT
+CK C9 C8 C3
+CQ CJ S6 C4
+S4 S3 SK SA
+S2 S5 S7 SQ
+C7 H7 S9 S8
+H2 HK H4 H5
+H3 HJ ST HA
+H8 H6 SJ HQ
+H9 D2 D4 HT
+D5 DA D8 D6
+D7 DT D9 DJ
+C2 D3 DQ DK
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "1"]
+[Board "3"]
+[West "Ethan Derman"]
+[North "Rory Xiao"]
+[East "Avery Silverstein"]
+[South "Jonathan Yue"]
+[Dealer "S"]
+[Vulnerable "EW"]
+[Deal "S:Q96.K85.J975.QJ5 K752.QJ4.AK3.AT2 T43.A96.62.K8743 AJ8.T732.QT84.96"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "2N"]
+[Result "7"]
+[Score "NS 100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "S"]
+Pass 1C Pass 1D
+Pass 1NT Pass 2C
+Pass 2D Pass 2NT
+Pass Pass Pass
+[Play "N"]
+C4 C6 CJ C2
+CK C9 CQ CT
+C8 S8 C5 CA
+HA H2 H5 HJ
+C7 H3 H8 S2
+C3 H7 S9 S5
+H6 HT HK -
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "10"]
+[Board "3"]
+[West "Michael Yang"]
+[North "Cameron Kubera"]
+[East "Virginia Fu"]
+[South "Yonatan Ben Melech"]
+[Dealer "S"]
+[Vulnerable "EW"]
+[Deal "S:Q96.K85.J975.QJ5 K752.QJ4.AK3.AT2 T43.A96.62.K8743 AJ8.T732.QT84.96"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "2N"]
+[Result "7"]
+[Score "NS 100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "S"]
+Pass 1NT Pass 2C
+Pass 2S Pass 2NT
+Pass Pass Pass
+[Play "N"]
+H9 H2 H5 HJ
+D2 D4 D5 DK
+D6 D8 D7 DA
+C3 DT DJ D3
+C4 C6 CQ C2
+C7 C9 CJ CA
+S3 SA S6 S2
+H6 DQ D9 CT
+S4 S8 S9 SK
+ST SJ SQ S5
+- - C5 H4
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "11"]
+[Board "3"]
+[West "Arthur Gong"]
+[North "Brian Zhang"]
+[East "Yizhou Liu"]
+[South "Kayden Ge"]
+[Dealer "S"]
+[Vulnerable "EW"]
+[Deal "S:Q96.K85.J975.QJ5 K752.QJ4.AK3.AT2 T43.A96.62.K8743 AJ8.T732.QT84.96"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "1N"]
+[Result "5"]
+[Score "NS 200"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "S"]
+Pass 1NT Pass Pass
+Pass
+[Play "N"]
+C4 C6 CJ CA
+D2 D4 D5 DA
+D6 D8 D7 DK
+H6 DQ D9 D3
+S3 S8 S9 SK
+S4 SJ SQ S2
+ST DT DJ S5
+C3 C9 CQ C2
+CK H2 C5 CT
+C7 H3 S6 S7
+C8 H7 H5 H4
+HA HT H8 HJ
+H9 SA HK HQ
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "12"]
+[Board "3"]
+[West "Nathan Gong"]
+[North "Michael Haas"]
+[East "Brandon Ge"]
+[South "Sam Pahk"]
+[Dealer "S"]
+[Vulnerable "EW"]
+[Deal "S:Q96.K85.J975.QJ5 K752.QJ4.AK3.AT2 T43.A96.62.K8743 AJ8.T732.QT84.96"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "1N"]
+[Result "6"]
+[Score "NS 100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "S"]
+Pass 1NT Pass Pass
+Pass
+[Play "N"]
+C4 C6 CJ C2
+CK C9 CQ CT
+C8 S8 C5 CA
+D2 D4 D5 DA
+S4 SJ SQ S2
+HA H2 H5 H4
+C7 H3 S9 S5
+C3 D8 S6 HQ
+D6 DQ D7 D3
+S3 SA H8 S7
+H6 DT DJ DK
+ST HT D9 SK
+H9 H7 HK HJ
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "13"]
+[Board "3"]
+[West "Eric Xiao"]
+[North "Katie Hwang"]
+[East "Jeff Xiao"]
+[South "Ivy Cheng"]
+[Dealer "S"]
+[Vulnerable "EW"]
+[Deal "S:Q96.K85.J975.QJ5 K752.QJ4.AK3.AT2 T43.A96.62.K8743 AJ8.T732.QT84.96"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "3N"]
+[Result "6"]
+[Score "NS 300"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "S"]
+Pass 1C Pass 1D
+Pass 1NT Pass 3NT
+Pass Pass Pass
+[Play "N"]
+C4 C6 CJ C2
+C3 C9 CQ CT
+C7 H3 C5 CA
+S4 SJ SQ S2
+HA H2 H5 HQ
+CK H7 S6 D3
+C8 D4 D5 S5
+H6 HT HK H4
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "14"]
+[Board "3"]
+[West "Kyra Helmbold"]
+[North "Caroline Zhao"]
+[East "Ava Donnellan"]
+[South "Jasmine Bakhshi"]
+[Dealer "S"]
+[Vulnerable "EW"]
+[Deal "S:Q96.K85.J975.QJ5 K752.QJ4.AK3.AT2 T43.A96.62.K8743 AJ8.T732.QT84.96"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "1N"]
+[Result "6"]
+[Score "NS 100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "S"]
+Pass 1NT Pass Pass
+Pass
+[Play "N"]
+C4 C6 CJ C2
+C3 C9 CQ CT
+C7 S8 C5 CA
+S3 SJ SQ S2
+HA H2 H5 H4
+CK H3 S9 S5
+C8 D4 S6 HJ
+H6 H7 HK HQ
+H9 HT H8 S7
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "15"]
+[Board "3"]
+[West "Keith Lin"]
+[North "Michael Hoagland"]
+[East "Kyle Lin"]
+[South "Nathan Kasperkiewicz"]
+[Dealer "S"]
+[Vulnerable "EW"]
+[Deal "S:Q96.K85.J975.QJ5 K752.QJ4.AK3.AT2 T43.A96.62.K8743 AJ8.T732.QT84.96"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "3N"]
+[Result "5"]
+[Score "NS 400"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "S"]
+Pass 1C Pass 1H
+Pass 2NT Pass 3NT
+Pass Pass Pass
+[Play "N"]
+S3 S8 S9 SK
+D2 D4 D5 DA
+D6 D8 D7 DK
+C3 DQ D9 D3
+HA H2 H8 HQ
+S4 SJ SQ S2
+ST DT DJ S5
+C4 C6 CQ CA
+H6 H3 HK HJ
+C7 C9 CJ C2
+CK H7 C5 CT
+C8 HT H5 S7
+H9 SA S6 H4
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "16"]
+[Board "3"]
+[West "Stephen Viray"]
+[North "Elan Ravishankar"]
+[East "Justin Turcotte"]
+[South "Lanhao Zhao"]
+[Dealer "S"]
+[Vulnerable "EW"]
+[Deal "S:Q96.K85.J975.QJ5 K752.QJ4.AK3.AT2 T43.A96.62.K8743 AJ8.T732.QT84.96"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "1N"]
+[Result "6"]
+[Score "NS 100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "S"]
+Pass 1NT Pass Pass
+Pass
+[Play "N"]
+C4 C6 CQ C2
+CK C9 C5 CT
+C8 H2 CJ CA
+S3 S8 S6 SK
+S4 SJ SQ S2
+HA H7 H5 H4
+C7 D4 D5 D3
+C3 H3 D7 S5
+H6 HT HK HJ
+H9 D8 H8 HQ
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "17"]
+[Board "3"]
+[West "Zihao Sun"]
+[North "Bo-yu Liao"]
+[East "Boren Guan"]
+[South "Mohan Xu"]
+[Dealer "S"]
+[Vulnerable "EW"]
+[Deal "S:Q96.K85.J975.QJ5 K752.QJ4.AK3.AT2 T43.A96.62.K8743 AJ8.T732.QT84.96"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "1N"]
+[Result "6"]
+[Score "NS 100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "S"]
+Pass 1NT Pass Pass
+Pass
+[Play "N"]
+C4 C6 CJ CA
+S4 SJ SQ S2
+C3 C9 CQ C2
+CK H2 C5 CT
+C8 H3 H5 D3
+C7 H7 S6 S5
+HA HT H8 H4
+H6 D4 HK HJ
+D6 D8 D5 DK
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "18"]
+[Board "3"]
+[West "Jessica Yao"]
+[North "Yuze Li"]
+[East "Leyi Chen"]
+[South "Fuyao Ling"]
+[Dealer "S"]
+[Vulnerable "EW"]
+[Deal "S:Q96.K85.J975.QJ5 K752.QJ4.AK3.AT2 T43.A96.62.K8743 AJ8.T732.QT84.96"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "1N"]
+[Result "6"]
+[Score "NS 100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "S"]
+Pass 1NT Pass Pass
+Pass
+[Play "N"]
+C4 C6 CJ C2
+C8 C9 CQ CA
+D2 D4 D5 DA
+D6 D8 D7 DK
+ST SJ SQ S2
+CK H2 C5 CT
+C3 H3 H5 S5
+C7 H7 S6 S7
+HA HT H8 H4
+H6 DT HK HQ
+S3 DQ D9 D3
+S4 S8 S9 SK
+H9 SA DJ HJ
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "19"]
+[Board "3"]
+[West "Alex Xu"]
+[North "Brady Lin"]
+[East "Jackson Zhou"]
+[South "Adam Hemmer"]
+[Dealer "S"]
+[Vulnerable "EW"]
+[Deal "S:Q96.K85.J975.QJ5 K752.QJ4.AK3.AT2 T43.A96.62.K8743 AJ8.T732.QT84.96"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "1N"]
+[Result "5"]
+[Score "NS 200"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "S"]
+Pass 1NT Pass Pass
+Pass
+[Play "N"]
+C4 C6 CJ C2
+C3 C9 CQ CT
+C7 H2 C5 CA
+D6 D4 D5 DA
+D2 D8 D7 DK
+S3 DQ D9 D3
+S4 S8 S9 SK
+ST SJ SQ S2
+H6 DT DJ S5
+HA H3 H5 H4
+CK H7 S6 S7
+C8 HT H8 HJ
+H9 SA HK HQ
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "2"]
+[Board "3"]
+[West "Jack Boge"]
+[North "Michael Xu"]
+[East "Philip Wang"]
+[South "Michael Hu"]
+[Dealer "S"]
+[Vulnerable "EW"]
+[Deal "S:Q96.K85.J975.QJ5 K752.QJ4.AK3.AT2 T43.A96.62.K8743 AJ8.T732.QT84.96"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "3N"]
+[Result "6"]
+[Score "NS 300"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "S"]
+Pass 1C Pass 1D
+Pass 1NT Pass 2NT
+Pass 3C Pass 3NT
+Pass Pass Pass
+[Play "N"]
+C4 C6 CJ C2
+C7 C9 CQ CT
+C8 H2 C5 CA
+S3 S8 S6 SK
+ST SJ SQ S2
+H6 H3 HK H4
+HA H7 H8 HQ
+CK D4 H5 S5
+C3 D8 S9 S7
+H9 - - -
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "20"]
+[Board "3"]
+[West "James Fu"]
+[North "Sean Song"]
+[East "Steven Xing"]
+[South "Jeffrey Zhang"]
+[Dealer "S"]
+[Vulnerable "EW"]
+[Deal "S:Q96.K85.J975.QJ5 K752.QJ4.AK3.AT2 T43.A96.62.K8743 AJ8.T732.QT84.96"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "1N"]
+[Result "5"]
+[Score "NS 200"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "S"]
+Pass 1NT Pass Pass
+Pass
+[Play "N"]
+C4 C6 CJ C2
+CK C9 C5 CT
+C3 H2 CQ CA
+D2 D4 D5 DA
+D6 D8 D7 DK
+S3 DQ D9 D3
+S4 S8 S6 SK
+ST SJ SQ S2
+H6 DT DJ S5
+HA H3 H5 H4
+C8 H7 S9 S7
+C7 HT H8 HJ
+H9 SA HK HQ
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "3"]
+[Board "3"]
+[West "Helen Chow"]
+[North "Andrew Chen"]
+[East "Nicole Qian"]
+[South "Charlie Chen"]
+[Dealer "S"]
+[Vulnerable "EW"]
+[Deal "S:Q96.K85.J975.QJ5 K752.QJ4.AK3.AT2 T43.A96.62.K8743 AJ8.T732.QT84.96"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "1N"]
+[Result "7"]
+[Score "NS -90"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "S"]
+Pass 1NT Pass Pass
+Pass
+[Play "N"]
+C4 C6 CJ CA
+H6 H2 H5 HJ
+D2 D4 D5 DA
+D6 D8 D7 DK
+S3 DQ D9 D3
+S4 S8 S6 SK
+ST SA S9 S2
+HA H3 H8 HQ
+C3 C9 CQ C2
+H9 DT DJ S5
+C7 SJ SQ S7
+C8 H7 HK H4
+CK HT C5 CT
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "4"]
+[Board "3"]
+[West "Alex Shih"]
+[North "Kai Eckert"]
+[East "Vasilis Vasilakis"]
+[South "Matthew Rippin"]
+[Dealer "S"]
+[Vulnerable "EW"]
+[Deal "S:Q96.K85.J975.QJ5 K752.QJ4.AK3.AT2 T43.A96.62.K8743 AJ8.T732.QT84.96"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "3N"]
+[Result "7"]
+[Score "NS 200"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "S"]
+Pass 1C Pass 1H
+Pass 2NT Pass 3NT
+Pass Pass Pass
+[Play "N"]
+C4 C6 CJ C2
+CK C9 CQ CT
+C8 S8 C5 CA
+HA H2 H8 HQ
+C7 H3 S9 H4
+C3 D4 D7 S2
+H6 H7 HK HJ
+- - D5 -
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "5"]
+[Board "3"]
+[West "Vasisht Ganesh"]
+[North "Weilong Shen"]
+[East "Michael He"]
+[South "Lixin Zheng"]
+[Dealer "S"]
+[Vulnerable "EW"]
+[Deal "S:Q96.K85.J975.QJ5 K752.QJ4.AK3.AT2 T43.A96.62.K8743 AJ8.T732.QT84.96"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "1N"]
+[Result "7"]
+[Score "NS -90"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "S"]
+Pass 1NT Pass Pass
+Pass
+[Play "N"]
+C4 C6 CJ C2
+C3 C9 CQ CT
+C8 S8 C5 CA
+H6 H2 HK HQ
+HA H3 H8 HJ
+CK D4 H5 S2
+C7 H7 - -
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "6"]
+[Board "3"]
+[West "Haoqing Chen"]
+[North "Chase Lefevre"]
+[East "Mil Xu"]
+[South "Alex Han"]
+[Dealer "S"]
+[Vulnerable "EW"]
+[Deal "S:Q96.K85.J975.QJ5 K752.QJ4.AK3.AT2 T43.A96.62.K8743 AJ8.T732.QT84.96"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "1N"]
+[Result "6"]
+[Score "NS 100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "S"]
+Pass 1NT Pass Pass
+Pass
+[Play "N"]
+C4 C6 CJ C2
+C3 C9 CQ CT
+C8 H2 C5 CA
+S3 SJ SQ S2
+HA H3 H5 H4
+CK H7 S9 S5
+C7 S8 S6 D3
+H9 HT HK HJ
+- - H8 -
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "7"]
+[Board "3"]
+[West "Michael Zheng"]
+[North "Jonah McDonald"]
+[East "Hank Hsu"]
+[South "Yuhan Li"]
+[Dealer "S"]
+[Vulnerable "EW"]
+[Deal "S:Q96.K85.J975.QJ5 K752.QJ4.AK3.AT2 T43.A96.62.K8743 AJ8.T732.QT84.96"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "3N"]
+[Result "7"]
+[Score "NS 200"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "S"]
+Pass 1C Pass 1D
+Pass 1NT Pass 3NT
+Pass Pass Pass
+[Play "N"]
+C4 C6 CJ C2
+C3 C9 CQ CT
+C7 H2 C5 CA
+D2 D4 D5 DA
+S4 S8 S6 SK
+S3 SJ SQ S2
+ST SA S9 S5
+D6 D8 D9 DK
+H6 H3 H5 S7
+H9 DQ D7 D3
+HA H7 H8 HJ
+CK DT DJ H4
+C8 HT HK HQ
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "8"]
+[Board "3"]
+[West "Alexandra Deschenes"]
+[North "Alexander Osborn"]
+[East "Sarah Craig"]
+[South "Sivan Garteiz"]
+[Dealer "S"]
+[Vulnerable "EW"]
+[Deal "S:Q96.K85.J975.QJ5 K752.QJ4.AK3.AT2 T43.A96.62.K8743 AJ8.T732.QT84.96"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "1N"]
+[Result "6"]
+[Score "NS 100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "S"]
+Pass 1NT Pass Pass
+Pass
+[Play "N"]
+C3 C6 CJ C2
+C4 C9 CQ CT
+C7 H2 C5 CA
+D2 D4 D5 DA
+D6 D8 D7 DK
+H6 DQ D9 D3
+S3 S8 S6 SK
+S4 SJ SQ S7
+H9 DT DJ S2
+HA H3 H5 H4
+CK H7 S9 S5
+C8 HT H8 HJ
+ST SA HK HQ
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "9"]
+[Board "3"]
+[West "Zinnia Meyer"]
+[North "Lee Blocher"]
+[East "Ella Su"]
+[South "Brandon Wolpert"]
+[Dealer "S"]
+[Vulnerable "EW"]
+[Deal "S:Q96.K85.J975.QJ5 K752.QJ4.AK3.AT2 T43.A96.62.K8743 AJ8.T732.QT84.96"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "1N"]
+[Result "7"]
+[Score "NS -90"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "S"]
+Pass 1NT Pass Pass
+Pass
+[Play "N"]
+C4 C6 CJ C2
+C3 C9 CQ CT
+C8 S8 C5 CA
+HA H2 H5 HQ
+CK D4 D9 S2
+C7 D8 S9 S5
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "1"]
+[Board "4"]
+[West "Ethan Derman"]
+[North "Rory Xiao"]
+[East "Avery Silverstein"]
+[South "Jonathan Yue"]
+[Dealer "W"]
+[Vulnerable "All"]
+[Deal "W:QJ98.JT.73.A9832 42.A7.KJT942.KT6 AK3.Q98632.Q5.Q5 T765.K54.A86.J74"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "2H"]
+[Result "9"]
+[Score "NS -140"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "W"]
+Pass 1D 1H X
+XX 2D 2H Pass
+Pass Pass
+[Play "S"]
+DA D3 D2 D5
+D8 D7 DK DQ
+S7 S8 S4 SA
+H4 HT HA H3
+C7 C2 C6 CQ
+HK HJ H7 H2
+CJ CA CT C5
+C4 C3 CK H8
+H5 - - HQ
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "10"]
+[Board "4"]
+[West "Michael Yang"]
+[North "Cameron Kubera"]
+[East "Virginia Fu"]
+[South "Yonatan Ben Melech"]
+[Dealer "W"]
+[Vulnerable "All"]
+[Deal "W:QJ98.JT.73.A9832 42.A7.KJT942.KT6 AK3.Q98632.Q5.Q5 T765.K54.A86.J74"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "3H"]
+[Result "9"]
+[Score "NS -140"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "W"]
+Pass 1D 1H X
+Pass 2D 2H 3D
+3H Pass Pass Pass
+[Play "S"]
+DA D3 D2 D5
+D8 D7 DK DQ
+HK HJ H7 H2
+S5 S8 S4 SA
+H4 HT HA H3
+D6 C2 DJ H6
+H5 C3 C6 HQ
+S6 S9 S2 SK
+S7 SQ D4 S3
+ST SJ D9 C5
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "11"]
+[Board "4"]
+[West "Arthur Gong"]
+[North "Brian Zhang"]
+[East "Yizhou Liu"]
+[South "Kayden Ge"]
+[Dealer "W"]
+[Vulnerable "All"]
+[Deal "W:QJ98.JT.73.A9832 42.A7.KJT942.KT6 AK3.Q98632.Q5.Q5 T765.K54.A86.J74"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "2H"]
+[Result "9"]
+[Score "NS -140"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "W"]
+Pass 1D 1H X
+Pass 2D Pass Pass
+2H Pass Pass Pass
+[Play "S"]
+DA D3 D9 D5
+D8 D7 DK DQ
+S7 S8 S4 SA
+H4 HT HA H2
+S5 S9 S2 SK
+HK HJ H7 H3
+S6 SJ D2 S3
+ST SQ D4 C5
+C7 CA C6 CQ
+C4 C2 CK H9
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "12"]
+[Board "4"]
+[West "Nathan Gong"]
+[North "Michael Haas"]
+[East "Brandon Ge"]
+[South "Sam Pahk"]
+[Dealer "W"]
+[Vulnerable "All"]
+[Deal "W:QJ98.JT.73.A9832 42.A7.KJT942.KT6 AK3.Q98632.Q5.Q5 T765.K54.A86.J74"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "3D"]
+[Result "8"]
+[Score "NS -100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "W"]
+Pass 1D 1H X
+XX 2D 2H 3D
+Pass Pass Pass
+[Play "E"]
+SA S5 SQ S4
+SK S6 S8 S2
+S3 S7 S9 D2
+D5 DA D3 DJ
+DQ D8 D7 D4
+H2 H4 HT HA
+H8 HK HJ H7
+CQ C4 C3 CT
+HQ H5 C2 D9
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "13"]
+[Board "4"]
+[West "Eric Xiao"]
+[North "Katie Hwang"]
+[East "Jeff Xiao"]
+[South "Ivy Cheng"]
+[Dealer "W"]
+[Vulnerable "All"]
+[Deal "W:QJ98.JT.73.A9832 42.A7.KJT942.KT6 AK3.Q98632.Q5.Q5 T765.K54.A86.J74"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "2D"]
+[Result "9"]
+[Score "NS 110"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "W"]
+Pass 1D 1H X
+Pass 2D Pass Pass
+Pass
+[Play "E"]
+SA S5 S8 S4
+H8 H4 HT HA
+D5 DA D3 DJ
+DQ D6 D7 DK
+H3 D8 C2 DT
+S3 S6 S9 S2
+HQ HK HJ H7
+CQ C4 C3 CT
+SK S7 SJ D2
+C5 CJ CA C6
+- - C8 -
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "14"]
+[Board "4"]
+[West "Kyra Helmbold"]
+[North "Caroline Zhao"]
+[East "Ava Donnellan"]
+[South "Jasmine Bakhshi"]
+[Dealer "W"]
+[Vulnerable "All"]
+[Deal "W:QJ98.JT.73.A9832 42.A7.KJT942.KT6 AK3.Q98632.Q5.Q5 T765.K54.A86.J74"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "2H"]
+[Result "9"]
+[Score "NS -140"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "W"]
+Pass 1D 1H X
+Pass 2D 2H Pass
+Pass Pass
+[Play "S"]
+DA D3 D2 D5
+H4 HT HA H2
+D8 D7 DK DQ
+S7 S8 S4 SA
+HK HJ H7 HQ
+D6 C2 D9 H3
+H5 C3 D4 H9
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "15"]
+[Board "4"]
+[West "Keith Lin"]
+[North "Michael Hoagland"]
+[East "Kyle Lin"]
+[South "Nathan Kasperkiewicz"]
+[Dealer "W"]
+[Vulnerable "All"]
+[Deal "W:QJ98.JT.73.A9832 42.A7.KJT942.KT6 AK3.Q98632.Q5.Q5 T765.K54.A86.J74"]
+[Scoring "IMP"]
+[Declarer "S"]
+[Contract "3N"]
+[Result "9"]
+[Score "NS 600"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "W"]
+2S 3D Pass 3NT
+Pass Pass Pass
+[Play "W"]
+C3 C6 CQ C4
+HJ HA H9 H4
+D3 D2 D5 DA
+D7 DK DQ D8
+CA CK C5 C7
+C2 CT H2 CJ
+HT - - HK
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "16"]
+[Board "4"]
+[West "Stephen Viray"]
+[North "Elan Ravishankar"]
+[East "Justin Turcotte"]
+[South "Lanhao Zhao"]
+[Dealer "W"]
+[Vulnerable "All"]
+[Deal "W:QJ98.JT.73.A9832 42.A7.KJT942.KT6 AK3.Q98632.Q5.Q5 T765.K54.A86.J74"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "2D"]
+[Result "10"]
+[Score "NS 130"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "W"]
+Pass 2D Pass Pass
+Pass
+[Play "E"]
+SA S5 S9 S2
+H3 H4 HT HA
+D5 D6 D7 DJ
+DQ DA D3 D2
+H2 D8 C2 D4
+S3 S6 S8 S4
+SK S7 SQ D9
+H6 HK HJ H7
+C5 C4 CA C6
+H8 ST SJ DT
+CQ C7 C3 CK
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "17"]
+[Board "4"]
+[West "Zihao Sun"]
+[North "Bo-yu Liao"]
+[East "Boren Guan"]
+[South "Mohan Xu"]
+[Dealer "W"]
+[Vulnerable "All"]
+[Deal "W:QJ98.JT.73.A9832 42.A7.KJT942.KT6 AK3.Q98632.Q5.Q5 T765.K54.A86.J74"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "3D"]
+[Result "9"]
+[Score "NS 110"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "W"]
+Pass 1D 1H X
+Pass 2D Pass Pass
+2H Pass Pass 3D
+Pass Pass Pass
+[Play "E"]
+SA S5 S9 S2
+HQ H4 HJ HA
+D5 DA D3 D2
+DQ D6 D7 DK
+S3 S6 SJ S4
+CQ C4 C2 C6
+C5 C7 CA CT
+- - C3 -
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "18"]
+[Board "4"]
+[West "Jessica Yao"]
+[North "Yuze Li"]
+[East "Leyi Chen"]
+[South "Fuyao Ling"]
+[Dealer "W"]
+[Vulnerable "All"]
+[Deal "W:QJ98.JT.73.A9832 42.A7.KJT942.KT6 AK3.Q98632.Q5.Q5 T765.K54.A86.J74"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "3H"]
+[Result "9"]
+[Score "NS -140"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "W"]
+Pass 2D 2H 3D
+X Pass 3H Pass
+Pass Pass
+[Play "S"]
+DA D3 DJ D5
+H4 HJ HA H2
+D6 D7 DK DQ
+D8 HT DT C5
+S5 S8 S2 SA
+HK C2 H7 HQ
+C4 CA CT CQ
+C7 C3 CK H9
+H5 C8 S4 H8
+S6 S9 D2 SK
+S7 SJ D4 S3
+ST SQ D9 H3
+CJ C9 C6 H6
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "19"]
+[Board "4"]
+[West "Alex Xu"]
+[North "Brady Lin"]
+[East "Jackson Zhou"]
+[South "Adam Hemmer"]
+[Dealer "W"]
+[Vulnerable "All"]
+[Deal "W:QJ98.JT.73.A9832 42.A7.KJT942.KT6 AK3.Q98632.Q5.Q5 T765.K54.A86.J74"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "2H"]
+[Result "9"]
+[Score "NS -140"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "W"]
+Pass 1D 1H X
+1NT 2D 2H Pass
+Pass Pass
+[Play "S"]
+S6 S9 S4 SA
+H4 HJ HA H2
+DA D3 DJ DQ
+D8 D7 D9 D5
+HK HT H7 H3
+D6 C2 DT H6
+H5 C3 D2 HQ
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "2"]
+[Board "4"]
+[West "Jack Boge"]
+[North "Michael Xu"]
+[East "Philip Wang"]
+[South "Michael Hu"]
+[Dealer "W"]
+[Vulnerable "All"]
+[Deal "W:QJ98.JT.73.A9832 42.A7.KJT942.KT6 AK3.Q98632.Q5.Q5 T765.K54.A86.J74"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "2H"]
+[Result "9"]
+[Score "NS -140"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "W"]
+Pass 1D 1H X
+XX 2D 2H Pass
+Pass Pass
+[Play "S"]
+DA D3 D2 D5
+D8 D7 DK DQ
+S5 S8 S4 SA
+H5 HJ HA H3
+S6 S9 S2 SK
+HK HT H7 HQ
+C4 CA C6 C5
+- SQ D4 -
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "20"]
+[Board "4"]
+[West "James Fu"]
+[North "Sean Song"]
+[East "Steven Xing"]
+[South "Jeffrey Zhang"]
+[Dealer "W"]
+[Vulnerable "All"]
+[Deal "W:QJ98.JT.73.A9832 42.A7.KJT942.KT6 AK3.Q98632.Q5.Q5 T765.K54.A86.J74"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "2D"]
+[Result "9"]
+[Score "NS 110"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "W"]
+Pass 1D 1H 1S
+Pass 2D Pass Pass
+Pass
+[Play "E"]
+SA S5 S8 S2
+SK S6 S9 S4
+S3 S7 SJ D2
+D5 DA D7 D4
+DQ D6 D3 DJ
+CQ C4 CA C6
+C5 C7 C2 CK
+H2 H4 HT HA
+H3 HK HJ H7
+H6 D8 C3 DK
+H8 H5 C8 DT
+H9 ST SQ D9
+HQ CJ C9 CT
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "3"]
+[Board "4"]
+[West "Helen Chow"]
+[North "Andrew Chen"]
+[East "Nicole Qian"]
+[South "Charlie Chen"]
+[Dealer "W"]
+[Vulnerable "All"]
+[Deal "W:QJ98.JT.73.A9832 42.A7.KJT942.KT6 AK3.Q98632.Q5.Q5 T765.K54.A86.J74"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "2D"]
+[Result "10"]
+[Score "NS 130"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "W"]
+Pass 1D 1H X
+Pass 2D Pass Pass
+Pass
+[Play "E"]
+SA S5 SQ S2
+CQ C4 CA CK
+SK S6 S8 S4
+H6 HK HT H7
+S3 S7 S9 DJ
+D5 DA D3 D2
+DQ D6 D7 DK
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "4"]
+[Board "4"]
+[West "Alex Shih"]
+[North "Kai Eckert"]
+[East "Vasilis Vasilakis"]
+[South "Matthew Rippin"]
+[Dealer "W"]
+[Vulnerable "All"]
+[Deal "W:QJ98.JT.73.A9832 42.A7.KJT942.KT6 AK3.Q98632.Q5.Q5 T765.K54.A86.J74"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "3D"]
+[Result "9"]
+[Score "NS 110"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "W"]
+Pass 1D 2H X
+Pass 3D Pass Pass
+Pass
+[Play "E"]
+H9 H4 HT HA
+D5 DA D3 DJ
+DQ D8 D7 D2
+SA S5 S8 S4
+C5 C4 CA C6
+S3 S6 SQ S2
+CQ C7 C9 CK
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "5"]
+[Board "4"]
+[West "Vasisht Ganesh"]
+[North "Weilong Shen"]
+[East "Michael He"]
+[South "Lixin Zheng"]
+[Dealer "W"]
+[Vulnerable "All"]
+[Deal "W:QJ98.JT.73.A9832 42.A7.KJT942.KT6 AK3.Q98632.Q5.Q5 T765.K54.A86.J74"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "2D"]
+[Result "9"]
+[Score "NS 110"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "W"]
+Pass 1D 1H X
+Pass 2D Pass Pass
+Pass
+[Play "E"]
+H3 H4 HT HA
+D5 D6 D3 DK
+DQ DA D7 DJ
+S3 S5 SJ S4
+CQ C4 C2 C6
+H2 - - -
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "6"]
+[Board "4"]
+[West "Haoqing Chen"]
+[North "Chase Lefevre"]
+[East "Mil Xu"]
+[South "Alex Han"]
+[Dealer "W"]
+[Vulnerable "All"]
+[Deal "W:QJ98.JT.73.A9832 42.A7.KJT942.KT6 AK3.Q98632.Q5.Q5 T765.K54.A86.J74"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "2D"]
+[Result "10"]
+[Score "NS 130"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "W"]
+Pass 1D 1H X
+Pass 2D Pass Pass
+Pass
+[Play "E"]
+SA S5 S8 S4
+SK S6 S9 S2
+CQ C4 CA C6
+C5 C7 C2 CK
+D5 DA D7 D2
+DQ D6 D3 DK
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "7"]
+[Board "4"]
+[West "Michael Zheng"]
+[North "Jonah McDonald"]
+[East "Hank Hsu"]
+[South "Yuhan Li"]
+[Dealer "W"]
+[Vulnerable "All"]
+[Deal "W:QJ98.JT.73.A9832 42.A7.KJT942.KT6 AK3.Q98632.Q5.Q5 T765.K54.A86.J74"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "2D"]
+[Result "9"]
+[Score "NS 110"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "W"]
+Pass 1D 1H X
+Pass 2D Pass Pass
+Pass
+[Play "E"]
+SA S5 S9 S2
+SK S6 S8 S4
+S3 S7 SJ D2
+D5 D6 D3 DK
+DQ DA D7 D4
+H2 ST SQ D9
+H3 H4 HT HA
+H8 HK HJ H7
+H6 H5 C3 C6
+CQ C4 CA CT
+C5 C7 C2 CK
+H9 D8 C9 DJ
+HQ CJ C8 DT
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "8"]
+[Board "4"]
+[West "Alexandra Deschenes"]
+[North "Alexander Osborn"]
+[East "Sarah Craig"]
+[South "Sivan Garteiz"]
+[Dealer "W"]
+[Vulnerable "All"]
+[Deal "W:QJ98.JT.73.A9832 42.A7.KJT942.KT6 AK3.Q98632.Q5.Q5 T765.K54.A86.J74"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "4D"]
+[Result "9"]
+[Score "NS -100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "W"]
+Pass 2D 2H 3D
+Pass 3H Pass 4D
+Pass Pass Pass
+[Play "E"]
+SA S5 S8 S2
+SK S6 S9 S4
+H3 H4 HJ HA
+D5 DA D3 D2
+DQ D6 D7 DK
+H8 HK HT H7
+C5 C4 CA C6
+S3 S7 SJ CT
+H2 ST SQ D9
+H6 D8 C2 DJ
+H9 C7 C3 DT
+HQ H5 C8 D4
+CQ CJ C9 CK
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "9"]
+[Board "4"]
+[West "Zinnia Meyer"]
+[North "Lee Blocher"]
+[East "Ella Su"]
+[South "Brandon Wolpert"]
+[Dealer "W"]
+[Vulnerable "All"]
+[Deal "W:QJ98.JT.73.A9832 42.A7.KJT942.KT6 AK3.Q98632.Q5.Q5 T765.K54.A86.J74"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "3D"]
+[Result "9"]
+[Score "NS 110"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "W"]
+Pass 1D 1H X
+Pass 2D Pass Pass
+X Pass 2H 3D
+Pass Pass Pass
+[Play "E"]
+H8 H4 HT HA
+D5 D6 D3 DK
+DQ DA D7 D2
+S3 S5 S8 S4
+SK S6 SQ S2
+H2 HK HJ H7
+H6 H5 C9 C6
+SA S7 S9 D9
+H3 D8 C2 D4
+C5 C4 CA CT
+- - SJ -
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "1"]
+[Board "5"]
+[West "Ethan Derman"]
+[North "Rory Xiao"]
+[East "Avery Silverstein"]
+[South "Jonathan Yue"]
+[Dealer "N"]
+[Vulnerable "NS"]
+[Deal "N:Q75.A943.AKQ.762 K83.765.632.T983 T62.QT.JT9.AKQ54 AJ94.KJ82.8754.J"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "3N"]
+[Result "9"]
+[Score "NS 600"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+1NT Pass 3NT Pass
+Pass Pass
+[Play "E"]
+S3 S2 SA S7
+SK S6 S4 S5
+S8 ST SJ SQ
+C3 CA CJ C7
+C8 C4 H2 C6
+H7 HT HJ HA
+C9 CK D4 C2
+CT CQ D5 H4
+D2 C5 H8 H3
+D3 DJ D7 DQ
+D6 D9 D8 DK
+H5 DT S9 DA
+H6 HQ HK H9
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "10"]
+[Board "5"]
+[West "Michael Yang"]
+[North "Cameron Kubera"]
+[East "Virginia Fu"]
+[South "Yonatan Ben Melech"]
+[Dealer "N"]
+[Vulnerable "NS"]
+[Deal "N:Q75.A943.AKQ.762 K83.765.632.T983 T62.QT.JT9.AKQ54 AJ94.KJ82.8754.J"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "3N"]
+[Result "7"]
+[Score "NS -200"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+1NT Pass 3NT Pass
+Pass Pass
+[Play "E"]
+H7 HQ HK HA
+C8 CQ CJ C2
+C3 CA D7 C6
+H6 HT HJ H3
+H5 D9 H2 H9
+C9 CK D5 C7
+CT C5 D4 H4
+D2 DT D8 DQ
+S3 ST SJ S5
+D3 S2 H8 S7
+S8 S6 SA SQ
+SK DJ S9 DK
+D6 C4 S4 DA
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "11"]
+[Board "5"]
+[West "Arthur Gong"]
+[North "Brian Zhang"]
+[East "Yizhou Liu"]
+[South "Kayden Ge"]
+[Dealer "N"]
+[Vulnerable "NS"]
+[Deal "N:Q75.A943.AKQ.762 K83.765.632.T983 T62.QT.JT9.AKQ54 AJ94.KJ82.8754.J"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "3N"]
+[Result "9"]
+[Score "NS 600"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+1NT Pass 2NT Pass
+3C Pass 3NT Pass
+Pass Pass
+[Play "E"]
+S3 S2 SA S5
+SK S6 S4 S7
+S8 ST SJ SQ
+C3 CA CJ C2
+C8 C4 H2 C6
+H7 HT HJ HA
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "12"]
+[Board "5"]
+[West "Nathan Gong"]
+[North "Michael Haas"]
+[East "Brandon Ge"]
+[South "Sam Pahk"]
+[Dealer "N"]
+[Vulnerable "NS"]
+[Deal "N:Q75.A943.AKQ.762 K83.765.632.T983 T62.QT.JT9.AKQ54 AJ94.KJ82.8754.J"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "3N"]
+[Result "9"]
+[Score "NS 600"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+1NT Pass 3NT Pass
+Pass Pass
+[Play "E"]
+CT CA CJ C2
+D6 D9 D5 DA
+C9 CK D7 C7
+D2 DT D4 DK
+C3 C4 D8 C6
+H7 HT HJ H3
+SK S2 S4 S5
+S8 S6 S9 SQ
+D3 DJ H2 DQ
+S3 ST SA S7
+C8 C5 SJ H4
+H5 HQ H8 H9
+H6 CQ HK HA
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "13"]
+[Board "5"]
+[West "Eric Xiao"]
+[North "Katie Hwang"]
+[East "Jeff Xiao"]
+[South "Ivy Cheng"]
+[Dealer "N"]
+[Vulnerable "NS"]
+[Deal "N:Q75.A943.AKQ.762 K83.765.632.T983 T62.QT.JT9.AKQ54 AJ94.KJ82.8754.J"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "3N"]
+[Result "8"]
+[Score "NS -100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+1NT Pass 3C Pass
+3D Pass 3NT Pass
+Pass Pass
+[Play "E"]
+CT CA CJ C2
+H7 HQ HK HA
+C3 CK D7 C6
+H5 HT HJ H3
+S3 S2 SJ S5
+SK S6 S4 S7
+S8 ST SA SQ
+D2 C4 S9 H4
+- - D4 -
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "14"]
+[Board "5"]
+[West "Kyra Helmbold"]
+[North "Caroline Zhao"]
+[East "Ava Donnellan"]
+[South "Jasmine Bakhshi"]
+[Dealer "N"]
+[Vulnerable "NS"]
+[Deal "N:Q75.A943.AKQ.762 K83.765.632.T983 T62.QT.JT9.AKQ54 AJ94.KJ82.8754.J"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "3N"]
+[Result "8"]
+[Score "NS -100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+1NT Pass 3NT Pass
+Pass Pass
+[Play "E"]
+S3 S2 SA S5
+SK S6 S4 S7
+S8 ST SJ SQ
+C3 CA CJ C2
+C8 CK D8 C6
+D2 D9 D4 DA
+H5 HQ HK H3
+H7 C4 S9 H4
+D3 DT D7 DQ
+D6 DJ D5 DK
+C9 CQ H2 C7
+H6 HT H8 HA
+CT C5 HJ H9
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "15"]
+[Board "5"]
+[West "Keith Lin"]
+[North "Michael Hoagland"]
+[East "Kyle Lin"]
+[South "Nathan Kasperkiewicz"]
+[Dealer "N"]
+[Vulnerable "NS"]
+[Deal "N:Q75.A943.AKQ.762 K83.765.632.T983 T62.QT.JT9.AKQ54 AJ94.KJ82.8754.J"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "3N"]
+[Result "10"]
+[Score "NS 630"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+1NT Pass 3NT Pass
+Pass Pass
+[Play "E"]
+D6 D9 D4 DQ
+C3 CA CJ C2
+CT CK D8 C6
+H7 HQ HK HA
+H5 HT HJ H3
+SK S2 S4 S5
+H6 C4 H8 H9
+D3 DT D5 DK
+D2 DJ D7 DA
+C8 CQ H2 C7
+S8 S6 S9 SQ
+S3 C5 SJ H4
+C9 ST SA S7
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "16"]
+[Board "5"]
+[West "Stephen Viray"]
+[North "Elan Ravishankar"]
+[East "Justin Turcotte"]
+[South "Lanhao Zhao"]
+[Dealer "N"]
+[Vulnerable "NS"]
+[Deal "N:Q75.A943.AKQ.762 K83.765.632.T983 T62.QT.JT9.AKQ54 AJ94.KJ82.8754.J"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "2N"]
+[Result "9"]
+[Score "NS 150"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+1NT Pass 2NT Pass
+Pass Pass
+[Play "E"]
+H6 HT HJ HA
+C3 CA CJ C2
+C9 CK S4 C6
+C8 CQ D8 C7
+H5 HQ HK H3
+H7 D9 H8 H9
+D6 DT D5 DA
+D2 DJ D4 DK
+D3 S2 D7 DQ
+S3 S6 H2 H4
+SK ST S9 S5
+CT C4 SJ S7
+S8 C5 SA SQ
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "17"]
+[Board "5"]
+[West "Zihao Sun"]
+[North "Bo-yu Liao"]
+[East "Boren Guan"]
+[South "Mohan Xu"]
+[Dealer "N"]
+[Vulnerable "NS"]
+[Deal "N:Q75.A943.AKQ.762 K83.765.632.T983 T62.QT.JT9.AKQ54 AJ94.KJ82.8754.J"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "3N"]
+[Result "8"]
+[Score "NS -100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+1NT Pass 3NT Pass
+Pass Pass
+[Play "E"]
+C9 CA CJ C2
+C3 CK D7 C6
+CT CQ S4 C7
+C8 C5 D4 H4
+H7 HQ HK HA
+H5 HT HJ H3
+H6 S2 H2 H9
+D2 D9 D8 DA
+D3 DT D5 DK
+D6 DJ S9 DQ
+S3 S6 SJ S5
+S8 ST SA S7
+SK C4 H8 SQ
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "18"]
+[Board "5"]
+[West "Jessica Yao"]
+[North "Yuze Li"]
+[East "Leyi Chen"]
+[South "Fuyao Ling"]
+[Dealer "N"]
+[Vulnerable "NS"]
+[Deal "N:Q75.A943.AKQ.762 K83.765.632.T983 T62.QT.JT9.AKQ54 AJ94.KJ82.8754.J"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "3N"]
+[Result "9"]
+[Score "NS 600"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+1NT Pass 3NT Pass
+Pass Pass
+[Play "E"]
+S3 S2 SA S5
+SK S6 S4 S7
+S8 ST SJ SQ
+C3 CA CJ C2
+C8 CK D5 C6
+H5 HQ HK HA
+D2 D9 D4 DA
+D3 DT D7 DK
+D6 DJ D8 DQ
+C9 CQ H2 C7
+H6 HT HJ H3
+H7 C4 S9 H4
+CT C5 H8 H9
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "19"]
+[Board "5"]
+[West "Alex Xu"]
+[North "Brady Lin"]
+[East "Jackson Zhou"]
+[South "Adam Hemmer"]
+[Dealer "N"]
+[Vulnerable "NS"]
+[Deal "N:Q75.A943.AKQ.762 K83.765.632.T983 T62.QT.JT9.AKQ54 AJ94.KJ82.8754.J"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "3N"]
+[Result "8"]
+[Score "NS -100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+1NT Pass 3NT Pass
+Pass Pass
+[Play "E"]
+S3 S2 S9 SQ
+C3 CA CJ C7
+C8 CK D4 C2
+D2 D9 D7 DA
+H5 HQ HK H3
+SK S6 SJ S5
+S8 ST SA S7
+H6 C4 S4 H4
+D3 DT D5 DK
+C9 CQ D8 C6
+H7 HT H2 HA
+D6 DJ H8 DQ
+CT C5 HJ H9
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "2"]
+[Board "5"]
+[West "Jack Boge"]
+[North "Michael Xu"]
+[East "Philip Wang"]
+[South "Michael Hu"]
+[Dealer "N"]
+[Vulnerable "NS"]
+[Deal "N:Q75.A943.AKQ.762 K83.765.632.T983 T62.QT.JT9.AKQ54 AJ94.KJ82.8754.J"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "3N"]
+[Result "8"]
+[Score "NS -100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+1NT Pass 2NT Pass
+3C Pass 3NT Pass
+Pass Pass
+[Play "E"]
+H7 HQ HK HA
+C3 CA CJ C2
+CT CK D8 C6
+H5 HT HJ H3
+S3 S2 SJ S5
+SK S6 S4 S7
+C9 CQ D7 C7
+D2 D9 D4 DA
+D3 DT D5 DK
+D6 DJ S9 DQ
+H6 C4 H2 H9
+C8 ST H8 H4
+S8 C5 SA SQ
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "20"]
+[Board "5"]
+[West "James Fu"]
+[North "Sean Song"]
+[East "Steven Xing"]
+[South "Jeffrey Zhang"]
+[Dealer "N"]
+[Vulnerable "NS"]
+[Deal "N:Q75.A943.AKQ.762 K83.765.632.T983 T62.QT.JT9.AKQ54 AJ94.KJ82.8754.J"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "3N"]
+[Result "10"]
+[Score "NS 630"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+1NT Pass 2S Pass
+3C Pass 3NT Pass
+Pass Pass
+[Play "E"]
+C3 CA CJ C2
+D2 D9 D8 DA
+C8 C4 D4 C6
+H5 HT HJ HA
+H6 HQ HK H3
+D3 DT D5 DQ
+C9 CK S4 C7
+CT CQ D7 S5
+S8 C5 H2 S7
+D6 DJ H8 DK
+H7 S2 S9 H9
+S3 S6 SJ H4
+SK ST SA SQ
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "3"]
+[Board "5"]
+[West "Helen Chow"]
+[North "Andrew Chen"]
+[East "Nicole Qian"]
+[South "Charlie Chen"]
+[Dealer "N"]
+[Vulnerable "NS"]
+[Deal "N:Q75.A943.AKQ.762 K83.765.632.T983 T62.QT.JT9.AKQ54 AJ94.KJ82.8754.J"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "3N"]
+[Result "8"]
+[Score "NS -100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+1NT Pass 3NT Pass
+Pass Pass
+[Play "E"]
+H7 HT HJ HA
+C3 CA CJ C2
+CT CK D8 C6
+H5 HQ HK H3
+H6 D9 H2 H9
+D6 DT D4 DA
+D3 DJ D5 DK
+D2 C4 D7 DQ
+C8 CQ S4 C7
+S3 S2 SA S5
+S8 C5 H8 H4
+- - S9 -
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "4"]
+[Board "5"]
+[West "Alex Shih"]
+[North "Kai Eckert"]
+[East "Vasilis Vasilakis"]
+[South "Matthew Rippin"]
+[Dealer "N"]
+[Vulnerable "NS"]
+[Deal "N:Q75.A943.AKQ.762 K83.765.632.T983 T62.QT.JT9.AKQ54 AJ94.KJ82.8754.J"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "3N"]
+[Result "8"]
+[Score "NS -100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+1NT Pass 2NT Pass
+3C Pass 3NT Pass
+Pass Pass
+[Play "E"]
+C9 CA CJ C7
+H7 HQ HK HA
+H5 HT HJ H3
+S3 S2 SJ S5
+SK S6 S4 S7
+S8 ST SA SQ
+H6 D9 S9 H4
+D3 DT D8 DA
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "5"]
+[Board "5"]
+[West "Vasisht Ganesh"]
+[North "Weilong Shen"]
+[East "Michael He"]
+[South "Lixin Zheng"]
+[Dealer "N"]
+[Vulnerable "NS"]
+[Deal "N:Q75.A943.AKQ.762 K83.765.632.T983 T62.QT.JT9.AKQ54 AJ94.KJ82.8754.J"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "3N"]
+[Result "9"]
+[Score "NS 600"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+1NT Pass 3NT Pass
+Pass Pass
+[Play "E"]
+S3 S2 SA S5
+SK S6 S4 S7
+S8 ST SJ SQ
+C3 CA CJ C7
+D2 D9 D4 DA
+C8 C4 D8 C6
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "6"]
+[Board "5"]
+[West "Haoqing Chen"]
+[North "Chase Lefevre"]
+[East "Mil Xu"]
+[South "Alex Han"]
+[Dealer "N"]
+[Vulnerable "NS"]
+[Deal "N:Q75.A943.AKQ.762 K83.765.632.T983 T62.QT.JT9.AKQ54 AJ94.KJ82.8754.J"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "3N"]
+[Result "9"]
+[Score "NS 600"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+1NT Pass 3NT Pass
+Pass Pass
+[Play "E"]
+S3 S2 SA S5
+SK S6 S4 S7
+S8 ST SJ SQ
+C3 CQ CJ C6
+C8 CK D4 C2
+D2 D9 D5 DQ
+H5 HQ HK H3
+D3 C4 S9 H4
+D6 DT D7 DK
+C9 CA D8 C7
+H7 HT HJ HA
+H6 C5 H2 H9
+CT DJ H8 DA
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "7"]
+[Board "5"]
+[West "Michael Zheng"]
+[North "Jonah McDonald"]
+[East "Hank Hsu"]
+[South "Yuhan Li"]
+[Dealer "N"]
+[Vulnerable "NS"]
+[Deal "N:Q75.A943.AKQ.762 K83.765.632.T983 T62.QT.JT9.AKQ54 AJ94.KJ82.8754.J"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "3N"]
+[Result "8"]
+[Score "NS -100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+1NT Pass 3NT Pass
+Pass Pass
+[Play "E"]
+H7 HT HJ HA
+C3 CA CJ C7
+C8 CK D4 C2
+SK S2 S4 SQ
+H6 HQ HK H3
+S3 S6 SA S5
+S8 ST SJ S7
+D2 D9 S9 H4
+H5 DT H2 H9
+D3 DJ D5 DA
+D6 C4 D7 DQ
+C9 C5 D8 DK
+CT CQ H8 C6
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "8"]
+[Board "5"]
+[West "Alexandra Deschenes"]
+[North "Alexander Osborn"]
+[East "Sarah Craig"]
+[South "Sivan Garteiz"]
+[Dealer "N"]
+[Vulnerable "NS"]
+[Deal "N:Q75.A943.AKQ.762 K83.765.632.T983 T62.QT.JT9.AKQ54 AJ94.KJ82.8754.J"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "3N"]
+[Result "9"]
+[Score "NS 600"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+1D Pass 1S Pass
+2H Pass 3C Pass
+3NT Pass Pass Pass
+[Play "E"]
+D6 D9 D4 DQ
+C8 CA CJ C2
+C3 CK D8 C6
+D2 DT D5 DK
+CT CQ D7 C7
+C9 C4 H2 H3
+H7 HT HJ HA
+H5 HQ HK H4
+H6 S2 H8 H9
+D3 DJ S4 DA
+SK S6 S9 S5
+S8 ST SA S7
+S3 C5 SJ SQ
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "9"]
+[Board "5"]
+[West "Zinnia Meyer"]
+[North "Lee Blocher"]
+[East "Ella Su"]
+[South "Brandon Wolpert"]
+[Dealer "N"]
+[Vulnerable "NS"]
+[Deal "N:Q75.A943.AKQ.762 K83.765.632.T983 T62.QT.JT9.AKQ54 AJ94.KJ82.8754.J"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "3N"]
+[Result "8"]
+[Score "NS -100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+1C Pass 2C X
+XX Pass Pass 2H
+X Pass 3H Pass
+3NT Pass Pass Pass
+[Play "E"]
+S3 S2 S9 SQ
+C3 CA CJ C2
+C8 CK D8 C6
+C9 CQ D4 C7
+D3 D9 D5 DQ
+D2 DT D7 DA
+D6 DJ H2 DK
+SK S6 SJ S5
+CT C4 H8 H3
+H6 HT HJ HA
+H5 HQ HK H4
+S8 ST SA S7
+H7 C5 S4 H9
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "1"]
+[Board "6"]
+[West "Ethan Derman"]
+[North "Rory Xiao"]
+[East "Avery Silverstein"]
+[South "Jonathan Yue"]
+[Dealer "E"]
+[Vulnerable "EW"]
+[Deal "E:8.AT72.98632.Q85 KJT972.Q.K5.K732 54.KJ8543.A7.AT6 AQ63.96.QJT4.J94"]
+[Scoring "IMP"]
+[Declarer "S"]
+[Contract "4S"]
+[Result "9"]
+[Score "NS -50"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+Pass 1S 2H 2NT
+3H 4S Pass Pass
+Pass
+[Play "W"]
+H4 H6 HA HQ
+HK H9 H2 S9
+S4 SA S8 S7
+DA DQ D3 D5
+D7 D4 D6 DK
+S5 SQ H7 SJ
+H3 DJ D2 C2
+H5 DT D8 C3
+H8 S3 D9 SK
+C6 S6 HT S2
+CA C4 C5 CK
+CT CJ CQ C7
+HJ C9 C8 ST
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "10"]
+[Board "6"]
+[West "Michael Yang"]
+[North "Cameron Kubera"]
+[East "Virginia Fu"]
+[South "Yonatan Ben Melech"]
+[Dealer "E"]
+[Vulnerable "EW"]
+[Deal "E:8.AT72.98632.Q85 KJT972.Q.K5.K732 54.KJ8543.A7.AT6 AQ63.96.QJT4.J94"]
+[Scoring "IMP"]
+[Declarer "S"]
+[Contract "4S"]
+[Result "10"]
+[Score "NS 420"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+Pass 1S 2H 3S
+4H 4S Pass Pass
+Pass
+[Play "W"]
+DA D4 D6 DK
+D7 DT D2 D5
+S4 S3 S8 SK
+S5 SA H2 S9
+H3 DJ D3 HQ
+C6 DQ D8 C2
+CA C4 C5 CK
+H4 H6 HA S7
+H5 SQ H7 ST
+H8 H9 HT SJ
+CT CJ CQ C3
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "11"]
+[Board "6"]
+[West "Arthur Gong"]
+[North "Brian Zhang"]
+[East "Yizhou Liu"]
+[South "Kayden Ge"]
+[Dealer "E"]
+[Vulnerable "EW"]
+[Deal "E:8.AT72.98632.Q85 KJT972.Q.K5.K732 54.KJ8543.A7.AT6 AQ63.96.QJT4.J94"]
+[Scoring "IMP"]
+[Declarer "S"]
+[Contract "4S"]
+[Result "9"]
+[Score "NS -50"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+Pass 1S 2H 2NT
+4H 4S Pass Pass
+Pass
+[Play "W"]
+H8 H6 HA HQ
+H5 H9 H2 S9
+S4 SA S8 S2
+S5 S3 H7 SK
+DA D4 D9 DK
+D7 DQ D2 D5
+H3 DJ D3 C2
+H4 DT D6 C3
+CA CJ CQ CK
+CT C4 C5 C7
+C6 - - -
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "12"]
+[Board "6"]
+[West "Nathan Gong"]
+[North "Michael Haas"]
+[East "Brandon Ge"]
+[South "Sam Pahk"]
+[Dealer "E"]
+[Vulnerable "EW"]
+[Deal "E:8.AT72.98632.Q85 KJT972.Q.K5.K732 54.KJ8543.A7.AT6 AQ63.96.QJT4.J94"]
+[Scoring "IMP"]
+[Declarer "S"]
+[Contract "4S"]
+[Result "10"]
+[Score "NS 420"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+Pass 1S 2H 3H
+Pass 4S Pass Pass
+Pass
+[Play "W"]
+DA D4 D9 D5
+CA C4 C8 C2
+H3 H6 HA HQ
+- - H2 -
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "13"]
+[Board "6"]
+[West "Eric Xiao"]
+[North "Katie Hwang"]
+[East "Jeff Xiao"]
+[South "Ivy Cheng"]
+[Dealer "E"]
+[Vulnerable "EW"]
+[Deal "E:8.AT72.98632.Q85 KJT972.Q.K5.K732 54.KJ8543.A7.AT6 AQ63.96.QJT4.J94"]
+[Scoring "IMP"]
+[Declarer "S"]
+[Contract "4S"]
+[Result "9"]
+[Score "NS -50"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+Pass 1S 2H 2NT
+4H 4S Pass Pass
+Pass
+[Play "W"]
+H8 H6 HA HQ
+DA D4 D9 DK
+D7 DQ D2 D5
+S4 S3 S8 SK
+S5 SA H2 S2
+H4 DT D3 C2
+H3 DJ D6 C3
+CA CJ CQ CK
+HK H9 H7 S7
+- - - C7
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "14"]
+[Board "6"]
+[West "Kyra Helmbold"]
+[North "Caroline Zhao"]
+[East "Ava Donnellan"]
+[South "Jasmine Bakhshi"]
+[Dealer "E"]
+[Vulnerable "EW"]
+[Deal "E:8.AT72.98632.Q85 KJT972.Q.K5.K732 54.KJ8543.A7.AT6 AQ63.96.QJT4.J94"]
+[Scoring "IMP"]
+[Declarer "S"]
+[Contract "4S"]
+[Result "10"]
+[Score "NS 420"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+Pass 1S 2H 3H
+4H 4S Pass Pass
+Pass
+[Play "W"]
+DA D4 D9 DK
+H3 H6 HA HQ
+CA C4 C5 C2
+CT CJ C8 C3
+S4 SA S8 S2
+S5 SQ H2 S7
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "15"]
+[Board "6"]
+[West "Keith Lin"]
+[North "Michael Hoagland"]
+[East "Kyle Lin"]
+[South "Nathan Kasperkiewicz"]
+[Dealer "E"]
+[Vulnerable "EW"]
+[Deal "E:8.AT72.98632.Q85 KJT972.Q.K5.K732 54.KJ8543.A7.AT6 AQ63.96.QJT4.J94"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "5H"]
+[Result "9"]
+[Score "NS 200"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+2H 2S 4H 4S
+Pass Pass 5H Pass
+Pass Pass
+[Play "S"]
+HQ H3 H6 HA
+S2 HK H9 H2
+CK C6 C4 CQ
+S7 S4 SA S8
+S9 S5 S3 H7
+C2 CT CJ C8
+D5 DA DQ D2
+ST H4 D4 HT
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "16"]
+[Board "6"]
+[West "Stephen Viray"]
+[North "Elan Ravishankar"]
+[East "Justin Turcotte"]
+[South "Lanhao Zhao"]
+[Dealer "E"]
+[Vulnerable "EW"]
+[Deal "E:8.AT72.98632.Q85 KJT972.Q.K5.K732 54.KJ8543.A7.AT6 AQ63.96.QJT4.J94"]
+[Scoring "IMP"]
+[Declarer "S"]
+[Contract "4S"]
+[Result "9"]
+[Score "NS -50"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+Pass 1S 2H 2S
+4H Pass Pass 4S
+Pass Pass Pass
+[Play "W"]
+DA D4 D9 D5
+H8 H6 HA HQ
+D7 DT D8 DK
+S4 S3 S8 SK
+S5 SA D2 S2
+H5 DQ D3 C2
+H3 DJ D6 C3
+H4 H9 H2 S7
+HJ S6 H7 S9
+HK SQ HT ST
+CA CJ CQ CK
+CT C4 C5 C7
+C6 C9 C8 SJ
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "17"]
+[Board "6"]
+[West "Zihao Sun"]
+[North "Bo-yu Liao"]
+[East "Boren Guan"]
+[South "Mohan Xu"]
+[Dealer "E"]
+[Vulnerable "EW"]
+[Deal "E:8.AT72.98632.Q85 KJT972.Q.K5.K732 54.KJ8543.A7.AT6 AQ63.96.QJT4.J94"]
+[Scoring "IMP"]
+[Declarer "S"]
+[Contract "4S"]
+[Result "10"]
+[Score "NS 420"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+Pass 1S 2H 3H
+X 4S Pass Pass
+Pass
+[Play "W"]
+DA D4 D9 D5
+D7 DT D2 DK
+S4 S3 S8 SK
+S5 SA D8 S7
+H3 DJ D3 HQ
+H4 DQ D6 C2
+CA C4 C5 CK
+C6 C9 CQ C3
+H5 H6 HA S9
+CT CJ C8 C7
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "18"]
+[Board "6"]
+[West "Jessica Yao"]
+[North "Yuze Li"]
+[East "Leyi Chen"]
+[South "Fuyao Ling"]
+[Dealer "E"]
+[Vulnerable "EW"]
+[Deal "E:8.AT72.98632.Q85 KJT972.Q.K5.K732 54.KJ8543.A7.AT6 AQ63.96.QJT4.J94"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "4H"]
+[Result "10"]
+[Score "NS -620"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+Pass 1S 2H 3D
+3H 3S 4H Pass
+Pass Pass
+[Play "N"]
+DT D2 DK DA
+H6 HA HQ H3
+H9 H2 S2 HK
+SA S8 S7 S4
+DQ D3 D5 D7
+DJ D6 S9 H4
+S6 H7 ST S5
+CJ C5 C2 CT
+C9 CQ CK CA
+D4 HT C3 H5
+S3 D8 SJ H8
+C4 D9 C7 HJ
+SQ C8 SK C6
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "19"]
+[Board "6"]
+[West "Alex Xu"]
+[North "Brady Lin"]
+[East "Jackson Zhou"]
+[South "Adam Hemmer"]
+[Dealer "E"]
+[Vulnerable "EW"]
+[Deal "E:8.AT72.98632.Q85 KJT972.Q.K5.K732 54.KJ8543.A7.AT6 AQ63.96.QJT4.J94"]
+[Scoring "IMP"]
+[Declarer "S"]
+[Contract "4S"]
+[Result "10"]
+[Score "NS 420"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+Pass 1S 2H 3H
+Pass 4S Pass Pass
+Pass
+[Play "W"]
+H4 H6 HA HQ
+H3 H9 HT S9
+S4 S3 S8 SK
+S5 S6 H2 SJ
+DA D4 D2 DK
+CA C4 C5 C2
+C6 C9 CQ CK
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "2"]
+[Board "6"]
+[West "Jack Boge"]
+[North "Michael Xu"]
+[East "Philip Wang"]
+[South "Michael Hu"]
+[Dealer "E"]
+[Vulnerable "EW"]
+[Deal "E:8.AT72.98632.Q85 KJT972.Q.K5.K732 54.KJ8543.A7.AT6 AQ63.96.QJT4.J94"]
+[Scoring "IMP"]
+[Declarer "S"]
+[Contract "4S"]
+[Result "9"]
+[Score "NS -50"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+Pass 1S 2H 2NT
+3H 4S Pass Pass
+Pass
+[Play "W"]
+S5 S3 S8 SJ
+S4 SA H2 ST
+DA D4 D2 DK
+H3 H6 HA HQ
+H4 H9 HT S7
+D7 DQ D3 D5
+H5 DJ D6 C2
+H8 DT D8 C3
+CA C4 C5 CK
+C6 CJ CQ C7
+- - C8 -
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "20"]
+[Board "6"]
+[West "James Fu"]
+[North "Sean Song"]
+[East "Steven Xing"]
+[South "Jeffrey Zhang"]
+[Dealer "E"]
+[Vulnerable "EW"]
+[Deal "E:8.AT72.98632.Q85 KJT972.Q.K5.K732 54.KJ8543.A7.AT6 AQ63.96.QJT4.J94"]
+[Scoring "IMP"]
+[Declarer "S"]
+[Contract "4S"]
+[Result "9"]
+[Score "NS -50"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+Pass 1S 2H 3H
+Pass 4S Pass Pass
+Pass
+[Play "W"]
+DA D4 D2 D5
+D7 DT D3 DK
+S5 S3 S8 SK
+S4 SQ D6 S2
+H3 DJ D8 HQ
+H4 DQ D9 C2
+CA C4 C5 CK
+HK H6 H2 S7
+C6 CJ CQ C3
+H5 H9 HT S9
+H8 SA H7 ST
+HJ S6 HA SJ
+CT C9 C8 C7
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "3"]
+[Board "6"]
+[West "Helen Chow"]
+[North "Andrew Chen"]
+[East "Nicole Qian"]
+[South "Charlie Chen"]
+[Dealer "E"]
+[Vulnerable "EW"]
+[Deal "E:8.AT72.98632.Q85 KJT972.Q.K5.K732 54.KJ8543.A7.AT6 AQ63.96.QJT4.J94"]
+[Scoring "IMP"]
+[Declarer "S"]
+[Contract "4S"]
+[Result "9"]
+[Score "NS -50"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+Pass 1S 2H 2S
+3H 4S Pass Pass
+Pass
+[Play "W"]
+DA D4 D9 D5
+H3 H6 HA HQ
+H4 H9 H7 S7
+S4 S3 S8 SK
+S5 SQ H2 S9
+D7 DT D2 DK
+H5 SA D3 ST
+H8 DJ D6 C2
+HJ DQ D8 C3
+CA C4 C5 CK
+C6 CJ CQ C7
+CT C9 C8 S2
+HK S6 HT SJ
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "4"]
+[Board "6"]
+[West "Alex Shih"]
+[North "Kai Eckert"]
+[East "Vasilis Vasilakis"]
+[South "Matthew Rippin"]
+[Dealer "E"]
+[Vulnerable "EW"]
+[Deal "E:8.AT72.98632.Q85 KJT972.Q.K5.K732 54.KJ8543.A7.AT6 AQ63.96.QJT4.J94"]
+[Scoring "IMP"]
+[Declarer "S"]
+[Contract "3S"]
+[Result "10"]
+[Score "NS 170"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+Pass 2S Pass 3S
+Pass Pass Pass
+[Play "W"]
+H5 H6 HA HQ
+S4 S3 S8 S9
+S5 SA H2 SK
+H3 H9 H7 ST
+DA D4 D6 DK
+C6 C4 CQ CK
+D7 DT D2 D5
+H4 DJ D3 C2
+H8 DQ D8 C3
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "5"]
+[Board "6"]
+[West "Vasisht Ganesh"]
+[North "Weilong Shen"]
+[East "Michael He"]
+[South "Lixin Zheng"]
+[Dealer "E"]
+[Vulnerable "EW"]
+[Deal "E:8.AT72.98632.Q85 KJT972.Q.K5.K732 54.KJ8543.A7.AT6 AQ63.96.QJT4.J94"]
+[Scoring "IMP"]
+[Declarer "S"]
+[Contract "4S"]
+[Result "9"]
+[Score "NS -50"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+Pass 1S 2H 3H
+X 4S Pass Pass
+Pass
+[Play "W"]
+S5 SA S8 S2
+DA D4 D2 DK
+H3 H6 HA HQ
+H4 H9 H2 SJ
+S4 S3 H7 SK
+D7 DT D3 D5
+H5 DQ D6 C2
+H8 DJ D8 C3
+CA C9 C5 CK
+C6 C4 CQ C7
+- - C8 -
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "6"]
+[Board "6"]
+[West "Haoqing Chen"]
+[North "Chase Lefevre"]
+[East "Mil Xu"]
+[South "Alex Han"]
+[Dealer "E"]
+[Vulnerable "EW"]
+[Deal "E:8.AT72.98632.Q85 KJT972.Q.K5.K732 54.KJ8543.A7.AT6 AQ63.96.QJT4.J94"]
+[Scoring "IMP"]
+[Declarer "S"]
+[Contract "3S"]
+[Result "10"]
+[Score "NS 170"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+Pass 1S 2H 3D
+3H 3S Pass Pass
+Pass
+[Play "W"]
+H4 H6 HA HQ
+H3 H9 HT S9
+S4 S3 S8 SK
+S5 S6 D2 SJ
+DA D4 D3 DK
+CA C4 C5 C2
+C6 - - -
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "7"]
+[Board "6"]
+[West "Michael Zheng"]
+[North "Jonah McDonald"]
+[East "Hank Hsu"]
+[South "Yuhan Li"]
+[Dealer "E"]
+[Vulnerable "EW"]
+[Deal "E:8.AT72.98632.Q85 KJT972.Q.K5.K732 54.KJ8543.A7.AT6 AQ63.96.QJT4.J94"]
+[Scoring "IMP"]
+[Declarer "S"]
+[Contract "4S"]
+[Result "10"]
+[Score "NS 420"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+Pass 1S 2H 2NT
+Pass 4S Pass Pass
+Pass
+[Play "W"]
+H4 H6 HA HQ
+CA C4 C8 C2
+DA D4 D2 DK
+HK H9 H2 S2
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "8"]
+[Board "6"]
+[West "Alexandra Deschenes"]
+[North "Alexander Osborn"]
+[East "Sarah Craig"]
+[South "Sivan Garteiz"]
+[Dealer "E"]
+[Vulnerable "EW"]
+[Deal "E:8.AT72.98632.Q85 KJT972.Q.K5.K732 54.KJ8543.A7.AT6 AQ63.96.QJT4.J94"]
+[Scoring "IMP"]
+[Declarer "S"]
+[Contract "4S"]
+[Result "10"]
+[Score "NS 420"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+Pass 1S 2H 3S
+Pass 4S Pass Pass
+Pass
+[Play "W"]
+DA D4 D6 DK
+D7 DQ D2 D5
+S4 S3 S8 SK
+S5 SA D8 S2
+H3 DJ D3 HQ
+H4 DT D9 C2
+CA C4 C5 CK
+HJ H6 H2 S7
+C6 C9 CQ C3
+H5 H9 HT S9
+H8 S6 C8 ST
+CT CJ H7 C7
+HK SQ HA SJ
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "9"]
+[Board "6"]
+[West "Zinnia Meyer"]
+[North "Lee Blocher"]
+[East "Ella Su"]
+[South "Brandon Wolpert"]
+[Dealer "E"]
+[Vulnerable "EW"]
+[Deal "E:8.AT72.98632.Q85 KJT972.Q.K5.K732 54.KJ8543.A7.AT6 AQ63.96.QJT4.J94"]
+[Scoring "IMP"]
+[Declarer "S"]
+[Contract "3S"]
+[Result "9"]
+[Score "NS 140"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+Pass 1S 2H 3H
+X Pass Pass 3S
+Pass Pass Pass
+[Play "W"]
+H8 H6 HA HQ
+H3 H9 H2 S9
+S4 S3 S8 SK
+S5 SQ H7 S7
+DA D4 D6 DK
+D7 DT D2 D5
+H4 DQ D3 C3
+H5 DJ D8 C2
+CA C4 C5 CK
+CT CJ CQ C7
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "1"]
+[Board "7"]
+[West "Ethan Derman"]
+[North "Rory Xiao"]
+[East "Avery Silverstein"]
+[South "Jonathan Yue"]
+[Dealer "S"]
+[Vulnerable "All"]
+[Deal "S:2.Q94.AKQT54.Q85 JT8.JT86.872.K92 AQ75.AK753.96.A7 K9643.2.J3.JT643"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "6H"]
+[Result "10"]
+[Score "NS -200"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "S"]
+1D Pass 1H Pass
+2S Pass 2NT Pass
+3D Pass 3S Pass
+4D Pass 4S Pass
+5C Pass 5D Pass
+6H Pass Pass Pass
+[Play "E"]
+CT CQ CK CA
+D3 DQ D7 D6
+DJ DK D2 D9
+H2 DA D8 C7
+CJ C5 C2 H5
+C6 H4 H6 HA
+S3 S2 S8 SA
+S4 H9 ST S5
+C4 DT H8 S7
+C3 HQ HT H3
+S6 D4 HJ HK
+S9 D5 C9 H7
+SK C8 SJ SQ
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "10"]
+[Board "7"]
+[West "Michael Yang"]
+[North "Cameron Kubera"]
+[East "Virginia Fu"]
+[South "Yonatan Ben Melech"]
+[Dealer "S"]
+[Vulnerable "All"]
+[Deal "S:2.Q94.AKQT54.Q85 JT8.JT86.872.K92 AQ75.AK753.96.A7 K9643.2.J3.JT643"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "6H"]
+[Result "11"]
+[Score "NS -100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "S"]
+1D Pass 1H Pass
+2D Pass 2S Pass
+3H Pass 4C Pass
+4D Pass 4NT Pass
+5C Pass 5D Pass
+6D Pass 6H Pass
+Pass Pass
+[Play "E"]
+CT CQ CK CA
+H2 HQ H6 H3
+S3 S2 S8 SA
+S6 H4 ST S5
+C3 H9 HT HA
+D3 DQ D2 D9
+DJ DA D8 D6
+C4 DK D7 C7
+S4 DT H8 S7
+SK C5 SJ SQ
+CJ C8 C2 H5
+C6 D4 HJ HK
+S9 D5 C9 H7
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "11"]
+[Board "7"]
+[West "Arthur Gong"]
+[North "Brian Zhang"]
+[East "Yizhou Liu"]
+[South "Kayden Ge"]
+[Dealer "S"]
+[Vulnerable "All"]
+[Deal "S:2.Q94.AKQT54.Q85 JT8.JT86.872.K92 AQ75.AK753.96.A7 K9643.2.J3.JT643"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "7H"]
+[Result "12"]
+[Score "NS -100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "S"]
+1D Pass 1H Pass
+2NT Pass 3C Pass
+3D Pass 4S Pass
+5C X 5D Pass
+6D Pass 7H Pass
+Pass Pass
+[Play "E"]
+CJ C5 C2 CA
+H2 H4 H6 HA
+C3 H9 H8 HK
+D3 DA D2 D6
+DJ DK D7 D9
+S3 DQ D8 C7
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "12"]
+[Board "7"]
+[West "Nathan Gong"]
+[North "Michael Haas"]
+[East "Brandon Ge"]
+[South "Sam Pahk"]
+[Dealer "S"]
+[Vulnerable "All"]
+[Deal "S:2.Q94.AKQT54.Q85 JT8.JT86.872.K92 AQ75.AK753.96.A7 K9643.2.J3.JT643"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "6H"]
+[Result "11"]
+[Score "NS -100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "S"]
+1D Pass 1H Pass
+2D Pass 2S Pass
+3D Pass 3H Pass
+3S Pass 3NT Pass
+4D Pass 4S Pass
+4NT Pass 5C Pass
+5D Pass 5NT Pass
+6D Pass 6H Pass
+Pass Pass
+[Play "E"]
+CJ C5 C2 CA
+H2 HQ H6 H3
+S3 H4 H8 HA
+D3 DA D2 D6
+DJ DK D8 D9
+S4 DQ D7 C7
+SK S2 S8 SQ
+C3 C8 C9 H5
+S6 H9 ST S5
+C4 DT HT S7
+C6 CQ CK H7
+CT D4 HJ HK
+S9 D5 SJ SA
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "13"]
+[Board "7"]
+[West "Eric Xiao"]
+[North "Katie Hwang"]
+[East "Jeff Xiao"]
+[South "Ivy Cheng"]
+[Dealer "S"]
+[Vulnerable "All"]
+[Deal "S:2.Q94.AKQT54.Q85 JT8.JT86.872.K92 AQ75.AK753.96.A7 K9643.2.J3.JT643"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "4H"]
+[Result "12"]
+[Score "NS 680"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "S"]
+1D Pass 1H Pass
+2D Pass 2S Pass
+3H Pass 4H Pass
+Pass Pass
+[Play "E"]
+CJ C5 C2 CA
+H2 H4 HT HA
+S3 HQ H6 H3
+C6 H9 HJ H5
+S4 S2 SJ SA
+C3 C8 H8 HK
+D3 DA D2 D9
+DJ DK D7 D6
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "14"]
+[Board "7"]
+[West "Kyra Helmbold"]
+[North "Caroline Zhao"]
+[East "Ava Donnellan"]
+[South "Jasmine Bakhshi"]
+[Dealer "S"]
+[Vulnerable "All"]
+[Deal "S:2.Q94.AKQT54.Q85 JT8.JT86.872.K92 AQ75.AK753.96.A7 K9643.2.J3.JT643"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "6H"]
+[Result "10"]
+[Score "NS -200"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "S"]
+1D Pass 1H 1S
+X Pass 2S Pass
+3D Pass 3H Pass
+4H Pass 4NT Pass
+5C Pass 5D Pass
+6D Pass 6H Pass
+Pass Pass
+[Play "E"]
+CJ CQ CK CA
+H2 HQ H6 H3
+S3 H4 H8 HA
+D3 DA D8 D6
+DJ DK D2 D9
+C3 DQ D7 C7
+C4 DT HT S5
+S6 H9 HJ HK
+S4 S2 SJ SA
+S9 C5 ST S7
+C6 C8 C9 H5
+CT D5 C2 H7
+SK D4 S8 SQ
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "15"]
+[Board "7"]
+[West "Keith Lin"]
+[North "Michael Hoagland"]
+[East "Kyle Lin"]
+[South "Nathan Kasperkiewicz"]
+[Dealer "S"]
+[Vulnerable "All"]
+[Deal "S:2.Q94.AKQT54.Q85 JT8.JT86.872.K92 AQ75.AK753.96.A7 K9643.2.J3.JT643"]
+[Scoring "IMP"]
+[Declarer "S"]
+[Contract "6D"]
+[Result "12"]
+[Score "NS 1370"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "S"]
+1D Pass 1H 2NT
+3D Pass 4NT Pass
+5S Pass 6D Pass
+Pass Pass
+[Play "W"]
+C2 CA C6 C5
+D2 D6 DJ DA
+D8 D9 D3 DK
+D7 S5 S3 DQ
+H6 H3 H2 HQ
+HJ HA S4 H9
+H8 HK C3 H4
+HT H5 S6 D4
+S8 - - S2
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "16"]
+[Board "7"]
+[West "Stephen Viray"]
+[North "Elan Ravishankar"]
+[East "Justin Turcotte"]
+[South "Lanhao Zhao"]
+[Dealer "S"]
+[Vulnerable "All"]
+[Deal "S:2.Q94.AKQT54.Q85 JT8.JT86.872.K92 AQ75.AK753.96.A7 K9643.2.J3.JT643"]
+[Scoring "IMP"]
+[Declarer "S"]
+[Contract "3N"]
+[Result "11"]
+[Score "NS 660"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "S"]
+1D Pass 1S Pass
+2D Pass 2H Pass
+2NT Pass 3NT Pass
+Pass Pass
+[Play "W"]
+C2 CA C3 C5
+H6 H3 H2 HQ
+H8 HA S4 H4
+D2 D6 D3 DA
+HJ HK S3 H9
+HT H7 S6 D4
+CK C7 C4 C8
+C9 S5 CT CQ
+D7 D9 DJ DK
+D8 S7 S9 DQ
+S8 SQ C6 DT
+ST H5 CJ D5
+SJ SA SK S2
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "17"]
+[Board "7"]
+[West "Zihao Sun"]
+[North "Bo-yu Liao"]
+[East "Boren Guan"]
+[South "Mohan Xu"]
+[Dealer "S"]
+[Vulnerable "All"]
+[Deal "S:2.Q94.AKQT54.Q85 JT8.JT86.872.K92 AQ75.AK753.96.A7 K9643.2.J3.JT643"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "3N"]
+[Result "12"]
+[Score "NS 690"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "S"]
+1D Pass 1H Pass
+2D Pass 3NT Pass
+Pass Pass
+[Play "E"]
+S4 S2 ST SQ
+D3 DA D7 D6
+DJ DK D2 D9
+H2 DQ D8 S5
+S3 DT S8 S7
+S6 D5 C2 C7
+C3 D4 SJ H3
+C4 H4 H6 HA
+S9 HQ H8 H5
+SK H9 HT HK
+C6 C5 HJ H7
+CJ C8 C9 CA
+CT CQ CK SA
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "18"]
+[Board "7"]
+[West "Jessica Yao"]
+[North "Yuze Li"]
+[East "Leyi Chen"]
+[South "Fuyao Ling"]
+[Dealer "S"]
+[Vulnerable "All"]
+[Deal "S:2.Q94.AKQT54.Q85 JT8.JT86.872.K92 AQ75.AK753.96.A7 K9643.2.J3.JT643"]
+[Scoring "IMP"]
+[Declarer "S"]
+[Contract "5D"]
+[Result "12"]
+[Score "NS 620"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "S"]
+1D Pass 1H 1S
+2D Pass 3S Pass
+5D Pass Pass Pass
+[Play "W"]
+SJ SA S3 S2
+D2 D6 D3 DA
+D7 D9 DJ DK
+D8 S5 S4 DQ
+H6 H3 H2 HQ
+H8 HK S6 H4
+HT HA C3 H9
+HJ H5 C4 D4
+C2 CA C6 C5
+S8 H7 S9 C8
+ST S7 SK D5
+C9 C7 CT DT
+CK SQ CJ CQ
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "19"]
+[Board "7"]
+[West "Alex Xu"]
+[North "Brady Lin"]
+[East "Jackson Zhou"]
+[South "Adam Hemmer"]
+[Dealer "S"]
+[Vulnerable "All"]
+[Deal "S:2.Q94.AKQT54.Q85 JT8.JT86.872.K92 AQ75.AK753.96.A7 K9643.2.J3.JT643"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "6H"]
+[Result "12"]
+[Score "NS 1430"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "S"]
+1D Pass 1H Pass
+2D Pass 3S Pass
+4H Pass 4NT Pass
+5C Pass 6H Pass
+Pass Pass
+[Play "E"]
+D3 DA D2 D6
+H2 H4 H6 HA
+S3 H9 H8 HK
+DJ DK D7 D9
+C3 DQ D8 S5
+S9 DT HT S7
+S4 HQ HJ H3
+C4 D5 C2 C7
+C6 D4 S8 SQ
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "2"]
+[Board "7"]
+[West "Jack Boge"]
+[North "Michael Xu"]
+[East "Philip Wang"]
+[South "Michael Hu"]
+[Dealer "S"]
+[Vulnerable "All"]
+[Deal "S:2.Q94.AKQT54.Q85 JT8.JT86.872.K92 AQ75.AK753.96.A7 K9643.2.J3.JT643"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "6H"]
+[Result "12"]
+[Score "NS 1430"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "S"]
+1D Pass 1H 1S
+X Pass 2S Pass
+3D Pass 3H Pass
+3S Pass 4C Pass
+4D Pass 4NT Pass
+5C Pass 5D Pass
+6D Pass 6H Pass
+Pass Pass
+[Play "E"]
+CJ CQ CK CA
+H2 H4 H6 HA
+S6 H9 H8 HK
+D3 DA D8 D6
+DJ DK D2 D9
+C3 DQ D7 C7
+- DT - -
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "20"]
+[Board "7"]
+[West "James Fu"]
+[North "Sean Song"]
+[East "Steven Xing"]
+[South "Jeffrey Zhang"]
+[Dealer "S"]
+[Vulnerable "All"]
+[Deal "S:2.Q94.AKQT54.Q85 JT8.JT86.872.K92 AQ75.AK753.96.A7 K9643.2.J3.JT643"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "3N"]
+[Result "11"]
+[Score "NS 660"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "S"]
+1D Pass 1H Pass
+2D Pass 3NT Pass
+Pass Pass
+[Play "E"]
+CJ C5 C2 CA
+D3 DA D7 D9
+DJ DK D2 D6
+S4 DQ D8 S5
+H2 DT S8 C7
+C3 D5 SJ S7
+S3 D4 C9 SQ
+S6 H4 H8 HA
+C4 HQ H6 H3
+C6 H9 HT HK
+CT C8 HJ H7
+S9 CQ CK H5
+SK S2 ST SA
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "3"]
+[Board "7"]
+[West "Helen Chow"]
+[North "Andrew Chen"]
+[East "Nicole Qian"]
+[South "Charlie Chen"]
+[Dealer "S"]
+[Vulnerable "All"]
+[Deal "S:2.Q94.AKQT54.Q85 JT8.JT86.872.K92 AQ75.AK753.96.A7 K9643.2.J3.JT643"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "6H"]
+[Result "12"]
+[Score "NS 1430"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "S"]
+1D Pass 1H 1S
+X 2S 3S Pass
+4D Pass 4S Pass
+4NT Pass 6H Pass
+Pass Pass
+[Play "E"]
+S3 S2 ST SQ
+S4 H4 S8 S5
+H2 HQ H6 H3
+S6 H9 HJ HA
+C4 C5 H8 HK
+C3 D4 HT H7
+S9 D5 SJ SA
+D3 DA D2 D6
+DJ DK D7 D9
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "4"]
+[Board "7"]
+[West "Alex Shih"]
+[North "Kai Eckert"]
+[East "Vasilis Vasilakis"]
+[South "Matthew Rippin"]
+[Dealer "S"]
+[Vulnerable "All"]
+[Deal "S:2.Q94.AKQT54.Q85 JT8.JT86.872.K92 AQ75.AK753.96.A7 K9643.2.J3.JT643"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "6H"]
+[Result "12"]
+[Score "NS 1430"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "S"]
+1D Pass 1H Pass
+2D Pass 2S Pass
+3H Pass 3S Pass
+4D Pass 4S Pass
+4NT Pass 5C Pass
+5D Pass 6H Pass
+Pass Pass
+[Play "E"]
+CJ CQ CK CA
+H2 H4 H6 HA
+C3 H9 H8 HK
+D3 DA D2 D9
+DJ DK D7 D6
+C6 DQ D8 C7
+S4 DT HT S5
+S3 S2 SJ SA
+C4 HQ HJ H3
+S6 D5 S8 S7
+S9 D4 C2 SQ
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "5"]
+[Board "7"]
+[West "Vasisht Ganesh"]
+[North "Weilong Shen"]
+[East "Michael He"]
+[South "Lixin Zheng"]
+[Dealer "S"]
+[Vulnerable "All"]
+[Deal "S:2.Q94.AKQT54.Q85 JT8.JT86.872.K92 AQ75.AK753.96.A7 K9643.2.J3.JT643"]
+[Scoring "IMP"]
+[Declarer "S"]
+[Contract "6D"]
+[Result "12"]
+[Score "NS 1370"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "S"]
+1D Pass 1H X
+XX Pass Pass 1S
+2D Pass 2S Pass
+3D Pass 3H Pass
+4H Pass 4S Pass
+4NT Pass 5C Pass
+5H Pass 5S Pass
+6C Pass 6D Pass
+Pass Pass
+[Play "W"]
+SJ SA S3 S2
+D2 D6 D3 DA
+D7 D9 DJ DK
+D8 S5 S4 DQ
+H6 H3 H2 HQ
+HT HA C3 H9
+S8 S7 S6 D4
+H8 HK S9 H4
+HJ H5 C4 D5
+C2 CA C6 C5
+ST H7 CT C8
+C9 SQ SK DT
+CK C7 CJ CQ
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "6"]
+[Board "7"]
+[West "Haoqing Chen"]
+[North "Chase Lefevre"]
+[East "Mil Xu"]
+[South "Alex Han"]
+[Dealer "S"]
+[Vulnerable "All"]
+[Deal "S:2.Q94.AKQT54.Q85 JT8.JT86.872.K92 AQ75.AK753.96.A7 K9643.2.J3.JT643"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "3N"]
+[Result "12"]
+[Score "NS 690"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "S"]
+1D Pass 1H Pass
+2D Pass 3NT Pass
+Pass Pass
+[Play "E"]
+S4 S2 SJ SQ
+H2 H4 H6 HA
+S3 HQ H8 H3
+D3 DA D2 D6
+C3 H9 HT HK
+S6 C5 HJ H5
+S9 C8 ST SA
+C4 D4 D7 H7
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "7"]
+[Board "7"]
+[West "Michael Zheng"]
+[North "Jonah McDonald"]
+[East "Hank Hsu"]
+[South "Yuhan Li"]
+[Dealer "S"]
+[Vulnerable "All"]
+[Deal "S:2.Q94.AKQT54.Q85 JT8.JT86.872.K92 AQ75.AK753.96.A7 K9643.2.J3.JT643"]
+[Scoring "IMP"]
+[Declarer "S"]
+[Contract "6D"]
+[Result "13"]
+[Score "NS 1390"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "S"]
+1D Pass 1H Pass
+2D Pass 2S Pass
+3H Pass 4C Pass
+5D Pass 6D Pass
+Pass Pass
+[Play "W"]
+SJ SA S3 S2
+D2 D6 D3 DA
+D7 D9 DJ DK
+D8 S5 H2 DQ
+H6 H3 C4 HQ
+HT HK S4 H9
+S8 S7 SK D4
+H8 HA S6 H4
+ST SQ S9 C5
+HJ H5 C3 D5
+C2 CA C6 C8
+C9 H7 CT CQ
+CK C7 CJ DT
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "8"]
+[Board "7"]
+[West "Alexandra Deschenes"]
+[North "Alexander Osborn"]
+[East "Sarah Craig"]
+[South "Sivan Garteiz"]
+[Dealer "S"]
+[Vulnerable "All"]
+[Deal "S:2.Q94.AKQT54.Q85 JT8.JT86.872.K92 AQ75.AK753.96.A7 K9643.2.J3.JT643"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "3N"]
+[Result "11"]
+[Score "NS 660"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "S"]
+2D Pass 2NT Pass
+3D Pass 3NT Pass
+Pass Pass
+[Play "E"]
+CJ CQ CK CA
+DJ DA D2 D9
+D3 DK D7 D6
+H2 DQ D8 C7
+S3 DT S8 S5
+S4 D5 ST S7
+S6 D4 SJ SQ
+C3 H4 H6 HA
+C4 HQ H8 H3
+C6 H9 HT HK
+S9 S2 C2 SA
+SK C5 HJ H7
+CT C8 C9 H5
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "9"]
+[Board "7"]
+[West "Zinnia Meyer"]
+[North "Lee Blocher"]
+[East "Ella Su"]
+[South "Brandon Wolpert"]
+[Dealer "S"]
+[Vulnerable "All"]
+[Deal "S:2.Q94.AKQT54.Q85 JT8.JT86.872.K92 AQ75.AK753.96.A7 K9643.2.J3.JT643"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "6H"]
+[Result "11"]
+[Score "NS -100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "S"]
+1D Pass 1H Pass
+2D Pass 2S Pass
+3H Pass 4C Pass
+4D Pass 4S Pass
+4NT Pass 5C Pass
+5D Pass 5S Pass
+6H Pass Pass Pass
+[Play "E"]
+CJ C5 C2 CA
+H2 H4 H6 HA
+S3 HQ H8 H3
+D3 DA D8 D6
+DJ DK D2 D9
+S4 DQ D7 C7
+C3 DT HT HK
+S6 S2 S8 SA
+S9 H9 ST S5
+C4 D5 HJ SQ
+C6 C8 CK H5
+CT D4 C9 H7
+SK CQ SJ S7
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "1"]
+[Board "8"]
+[West "Ethan Derman"]
+[North "Rory Xiao"]
+[East "Avery Silverstein"]
+[South "Jonathan Yue"]
+[Dealer "W"]
+[Vulnerable "None"]
+[Deal "W:QJT2.KQT2.54.752 AK985.976.AK92.6 64.5.QJT86.KQT83 73.AJ843.73.AJ94"]
+[Scoring "IMP"]
+[Declarer "S"]
+[Contract "4H"]
+[Result "11"]
+[Score "NS 450"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "W"]
+Pass 1S Pass 1NT
+Pass 2D Pass 2H
+Pass 3H Pass 4H
+Pass Pass Pass
+[Play "W"]
+SQ SA S4 S3
+S2 SK S6 S7
+C2 C6 C3 CA
+C5 H6 C8 C4
+D4 DA D6 D3
+D5 DK DJ D7
+HT D2 DQ H4
+H2 H9 H5 H3
+ST S9 D8 H8
+C7 H7 CT C9
+SJ S5 DT HJ
+HQ S8 CQ HA
+HK D9 CK CJ
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "10"]
+[Board "8"]
+[West "Michael Yang"]
+[North "Cameron Kubera"]
+[East "Virginia Fu"]
+[South "Yonatan Ben Melech"]
+[Dealer "W"]
+[Vulnerable "None"]
+[Deal "W:QJT2.KQT2.54.752 AK985.976.AK92.6 64.5.QJT86.KQT83 73.AJ843.73.AJ94"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "3C"]
+[Result "5"]
+[Score "NS 200"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "W"]
+Pass 1S 2NT Pass
+3C Pass Pass Pass
+[Play "N"]
+DA D6 D3 D4
+DK D8 D7 D5
+D9 DT C9 S2
+SK S4 S7 ST
+SA S6 S3 SJ
+D2 DJ CJ H2
+C6 C3 CA C2
+H6 H5 HA HT
+S5 C8 C4 C5
+S8 DQ H3 C7
+S9 CT - SQ
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "11"]
+[Board "8"]
+[West "Arthur Gong"]
+[North "Brian Zhang"]
+[East "Yizhou Liu"]
+[South "Kayden Ge"]
+[Dealer "W"]
+[Vulnerable "None"]
+[Deal "W:QJT2.KQT2.54.752 AK985.976.AK92.6 64.5.QJT86.KQT83 73.AJ843.73.AJ94"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "4HX"]
+[Result "10"]
+[Score "NS 590"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "W"]
+Pass 1S 2NT 3C
+Pass 4H Pass Pass
+X Pass Pass Pass
+[Play "E"]
+CK CA C7 C6
+C8 C4 C2 H6
+S4 S3 S2 SA
+S6 S7 ST SK
+C3 H3 SJ S5
+CT C9 C5 H7
+D6 H4 SQ S8
+D8 D3 D4 DA
+DT D7 D5 DK
+H5 CJ H2 S9
+DQ - - -
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "12"]
+[Board "8"]
+[West "Nathan Gong"]
+[North "Michael Haas"]
+[East "Brandon Ge"]
+[South "Sam Pahk"]
+[Dealer "W"]
+[Vulnerable "None"]
+[Deal "W:QJT2.KQT2.54.752 AK985.976.AK92.6 64.5.QJT86.KQT83 73.AJ843.73.AJ94"]
+[Scoring "IMP"]
+[Declarer "S"]
+[Contract "4H"]
+[Result "10"]
+[Score "NS 420"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "W"]
+Pass 1S 2D 2H
+Pass 3D Pass 3H
+Pass 4H Pass Pass
+Pass
+[Play "W"]
+D5 DK DQ D3
+C7 C6 CQ CA
+C2 H6 C3 C4
+D4 DA D6 D7
+S2 SK S4 S3
+SQ SA S6 S7
+HT D2 D8 H8
+HK H7 H5 HA
+C5 H9 C8 C9
+ST S9 DT H3
+H2 S5 CK CJ
+SJ S8 DJ H4
+HQ D9 CT HJ
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "13"]
+[Board "8"]
+[West "Eric Xiao"]
+[North "Katie Hwang"]
+[East "Jeff Xiao"]
+[South "Ivy Cheng"]
+[Dealer "W"]
+[Vulnerable "None"]
+[Deal "W:QJT2.KQT2.54.752 AK985.976.AK92.6 64.5.QJT86.KQT83 73.AJ843.73.AJ94"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "2S"]
+[Result "5"]
+[Score "NS 150"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "W"]
+2H Pass 2S Pass
+Pass Pass
+[Play "S"]
+D7 D5 DK D8
+CA C7 C6 CK
+D3 D4 DA DT
+S3 S2 SA S4
+S7 SQ SK S6
+H3 SJ S5 H5
+C4 ST S8 C3
+C9 C2 H7 CQ
+H4 C5 D2 DJ
+H8 H2 D9 DQ
+HJ HQ S9 D6
+HA HT H6 C8
+CJ HK H9 CT
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "14"]
+[Board "8"]
+[West "Kyra Helmbold"]
+[North "Caroline Zhao"]
+[East "Ava Donnellan"]
+[South "Jasmine Bakhshi"]
+[Dealer "W"]
+[Vulnerable "None"]
+[Deal "W:QJT2.KQT2.54.752 AK985.976.AK92.6 64.5.QJT86.KQT83 73.AJ843.73.AJ94"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "4S"]
+[Result "9"]
+[Score "NS -50"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "W"]
+Pass 1S 2NT 3C
+Pass 4S Pass Pass
+Pass
+[Play "E"]
+DQ D3 D5 DA
+CQ CA C7 C6
+D6 D7 D4 DK
+H5 HA H2 H6
+C3 C4 C2 S5
+D8 S7 ST D2
+S6 S3 S2 S8
+S4 C9 SJ SA
+C8 CJ SQ SK
+CT H3 HT H9
+DT H4 HK H7
+CK H8 HQ S9
+DJ HJ C5 D9
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "15"]
+[Board "8"]
+[West "Keith Lin"]
+[North "Michael Hoagland"]
+[East "Kyle Lin"]
+[South "Nathan Kasperkiewicz"]
+[Dealer "W"]
+[Vulnerable "None"]
+[Deal "W:QJT2.KQT2.54.752 AK985.976.AK92.6 64.5.QJT86.KQT83 73.AJ843.73.AJ94"]
+[Scoring "IMP"]
+[Declarer "S"]
+[Contract "3N"]
+[Result "10"]
+[Score "NS 430"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "W"]
+2H 2S Pass 2NT
+Pass 3NT Pass Pass
+Pass
+[Play "W"]
+HK H6 H5 HA
+S2 S8 S6 S3
+HT H9 C3 H3
+C2 C6 CQ CA
+HQ H7 S4 H4
+C5 D2 CK C4
+C7 - CT CJ
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "16"]
+[Board "8"]
+[West "Stephen Viray"]
+[North "Elan Ravishankar"]
+[East "Justin Turcotte"]
+[South "Lanhao Zhao"]
+[Dealer "W"]
+[Vulnerable "None"]
+[Deal "W:QJT2.KQT2.54.752 AK985.976.AK92.6 64.5.QJT86.KQT83 73.AJ843.73.AJ94"]
+[Scoring "IMP"]
+[Declarer "S"]
+[Contract "2H"]
+[Result "8"]
+[Score "NS 110"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "W"]
+Pass 1S Pass 1NT
+Pass 2D Pass 2H
+Pass Pass Pass
+[Play "W"]
+C2 C6 CQ CA
+C5 H6 C3 C4
+HQ H7 H5 HJ
+D5 DA D6 D3
+D4 DK D8 D7
+HT D2 DT H3
+SQ SA S6 S3
+HK H9 C8 H4
+SJ SK S4 S7
+S2 S5 DJ H8
+H2 S8 DQ HA
+C7 S9 CT C9
+ST D9 CK CJ
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "17"]
+[Board "8"]
+[West "Zihao Sun"]
+[North "Bo-yu Liao"]
+[East "Boren Guan"]
+[South "Mohan Xu"]
+[Dealer "W"]
+[Vulnerable "None"]
+[Deal "W:QJT2.KQT2.54.752 AK985.976.AK92.6 64.5.QJT86.KQT83 73.AJ843.73.AJ94"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "4H"]
+[Result "8"]
+[Score "NS -100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "W"]
+Pass 1S 2NT 3D
+Pass 3H Pass 4H
+Pass Pass Pass
+[Play "E"]
+DQ D7 D4 DA
+CK CA C7 C6
+C3 C4 C2 H6
+H5 H3 HT H9
+DJ D3 D5 DK
+C8 HA H2 H7
+S6 S7 ST SA
+S4 S3 S2 SK
+D6 H4 SJ S5
+CT C9 C5 S8
+CQ CJ SQ S9
+D8 H8 HQ D2
+DT HJ HK D9
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "18"]
+[Board "8"]
+[West "Jessica Yao"]
+[North "Yuze Li"]
+[East "Leyi Chen"]
+[South "Fuyao Ling"]
+[Dealer "W"]
+[Vulnerable "None"]
+[Deal "W:QJT2.KQT2.54.752 AK985.976.AK92.6 64.5.QJT86.KQT83 73.AJ843.73.AJ94"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "4S"]
+[Result "8"]
+[Score "NS -100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "W"]
+Pass 1S 2NT X
+3C 3S Pass 4S
+Pass Pass Pass
+[Play "E"]
+H5 HJ HQ H6
+S4 H3 HK H7
+DQ D3 D4 DA
+D6 D7 D5 DK
+D8 S3 ST D2
+S6 H4 H2 H9
+CQ CA C7 C6
+C3 CJ C2 S5
+DT S7 SJ D9
+C8 H8 HT S9
+CT C4 S2 SA
+CK C9 SQ SK
+DJ HA C5 S8
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "19"]
+[Board "8"]
+[West "Alex Xu"]
+[North "Brady Lin"]
+[East "Jackson Zhou"]
+[South "Adam Hemmer"]
+[Dealer "W"]
+[Vulnerable "None"]
+[Deal "W:QJT2.KQT2.54.752 AK985.976.AK92.6 64.5.QJT86.KQT83 73.AJ843.73.AJ94"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "4S"]
+[Result "9"]
+[Score "NS -50"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "W"]
+Pass 1S 2NT X
+3C 3S Pass 4S
+Pass Pass Pass
+[Play "E"]
+H5 HA H2 H6
+S4 S3 S2 SA
+S6 S7 SQ SK
+C3 D3 SJ S5
+D6 H3 HK H7
+C8 H4 HQ H9
+D8 D7 D4 DA
+CT C4 ST S8
+DT C9 D5 DK
+CQ - - C6
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "2"]
+[Board "8"]
+[West "Jack Boge"]
+[North "Michael Xu"]
+[East "Philip Wang"]
+[South "Michael Hu"]
+[Dealer "W"]
+[Vulnerable "None"]
+[Deal "W:QJT2.KQT2.54.752 AK985.976.AK92.6 64.5.QJT86.KQT83 73.AJ843.73.AJ94"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "4HXX"]
+[Result "11"]
+[Score "NS 1080"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "W"]
+Pass 1S 2NT 3C
+Pass 4H Pass Pass
+X XX Pass Pass
+Pass
+[Play "E"]
+DQ D3 D5 DA
+CQ CA C7 C6
+C3 C4 C2 H6
+S4 S3 S2 SA
+S6 S7 SJ SK
+D6 H3 ST S5
+D8 D7 D4 DK
+C8 H4 SQ S8
+CT C9 C5 H7
+DT CJ H2 S9
+H5 H8 HK H9
+DJ HJ HT D2
+CK HA HQ D9
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "20"]
+[Board "8"]
+[West "James Fu"]
+[North "Sean Song"]
+[East "Steven Xing"]
+[South "Jeffrey Zhang"]
+[Dealer "W"]
+[Vulnerable "None"]
+[Deal "W:QJT2.KQT2.54.752 AK985.976.AK92.6 64.5.QJT86.KQT83 73.AJ843.73.AJ94"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "2S"]
+[Result "8"]
+[Score "NS 110"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "W"]
+Pass 1S Pass 1NT
+Pass 2D Pass 2H
+Pass 2S Pass Pass
+Pass
+[Play "E"]
+CK CA C7 C6
+S4 S3 S2 SA
+S6 S7 ST SK
+D8 C4 SJ S9
+CQ C9 C2 D2
+DQ D3 D5 DA
+H5 HJ HQ H6
+C3 CJ C5 D9
+C8 HA H2 H9
+D6 H3 HT H7
+DT H4 SQ S5
+CT H8 HK S8
+DJ D7 D4 DK
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "3"]
+[Board "8"]
+[West "Helen Chow"]
+[North "Andrew Chen"]
+[East "Nicole Qian"]
+[South "Charlie Chen"]
+[Dealer "W"]
+[Vulnerable "None"]
+[Deal "W:QJT2.KQT2.54.752 AK985.976.AK92.6 64.5.QJT86.KQT83 73.AJ843.73.AJ94"]
+[Scoring "IMP"]
+[Declarer "S"]
+[Contract "4H"]
+[Result "10"]
+[Score "NS 420"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "W"]
+Pass 1S 2NT 3H
+Pass 4H Pass Pass
+Pass
+[Play "W"]
+C2 C6 CQ CA
+C5 H6 C3 C4
+H2 H9 H5 HA
+C7 H7 C8 C9
+S2 SA S4 S3
+ST SK S6 S7
+SJ S5 D6 H3
+D4 DA D8 D3
+D5 DK DT D7
+SQ S8 CT H4
+HT D2 CK CJ
+HK D9 DJ H8
+HQ S9 DQ HJ
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "4"]
+[Board "8"]
+[West "Alex Shih"]
+[North "Kai Eckert"]
+[East "Vasilis Vasilakis"]
+[South "Matthew Rippin"]
+[Dealer "W"]
+[Vulnerable "None"]
+[Deal "W:QJT2.KQT2.54.752 AK985.976.AK92.6 64.5.QJT86.KQT83 73.AJ843.73.AJ94"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "4HX"]
+[Result "11"]
+[Score "NS 690"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "W"]
+Pass 1S 2NT 3C
+X 4H Pass Pass
+X Pass Pass Pass
+[Play "E"]
+CQ CA C7 C6
+C3 C4 C2 H6
+S4 S3 S2 SA
+S6 S7 ST SK
+H5 H8 SJ S5
+C8 C9 C5 H7
+D6 D3 D4 DA
+D8 D7 D5 DK
+DT H3 SQ S8
+CT CJ HT S9
+CK H4 HK H9
+DJ HJ H2 D2
+DQ HA HQ D9
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "5"]
+[Board "8"]
+[West "Vasisht Ganesh"]
+[North "Weilong Shen"]
+[East "Michael He"]
+[South "Lixin Zheng"]
+[Dealer "W"]
+[Vulnerable "None"]
+[Deal "W:QJT2.KQT2.54.752 AK985.976.AK92.6 64.5.QJT86.KQT83 73.AJ843.73.AJ94"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "3CX"]
+[Result "6"]
+[Score "NS 500"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "W"]
+Pass 1S 2NT X
+3C Pass Pass X
+Pass Pass Pass
+[Play "N"]
+C6 CK CA C2
+SK S4 S7 SQ
+H9 H5 HA H2
+SA S6 S3 SJ
+S5 C8 H3 S2
+DK DQ D7 D4
+S8 D6 D3 ST
+H6 D8 H4 HK
+H7 DT H8 HQ
+DA DJ HJ D5
+D9 C3 C9 HT
+D2 CT C4 C5
+S9 CQ CJ C7
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "6"]
+[Board "8"]
+[West "Haoqing Chen"]
+[North "Chase Lefevre"]
+[East "Mil Xu"]
+[South "Alex Han"]
+[Dealer "W"]
+[Vulnerable "None"]
+[Deal "W:QJT2.KQT2.54.752 AK985.976.AK92.6 64.5.QJT86.KQT83 73.AJ843.73.AJ94"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "4H"]
+[Result "11"]
+[Score "NS 450"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "W"]
+Pass 1S 2NT 3C
+Pass 4H Pass Pass
+Pass
+[Play "E"]
+CK CA C7 C6
+C3 C4 C2 H6
+S6 S3 S2 SA
+S4 S7 ST SK
+D6 H3 SJ S5
+D8 D3 D4 DA
+H5 H8 SQ S9
+C8 C9 C5 H7
+DT D7 D5 DK
+CT CJ H2 S8
+DJ H4 HQ H9
+DQ HJ HT D2
+CQ HA HK D9
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "7"]
+[Board "8"]
+[West "Michael Zheng"]
+[North "Jonah McDonald"]
+[East "Hank Hsu"]
+[South "Yuhan Li"]
+[Dealer "W"]
+[Vulnerable "None"]
+[Deal "W:QJT2.KQT2.54.752 AK985.976.AK92.6 64.5.QJT86.KQT83 73.AJ843.73.AJ94"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "3C"]
+[Result "5"]
+[Score "NS 200"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "W"]
+Pass 1S 2NT Pass
+3C Pass Pass Pass
+[Play "N"]
+SA S4 S3 SQ
+SK S6 S7 S2
+H9 H5 HA H2
+DK D6 D7 D4
+DA D8 D3 D5
+D9 DT C9 HT
+H6 DJ H3 HQ
+C6 CT CJ C2
+H7 DQ HJ HK
+S5 C3 CA C7
+- - H4 -
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "8"]
+[Board "8"]
+[West "Alexandra Deschenes"]
+[North "Alexander Osborn"]
+[East "Sarah Craig"]
+[South "Sivan Garteiz"]
+[Dealer "W"]
+[Vulnerable "None"]
+[Deal "W:QJT2.KQT2.54.752 AK985.976.AK92.6 64.5.QJT86.KQT83 73.AJ843.73.AJ94"]
+[Scoring "IMP"]
+[Declarer "N"]
+[Contract "2S"]
+[Result "8"]
+[Score "NS 110"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "W"]
+Pass 1S Pass 1NT
+Pass 2D Pass 2H
+Pass 2S Pass Pass
+Pass
+[Play "E"]
+CK CA C7 C6
+D6 D3 D4 DA
+D8 D7 D5 DK
+DQ S3 ST D2
+CQ C4 C5 H6
+H5 HA H2 H7
+C3 C9 C2 S8
+S4 S7 S2 SA
+S6 H3 SQ SK
+DT H4 SJ S5
+C8 H8 HK H9
+CT HJ HQ S9
+DJ CJ HT D9
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "9"]
+[Board "8"]
+[West "Zinnia Meyer"]
+[North "Lee Blocher"]
+[East "Ella Su"]
+[South "Brandon Wolpert"]
+[Dealer "W"]
+[Vulnerable "None"]
+[Deal "W:QJT2.KQT2.54.752 AK985.976.AK92.6 64.5.QJT86.KQT83 73.AJ843.73.AJ94"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "3CX"]
+[Result "5"]
+[Score "NS 800"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "W"]
+Pass 1S 2NT X
+3C X Pass Pass
+Pass
+[Play "N"]
+SA S4 S3 S2
+SK S6 S7 ST
+S5 H5 C4 SJ
+DK D6 D3 D4
+S8 CT CJ SQ
+DA D8 D7 D5
+D2 DT C9 H2
+C6 C3 CA C2
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "1"]
+[Board "9"]
+[West "Ethan Derman"]
+[North "Rory Xiao"]
+[East "Avery Silverstein"]
+[South "Jonathan Yue"]
+[Dealer "N"]
+[Vulnerable "EW"]
+[Deal "N:8742.9743.T.T765 AJ63.AKT2.83.AKJ KQT5.8.97652.Q94 9.QJ65.AKQJ4.832"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "7H"]
+[Result "10"]
+[Score "NS 300"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+Pass 2NT Pass 3C
+Pass 3D Pass 3S
+Pass 4C Pass 4NT
+Pass 5C Pass 5D
+Pass 5H Pass 7H
+Pass Pass Pass
+[Play "S"]
+SK S9 S8 SA
+S5 HQ S4 S3
+H8 HJ H4 H2
+ST H5 H3 HA
+C4 H6 H7 HK
+C9 C2 H9 HT
+D2 DA DT D3
+D5 DK C7 D8
+D6 DQ S2 S6
+D7 DJ S7 SJ
+CQ C3 C5 CJ
+D9 - - -
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "10"]
+[Board "9"]
+[West "Michael Yang"]
+[North "Cameron Kubera"]
+[East "Virginia Fu"]
+[South "Yonatan Ben Melech"]
+[Dealer "N"]
+[Vulnerable "EW"]
+[Deal "N:8742.9743.T.T765 AJ63.AKT2.83.AKJ KQT5.8.97652.Q94 9.QJ65.AKQJ4.832"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "4H"]
+[Result "12"]
+[Score "NS -680"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+Pass 1C Pass 1H
+Pass 4H Pass Pass
+Pass
+[Play "N"]
+DT D3 D7 DJ
+H3 H2 H8 HQ
+H4 HA D6 H5
+H7 HK D2 H6
+H9 HT D5 HJ
+S2 D8 D9 DA
+C5 S3 S5 DK
+C6 S6 ST DQ
+S4 SJ SQ D4
+C7 CK C4 C2
+S7 SA SK S9
+CT CA C9 C3
+S8 CJ CQ C8
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "11"]
+[Board "9"]
+[West "Arthur Gong"]
+[North "Brian Zhang"]
+[East "Yizhou Liu"]
+[South "Kayden Ge"]
+[Dealer "N"]
+[Vulnerable "EW"]
+[Deal "N:8742.9743.T.T765 AJ63.AKT2.83.AKJ KQT5.8.97652.Q94 9.QJ65.AKQJ4.832"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "7H"]
+[Result "13"]
+[Score "NS -2210"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+Pass 2NT Pass 3C
+Pass 3H Pass 4NT
+Pass 6S Pass 7H
+Pass Pass Pass
+[Play "S"]
+SK S9 S8 SA
+S5 H5 S2 S3
+H8 HQ H3 H2
+D7 H6 H4 HK
+ST HJ S4 S6
+C9 C2 C5 CA
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "12"]
+[Board "9"]
+[West "Nathan Gong"]
+[North "Michael Haas"]
+[East "Brandon Ge"]
+[South "Sam Pahk"]
+[Dealer "N"]
+[Vulnerable "EW"]
+[Deal "N:8742.9743.T.T765 AJ63.AKT2.83.AKJ KQT5.8.97652.Q94 9.QJ65.AKQJ4.832"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "7H"]
+[Result "13"]
+[Score "NS -2210"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+Pass 2NT Pass 3C
+Pass 3H Pass 3S
+Pass 3NT Pass 4D
+Pass 4S X Pass
+Pass 5D Pass 7H
+Pass Pass Pass
+[Play "S"]
+SK S9 S4 SA
+S5 H5 S7 S3
+H8 H6 H3 HA
+ST HQ S8 S6
+SQ HJ H4 H2
+C4 C2 C5 CA
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "13"]
+[Board "9"]
+[West "Eric Xiao"]
+[North "Katie Hwang"]
+[East "Jeff Xiao"]
+[South "Ivy Cheng"]
+[Dealer "N"]
+[Vulnerable "EW"]
+[Deal "N:8742.9743.T.T765 AJ63.AKT2.83.AKJ KQT5.8.97652.Q94 9.QJ65.AKQJ4.832"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "7H"]
+[Result "13"]
+[Score "NS -2210"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+Pass 2NT Pass 3C
+Pass 3H Pass 3S
+Pass 3NT Pass 4S
+Pass 4NT Pass 5D
+Pass 6C Pass 7H
+Pass Pass Pass
+[Play "S"]
+SK S9 S2 SA
+S5 H6 S4 S3
+H8 H5 H3 HA
+ST HQ S7 S6
+C4 HJ H4 H2
+C9 C2 C5 CA
+- - - HK
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "14"]
+[Board "9"]
+[West "Kyra Helmbold"]
+[North "Caroline Zhao"]
+[East "Ava Donnellan"]
+[South "Jasmine Bakhshi"]
+[Dealer "N"]
+[Vulnerable "EW"]
+[Deal "N:8742.9743.T.T765 AJ63.AKT2.83.AKJ KQT5.8.97652.Q94 9.QJ65.AKQJ4.832"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "7H"]
+[Result "13"]
+[Score "NS -2210"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+Pass 2NT Pass 3C
+Pass 3H Pass 3S
+Pass 4C Pass 4NT
+Pass 5C Pass 7H
+Pass Pass Pass
+[Play "S"]
+SK S9 S7 SA
+S5 H5 S2 S3
+C4 C2 C5 CA
+ST HQ S4 S6
+H8 HJ H3 H2
+D7 H6 H4 HA
+D2 C3 H7 HK
+D5 D4 H9 HT
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "15"]
+[Board "9"]
+[West "Keith Lin"]
+[North "Michael Hoagland"]
+[East "Kyle Lin"]
+[South "Nathan Kasperkiewicz"]
+[Dealer "N"]
+[Vulnerable "EW"]
+[Deal "N:8742.9743.T.T765 AJ63.AKT2.83.AKJ KQT5.8.97652.Q94 9.QJ65.AKQJ4.832"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "6N"]
+[Result "12"]
+[Score "NS -1440"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+Pass 2D Pass 2H
+Pass 2NT Pass 3C
+Pass 3D Pass 3S
+Pass 3NT Pass 6NT
+Pass Pass Pass
+[Play "S"]
+SK S9 S2 S3
+S5 C2 S8 SJ
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "16"]
+[Board "9"]
+[West "Stephen Viray"]
+[North "Elan Ravishankar"]
+[East "Justin Turcotte"]
+[South "Lanhao Zhao"]
+[Dealer "N"]
+[Vulnerable "EW"]
+[Deal "N:8742.9743.T.T765 AJ63.AKT2.83.AKJ KQT5.8.97652.Q94 9.QJ65.AKQJ4.832"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "7H"]
+[Result "13"]
+[Score "NS -2210"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+Pass 2NT Pass 3C
+Pass 3H Pass 3S
+Pass 4D Pass 4NT
+Pass 5C Pass 5S
+Pass 6C Pass 7H
+Pass Pass Pass
+[Play "S"]
+SK S9 S2 SA
+S5 HQ S4 S3
+H8 HJ H3 H2
+D2 H5 H4 HA
+D5 H6 H7 HK
+D6 C2 H9 HT
+D7 DA DT D3
+D9 DK C5 D8
+C4 DQ C6 S6
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "17"]
+[Board "9"]
+[West "Zihao Sun"]
+[North "Bo-yu Liao"]
+[East "Boren Guan"]
+[South "Mohan Xu"]
+[Dealer "N"]
+[Vulnerable "EW"]
+[Deal "N:8742.9743.T.T765 AJ63.AKT2.83.AKJ KQT5.8.97652.Q94 9.QJ65.AKQJ4.832"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "6H"]
+[Result "13"]
+[Score "NS -1460"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+Pass 2NT Pass 3C
+Pass 3H Pass 4D
+Pass 4S Pass 4NT
+Pass 5C Pass 5D
+Pass 5S Pass 6H
+Pass Pass Pass
+[Play "S"]
+D2 DA DT D8
+H8 H5 H3 HA
+S5 S9 S2 SA
+ST H6 S4 S3
+C4 C2 C5 CA
+SQ HJ S7 S6
+C9 HQ H4 H2
+CQ C3 C6 CK
+D5 D4 H7 HK
+D6 C8 H9 HT
+D7 DJ C7 CJ
+D9 DQ CT D3
+SK DK S8 SJ
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "18"]
+[Board "9"]
+[West "Jessica Yao"]
+[North "Yuze Li"]
+[East "Leyi Chen"]
+[South "Fuyao Ling"]
+[Dealer "N"]
+[Vulnerable "EW"]
+[Deal "N:8742.9743.T.T765 AJ63.AKT2.83.AKJ KQT5.8.97652.Q94 9.QJ65.AKQJ4.832"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "7H"]
+[Result "13"]
+[Score "NS -2210"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+Pass 2NT Pass 3C
+Pass 3H Pass 3S
+Pass 4H Pass 4NT
+Pass 5C Pass 5NT
+Pass 6C Pass 7H
+Pass Pass Pass
+[Play "S"]
+SK S9 S2 SA
+H8 H5 H3 HA
+D2 HJ H4 H2
+C4 C2 C5 CA
+S5 H6 S4 S3
+D5 HQ H7 HK
+D6 C3 H9 HT
+D7 DA DT D8
+D9 DK C6 D3
+ST DQ C7 S6
+SQ DJ S7 SJ
+C9 D4 S8 CJ
+CQ C8 CT CK
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "19"]
+[Board "9"]
+[West "Alex Xu"]
+[North "Brady Lin"]
+[East "Jackson Zhou"]
+[South "Adam Hemmer"]
+[Dealer "N"]
+[Vulnerable "EW"]
+[Deal "N:8742.9743.T.T765 AJ63.AKT2.83.AKJ KQT5.8.97652.Q94 9.QJ65.AKQJ4.832"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "6N"]
+[Result "9"]
+[Score "NS 300"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+Pass 2C Pass 2D
+Pass 2NT Pass 3C
+Pass 4C Pass 6NT
+Pass Pass Pass
+[Play "S"]
+SK S9 S4 S6
+H8 HQ H7 H2
+D2 DA DT D3
+D5 DK H3 D8
+S5 H5 H4 HA
+C4 H6 H9 HK
+ST C2 S2 SA
+C9 HJ S7 HT
+D6 DQ S8 S3
+D7 DJ C5 SJ
+CQ C8 C6 CJ
+D9 D4 C7 CK
+SQ C3 CT CA
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "2"]
+[Board "9"]
+[West "Jack Boge"]
+[North "Michael Xu"]
+[East "Philip Wang"]
+[South "Michael Hu"]
+[Dealer "N"]
+[Vulnerable "EW"]
+[Deal "N:8742.9743.T.T765 AJ63.AKT2.83.AKJ KQT5.8.97652.Q94 9.QJ65.AKQJ4.832"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "7H"]
+[Result "13"]
+[Score "NS -2210"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+Pass 2NT Pass 3C
+Pass 3H Pass 3S
+Pass 4C Pass 4NT
+Pass 5C Pass 7H
+Pass Pass Pass
+[Play "S"]
+SK S9 S2 SA
+H8 H5 H3 HA
+C4 H6 H4 HK
+C9 C2 C5 CA
+CQ C3 C7 CK
+S5 HQ H7 H2
+ST HJ H9 HT
+SQ C8 C6 CJ
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "20"]
+[Board "9"]
+[West "James Fu"]
+[North "Sean Song"]
+[East "Steven Xing"]
+[South "Jeffrey Zhang"]
+[Dealer "N"]
+[Vulnerable "EW"]
+[Deal "N:8742.9743.T.T765 AJ63.AKT2.83.AKJ KQT5.8.97652.Q94 9.QJ65.AKQJ4.832"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "6N"]
+[Result "12"]
+[Score "NS -1440"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+Pass 2NT Pass 6NT
+Pass Pass Pass
+[Play "S"]
+SK S9 S2 SA
+D2 DJ DT D3
+D5 DQ H3 D8
+D6 DK H4 S3
+D9 DA C5 S6
+H8 H5 H7 HA
+C4 H6 H9 HK
+S5 HJ S4 HT
+ST HQ C6 H2
+C9 C2 C7 CK
+CQ C3 CT CA
+D7 C8 S7 CJ
+SQ D4 S8 SJ
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "3"]
+[Board "9"]
+[West "Helen Chow"]
+[North "Andrew Chen"]
+[East "Nicole Qian"]
+[South "Charlie Chen"]
+[Dealer "N"]
+[Vulnerable "EW"]
+[Deal "N:8742.9743.T.T765 AJ63.AKT2.83.AKJ KQT5.8.97652.Q94 9.QJ65.AKQJ4.832"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "6H"]
+[Result "13"]
+[Score "NS -1460"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+Pass 2NT Pass 3C
+Pass 3H Pass 3S
+Pass 4C Pass 4NT
+Pass 5C Pass 5S
+Pass 6C Pass 6D
+Pass 6H Pass Pass
+Pass
+[Play "S"]
+SK S9 S2 SA
+S5 H5 S4 S3
+C4 C2 C5 CA
+ST HQ S7 S6
+H8 HJ H3 H2
+SQ H6 H4 HA
+C9 D4 H7 HK
+D2 C3 H9 HT
+D5 - - D3
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "4"]
+[Board "9"]
+[West "Alex Shih"]
+[North "Kai Eckert"]
+[East "Vasilis Vasilakis"]
+[South "Matthew Rippin"]
+[Dealer "N"]
+[Vulnerable "EW"]
+[Deal "N:8742.9743.T.T765 AJ63.AKT2.83.AKJ KQT5.8.97652.Q94 9.QJ65.AKQJ4.832"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "7H"]
+[Result "13"]
+[Score "NS -2210"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+Pass 2NT Pass 3C
+Pass 3D Pass 3S
+Pass 4H Pass 4S
+Pass 4NT Pass 5S
+Pass 6C Pass 7H
+Pass Pass Pass
+[Play "S"]
+SK S9 S2 SA
+S5 HQ S4 S3
+H8 HJ H3 H2
+ST H6 H4 HA
+SQ H5 H7 HK
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "5"]
+[Board "9"]
+[West "Vasisht Ganesh"]
+[North "Weilong Shen"]
+[East "Michael He"]
+[South "Lixin Zheng"]
+[Dealer "N"]
+[Vulnerable "EW"]
+[Deal "N:8742.9743.T.T765 AJ63.AKT2.83.AKJ KQT5.8.97652.Q94 9.QJ65.AKQJ4.832"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "6H"]
+[Result "12"]
+[Score "NS -1430"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+Pass 2NT Pass 3C
+Pass 3H Pass 4D
+Pass 4NT Pass 5C
+Pass 6H Pass Pass
+Pass
+[Play "S"]
+SK S9 S4 SA
+H8 H5 H3 HA
+D2 H6 H4 HK
+D5 HQ H7 H2
+S5 HJ H9 HT
+D6 DA DT D3
+D7 DK S2 D8
+D9 DQ S7 S3
+ST DJ C5 S6
+SQ D4 C6 SJ
+C4 C2 C7 CA
+C9 C3 CT CK
+CQ C8 S8 CJ
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "6"]
+[Board "9"]
+[West "Haoqing Chen"]
+[North "Chase Lefevre"]
+[East "Mil Xu"]
+[South "Alex Han"]
+[Dealer "N"]
+[Vulnerable "EW"]
+[Deal "N:8742.9743.T.T765 AJ63.AKT2.83.AKJ KQT5.8.97652.Q94 9.QJ65.AKQJ4.832"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "6H"]
+[Result "13"]
+[Score "NS -1460"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+Pass 2NT Pass 3C
+Pass 3D Pass 3S
+Pass 4H Pass 6H
+Pass Pass Pass
+[Play "S"]
+SK S9 S8 SA
+S5 H5 S2 S3
+H8 HQ H3 H2
+C9 H6 H4 HA
+ST HJ S4 S6
+C4 C2 C5 CA
+- - - HK
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "7"]
+[Board "9"]
+[West "Michael Zheng"]
+[North "Jonah McDonald"]
+[East "Hank Hsu"]
+[South "Yuhan Li"]
+[Dealer "N"]
+[Vulnerable "EW"]
+[Deal "N:8742.9743.T.T765 AJ63.AKT2.83.AKJ KQT5.8.97652.Q94 9.QJ65.AKQJ4.832"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "6H"]
+[Result "13"]
+[Score "NS -1460"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+Pass 2NT Pass 3C
+Pass 3D Pass 3S
+Pass 4C Pass 4NT
+Pass 5D Pass 6H
+Pass Pass Pass
+[Play "N"]
+DT D3 D6 DA
+H3 HA H8 H5
+H4 H2 D5 HQ
+S2 SA S5 S9
+S8 S3 ST HJ
+H7 HK D2 H6
+H9 HT D7 C2
+C5 D8 D9 DK
+C6 S6 SQ DQ
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "8"]
+[Board "9"]
+[West "Alexandra Deschenes"]
+[North "Alexander Osborn"]
+[East "Sarah Craig"]
+[South "Sivan Garteiz"]
+[Dealer "N"]
+[Vulnerable "EW"]
+[Deal "N:8742.9743.T.T765 AJ63.AKT2.83.AKJ KQT5.8.97652.Q94 9.QJ65.AKQJ4.832"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "5N"]
+[Result "11"]
+[Score "NS -660"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+Pass 2NT Pass 3C
+Pass 3NT Pass 4NT
+Pass 5C Pass 5NT
+Pass Pass Pass
+[Play "S"]
+H8 H5 H7 HA
+D2 DA DT D3
+D5 DK C5 D8
+CQ C2 C6 CJ
+SK S9 S2 SA
+C4 C8 C7 CA
+C9 C3 CT CK
+S5 H6 H3 HK
+ST HQ H4 HT
+SQ HJ H9 H2
+D6 DQ S4 S3
+D7 DJ S7 S6
+D9 D4 S8 SJ
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "9"]
+[Board "9"]
+[West "Zinnia Meyer"]
+[North "Lee Blocher"]
+[East "Ella Su"]
+[South "Brandon Wolpert"]
+[Dealer "N"]
+[Vulnerable "EW"]
+[Deal "N:8742.9743.T.T765 AJ63.AKT2.83.AKJ KQT5.8.97652.Q94 9.QJ65.AKQJ4.832"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "6H"]
+[Result "11"]
+[Score "NS 100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "N"]
+Pass 2NT Pass 3C
+Pass 3H Pass 6H
+Pass Pass Pass
+[Play "S"]
+SK S9 S2 SA
+H8 H5 H3 HA
+S5 H6 H4 HK
+D5 DA DT D3
+D2 DK H7 D8
+C4 C2 C5 CA
+ST HQ H9 H2
+D6 DQ S4 S3
+D7 DJ S7 S6
+CQ C3 C6 CJ
+SQ HJ S8 SJ
+C9 C8 C7 CK
+D9 D4 CT HT
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "1"]
+[Board "10"]
+[West "Ethan Derman"]
+[North "Rory Xiao"]
+[East "Avery Silverstein"]
+[South "Jonathan Yue"]
+[Dealer "E"]
+[Vulnerable "All"]
+[Deal "E:J97.J4.AKT842.K3 Q863.T876.65.965 K52.AQ53.QJ9.T84 AT4.K92.73.AQJ72"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "3N"]
+[Result "7"]
+[Score "NS 200"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+1D Pass 1H 2C
+2D Pass 3C Pass
+3NT Pass Pass Pass
+[Play "S"]
+C5 C4 CQ CK
+D5 DQ D3 D2
+D6 DJ D7 D4
+C9 D9 H2 DA
+S3 C8 H9 DK
+C6 CT ST DT
+H6 S2 S4 D8
+H7 H3 HK HJ
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "10"]
+[Board "10"]
+[West "Michael Yang"]
+[North "Cameron Kubera"]
+[East "Virginia Fu"]
+[South "Yonatan Ben Melech"]
+[Dealer "E"]
+[Vulnerable "All"]
+[Deal "E:J97.J4.AKT842.K3 Q863.T876.65.965 K52.AQ53.QJ9.T84 AT4.K92.73.AQJ72"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "3D"]
+[Result "10"]
+[Score "NS -130"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+1D Pass 1H Pass
+2D Pass 3D Pass
+Pass Pass
+[Play "S"]
+S3 S2 SA S7
+SQ SK ST SJ
+D5 DQ D7 D2
+D6 D9 D3 DA
+H6 H3 HK HJ
+S6 S5 S4 S9
+H7 HA H9 H4
+H8 HQ H2 C3
+HT H5 C2 CK
+S8 - - -
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "11"]
+[Board "10"]
+[West "Arthur Gong"]
+[North "Brian Zhang"]
+[East "Yizhou Liu"]
+[South "Kayden Ge"]
+[Dealer "E"]
+[Vulnerable "All"]
+[Deal "E:J97.J4.AKT842.K3 Q863.T876.65.965 K52.AQ53.QJ9.T84 AT4.K92.73.AQJ72"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "5D"]
+[Result "10"]
+[Score "NS 100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+1D Pass 1H 2C
+2D Pass 3C Pass
+3H Pass 5D Pass
+Pass Pass
+[Play "S"]
+C5 C4 CA C3
+C9 C8 CQ CK
+D5 DQ D3 D2
+D6 D9 D7 DA
+H6 H3 HK HJ
+C6 CT CJ D8
+H7 HQ H2 H4
+H8 HA H9 S7
+HT H5 C2 DT
+S3 S2 SA SJ
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "12"]
+[Board "10"]
+[West "Nathan Gong"]
+[North "Michael Haas"]
+[East "Brandon Ge"]
+[South "Sam Pahk"]
+[Dealer "E"]
+[Vulnerable "All"]
+[Deal "E:J97.J4.AKT842.K3 Q863.T876.65.965 K52.AQ53.QJ9.T84 AT4.K92.73.AQJ72"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "3N"]
+[Result "8"]
+[Score "NS 100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+1D Pass 3NT Pass
+Pass Pass
+[Play "N"]
+CQ CK C6 C4
+D3 D2 D6 DQ
+D7 D4 D5 DJ
+H2 DA C5 D9
+C2 DK H6 H3
+S4 DT H7 C8
+ST D8 H8 CT
+HK HJ HT H5
+CA C3 C9 HQ
+CJ S7 S3 S2
+C7 H4 S6 S5
+SA S9 S8 SK
+H9 SJ SQ HA
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "13"]
+[Board "10"]
+[West "Eric Xiao"]
+[North "Katie Hwang"]
+[East "Jeff Xiao"]
+[South "Ivy Cheng"]
+[Dealer "E"]
+[Vulnerable "All"]
+[Deal "E:J97.J4.AKT842.K3 Q863.T876.65.965 K52.AQ53.QJ9.T84 AT4.K92.73.AQJ72"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "3N"]
+[Result "9"]
+[Score "NS -600"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+1D Pass 1H 2C
+2D Pass 3C Pass
+3NT Pass Pass Pass
+[Play "S"]
+C6 C4 CA C3
+C9 C8 CQ CK
+D5 DJ D3 D2
+D6 DQ D7 D4
+S3 D9 S4 DA
+C5 H3 H9 DK
+S6 CT ST DT
+H6 S2 H2 D8
+H7 HA HK HJ
+H8 HQ C2 H4
+HT H5 C7 S7
+S8 SK SA S9
+SQ S5 CJ SJ
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "14"]
+[Board "10"]
+[West "Kyra Helmbold"]
+[North "Caroline Zhao"]
+[East "Ava Donnellan"]
+[South "Jasmine Bakhshi"]
+[Dealer "E"]
+[Vulnerable "All"]
+[Deal "E:J97.J4.AKT842.K3 Q863.T876.65.965 K52.AQ53.QJ9.T84 AT4.K92.73.AQJ72"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "3N"]
+[Result "9"]
+[Score "NS -600"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+1D Pass 1H Pass
+2D Pass 3D Pass
+3NT Pass Pass Pass
+[Play "S"]
+S3 S2 SA S7
+C9 C4 CQ CK
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "15"]
+[Board "10"]
+[West "Keith Lin"]
+[North "Michael Hoagland"]
+[East "Kyle Lin"]
+[South "Nathan Kasperkiewicz"]
+[Dealer "E"]
+[Vulnerable "All"]
+[Deal "E:J97.J4.AKT842.K3 Q863.T876.65.965 K52.AQ53.QJ9.T84 AT4.K92.73.AQJ72"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "3D"]
+[Result "10"]
+[Score "NS -130"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+1NT Pass 2C 3C
+Pass Pass X Pass
+3D Pass Pass Pass
+[Play "S"]
+C5 C4 CA C3
+C6 C8 CQ CK
+D5 DQ D3 D2
+D6 DJ D7 DA
+H6 HQ HK H4
+C9 CT CJ D4
+H7 H3 H2 HJ
+H8 D9 C2 D8
+HT HA H9 S7
+S3 H5 C7 S9
+S6 SK SA SJ
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "16"]
+[Board "10"]
+[West "Stephen Viray"]
+[North "Elan Ravishankar"]
+[East "Justin Turcotte"]
+[South "Lanhao Zhao"]
+[Dealer "E"]
+[Vulnerable "All"]
+[Deal "E:J97.J4.AKT842.K3 Q863.T876.65.965 K52.AQ53.QJ9.T84 AT4.K92.73.AQJ72"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "3N"]
+[Result "8"]
+[Score "NS 100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+1D Pass 1H 2C
+2D Pass 3C Pass
+3NT Pass Pass Pass
+[Play "S"]
+C9 CT CA C3
+C5 C4 CQ CK
+D5 DQ D3 D2
+D6 DJ D7 D4
+H6 D9 H2 DA
+H7 H3 S4 DK
+H8 C8 ST DT
+HT S2 C2 D8
+S3 H5 HK HJ
+C6 HQ CJ S7
+S6 S5 C7 H4
+S8 SK SA S9
+SQ HA H9 SJ
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "17"]
+[Board "10"]
+[West "Zihao Sun"]
+[North "Bo-yu Liao"]
+[East "Boren Guan"]
+[South "Mohan Xu"]
+[Dealer "E"]
+[Vulnerable "All"]
+[Deal "E:J97.J4.AKT842.K3 Q863.T876.65.965 K52.AQ53.QJ9.T84 AT4.K92.73.AQJ72"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "3N"]
+[Result "10"]
+[Score "NS -630"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+1D Pass 1H 2C
+2D Pass 3C Pass
+3D Pass 3NT Pass
+Pass Pass
+[Play "N"]
+S4 S7 SQ SK
+D7 D2 D5 DQ
+D3 D4 D6 DJ
+C7 DK H6 D9
+H2 DA C6 C4
+C2 DT S6 C8
+CJ D8 C5 H3
+HK HJ H7 H5
+CA C3 C9 CT
+CQ CK S3 S2
+H9 H4 H8 HQ
+ST S9 HT HA
+SA SJ S8 S5
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "18"]
+[Board "10"]
+[West "Jessica Yao"]
+[North "Yuze Li"]
+[East "Leyi Chen"]
+[South "Fuyao Ling"]
+[Dealer "E"]
+[Vulnerable "All"]
+[Deal "E:J97.J4.AKT842.K3 Q863.T876.65.965 K52.AQ53.QJ9.T84 AT4.K92.73.AQJ72"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "3N"]
+[Result "9"]
+[Score "NS -600"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+1D Pass 1H 2C
+2D Pass 3C Pass
+3NT Pass Pass Pass
+[Play "S"]
+C9 CT CQ CK
+D5 DQ D3 D2
+D6 DJ D7 D4
+H6 D9 S4 DA
+S3 C4 H2 DK
+H7 C8 C2 DT
+C5 H3 C7 D8
+H8 H5 HK HJ
+C6 S2 CA C3
+HT HQ CJ H4
+S6 S5 SA S7
+S8 SK ST S9
+SQ HA H9 SJ
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "19"]
+[Board "10"]
+[West "Alex Xu"]
+[North "Brady Lin"]
+[East "Jackson Zhou"]
+[South "Adam Hemmer"]
+[Dealer "E"]
+[Vulnerable "All"]
+[Deal "E:J97.J4.AKT842.K3 Q863.T876.65.965 K52.AQ53.QJ9.T84 AT4.K92.73.AQJ72"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "3N"]
+[Result "9"]
+[Score "NS -600"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+1D Pass 1H 2C
+2D Pass 3C Pass
+3NT Pass Pass Pass
+[Play "S"]
+C9 CT CJ CK
+D5 DQ D3 D2
+D6 DJ D7 D4
+C6 D9 H2 DA
+S3 C4 S4 DK
+H6 C8 ST DT
+H7 H3 C2 D8
+SQ SK SA SJ
+C5 S2 CA C3
+HT S5 CQ H4
+H8 H5 C7 S7
+S6 HQ H9 HJ
+S8 HA HK S9
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "2"]
+[Board "10"]
+[West "Jack Boge"]
+[North "Michael Xu"]
+[East "Philip Wang"]
+[South "Michael Hu"]
+[Dealer "E"]
+[Vulnerable "All"]
+[Deal "E:J97.J4.AKT842.K3 Q863.T876.65.965 K52.AQ53.QJ9.T84 AT4.K92.73.AQJ72"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "3N"]
+[Result "9"]
+[Score "NS -600"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+1D Pass 1H 2C
+2D Pass 3C Pass
+3NT Pass Pass Pass
+[Play "S"]
+C5 C4 CA C3
+C9 C8 CQ CK
+D5 DQ D3 D2
+D6 DJ D7 D4
+S3 D9 S4 DA
+S6 S2 H2 DK
+S8 H3 H9 DT
+SQ CT ST D8
+H6 HA HK HJ
+- HQ C2 -
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "20"]
+[Board "10"]
+[West "James Fu"]
+[North "Sean Song"]
+[East "Steven Xing"]
+[South "Jeffrey Zhang"]
+[Dealer "E"]
+[Vulnerable "All"]
+[Deal "E:J97.J4.AKT842.K3 Q863.T876.65.965 K52.AQ53.QJ9.T84 AT4.K92.73.AQJ72"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "3N"]
+[Result "8"]
+[Score "NS 100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+1D Pass 1H Pass
+2D Pass 3NT Pass
+Pass Pass
+[Play "N"]
+CQ CK C9 C4
+D3 D2 D5 DQ
+D7 D4 D6 DJ
+H2 DA C5 D9
+C2 DK H6 H3
+S4 DT C6 H5
+ST D8 S3 S2
+HK H4 H7 HQ
+CA C3 H8 C8
+CJ S7 S6 CT
+C7 S9 HT HA
+SA SJ S8 S5
+H9 HJ SQ SK
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "3"]
+[Board "10"]
+[West "Helen Chow"]
+[North "Andrew Chen"]
+[East "Nicole Qian"]
+[South "Charlie Chen"]
+[Dealer "E"]
+[Vulnerable "All"]
+[Deal "E:J97.J4.AKT842.K3 Q863.T876.65.965 K52.AQ53.QJ9.T84 AT4.K92.73.AQJ72"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "3N"]
+[Result "8"]
+[Score "NS 100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+1D Pass 1H 2C
+2D Pass 3C Pass
+3NT Pass Pass Pass
+[Play "S"]
+C9 CT CJ CK
+D5 DQ D3 D2
+D6 DJ D7 D4
+C5 D9 H2 DA
+S3 H3 H9 DK
+H6 C4 ST DT
+S6 C8 S4 D8
+S8 SK SA S7
+C6 S2 CA C3
+H7 H5 CQ H4
+*
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "4"]
+[Board "10"]
+[West "Alex Shih"]
+[North "Kai Eckert"]
+[East "Vasilis Vasilakis"]
+[South "Matthew Rippin"]
+[Dealer "E"]
+[Vulnerable "All"]
+[Deal "E:J97.J4.AKT842.K3 Q863.T876.65.965 K52.AQ53.QJ9.T84 AT4.K92.73.AQJ72"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "3N"]
+[Result "10"]
+[Score "NS -630"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+1NT Pass 3NT Pass
+Pass Pass
+[Play "S"]
+H6 H3 HK H4
+C6 C4 CQ CK
+H7 H5 H2 HJ
+D5 DQ D3 D2
+H8 HA H9 S7
+HT HQ S4 S9
+D6 DJ D7 D4
+S3 D9 ST DA
+C5 S2 C2 DK
+C9 C8 C7 DT
+S6 CT CJ D8
+S8 S5 CA C3
+SQ SK SA SJ
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "5"]
+[Board "10"]
+[West "Vasisht Ganesh"]
+[North "Weilong Shen"]
+[East "Michael He"]
+[South "Lixin Zheng"]
+[Dealer "E"]
+[Vulnerable "All"]
+[Deal "E:J97.J4.AKT842.K3 Q863.T876.65.965 K52.AQ53.QJ9.T84 AT4.K92.73.AQJ72"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "3N"]
+[Result "8"]
+[Score "NS 100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+1D Pass 1H 2C
+2D Pass 3C Pass
+3NT Pass Pass Pass
+[Play "S"]
+C5 C4 CJ CK
+D5 DQ D7 D2
+D6 DJ D3 D4
+H6 D9 ST DA
+C6 H3 S4 DK
+H7 H5 H2 DT
+H8 S2 H9 D8
+S3 SK SA S7
+C9 C8 CA C3
+HT CT CQ H4
+S6 S5 C7 HJ
+S8 HQ C2 S9
+SQ HA HK SJ
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "6"]
+[Board "10"]
+[West "Haoqing Chen"]
+[North "Chase Lefevre"]
+[East "Mil Xu"]
+[South "Alex Han"]
+[Dealer "E"]
+[Vulnerable "All"]
+[Deal "E:J97.J4.AKT842.K3 Q863.T876.65.965 K52.AQ53.QJ9.T84 AT4.K92.73.AQJ72"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "2D"]
+[Result "9"]
+[Score "NS -110"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+1D Pass 1H 2C
+Pass Pass X Pass
+2D Pass Pass Pass
+[Play "S"]
+C5 C4 CA C3
+C6 C8 CJ CK
+D5 DQ D7 D2
+C9 CT CQ D8
+D6 D9 D3 DA
+H6 H3 H2 HJ
+H7 HQ HK H4
+HT HA H9 S7
+H8 H5 C2 D4
+S3 SK SA S9
+SQ S2 S4 SJ
+S8 S5 ST DT
+S6 DJ C7 DK
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "7"]
+[Board "10"]
+[West "Michael Zheng"]
+[North "Jonah McDonald"]
+[East "Hank Hsu"]
+[South "Yuhan Li"]
+[Dealer "E"]
+[Vulnerable "All"]
+[Deal "E:J97.J4.AKT842.K3 Q863.T876.65.965 K52.AQ53.QJ9.T84 AT4.K92.73.AQJ72"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "3N"]
+[Result "8"]
+[Score "NS 100"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+1D Pass 1H Pass
+2D Pass 3NT Pass
+Pass Pass
+[Play "N"]
+CQ CK C6 C4
+D3 D2 D5 DQ
+D7 D4 D6 DJ
+S4 DA H6 D9
+H2 DK S6 C8
+ST DT H8 CT
+C2 D8 H7 S2
+HK HJ HT H3
+CA C3 C5 H5
+CJ H4 C9 S5
+SA S7 S3 SK
+C7 S9 S8 HQ
+H9 SJ SQ HA
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "8"]
+[Board "10"]
+[West "Alexandra Deschenes"]
+[North "Alexander Osborn"]
+[East "Sarah Craig"]
+[South "Sivan Garteiz"]
+[Dealer "E"]
+[Vulnerable "All"]
+[Deal "E:J97.J4.AKT842.K3 Q863.T876.65.965 K52.AQ53.QJ9.T84 AT4.K92.73.AQJ72"]
+[Scoring "IMP"]
+[Declarer "E"]
+[Contract "5DX"]
+[Result "8"]
+[Score "NS 800"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+1D Pass 1H 2C
+2D Pass 3C Pass
+3D Pass 5D X
+Pass Pass Pass
+[Play "S"]
+C9 CT CA C3
+D5 D9 D3 DA
+S8 SK SA S7
+D6 DQ D7 D2
+C5 C4 CQ CK
+C6 DJ C2 DK
+H6 HQ HK H4
+S3 C8 CJ D4
+H7 HA H2 HJ
+H8 H5 H9 D8
+HT S2 C7 DT
+SQ S5 S4 SJ
+S6 H3 ST S9
+
+[Event "U26 U21 Practice Match"]
+[Site "Santa Clara, CA"]
+[Date "2026.12.27"]
+[Round "1"]
+[Table "9"]
+[Board "10"]
+[West "Zinnia Meyer"]
+[North "Lee Blocher"]
+[East "Ella Su"]
+[South "Brandon Wolpert"]
+[Dealer "E"]
+[Vulnerable "All"]
+[Deal "E:J97.J4.AKT842.K3 Q863.T876.65.965 K52.AQ53.QJ9.T84 AT4.K92.73.AQJ72"]
+[Scoring "IMP"]
+[Declarer "W"]
+[Contract "3N"]
+[Result "7"]
+[Score "NS 200"]
+[Competition "Pairs"]
+[EventDate "2026.12.27"]
+[Annotator ""]
+[Application "LoveBridge"]
+[OptimumScore ""]
+[Auction "E"]
+1D Pass 1H Pass
+2D Pass 3NT Pass
+Pass Pass
+[Play "N"]
+CQ CK C9 C4
+HK H4 H6 HQ
+CA C3 C5 C8
+CJ S7 C6 CT
+C7 S9 D5 H3
+C2 SJ S3 S2
+SA HJ S6 S5
+D3 - - -
+*
+
