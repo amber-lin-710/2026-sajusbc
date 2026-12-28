@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261228050000">
+<meta name="build" content="20261228051000">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -1401,11 +1401,12 @@ function renderCamp() {
 // Play by play: a BBO hand viewer link for one table (BBO's viewer has double dummy built in).
 // LIN: names S,W,N,E; deal from the dealer code (1 S, 2 W, 3 N, 4 E) with S, W, N hands; then calls, cards and any claim.
 function bboLink(deal, bn, tb) {
-  const [calls, cardStr, total] = (tb.p || {})[bn] || ["", "", null];
+  const [calls, cardStr, total, alerts] = (tb.p || {})[bn] || ["", "", null];
   const h = (seat) => ["S", "H", "D", "C"].map((x, k) => x + (deal.hands[seat][k] || "")).join("");
   const names = { N: tb.ns[0], S: tb.ns[1], E: tb.ew[0], W: tb.ew[1] }, clean = (n) => String(n || "").replace(/[|,]/g, " ");
   let s = `pn|${["S", "W", "N", "E"].map((x) => clean(names[x])).join(",")}|st||md|${{ S: 1, W: 2, N: 3, E: 4 }[deal.dealer]}${h("S")},${h("W")},${h("N")}|sv|${{ NONE: "o", NORTH_SOUTH: "n", EAST_WEST: "e", BOTH: "b" }[deal.vul] || "o"}|ah|Board ${bn}|`;
-  (calls ? calls.split(" ") : []).forEach((c) => { s += `mb|${c === "P" ? "p" : c === "X" ? "d" : c === "XX" ? "r" : c}|`; });
+  // Alerts and their explanations, when the file has them, show in BBO's viewer as alerted calls
+  (calls ? calls.split(" ") : []).forEach((c, i) => { const al = (alerts || [])[i]; s += `mb|${c === "P" ? "p" : c === "X" ? "d" : c === "XX" ? "r" : c}${al ? "!" : ""}|${al ? `an|${String(al).replace(/\|/g, "/")}|` : ""}`; });
   const cards = cardStr ? cardStr.split(" ") : [];
   for (let i = 0; i < cards.length; i += 4) s += cards.slice(i, i + 4).map((c) => `pc|${c}|`).join("") + (i + 4 <= cards.length ? "pg||" : "");
   if (cards.length < 52 && total !== null && total !== undefined) s += `mc|${total}|`;
