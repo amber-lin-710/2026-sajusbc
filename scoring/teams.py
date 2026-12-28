@@ -11,6 +11,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 import lovebridge as lb
+import pairs_scoring as ps
 
 PT = ZoneInfo("America/Los_Angeles")
 
@@ -127,6 +128,10 @@ def build_rr(label, cfg, sessions, site_teams, adjustments, fetch=fetch_team_ses
                      "complete": bool(done)}
                 if done:
                     m["vp"] = [r2(t.get("vpHome") or 0), r2(t.get("vpVisiting") or 0)]
+                elif played:
+                    # Preliminary VPs from the IMPs so far, on the match's VP scale
+                    h = ps.vp((ih or 0) - (iv or 0), n)
+                    m["vp"], m["prelim"] = [h, r2(20 - h)], True
                 if t.get("impAdjustHome") or t.get("impAdjustVisiting"):
                     m["lb_adjust"] = [t.get("impAdjustHome"), t.get("impAdjustVisiting")]
                 matches.append(m)
@@ -151,7 +156,7 @@ def build_rr(label, cfg, sessions, site_teams, adjustments, fetch=fetch_team_ses
     for m in matches:
         for side, team in enumerate((m["a"], m["b"])):
             totals.setdefault(team, 0.0)
-            if m.get("complete"):
+            if m.get("vp"):
                 totals[team] += m["vp"][side]
             totals[team] += (m.get("adj") or [0, 0])[side]
     for y in byes:
@@ -164,7 +169,7 @@ def build_rr(label, cfg, sessions, site_teams, adjustments, fetch=fetch_team_ses
             rank, prev = i + 1, v
         standings.append({"team": t, "total": v, "rank": rank})
     complete = bool(mine) and all(m.get("complete") for m in matches)
-    return {"matches": matches, "byes": byes, "standings": standings, "notes": notes, "complete": complete,
+    return {"matches": matches, "byes": byes, "prelim": any(m.get("prelim") for m in matches), "standings": standings, "notes": notes, "complete": complete,
             "rounds": number, "links": links}
 
 
