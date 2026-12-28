@@ -1,0 +1,3773 @@
+{
+ "usbc_940816_2_1": {
+  "snap": {
+   "/team-frequencies/usbc_940816_2_1/14": [
+    {
+     "calculatedTableId": "6",
+     "registrations": {
+      "HOME": 940842,
+      "VISITING": 940845
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "7",
+     "registrations": {
+      "HOME": 940843,
+      "VISITING": 940846
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "8",
+     "registrations": {
+      "HOME": 940844,
+      "VISITING": 940847
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "/team-frequencies/usbc_940816_2_1/9": [
+    {
+     "calculatedTableId": "6",
+     "registrations": {
+      "HOME": 940842,
+      "VISITING": 940845
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "7",
+     "registrations": {
+      "HOME": 940843,
+      "VISITING": 940846
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "8",
+     "registrations": {
+      "HOME": 940844,
+      "VISITING": 940847
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "/team-frequencies/usbc_940816_2_1/12": [
+    {
+     "calculatedTableId": "6",
+     "registrations": {
+      "HOME": 940842,
+      "VISITING": 940845
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "7",
+     "registrations": {
+      "HOME": 940843,
+      "VISITING": 940846
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "8",
+     "registrations": {
+      "HOME": 940844,
+      "VISITING": 940847
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "/team-frequencies/usbc_940816_2_1/11": [
+    {
+     "calculatedTableId": "6",
+     "registrations": {
+      "HOME": 940842,
+      "VISITING": 940845
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "7",
+     "registrations": {
+      "HOME": 940843,
+      "VISITING": 940846
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "8",
+     "registrations": {
+      "HOME": 940844,
+      "VISITING": 940847
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "/registrations/usbc_940816_2_1": {
+    "registrations": [
+     {
+      "registrationId": 940842,
+      "name": "Brandon&nbsp;Wolpert - Ella&nbsp;Su - Lee&nbsp;Blocher - Zinnia&nbsp;Meyer",
+      "players": [
+       {
+        "playerId": 557835,
+        "name": "Brandon Wolpert",
+        "surname": "Wolpert",
+        "bye": false
+       },
+       {
+        "playerId": 557855,
+        "name": "Ella Su",
+        "surname": "Su",
+        "bye": false
+       },
+       {
+        "playerId": 557897,
+        "name": "Lee Blocher",
+        "surname": "Blocher",
+        "bye": false
+       },
+       {
+        "playerId": 557943,
+        "name": "Zinnia Meyer",
+        "surname": "Meyer",
+        "bye": false
+       }
+      ]
+     },
+     {
+      "registrationId": 940843,
+      "name": "Andrew&nbsp;Chen - Brian&nbsp;Zhang - Charlie&nbsp;Chen - Eric&nbsp;Xiao - Jeff&nbsp;Xiao - Kayden&nbsp;Ge",
+      "players": [
+       {
+        "playerId": 940625,
+        "name": "Andrew Chen",
+        "surname": "Chen",
+        "bye": false
+       },
+       {
+        "playerId": 437104,
+        "name": "Brian Zhang",
+        "surname": "Zhang",
+        "bye": false
+       },
+       {
+        "playerId": 557839,
+        "name": "Charlie Chen",
+        "surname": "Chen",
+        "bye": false
+       },
+       {
+        "playerId": 557861,
+        "name": "Eric Xiao",
+        "surname": "Xiao",
+        "bye": false
+       },
+       {
+        "playerId": 557875,
+        "name": "Jeff Xiao",
+        "surname": "Xiao",
+        "bye": false
+       },
+       {
+        "playerId": 557887,
+        "name": "Kayden Ge",
+        "surname": "Ge",
+        "bye": false
+       }
+      ]
+     },
+     {
+      "registrationId": 940844,
+      "name": "Alex&nbsp;Xu - Adam&nbsp;Hemmer - Brady&nbsp;Lin - Jackson&nbsp;Zhou",
+      "players": [
+       {
+        "playerId": 557821,
+        "name": "Alex Xu",
+        "surname": "Xu",
+        "bye": false
+       },
+       {
+        "playerId": 557813,
+        "name": "Adam Hemmer",
+        "surname": "Hemmer",
+        "bye": false
+       },
+       {
+        "playerId": 940631,
+        "name": "Brady Lin",
+        "surname": "Lin",
+        "bye": false
+       },
+       {
+        "playerId": 940647,
+        "name": "Jackson Zhou",
+        "surname": "Zhou",
+        "bye": false
+       }
+      ]
+     },
+     {
+      "registrationId": 940845,
+      "name": "Keith&nbsp;Lin - Kyle&nbsp;Lin - Michael&nbsp;Hoagland - Nathan&nbsp;Kasperkiewicz",
+      "players": [
+       {
+        "playerId": 557889,
+        "name": "Keith Lin",
+        "surname": "Lin",
+        "bye": false
+       },
+       {
+        "playerId": 557893,
+        "name": "Kyle Lin",
+        "surname": "Lin",
+        "bye": false
+       },
+       {
+        "playerId": 557907,
+        "name": "Michael Hoagland",
+        "surname": "Hoagland",
+        "bye": false
+       },
+       {
+        "playerId": 940833,
+        "name": "Nathan Kasperkiewicz",
+        "surname": "Kasperkiewicz",
+        "bye": false
+       }
+      ]
+     },
+     {
+      "registrationId": 940846,
+      "name": "Cameron&nbsp;Kubera - Elan&nbsp;Ravishankar - Jonathan&nbsp;Ben&nbsp;Melech - Lanhao&nbsp;Zhao",
+      "players": [
+       {
+        "playerId": 940633,
+        "name": "Cameron Kubera",
+        "surname": "Kubera",
+        "bye": false
+       },
+       {
+        "playerId": 940637,
+        "name": "Elan Ravishankar",
+        "surname": "Ravishankar",
+        "bye": false
+       },
+       {
+        "playerId": 940653,
+        "name": "Jonathan Ben Melech",
+        "surname": "Ben Melech",
+        "bye": false
+       },
+       {
+        "playerId": 940657,
+        "name": "Lanhao Zhao",
+        "surname": "Zhao",
+        "bye": false
+       }
+      ]
+     },
+     {
+      "registrationId": 940847,
+      "name": "Alex&nbsp;Shih - Fuyao&nbsp;Ling - Vasileios&nbsp;Savvas&nbsp;Vasilakis - Yuze&nbsp;Li",
+      "players": [
+       {
+        "playerId": 557819,
+        "name": "Alex Shih",
+        "surname": "Shih",
+        "bye": false
+       },
+       {
+        "playerId": 940639,
+        "name": "Fuyao Ling",
+        "surname": "Ling",
+        "bye": false
+       },
+       {
+        "playerId": 940681,
+        "name": "Vasileios Savvas Vasilakis",
+        "surname": "Vasilakis",
+        "bye": false
+       },
+       {
+        "playerId": 940689,
+        "name": "Yuze Li",
+        "surname": "Li",
+        "bye": false
+       }
+      ]
+     },
+     {
+      "registrationId": 940848,
+      "name": "James&nbsp;Fu - Jeffrey&nbsp;Zhang - Michael&nbsp;Yang - Sean&nbsp;Song - Steven&nbsp;Xing",
+      "players": [
+       {
+        "playerId": 557867,
+        "name": "James Fu",
+        "surname": "Fu",
+        "bye": false
+       },
+       {
+        "playerId": 940649,
+        "name": "Jeffrey Zhang",
+        "surname": "Zhang",
+        "bye": false
+       },
+       {
+        "playerId": 940661,
+        "name": "Michael Yang",
+        "surname": "Yang",
+        "bye": false
+       },
+       {
+        "playerId": 940673,
+        "name": "Sean Song",
+        "surname": "Song",
+        "bye": false
+       },
+       {
+        "playerId": 940679,
+        "name": "Steven Xing",
+        "surname": "Xing",
+        "bye": false
+       }
+      ]
+     },
+     {
+      "registrationId": 940970,
+      "name": "Bye1 - Bye2 - Bye3 - Bye4",
+      "players": [
+       {
+        "playerId": 122460,
+        "name": "Bye1",
+        "surname": "Bye1",
+        "bye": true
+       },
+       {
+        "playerId": 122461,
+        "name": "Bye2",
+        "surname": "Bye2",
+        "bye": true
+       },
+       {
+        "playerId": 122462,
+        "name": "Bye3",
+        "surname": "Bye3",
+        "bye": true
+       },
+       {
+        "playerId": 122463,
+        "name": "Bye4",
+        "surname": "Bye4",
+        "bye": true
+       }
+      ]
+     }
+    ],
+    "substitutes": []
+   },
+   "/team-frequencies/usbc_940816_2_1/10": [
+    {
+     "calculatedTableId": "6",
+     "registrations": {
+      "HOME": 940842,
+      "VISITING": 940845
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "7",
+     "registrations": {
+      "HOME": 940843,
+      "VISITING": 940846
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "8",
+     "registrations": {
+      "HOME": 940844,
+      "VISITING": 940847
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "/team-frequencies/usbc_940816_2_1/13": [
+    {
+     "calculatedTableId": "6",
+     "registrations": {
+      "HOME": 940842,
+      "VISITING": 940845
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "7",
+     "registrations": {
+      "HOME": 940843,
+      "VISITING": 940846
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "8",
+     "registrations": {
+      "HOME": 940844,
+      "VISITING": 940847
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "/team-frequencies/usbc_940816_2_1/15": [
+    {
+     "calculatedTableId": "6",
+     "registrations": {
+      "HOME": 940842,
+      "VISITING": 940845
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "7",
+     "registrations": {
+      "HOME": 940843,
+      "VISITING": 940846
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "8",
+     "registrations": {
+      "HOME": 940844,
+      "VISITING": 940847
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "/team-frequencies/usbc_940816_2_1/16": [
+    {
+     "calculatedTableId": "6",
+     "registrations": {
+      "HOME": 940842,
+      "VISITING": 940845
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "7",
+     "registrations": {
+      "HOME": 940843,
+      "VISITING": 940846
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "8",
+     "registrations": {
+      "HOME": 940844,
+      "VISITING": 940847
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ]
+  },
+  "archive": {
+   "9": [
+    {
+     "calculatedTableId": "6",
+     "registrations": {
+      "HOME": 940842,
+      "VISITING": 940845
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "7",
+     "registrations": {
+      "HOME": 940843,
+      "VISITING": 940846
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "8",
+     "registrations": {
+      "HOME": 940844,
+      "VISITING": 940847
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "10": [
+    {
+     "calculatedTableId": "6",
+     "registrations": {
+      "HOME": 940842,
+      "VISITING": 940845
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "7",
+     "registrations": {
+      "HOME": 940843,
+      "VISITING": 940846
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "8",
+     "registrations": {
+      "HOME": 940844,
+      "VISITING": 940847
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "11": [
+    {
+     "calculatedTableId": "6",
+     "registrations": {
+      "HOME": 940842,
+      "VISITING": 940845
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "7",
+     "registrations": {
+      "HOME": 940843,
+      "VISITING": 940846
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "8",
+     "registrations": {
+      "HOME": 940844,
+      "VISITING": 940847
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "12": [
+    {
+     "calculatedTableId": "6",
+     "registrations": {
+      "HOME": 940842,
+      "VISITING": 940845
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "7",
+     "registrations": {
+      "HOME": 940843,
+      "VISITING": 940846
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "8",
+     "registrations": {
+      "HOME": 940844,
+      "VISITING": 940847
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "13": [
+    {
+     "calculatedTableId": "6",
+     "registrations": {
+      "HOME": 940842,
+      "VISITING": 940845
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "7",
+     "registrations": {
+      "HOME": 940843,
+      "VISITING": 940846
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "8",
+     "registrations": {
+      "HOME": 940844,
+      "VISITING": 940847
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "14": [
+    {
+     "calculatedTableId": "6",
+     "registrations": {
+      "HOME": 940842,
+      "VISITING": 940845
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "7",
+     "registrations": {
+      "HOME": 940843,
+      "VISITING": 940846
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "8",
+     "registrations": {
+      "HOME": 940844,
+      "VISITING": 940847
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "15": [
+    {
+     "calculatedTableId": "6",
+     "registrations": {
+      "HOME": 940842,
+      "VISITING": 940845
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "7",
+     "registrations": {
+      "HOME": 940843,
+      "VISITING": 940846
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "8",
+     "registrations": {
+      "HOME": 940844,
+      "VISITING": 940847
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "16": [
+    {
+     "calculatedTableId": "6",
+     "registrations": {
+      "HOME": 940842,
+      "VISITING": 940845
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "7",
+     "registrations": {
+      "HOME": 940843,
+      "VISITING": 940846
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "8",
+     "registrations": {
+      "HOME": 940844,
+      "VISITING": 940847
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ]
+  }
+ },
+ "usbc_940816_3_1": {
+  "snap": {
+   "/team-frequencies/usbc_940816_3_1/20": [
+    {
+     "calculatedTableId": "6",
+     "registrations": {
+      "HOME": 940842,
+      "VISITING": 940843
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "7",
+     "registrations": {
+      "HOME": 940844,
+      "VISITING": 940848
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "8",
+     "registrations": {
+      "HOME": 940845,
+      "VISITING": 940847
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "/team-frequencies/usbc_940816_3_1/18": [
+    {
+     "calculatedTableId": "6",
+     "registrations": {
+      "HOME": 940842,
+      "VISITING": 940843
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "7",
+     "registrations": {
+      "HOME": 940844,
+      "VISITING": 940848
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "8",
+     "registrations": {
+      "HOME": 940845,
+      "VISITING": 940847
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "/team-frequencies/usbc_940816_3_1/17": [
+    {
+     "calculatedTableId": "6",
+     "registrations": {
+      "HOME": 940842,
+      "VISITING": 940843
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "7",
+     "registrations": {
+      "HOME": 940844,
+      "VISITING": 940848
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "8",
+     "registrations": {
+      "HOME": 940845,
+      "VISITING": 940847
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "/registrations/usbc_940816_3_1": {
+    "registrations": [
+     {
+      "registrationId": 940842,
+      "name": "Brandon&nbsp;Wolpert - Ella&nbsp;Su - Lee&nbsp;Blocher - Zinnia&nbsp;Meyer",
+      "players": [
+       {
+        "playerId": 557835,
+        "name": "Brandon Wolpert",
+        "surname": "Wolpert",
+        "bye": false
+       },
+       {
+        "playerId": 557855,
+        "name": "Ella Su",
+        "surname": "Su",
+        "bye": false
+       },
+       {
+        "playerId": 557897,
+        "name": "Lee Blocher",
+        "surname": "Blocher",
+        "bye": false
+       },
+       {
+        "playerId": 557943,
+        "name": "Zinnia Meyer",
+        "surname": "Meyer",
+        "bye": false
+       }
+      ]
+     },
+     {
+      "registrationId": 940843,
+      "name": "Andrew&nbsp;Chen - Brian&nbsp;Zhang - Charlie&nbsp;Chen - Eric&nbsp;Xiao - Jeff&nbsp;Xiao - Kayden&nbsp;Ge",
+      "players": [
+       {
+        "playerId": 940625,
+        "name": "Andrew Chen",
+        "surname": "Chen",
+        "bye": false
+       },
+       {
+        "playerId": 437104,
+        "name": "Brian Zhang",
+        "surname": "Zhang",
+        "bye": false
+       },
+       {
+        "playerId": 557839,
+        "name": "Charlie Chen",
+        "surname": "Chen",
+        "bye": false
+       },
+       {
+        "playerId": 557861,
+        "name": "Eric Xiao",
+        "surname": "Xiao",
+        "bye": false
+       },
+       {
+        "playerId": 557875,
+        "name": "Jeff Xiao",
+        "surname": "Xiao",
+        "bye": false
+       },
+       {
+        "playerId": 557887,
+        "name": "Kayden Ge",
+        "surname": "Ge",
+        "bye": false
+       }
+      ]
+     },
+     {
+      "registrationId": 940844,
+      "name": "Alex&nbsp;Xu - Adam&nbsp;Hemmer - Brady&nbsp;Lin - Jackson&nbsp;Zhou",
+      "players": [
+       {
+        "playerId": 557821,
+        "name": "Alex Xu",
+        "surname": "Xu",
+        "bye": false
+       },
+       {
+        "playerId": 557813,
+        "name": "Adam Hemmer",
+        "surname": "Hemmer",
+        "bye": false
+       },
+       {
+        "playerId": 940631,
+        "name": "Brady Lin",
+        "surname": "Lin",
+        "bye": false
+       },
+       {
+        "playerId": 940647,
+        "name": "Jackson Zhou",
+        "surname": "Zhou",
+        "bye": false
+       }
+      ]
+     },
+     {
+      "registrationId": 940845,
+      "name": "Keith&nbsp;Lin - Kyle&nbsp;Lin - Michael&nbsp;Hoagland - Nathan&nbsp;Kasperkiewicz",
+      "players": [
+       {
+        "playerId": 557889,
+        "name": "Keith Lin",
+        "surname": "Lin",
+        "bye": false
+       },
+       {
+        "playerId": 557893,
+        "name": "Kyle Lin",
+        "surname": "Lin",
+        "bye": false
+       },
+       {
+        "playerId": 557907,
+        "name": "Michael Hoagland",
+        "surname": "Hoagland",
+        "bye": false
+       },
+       {
+        "playerId": 940833,
+        "name": "Nathan Kasperkiewicz",
+        "surname": "Kasperkiewicz",
+        "bye": false
+       }
+      ]
+     },
+     {
+      "registrationId": 940846,
+      "name": "Cameron&nbsp;Kubera - Elan&nbsp;Ravishankar - Jonathan&nbsp;Ben&nbsp;Melech - Lanhao&nbsp;Zhao",
+      "players": [
+       {
+        "playerId": 940633,
+        "name": "Cameron Kubera",
+        "surname": "Kubera",
+        "bye": false
+       },
+       {
+        "playerId": 940637,
+        "name": "Elan Ravishankar",
+        "surname": "Ravishankar",
+        "bye": false
+       },
+       {
+        "playerId": 940653,
+        "name": "Jonathan Ben Melech",
+        "surname": "Ben Melech",
+        "bye": false
+       },
+       {
+        "playerId": 940657,
+        "name": "Lanhao Zhao",
+        "surname": "Zhao",
+        "bye": false
+       }
+      ]
+     },
+     {
+      "registrationId": 940847,
+      "name": "Alex&nbsp;Shih - Fuyao&nbsp;Ling - Vasileios&nbsp;Savvas&nbsp;Vasilakis - Yuze&nbsp;Li",
+      "players": [
+       {
+        "playerId": 557819,
+        "name": "Alex Shih",
+        "surname": "Shih",
+        "bye": false
+       },
+       {
+        "playerId": 940639,
+        "name": "Fuyao Ling",
+        "surname": "Ling",
+        "bye": false
+       },
+       {
+        "playerId": 940681,
+        "name": "Vasileios Savvas Vasilakis",
+        "surname": "Vasilakis",
+        "bye": false
+       },
+       {
+        "playerId": 940689,
+        "name": "Yuze Li",
+        "surname": "Li",
+        "bye": false
+       }
+      ]
+     },
+     {
+      "registrationId": 940848,
+      "name": "James&nbsp;Fu - Jeffrey&nbsp;Zhang - Michael&nbsp;Yang - Sean&nbsp;Song - Steven&nbsp;Xing",
+      "players": [
+       {
+        "playerId": 557867,
+        "name": "James Fu",
+        "surname": "Fu",
+        "bye": false
+       },
+       {
+        "playerId": 940649,
+        "name": "Jeffrey Zhang",
+        "surname": "Zhang",
+        "bye": false
+       },
+       {
+        "playerId": 940661,
+        "name": "Michael Yang",
+        "surname": "Yang",
+        "bye": false
+       },
+       {
+        "playerId": 940673,
+        "name": "Sean Song",
+        "surname": "Song",
+        "bye": false
+       },
+       {
+        "playerId": 940679,
+        "name": "Steven Xing",
+        "surname": "Xing",
+        "bye": false
+       }
+      ]
+     },
+     {
+      "registrationId": 940970,
+      "name": "Bye1 - Bye2 - Bye3 - Bye4",
+      "players": [
+       {
+        "playerId": 122460,
+        "name": "Bye1",
+        "surname": "Bye1",
+        "bye": true
+       },
+       {
+        "playerId": 122461,
+        "name": "Bye2",
+        "surname": "Bye2",
+        "bye": true
+       },
+       {
+        "playerId": 122462,
+        "name": "Bye3",
+        "surname": "Bye3",
+        "bye": true
+       },
+       {
+        "playerId": 122463,
+        "name": "Bye4",
+        "surname": "Bye4",
+        "bye": true
+       }
+      ]
+     }
+    ],
+    "substitutes": []
+   },
+   "/team-frequencies/usbc_940816_3_1/19": [
+    {
+     "calculatedTableId": "6",
+     "registrations": {
+      "HOME": 940842,
+      "VISITING": 940843
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "7",
+     "registrations": {
+      "HOME": 940844,
+      "VISITING": 940848
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "8",
+     "registrations": {
+      "HOME": 940845,
+      "VISITING": 940847
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "/team-frequencies/usbc_940816_3_1/23": [
+    {
+     "calculatedTableId": "6",
+     "registrations": {
+      "HOME": 940842,
+      "VISITING": 940843
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "7",
+     "registrations": {
+      "HOME": 940844,
+      "VISITING": 940848
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "8",
+     "registrations": {
+      "HOME": 940845,
+      "VISITING": 940847
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "/team-frequencies/usbc_940816_3_1/24": [
+    {
+     "calculatedTableId": "6",
+     "registrations": {
+      "HOME": 940842,
+      "VISITING": 940843
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "7",
+     "registrations": {
+      "HOME": 940844,
+      "VISITING": 940848
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "8",
+     "registrations": {
+      "HOME": 940845,
+      "VISITING": 940847
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "/team-frequencies/usbc_940816_3_1/21": [
+    {
+     "calculatedTableId": "6",
+     "registrations": {
+      "HOME": 940842,
+      "VISITING": 940843
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "7",
+     "registrations": {
+      "HOME": 940844,
+      "VISITING": 940848
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "8",
+     "registrations": {
+      "HOME": 940845,
+      "VISITING": 940847
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "/team-frequencies/usbc_940816_3_1/22": [
+    {
+     "calculatedTableId": "6",
+     "registrations": {
+      "HOME": 940842,
+      "VISITING": 940843
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "7",
+     "registrations": {
+      "HOME": 940844,
+      "VISITING": 940848
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "8",
+     "registrations": {
+      "HOME": 940845,
+      "VISITING": 940847
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ]
+  },
+  "archive": {
+   "17": [
+    {
+     "calculatedTableId": "6",
+     "registrations": {
+      "HOME": 940842,
+      "VISITING": 940843
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "7",
+     "registrations": {
+      "HOME": 940844,
+      "VISITING": 940848
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "8",
+     "registrations": {
+      "HOME": 940845,
+      "VISITING": 940847
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "18": [
+    {
+     "calculatedTableId": "6",
+     "registrations": {
+      "HOME": 940842,
+      "VISITING": 940843
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "7",
+     "registrations": {
+      "HOME": 940844,
+      "VISITING": 940848
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "8",
+     "registrations": {
+      "HOME": 940845,
+      "VISITING": 940847
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "19": [
+    {
+     "calculatedTableId": "6",
+     "registrations": {
+      "HOME": 940842,
+      "VISITING": 940843
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "7",
+     "registrations": {
+      "HOME": 940844,
+      "VISITING": 940848
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "8",
+     "registrations": {
+      "HOME": 940845,
+      "VISITING": 940847
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "20": [
+    {
+     "calculatedTableId": "6",
+     "registrations": {
+      "HOME": 940842,
+      "VISITING": 940843
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "7",
+     "registrations": {
+      "HOME": 940844,
+      "VISITING": 940848
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "8",
+     "registrations": {
+      "HOME": 940845,
+      "VISITING": 940847
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "21": [
+    {
+     "calculatedTableId": "6",
+     "registrations": {
+      "HOME": 940842,
+      "VISITING": 940843
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "7",
+     "registrations": {
+      "HOME": 940844,
+      "VISITING": 940848
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "8",
+     "registrations": {
+      "HOME": 940845,
+      "VISITING": 940847
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "22": [
+    {
+     "calculatedTableId": "6",
+     "registrations": {
+      "HOME": 940842,
+      "VISITING": 940843
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "7",
+     "registrations": {
+      "HOME": 940844,
+      "VISITING": 940848
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "8",
+     "registrations": {
+      "HOME": 940845,
+      "VISITING": 940847
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "23": [
+    {
+     "calculatedTableId": "6",
+     "registrations": {
+      "HOME": 940842,
+      "VISITING": 940843
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "7",
+     "registrations": {
+      "HOME": 940844,
+      "VISITING": 940848
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "8",
+     "registrations": {
+      "HOME": 940845,
+      "VISITING": 940847
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "24": [
+    {
+     "calculatedTableId": "6",
+     "registrations": {
+      "HOME": 940842,
+      "VISITING": 940843
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "7",
+     "registrations": {
+      "HOME": 940844,
+      "VISITING": 940848
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "8",
+     "registrations": {
+      "HOME": 940845,
+      "VISITING": 940847
+     },
+     "round": 3,
+     "crossImp": true,
+     "openNsCross": 0.0,
+     "openEwCross": 0.0,
+     "closedNsCross": 0.0,
+     "closedEwCross": 0.0,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ]
+  }
+ },
+ "usbc_940803_2_1": {
+  "snap": {
+   "/team-frequencies/usbc_940803_2_1/15": [
+    {
+     "calculatedTableId": "1",
+     "registrations": {
+      "HOME": 941098,
+      "VISITING": 941101
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "2",
+     "registrations": {
+      "HOME": 941099,
+      "VISITING": 941104
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "3",
+     "registrations": {
+      "HOME": 941100,
+      "VISITING": 941105
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "4",
+     "registrations": {
+      "HOME": 941102,
+      "VISITING": 941108
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "5",
+     "registrations": {
+      "HOME": 941103,
+      "VISITING": 941107
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "/team-frequencies/usbc_940803_2_1/11": [
+    {
+     "calculatedTableId": "1",
+     "registrations": {
+      "HOME": 941098,
+      "VISITING": 941101
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "2",
+     "registrations": {
+      "HOME": 941099,
+      "VISITING": 941104
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "3",
+     "registrations": {
+      "HOME": 941100,
+      "VISITING": 941105
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "4",
+     "registrations": {
+      "HOME": 941102,
+      "VISITING": 941108
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "5",
+     "registrations": {
+      "HOME": 941103,
+      "VISITING": 941107
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "/team-frequencies/usbc_940803_2_1/18": [
+    {
+     "calculatedTableId": "1",
+     "registrations": {
+      "HOME": 941098,
+      "VISITING": 941101
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "2",
+     "registrations": {
+      "HOME": 941099,
+      "VISITING": 941104
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "3",
+     "registrations": {
+      "HOME": 941100,
+      "VISITING": 941105
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "4",
+     "registrations": {
+      "HOME": 941102,
+      "VISITING": 941108
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "5",
+     "registrations": {
+      "HOME": 941103,
+      "VISITING": 941107
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "/registrations/usbc_940803_2_1": {
+    "registrations": [
+     {
+      "registrationId": 941098,
+      "name": "Ava&nbsp;Donnellan - Caroline&nbsp;Zhao - Jasmine&nbsp;Bakhshi - Kyra&nbsp;Helmbold",
+      "players": [
+       {
+        "playerId": 179059,
+        "name": "Ava Donnellan",
+        "surname": "Donnellan",
+        "bye": false
+       },
+       {
+        "playerId": 178951,
+        "name": "Caroline Zhao",
+        "surname": "Zhao",
+        "bye": false
+       },
+       {
+        "playerId": 557869,
+        "name": "Jasmine Bakhshi",
+        "surname": "Bakhshi",
+        "bye": false
+       },
+       {
+        "playerId": 179073,
+        "name": "Kyra Helmbold",
+        "surname": "Helmbold",
+        "bye": false
+       }
+      ]
+     },
+     {
+      "registrationId": 941099,
+      "name": "Jack&nbsp;Boge - Jonathan&nbsp;Yue - Philip&nbsp;Wang - Rory&nbsp;Xiao",
+      "players": [
+       {
+        "playerId": 178955,
+        "name": "Jack Boge",
+        "surname": "Boge",
+        "bye": false
+       },
+       {
+        "playerId": 178959,
+        "name": "Jonathan Yue",
+        "surname": "Yue",
+        "bye": false
+       },
+       {
+        "playerId": 178941,
+        "name": "Philip Wang",
+        "surname": "Wang",
+        "bye": false
+       },
+       {
+        "playerId": 178963,
+        "name": "Rory Xiao",
+        "surname": "Xiao",
+        "bye": false
+       }
+      ]
+     },
+     {
+      "registrationId": 941100,
+      "name": "Haoqing&nbsp;Chen - Mil&nbsp;Xu - Virginia&nbsp;Fu - Yizhou&nbsp;Liu",
+      "players": [
+       {
+        "playerId": 940643,
+        "name": "Haoqing Chen",
+        "surname": "Chen",
+        "bye": false
+       },
+       {
+        "playerId": 940665,
+        "name": "Mil Xu",
+        "surname": "Xu",
+        "bye": false
+       },
+       {
+        "playerId": 940683,
+        "name": "Virginia Fu",
+        "surname": "Fu",
+        "bye": false
+       },
+       {
+        "playerId": 940685,
+        "name": "Yizhou Liu",
+        "surname": "Liu",
+        "bye": false
+       }
+      ]
+     },
+     {
+      "registrationId": 941101,
+      "name": "Helen&nbsp;Chow - Ivy&nbsp;Cheng - Kai&nbsp;Eckert - Katie&nbsp;Hwang - Matthew&nbsp;Rippin - Nicole&nbsp;Qian",
+      "players": [
+       {
+        "playerId": 179077,
+        "name": "Helen Chow",
+        "surname": "Chow",
+        "bye": false
+       },
+       {
+        "playerId": 940645,
+        "name": "Ivy Cheng",
+        "surname": "Cheng",
+        "bye": false
+       },
+       {
+        "playerId": 178907,
+        "name": "Kai Eckert",
+        "surname": "Eckert",
+        "bye": false
+       },
+       {
+        "playerId": 179081,
+        "name": "Katie Hwang",
+        "surname": "Hwang",
+        "bye": false
+       },
+       {
+        "playerId": 178897,
+        "name": "Matthew Rippin",
+        "surname": "Rippin",
+        "bye": false
+       },
+       {
+        "playerId": 179083,
+        "name": "Nicole Qian",
+        "surname": "Qian",
+        "bye": false
+       }
+      ]
+     },
+     {
+      "registrationId": 941102,
+      "name": "Alexander&nbsp;Osborn - Alexandra&nbsp;Deschenes - Sarah&nbsp;Craig - Sivan&nbsp;Garteiz",
+      "players": [
+       {
+        "playerId": 940623,
+        "name": "Alexander Osborn",
+        "surname": "Osborn",
+        "bye": false
+       },
+       {
+        "playerId": 557823,
+        "name": "Alexandra Deschenes",
+        "surname": "Deschenes",
+        "bye": false
+       },
+       {
+        "playerId": 940671,
+        "name": "Sarah Craig",
+        "surname": "Craig",
+        "bye": false
+       },
+       {
+        "playerId": 940675,
+        "name": "Sivan Garteiz",
+        "surname": "Garteiz",
+        "bye": false
+       }
+      ]
+     },
+     {
+      "registrationId": 941103,
+      "name": "Arthur&nbsp;Gong - Brandon&nbsp;Ge - Michael&nbsp;Haas - Nathan&nbsp;Gong - Sam&nbsp;Pahk",
+      "players": [
+       {
+        "playerId": 178915,
+        "name": "Arthur Gong",
+        "surname": "Gong",
+        "bye": false
+       },
+       {
+        "playerId": 557833,
+        "name": "Brandon Ge",
+        "surname": "Ge",
+        "bye": false
+       },
+       {
+        "playerId": 178911,
+        "name": "Michael Haas",
+        "surname": "Haas",
+        "bye": false
+       },
+       {
+        "playerId": 178921,
+        "name": "Nathan Gong",
+        "surname": "Gong",
+        "bye": false
+       },
+       {
+        "playerId": 178913,
+        "name": "Sam Pahk",
+        "surname": "Pahk",
+        "bye": false
+       }
+      ]
+     },
+     {
+      "registrationId": 941104,
+      "name": "Alex&nbsp;Han - Chase&nbsp;Lefevre - Justin&nbsp;Turcotte - Stephen&nbsp;Viray",
+      "players": [
+       {
+        "playerId": 940621,
+        "name": "Alex Han",
+        "surname": "Han",
+        "bye": false
+       },
+       {
+        "playerId": 940635,
+        "name": "Chase Lefevre",
+        "surname": "Lefevre",
+        "bye": false
+       },
+       {
+        "playerId": 940655,
+        "name": "Justin Turcotte",
+        "surname": "Turcotte",
+        "bye": false
+       },
+       {
+        "playerId": 940677,
+        "name": "Stephen Viray",
+        "surname": "Viray",
+        "bye": false
+       }
+      ]
+     },
+     {
+      "registrationId": 941105,
+      "name": "Hank&nbsp;Hsu - Jonah&nbsp;McDonald - Michael&nbsp;Zheng - Yuhan&nbsp;Li",
+      "players": [
+       {
+        "playerId": 940641,
+        "name": "Hank Hsu",
+        "surname": "Hsu",
+        "bye": false
+       },
+       {
+        "playerId": 940651,
+        "name": "Jonah McDonald",
+        "surname": "McDonald",
+        "bye": false
+       },
+       {
+        "playerId": 940663,
+        "name": "Michael Zheng",
+        "surname": "Zheng",
+        "bye": false
+       },
+       {
+        "playerId": 940687,
+        "name": "Yuhan Li",
+        "surname": "Li",
+        "bye": false
+       }
+      ]
+     },
+     {
+      "registrationId": 941106,
+      "name": "Boren&nbsp;Guan - Bo-yu&nbsp;Liao - Mohan&nbsp;Xu - Zihao&nbsp;Sun",
+      "players": [
+       {
+        "playerId": 940627,
+        "name": "Boren Guan",
+        "surname": "Guan",
+        "bye": false
+       },
+       {
+        "playerId": 940629,
+        "name": "Bo-yu Liao",
+        "surname": "Liao",
+        "bye": false
+       },
+       {
+        "playerId": 940667,
+        "name": "Mohan Xu",
+        "surname": "Xu",
+        "bye": false
+       },
+       {
+        "playerId": 557941,
+        "name": "Zihao Sun",
+        "surname": "Sun",
+        "bye": false
+       }
+      ]
+     },
+     {
+      "registrationId": 941107,
+      "name": "Avery&nbsp;Silverstein - Ethan&nbsp;Derman - Michael&nbsp;Hu - Michael&nbsp;Xu",
+      "players": [
+       {
+        "playerId": 178949,
+        "name": "Avery Silverstein",
+        "surname": "Silverstein",
+        "bye": false
+       },
+       {
+        "playerId": 178905,
+        "name": "Ethan Derman",
+        "surname": "Derman",
+        "bye": false
+       },
+       {
+        "playerId": 178961,
+        "name": "Michael Hu",
+        "surname": "Hu",
+        "bye": false
+       },
+       {
+        "playerId": 2563,
+        "name": "Michael Xu",
+        "surname": "Xu",
+        "bye": false
+       }
+      ]
+     },
+     {
+      "registrationId": 941108,
+      "name": "Lixin&nbsp;Zheng - Michael&nbsp;He - Vasisht&nbsp;Ganesh - Weilong&nbsp;Shen",
+      "players": [
+       {
+        "playerId": 557901,
+        "name": "Lixin Zheng",
+        "surname": "Zheng",
+        "bye": false
+       },
+       {
+        "playerId": 940659,
+        "name": "Michael He",
+        "surname": "He",
+        "bye": false
+       },
+       {
+        "playerId": 557929,
+        "name": "Vasisht Ganesh",
+        "surname": "Ganesh",
+        "bye": false
+       },
+       {
+        "playerId": 557931,
+        "name": "Weilong Shen",
+        "surname": "Shen",
+        "bye": false
+       }
+      ]
+     },
+     {
+      "registrationId": 941241,
+      "name": "Bye1 - Bye2 - Bye3 - Bye4",
+      "players": [
+       {
+        "playerId": 122460,
+        "name": "Bye1",
+        "surname": "Bye1",
+        "bye": true
+       },
+       {
+        "playerId": 122461,
+        "name": "Bye2",
+        "surname": "Bye2",
+        "bye": true
+       },
+       {
+        "playerId": 122462,
+        "name": "Bye3",
+        "surname": "Bye3",
+        "bye": true
+       },
+       {
+        "playerId": 122463,
+        "name": "Bye4",
+        "surname": "Bye4",
+        "bye": true
+       }
+      ]
+     }
+    ],
+    "substitutes": []
+   },
+   "/team-frequencies/usbc_940803_2_1/14": [
+    {
+     "calculatedTableId": "1",
+     "registrations": {
+      "HOME": 941098,
+      "VISITING": 941101
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "2",
+     "registrations": {
+      "HOME": 941099,
+      "VISITING": 941104
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "3",
+     "registrations": {
+      "HOME": 941100,
+      "VISITING": 941105
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "4",
+     "registrations": {
+      "HOME": 941102,
+      "VISITING": 941108
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "5",
+     "registrations": {
+      "HOME": 941103,
+      "VISITING": 941107
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "/team-frequencies/usbc_940803_2_1/17": [
+    {
+     "calculatedTableId": "1",
+     "registrations": {
+      "HOME": 941098,
+      "VISITING": 941101
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "2",
+     "registrations": {
+      "HOME": 941099,
+      "VISITING": 941104
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "3",
+     "registrations": {
+      "HOME": 941100,
+      "VISITING": 941105
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "4",
+     "registrations": {
+      "HOME": 941102,
+      "VISITING": 941108
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "5",
+     "registrations": {
+      "HOME": 941103,
+      "VISITING": 941107
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "/team-frequencies/usbc_940803_2_1/12": [
+    {
+     "calculatedTableId": "1",
+     "registrations": {
+      "HOME": 941098,
+      "VISITING": 941101
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "2",
+     "registrations": {
+      "HOME": 941099,
+      "VISITING": 941104
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "3",
+     "registrations": {
+      "HOME": 941100,
+      "VISITING": 941105
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "4",
+     "registrations": {
+      "HOME": 941102,
+      "VISITING": 941108
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "5",
+     "registrations": {
+      "HOME": 941103,
+      "VISITING": 941107
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "/team-frequencies/usbc_940803_2_1/16": [
+    {
+     "calculatedTableId": "1",
+     "registrations": {
+      "HOME": 941098,
+      "VISITING": 941101
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "2",
+     "registrations": {
+      "HOME": 941099,
+      "VISITING": 941104
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "3",
+     "registrations": {
+      "HOME": 941100,
+      "VISITING": 941105
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "4",
+     "registrations": {
+      "HOME": 941102,
+      "VISITING": 941108
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "5",
+     "registrations": {
+      "HOME": 941103,
+      "VISITING": 941107
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "/team-frequencies/usbc_940803_2_1/13": [
+    {
+     "calculatedTableId": "1",
+     "registrations": {
+      "HOME": 941098,
+      "VISITING": 941101
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "2",
+     "registrations": {
+      "HOME": 941099,
+      "VISITING": 941104
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "3",
+     "registrations": {
+      "HOME": 941100,
+      "VISITING": 941105
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "4",
+     "registrations": {
+      "HOME": 941102,
+      "VISITING": 941108
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "5",
+     "registrations": {
+      "HOME": 941103,
+      "VISITING": 941107
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "/team-frequencies/usbc_940803_2_1/19": [
+    {
+     "calculatedTableId": "1",
+     "registrations": {
+      "HOME": 941098,
+      "VISITING": 941101
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "2",
+     "registrations": {
+      "HOME": 941099,
+      "VISITING": 941104
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "3",
+     "registrations": {
+      "HOME": 941100,
+      "VISITING": 941105
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "4",
+     "registrations": {
+      "HOME": 941102,
+      "VISITING": 941108
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "5",
+     "registrations": {
+      "HOME": 941103,
+      "VISITING": 941107
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "/team-frequencies/usbc_940803_2_1/20": [
+    {
+     "calculatedTableId": "1",
+     "registrations": {
+      "HOME": 941098,
+      "VISITING": 941101
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "2",
+     "registrations": {
+      "HOME": 941099,
+      "VISITING": 941104
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "3",
+     "registrations": {
+      "HOME": 941100,
+      "VISITING": 941105
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "4",
+     "registrations": {
+      "HOME": 941102,
+      "VISITING": 941108
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "5",
+     "registrations": {
+      "HOME": 941103,
+      "VISITING": 941107
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ]
+  },
+  "archive": {
+   "11": [
+    {
+     "calculatedTableId": "1",
+     "registrations": {
+      "HOME": 941098,
+      "VISITING": 941101
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "2",
+     "registrations": {
+      "HOME": 941099,
+      "VISITING": 941104
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "3",
+     "registrations": {
+      "HOME": 941100,
+      "VISITING": 941105
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "4",
+     "registrations": {
+      "HOME": 941102,
+      "VISITING": 941108
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "5",
+     "registrations": {
+      "HOME": 941103,
+      "VISITING": 941107
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "12": [
+    {
+     "calculatedTableId": "1",
+     "registrations": {
+      "HOME": 941098,
+      "VISITING": 941101
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "2",
+     "registrations": {
+      "HOME": 941099,
+      "VISITING": 941104
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "3",
+     "registrations": {
+      "HOME": 941100,
+      "VISITING": 941105
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "4",
+     "registrations": {
+      "HOME": 941102,
+      "VISITING": 941108
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "5",
+     "registrations": {
+      "HOME": 941103,
+      "VISITING": 941107
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "13": [
+    {
+     "calculatedTableId": "1",
+     "registrations": {
+      "HOME": 941098,
+      "VISITING": 941101
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "2",
+     "registrations": {
+      "HOME": 941099,
+      "VISITING": 941104
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "3",
+     "registrations": {
+      "HOME": 941100,
+      "VISITING": 941105
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "4",
+     "registrations": {
+      "HOME": 941102,
+      "VISITING": 941108
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "5",
+     "registrations": {
+      "HOME": 941103,
+      "VISITING": 941107
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "14": [
+    {
+     "calculatedTableId": "1",
+     "registrations": {
+      "HOME": 941098,
+      "VISITING": 941101
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "2",
+     "registrations": {
+      "HOME": 941099,
+      "VISITING": 941104
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "3",
+     "registrations": {
+      "HOME": 941100,
+      "VISITING": 941105
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "4",
+     "registrations": {
+      "HOME": 941102,
+      "VISITING": 941108
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "5",
+     "registrations": {
+      "HOME": 941103,
+      "VISITING": 941107
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "15": [
+    {
+     "calculatedTableId": "1",
+     "registrations": {
+      "HOME": 941098,
+      "VISITING": 941101
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "2",
+     "registrations": {
+      "HOME": 941099,
+      "VISITING": 941104
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "3",
+     "registrations": {
+      "HOME": 941100,
+      "VISITING": 941105
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "4",
+     "registrations": {
+      "HOME": 941102,
+      "VISITING": 941108
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "5",
+     "registrations": {
+      "HOME": 941103,
+      "VISITING": 941107
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "16": [
+    {
+     "calculatedTableId": "1",
+     "registrations": {
+      "HOME": 941098,
+      "VISITING": 941101
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "2",
+     "registrations": {
+      "HOME": 941099,
+      "VISITING": 941104
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "3",
+     "registrations": {
+      "HOME": 941100,
+      "VISITING": 941105
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "4",
+     "registrations": {
+      "HOME": 941102,
+      "VISITING": 941108
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "5",
+     "registrations": {
+      "HOME": 941103,
+      "VISITING": 941107
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "17": [
+    {
+     "calculatedTableId": "1",
+     "registrations": {
+      "HOME": 941098,
+      "VISITING": 941101
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "2",
+     "registrations": {
+      "HOME": 941099,
+      "VISITING": 941104
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "3",
+     "registrations": {
+      "HOME": 941100,
+      "VISITING": 941105
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "4",
+     "registrations": {
+      "HOME": 941102,
+      "VISITING": 941108
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "5",
+     "registrations": {
+      "HOME": 941103,
+      "VISITING": 941107
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "18": [
+    {
+     "calculatedTableId": "1",
+     "registrations": {
+      "HOME": 941098,
+      "VISITING": 941101
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "2",
+     "registrations": {
+      "HOME": 941099,
+      "VISITING": 941104
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "3",
+     "registrations": {
+      "HOME": 941100,
+      "VISITING": 941105
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "4",
+     "registrations": {
+      "HOME": 941102,
+      "VISITING": 941108
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "5",
+     "registrations": {
+      "HOME": 941103,
+      "VISITING": 941107
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "19": [
+    {
+     "calculatedTableId": "1",
+     "registrations": {
+      "HOME": 941098,
+      "VISITING": 941101
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "2",
+     "registrations": {
+      "HOME": 941099,
+      "VISITING": 941104
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "3",
+     "registrations": {
+      "HOME": 941100,
+      "VISITING": 941105
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "4",
+     "registrations": {
+      "HOME": 941102,
+      "VISITING": 941108
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "5",
+     "registrations": {
+      "HOME": 941103,
+      "VISITING": 941107
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ],
+   "20": [
+    {
+     "calculatedTableId": "1",
+     "registrations": {
+      "HOME": 941098,
+      "VISITING": 941101
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "2",
+     "registrations": {
+      "HOME": 941099,
+      "VISITING": 941104
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "3",
+     "registrations": {
+      "HOME": 941100,
+      "VISITING": 941105
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "4",
+     "registrations": {
+      "HOME": 941102,
+      "VISITING": 941108
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    },
+    {
+     "calculatedTableId": "5",
+     "registrations": {
+      "HOME": 941103,
+      "VISITING": 941107
+     },
+     "round": 2,
+     "crossImp": false,
+     "status": "NORMAL",
+     "jury": false,
+     "openReplay": false,
+     "closedReplay": false
+    }
+   ]
+  }
+ }
+}
