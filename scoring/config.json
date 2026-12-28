@@ -10,7 +10,7 @@
     "u26": {
       "type": "teams",
       "label": "U26",
-      "tournament": "2026 Junior USBC",
+      "tournament": "2026 JUSBC",
       "usa1_teams": 4,
       "bye_vp": 10.0,
       "ko_stages": [
@@ -68,7 +68,7 @@
     "u21": {
       "type": "teams",
       "label": "U21",
-      "tournament": "2026 Junior USBC",
+      "tournament": "2026 JUSBC",
       "usa1_teams": 4,
       "bye_vp": 10.0,
       "ko_stages": [
@@ -126,7 +126,7 @@
         }
       ],
       "find": {
-        "tournament": "2026 Junior USBC",
+        "tournament": "2026 JUSBC",
         "event": "U16"
       }
     },
@@ -141,7 +141,7 @@
         }
       ],
       "find": {
-        "tournament": "2026 Junior USBC",
+        "tournament": "2026 JUSBC",
         "event": "U26W"
       }
     }
@@ -150,6 +150,6 @@
     "tournament": "2026 Junior Camp Training"
   },
   "boards": {
-    "tournament": "2026 Junior USBC"
+    "tournament": "2026 JUSBC"
   }
 }
