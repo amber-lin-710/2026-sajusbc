@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261228035500">
+<meta name="build" content="20261228040500">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -440,8 +440,11 @@ table.fq.cres td .ctm span { white-space: nowrap; }
 table.fq.cres tr.win td { background: color-mix(in srgb, var(--ink) 6%, var(--surface)); }
 table.fq.cres tr.win td.tot { font-weight: 800; }
 table.fq.cres td.tot { font-size: 15px; font-weight: 600; }
-table.fq.cres td.ccard { vertical-align: middle; }
-table.fq.cres tr.cardrow > td { background: var(--head); padding: 10px; text-align: left; }
+table.fq.cres td.mt span { display: block; margin-bottom: 6px; font-weight: 600; }
+.cmgrid { display: grid; grid-template-columns: repeat(2, max-content); gap: 14px; align-items: start; }
+@media (max-width: 1000px) { .cmgrid { grid-template-columns: minmax(0, 1fr); } }
+.ccardbox { display: grid; gap: 8px; margin-top: 6px; }
+.ccardbox h4 { margin: 0; font-size: 15px; display: flex; align-items: center; gap: 10px; }
 table.fq tr.ctot td { font-weight: 700; border-top: 2px solid var(--rule); }
 .cfq, .cbd { border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 4px 10px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
 .cfq[aria-expanded="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
@@ -1417,15 +1420,19 @@ function campResults(v) {
   // Score card of one match: both rooms on every board
   const tricks = (x) => x && x[0] && !/^pass/i.test(x[0]) && x[3] !== null && x[3] !== undefined ? Number(x[0][0]) + 6 + Number(x[3]) : "";
   const roomCells = (x) => x ? `<td class="rm">${contractHtml(x[0])}${declHtml(x[1])}</td><td>${leadHtml(x[2])}</td><td>${tricks(x)}</td><td>${signed(x[4])}</td>` : `<td class="rm"></td><td></td><td></td><td></td>`;
-  const scoreCard = (m) => `<tr class="cardrow"><td colspan="5"><div class="tblwrap fqw"><table class="fq cx"><thead><tr><th rowspan="2">Board</th><th colspan="4" class="rm">Open room (table ${m.open})</th><th colspan="4" class="rm">Closed room (table ${m.closed})</th><th colspan="2" class="rm">IMPs</th></tr><tr><th class="rm">Contract</th><th>Lead</th><th>Tricks</th><th>N-S</th><th class="rm">Contract</th><th>Lead</th><th>Tricks</th><th>N-S</th><th class="rm">Team 1</th><th>Team 2</th></tr></thead><tbody>${
+  // Score card of the open match: shown full width under the two columns
+  const scoreCard = (m) => `<div class="ccardbox"><h4>Score card · Tables ${m.open} &amp; ${m.closed} <button type="button" class="cfq" data-card="${m.open}">Hide</button></h4><div class="tblwrap fqw"><table class="fq cx"><thead><tr><th rowspan="2">Board</th><th colspan="4" class="rm">Open room (table ${m.open})</th><th colspan="4" class="rm">Closed room (table ${m.closed})</th><th colspan="2" class="rm">IMPs</th></tr><tr><th class="rm">Contract</th><th>Lead</th><th>Tricks</th><th>N-S</th><th class="rm">Contract</th><th>Lead</th><th>Tricks</th><th>N-S</th><th class="rm" title="${esc(m.t1.map((p) => p.join(" & ")).join(", "))}">Open N-S team</th><th title="${esc(m.t2.map((p) => p.join(" & ")).join(", "))}">Open E-W team</th></tr></thead><tbody>${
     BN.map((n) => `<tr class="sc"><td><button type="button" class="cbd" data-b="${n}" title="Show board ${n}">${n}</button></td>${roomCells(T[m.open].b[n])}${roomCells(T[m.closed].b[n])}<td class="rm">${m.bd[n] > 0 ? m.bd[n] : ""}</td><td>${m.bd[n] < 0 ? -m.bd[n] : ""}</td></tr>`).join("")
-  }<tr class="sc ctot"><td class="l" colspan="9">Total</td><td class="rm">${m.a}</td><td>${m.b}</td></tr></tbody></table></div></td></tr>`;
-  const matchRows = mine.map((m) => {
+  }<tr class="sc ctot"><td class="l" colspan="9">Total</td><td class="rm">${m.a}</td><td>${m.b}</td></tr></tbody></table></div></div>`;
+  // Each match: tables and score card button, then the two teams with their IMPs
+  const matchRows = (list) => list.map((m) => {
     const w1 = m.a > m.b, w2 = m.b > m.a, open = st.card === m.open;
-    return `<tr class="m1${w1 ? " win" : ""}"><td class="l" rowspan="2">${tablesTxt(m)}</td><td class="l">${teamTxt(m.t1)}</td><td class="tot">${m.a}</td><td rowspan="2" class="ccard"><button type="button" class="cfq" data-card="${m.open}" aria-expanded="${open}">${open ? "Hide" : "Score card"}</button></td></tr>
-      <tr class="m2${w2 ? " win" : ""}"><td class="l">${teamTxt2(m.t2)}</td><td class="tot">${m.b}</td></tr>${open ? scoreCard(m) : ""}`;
+    return `<tr class="m1${w1 ? " win" : ""}"><td class="l mt" rowspan="2"><span>${tablesTxt(m)}</span><button type="button" class="cfq" data-card="${m.open}" aria-expanded="${open}">${open ? "Hide" : "Score card"}</button></td><td class="l">${teamTxt(m.t1)}</td><td class="tot">${m.a}</td></tr>
+      <tr class="m2${w2 ? " win" : ""}"><td class="l">${teamTxt2(m.t2)}</td><td class="tot">${m.b}</td></tr>`;
   }).join("");
-  const matchTable = `<div class="fqbox"><div class="tblwrap fqw"><table class="fq cx cres"><thead><tr><th class="l">Match</th><th class="l">Team</th><th>IMPs</th><th></th></tr></thead><tbody>${matchRows || `<tr><td colspan="4" class="na">No players match.</td></tr>`}</tbody></table></div></div>`;
+  const half = (list) => `<div class="tblwrap fqw"><table class="fq cx cres"><thead><tr><th class="l">Match</th><th class="l">Team</th><th>IMPs</th></tr></thead><tbody>${matchRows(list)}</tbody></table></div>`;
+  const cut = Math.ceil(mine.length / 2), openM = mine.find((m) => m.open === st.card);
+  const matchTable = mine.length ? `<div class="cmgrid">${half(mine.slice(0, cut))}${mine.length > 1 ? half(mine.slice(cut)) : ""}</div>${openM ? scoreCard(openM) : ""}` : `<p class="na">No players match.</p>`;
   // Boards: the deal, then every table's result
   const bn = BN.includes(Number(st.board)) ? Number(st.board) : BN[0], deal = C.deals[bn];
   const nav = `<div class="bnav">${BN.map((n) => `<button data-b="${n}"${n === bn ? ' aria-current="true"' : ""}>${n}</button>`).join("")}</div>`;
@@ -1454,7 +1461,7 @@ function campResults(v) {
   const rerender = () => campResults(v);
   v.querySelector("#crq").addEventListener("input", (e) => { st.q = e.target.value; const pos = e.target.selectionStart; rerender(); const i = v.querySelector("#crq"); i.focus(); try { i.setSelectionRange(pos, pos); } catch {} });
   v.querySelector("#crclear").addEventListener("click", () => { st.q = ""; rerender(); });
-  v.querySelectorAll("[data-card]").forEach((b) => b.addEventListener("click", () => { const k = Number(b.dataset.card); st.card = st.card === k ? null : k; rerender(); }));
+  v.querySelectorAll("[data-card]").forEach((b) => b.addEventListener("click", () => { const k = Number(b.dataset.card); st.card = st.card === k ? null : k; rerender(); if (st.card) v.querySelector(".ccardbox")?.scrollIntoView({ block: "nearest" }); }));
   const goBoard = (n) => { st.board = n; rerender(); v.querySelector("#crboards").scrollIntoView({ block: "start" }); };
   v.querySelectorAll(".bnav [data-b]").forEach((b) => b.addEventListener("click", () => { st.board = Number(b.dataset.b); rerender(); }));
   v.querySelectorAll(".cbd").forEach((b) => b.addEventListener("click", () => goBoard(Number(b.dataset.b))));
