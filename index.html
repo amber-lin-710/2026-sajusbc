@@ -1312,7 +1312,27 @@ const MENTORS = ["Tom Carmichael", "Chris Chen", "Steve Chen", "Will Duan", "Cor
 const CAMP_TABS = [
   { id: "coaching", slug: "partnership", name: "U21/U26 Partnership Coaching", sub: "Groups and mentors" },
   { id: "results", slug: "practice-results", name: "U21/U26 Practice Match Results", sub: "Scores and boards" },
+  { id: "materials", slug: "materials", name: "Materials", sub: "Handouts and slides" },
 ];
+// Links to the files in the 2026 SAJUSBC Shared Folder on Google Drive
+const DRIVE = (id) => `https://drive.google.com/file/d/${id}/view`;
+const CAMP_MATERIALS = [
+  { h: "Lectures", items: [
+    { n: "Non-technical Plays & Falsecards", m: "Slides (PDF)", url: DRIVE("1QjR5zVYu9-IA58qLlUECfsM_PVqutdt7") },
+  ] },
+  { h: "Partnership discussion", items: [
+    { n: "U21/U26 Leads & Carding: Partnership Discussion Guide", m: "PDF", url: DRIVE("1fSoqly3Q3oIE1PaMom1USsN_JF9feNvu") },
+  ] },
+  { h: "Match Game exercises", items: [
+    { n: "Match Game: U21/U26", m: "PDF", url: DRIVE("1NWbrztsNzVyFq9PAjf-dc-R5vwOrbnYT") },
+    { n: "Match Game: U21/U26 Bonus", m: "PDF", url: DRIVE("1dVMYv9sKOmfpS-GtRIGKFtiVonCtNEEO") },
+    { n: "Match Game: Strong Club", m: "PDF", url: DRIVE("1UvAjc_FP53sec8vJyHqfaDh_IjI8XuBV") },
+    { n: "Match Game: Strong Diamond", m: "PDF", url: DRIVE("1DRXkgphVGkf2TXvpDnMIQ8RwfiJ-WWNB") },
+  ] },
+];
+function campMaterials(v) {
+  v.innerHTML = CAMP_MATERIALS.map((g) => `<section class="gsec"><h3>${icon("doc")} ${esc(g.h)}</h3><div class="gitems">${g.items.map((it) => `<div class="gitem"><h4><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.n)}</a></h4><span class="meta">${esc(it.m)}</span></div>`).join("")}</div></section>`).join("");
+}
 // Address of each sub-tab: #camp-partnership, #camp-practice-results (old #camp-practice-match links open the results)
 const campHash = (id) => "camp-" + CAMP_TABS.find((t) => t.id === id).slug;
 let csub = (() => { const h = location.hash.slice(1).replace(/^camp-/, "").replace(/^practice-match$/, "practice-results"), t = CAMP_TABS.find((x) => x.slug === h); return t ? t.id : CAMP_TABS.some((t) => t.id === store.get("sajusbc-csub")) ? store.get("sajusbc-csub") : "coaching"; })();
@@ -1343,10 +1363,11 @@ function renderCamp() {
   const C = window.CAMP || { coaching: [], practice: [] };
   document.getElementById("chead").innerHTML = `<h2>${icon("camp")} Training Camp</h2>${csub === "results" ? "<p>Results of the U21 and Mitch Dunitz U26 practice match on Sunday, December 27.</p>" : ""}`;
   const nav = document.getElementById("ccats");
-  const count = (id) => id === "coaching" ? `${C.coaching.length} groups` : id === "results" ? (window.CAMP_RESULTS ? `${window.CAMP_RESULTS.matches.length} matches · ${window.CAMP_RESULTS.boards.length} boards` : "Coming soon") : `${new Set(C.practice.map((t) => t.match)).size} matches`;
-  nav.innerHTML = CAMP_TABS.map((t) => `<button class="tab" role="tab" aria-selected="${t.id === csub}" data-id="${t.id}" style="--c:var(--ink)"><i aria-hidden="true">${icon(t.id === "coaching" ? "people" : t.id === "results" ? "trophy" : "match")}</i><b>${t.name}</b><span>${count(t.id)}</span></button>`).join("");
+  const count = (id) => id === "materials" ? `${CAMP_MATERIALS.reduce((n, g) => n + g.items.length, 0)} files` : id === "coaching" ? `${C.coaching.length} groups` : id === "results" ? (window.CAMP_RESULTS ? `${window.CAMP_RESULTS.matches.length} matches · ${window.CAMP_RESULTS.boards.length} boards` : "Coming soon") : `${new Set(C.practice.map((t) => t.match)).size} matches`;
+  nav.innerHTML = CAMP_TABS.map((t) => `<button class="tab" role="tab" aria-selected="${t.id === csub}" data-id="${t.id}" style="--c:var(--ink)"><i aria-hidden="true">${icon(t.id === "coaching" ? "people" : t.id === "results" ? "trophy" : t.id === "materials" ? "doc" : "match")}</i><b>${t.name}</b><span>${count(t.id)}</span></button>`).join("");
   nav.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => { csub = b.dataset.id; store.set("sajusbc-csub", csub); try { history.replaceState(null, "", "#" + campHash(csub)); } catch {} renderCamp(); }));
   if (csub === "results") return campResults(document.getElementById("cview"));
+  if (csub === "materials") return campMaterials(document.getElementById("cview"));
   const st = cstate[csub], rows = campRows(csub);
   const mentors = [...new Set(rows.map((r) => r.mentor))].sort((a, b) => a === UNASSIGNED ? 1 : b === UNASSIGNED ? -1 : a.split(" ").pop().localeCompare(b.split(" ").pop()) || a.localeCompare(b));
   const matches = [...new Set(rows.map((r) => r.match).filter(Boolean))].sort();
