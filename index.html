@@ -2175,7 +2175,7 @@ function liveResults(ev) {
   const prelim = RR && !RR.complete && (playing || finalRounds) ? `<div class="prelim">Prelim: 30-min delay. ${finalRounds} round${finalRounds === 1 ? "" : "s"} final.${playing ? ` ${ord(inPlay)} round in progress.` : ""}</div>` : "";
   const intro = RR && LIVE.updated ? `Last updated ${ptTime(LIVE.updated)} Pacific. Hover over or tap a team name to see its players.` : "Results will be posted here during the event. Hover over or tap a team name to see its players.";
   const links = RR && RR.links && RR.links.length ? linkChips([{ label: "LoveBridge", url: RR.links[RR.links.length - 1].url, kind: "lb" }]) : tbdLinks;
-  return `<div class="rhead"><h2>${suit(ev)}${EVENTS[ev].name} Teams</h2><p>${intro}</p></div>${TEAMS_NOTICE ? `<div class="prelim notice">${esc(TEAMS_NOTICE)}</div>` : ""}
+  return `<div class="rhead"><h2>${suit(ev)}${EVENTS[ev].name} Teams</h2><p>${intro}</p></div>${TEAMS_NOTICE ? `<div class="prelim rnotice">${esc(TEAMS_NOTICE)}</div>` : ""}
     <section class="rsec"><h3>${icon("match")}Round robin</h3>${prelim}${D ? `<div class="rrstack">${rrRoundsTable(D, roster, live)}${key}${drawTable(ev, D, roster, playing ? RR_W.done : 0)}</div>` : `<div class="rrpair"><div class="rrbox">${cross}<p class="xkey">${RR ? "Teams are listed by current standing; the column numbers are team numbers." : "Teams are listed by team number."} Click a row to highlight that team.</p>${key}</div></div>`}${links}</section>
     ${["USA1", "USA2"].map((pfx) => emptyBracket(pfx, KO_2026[ev][pfx])).join("")}`;
 }
