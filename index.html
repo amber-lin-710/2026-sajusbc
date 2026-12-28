@@ -2146,7 +2146,7 @@ function liveResults(ev) {
   };
   const matchesOf = (t) => ((RR && RR.matches) || []).filter((m) => m.a === t || m.b === t);
   const cellOf = (a, b) => matchesOf(a).filter((m) => m.a === b || m.b === b).map((m) => side(m, a)).join("<br>");
-  const byeOf = (t) => ((RR && RR.byes) || []).filter((y) => y.team === t).map((y) => Number(y.vp).toFixed(2)).join("<br>");
+  const byeOf = (t) => ((RR && RR.byes) || []).filter((y) => y.team === t && y.counted !== false).map((y) => Number(y.vp).toFixed(2)).join("<br>");
   // Rows in standings order while results are in (team numbers stay with each team)
   const order = teams.map((t, i) => i);
   if (RR) order.sort((x, y) => (st[teams[x]] ? st[teams[x]].rank : 99) - (st[teams[y]] ? st[teams[y]].rank : 99) || x - y);

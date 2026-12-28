@@ -159,8 +159,12 @@ def build_rr(label, cfg, sessions, site_teams, adjustments, fetch=fetch_team_ses
             if m.get("vp"):
                 totals[team] += m["vp"][side]
             totals[team] += (m.get("adj") or [0, 0])[side]
+    # A bye counts once its round has started (some board scored), not before
+    started = max([m["round"] for m in matches if m.get("complete") or m.get("played")] or [0])
     for y in byes:
-        totals[y["team"]] = totals.get(y["team"], 0.0) + (y["vp"] or 0)
+        y["counted"] = y["round"] <= started
+        if y["counted"]:
+            totals[y["team"]] = totals.get(y["team"], 0.0) + (y["vp"] or 0)
     order = sorted(totals, key=lambda t: -totals[t])
     standings, prev, rank = [], None, 0
     for i, t in enumerate(order):
