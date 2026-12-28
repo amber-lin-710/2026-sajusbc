@@ -1,0 +1,339 @@
+"""Build the live results for the SAJUSBC pairs events (U16 and U26W).
+
+Reads each pairs session from LoveBridge, scores every round by the Gotard
+method (pairs_scoring.py), applies the adjustments and score corrections that
+the directors enter in the "2026 SAJUSBC - Score Adjustments" Google Sheet, works out
+the U16 carryover into the final the same way as in 2024, and writes
+results-live.json for the event website.
+
+    python scoring/build_results.py [--config scoring/config.json] [--out results-live.json]
+    python scoring/build_results.py --list SAJUSBC     # find the event's LoveBridge sessions
+"""
+import argparse
+import csv
+import io
+import json
+import math
+import os
+import re
+import sys
+import unicodedata
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import lovebridge as lb  # noqa: E402
+import pairs_scoring as ps  # noqa: E402
+import teams as tm  # noqa: E402
+import boards as bd  # noqa: E402
+
+
+def r2(x):
+    """Round to 2 decimals, halves up, as a spreadsheet does."""
+    return math.floor(x * 100 + 0.5 + 1e-9) / 100 if x >= 0 else -math.floor(-x * 100 + 0.5 + 1e-9) / 100
+
+
+# ---------- directors' sheet ----------
+def read_sheet_tab(sheet_id, tab):
+    url = (f"https://docs.google.com/spreadsheets/d/{sheet_id}/gviz/tq?tqx=out:csv&sheet="
+           + urllib.parse.quote(tab))
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "SAJUSBC results script"}),
+                                    timeout=30) as r:
+            text = r.read().decode("utf-8")
+    except Exception as e:
+        print(f"could not read the '{tab}' tab of the adjustments sheet: {e}")
+        return None
+    if text.lstrip().startswith("<"):
+        print(f"the adjustments sheet is not readable by link, so '{tab}' was skipped")
+        return None
+    rows = list(csv.DictReader(io.StringIO(text)))
+    return [r for r in rows if (r.get("Status") or "").strip().lower() == "active"]
+
+
+def col(row, *names):
+    """A row's value under the first of these column names that the sheet has."""
+    for n in names:
+        if n in row:
+            return row[n] or ""
+    return ""
+
+
+def num(x):
+    try:
+        return float(str(x).replace("+", "").strip())
+    except (TypeError, ValueError):
+        return None
+
+
+# ---------- names ----------
+def norm(s):
+    s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z ]", "", re.sub(r"\(.*?\)", "", s)).split()
+
+
+def load_pairs(players_file, ev):
+    try:
+        s = open(players_file, encoding="utf-8").read()
+        d = json.JSONDecoder().raw_decode(s[s.index("{", s.index("window.PLAYERS")):])[0]
+        return [(g["name"], [m["name"] for m in g["members"]]) for g in d.get(ev, {}).get("groups", [])]
+    except Exception:
+        return []
+
+
+def namer(site_pairs):
+    full = {frozenset(" ".join(norm(n)) for n in names): pn for pn, names in site_pairs}
+    last = {frozenset(norm(n)[-1] for n in names if norm(n)): pn for pn, names in site_pairs}
+
+    def name_of(reg):
+        players = [p.get("name", "") for p in reg.get("players", []) if not p.get("bye")]
+        k = frozenset(" ".join(norm(n)) for n in players)
+        if k in full:
+            return full[k]
+        k = frozenset(norm(n)[-1] for n in players if norm(n))
+        if k in last:
+            return last[k]
+        return " & ".join(players) or lb.pair_name(reg)
+    return name_of
+
+
+def is_phantom(reg):
+    pl = reg.get("players", [])
+    return bool(pl) and all(p.get("bye") for p in pl) or bool(re.match(r"^\s*bye", lb.pair_name(reg), re.I))
+
+
+# ---------- scoring one stage ----------
+def find_segments(sessions, find, label):
+    """The event's LoveBridge segments, found by name: pairs sessions whose
+    tournament name has every word in find["tournament"] and whose event name
+    is the event's label (U16, U26W). Earliest segment first."""
+    words = [w.lower() for w in find.get("tournament", "").split()]
+    segs = {}
+    for s in sessions:
+        t = str(s.get("tournamentName", "")).lower()
+        if s.get("type") == "PAIR" and all(w in t for w in words) and \
+                str(s.get("eventName", "")).strip().upper() == find.get("event", label).upper():
+            k = (str(s.get("serverId")), str(s.get("segmentId")))
+            segs[k] = min(segs.get(k, (9e9, "")), (s.get("segmentOrder") or 0, s.get("startDateTime") or ""))
+    return [{"server": k[0], "segment": k[1]} for k in sorted(segs, key=segs.get)]
+
+
+def stage_sessions(sessions, stage):
+    want = [(str(s.get("server", "usbc")), str(s["segment"])) for s in stage.get("segments", [])]
+    order = {w: k for k, w in enumerate(want)}
+    mine = [s for s in sessions if (str(s.get("serverId")), str(s.get("segmentId"))) in order and s.get("type") == "PAIR"]
+    return sorted(mine, key=lambda s: (order[(str(s["serverId"]), str(s["segmentId"]))], s.get("session", 0), s.get("miniSession", 0)))
+
+
+def score_stage(ev_label, stage, sessions, name_of, adjustments, corrections, fetch=lb.fetch_pairs_session):
+    rounds = []  # one {pair: result} per round, in order
+    for ms in stage_sessions(sessions, stage):
+        d = fetch(ms)
+        regs = {r["registrationId"]: r for r in d["registrations"]}
+        names = {rid: name_of(r) for rid, r in regs.items()}
+        real = [rid for rid, r in regs.items() if not is_phantom(r)]
+        finished = d["status"] in lb.CLOSED
+        blocks = ps.round_blocks(ms.get("firstBoard", 1), ms.get("boardsPerRound", 1), ms.get("numberOfRounds", 1))
+        for boards in blocks:
+            rno = len(rounds) + 1
+            res = {b: [dict(x) for x in d["results"].get(b, [])] for b in boards}
+            for c in corrections:
+                if c["stage"] == stage["title"] and c["round"] == rno and c["board"] in res:
+                    for x in res[c["board"]]:
+                        if pair_key(names.get(x["ns"])) == pair_key(c["ns"]) and \
+                                (not c["ew"] or pair_key(names.get(x["ew"])) == pair_key(c["ew"])):
+                            x["score_ns"] = c["score"]
+            if not any(x["score_ns"] is not None for b in boards for x in res[b]):
+                rounds.append({})  # not started: show nothing for it
+                continue
+            out = ps.score_round(res, boards, ms.get("boardsPerRound", len(boards)), real, finished=finished)
+            rounds.append({names[p]: dict(v, opp=names.get(v["opp"])) for p, v in out.items() if p in names})
+    pairs = sorted({p for r in rounds for p in r})
+    known = {pair_key(p): p for p in pairs}
+    adj = {}
+    for a in adjustments:
+        if a["stage"] != stage["title"]:
+            continue
+        p = known.get(pair_key(a["pair"]))
+        if p is None:
+            if pairs:
+                print(f"adjustment skipped, pair not found in {ev_label} {stage['title']}: {a['pair']}")
+            continue
+        adj.setdefault((p, a["round"]), []).append(a)
+    return rounds, pairs, adj
+
+
+def pair_key(name):
+    return frozenset(" ".join(norm(n)) for n in re.split(r"&| - ", name or "") if norm(n))
+
+
+def round_cell(res, adjs):
+    vp = res.get("vp") if res else None
+    extra = sum(a["vp"] or 0 for a in adjs)
+    notes = [a["note"] for a in adjs if a["note"]]
+    if res and res.get("complete"):
+        return {"vp": r2(vp + extra), "bye": res.get("bye", False) or None, "note": "; ".join(notes) or None}
+    if res:
+        return {"imps": round(res["imps"], 1), "played": res["played"], "note": "; ".join(notes) or None}
+    if adjs:
+        return {"vp": round(extra, 2) if extra else None, "note": "; ".join(notes) or None}
+    return None
+
+
+def carryover(qual_rounds, qual_total, finalists, n_pairs, n_qual_rounds, n_final_rounds, max_share, legacy_2024=False, nonq_total=None):
+    """U16 carryover, as in the 2024 calculation sheet.
+
+    VPs a finalist won against other finalists (in rounds where the opponent
+    at its table was another finalist) count double, the totals are scaled so
+    the finalists' VPs add up as before, and each finalist carries the
+    difference from the lowest finalist, times the share of pairs that
+    qualified, capped for the leader at max_share of the qualifier's maximum
+    VPs (others scaled with it), times final rounds / qualifier rounds."""
+    D = {p: sum((r[p]["vp"] or 0) for r in qual_rounds if p in r and r[p].get("opp") in finalists) for p in finalists}
+    C = {p: qual_total[p] for p in finalists}
+    E = {p: C[p] - D[p] for p in finalists}
+    dt, et = sum(D.values()), sum(E.values())
+    # legacy_2024: the 2024 sheet's scaling step counted 3 of each finalist's
+    # 4 matches against non-finalists, which made carryovers about 4% smaller.
+    et_scale = nonq_total if nonq_total is not None else (et * 0.75 if legacy_2024 else et)
+    scale = (dt + et_scale) / (2 * dt + et_scale)
+    F = {p: (2 * D[p] + E[p]) * scale for p in finalists}
+    low = min(F.values())
+    H = {p: (F[p] - low) * len(finalists) / n_pairs for p in finalists}
+    top = max(H, key=H.get)
+    cap = max_share * n_qual_rounds * 20
+    k = 1.0 if H[top] <= cap or H[top] == 0 else cap / H[top]
+    return {p: H[p] * k * n_final_rounds / n_qual_rounds for p in finalists}
+
+
+def build(config, sessions, fetch=lb.fetch_pairs_session, read_tab=read_sheet_tab, root="."):
+    sheet = config.get("overrides_sheet")
+    adj_rows = (read_tab(sheet, "Adjustments") or []) if sheet else []
+    cor_rows = (read_tab(sheet, "Score corrections") or []) if sheet else []
+    out = {"events": {}}
+    for ev, evc in config["events"].items():
+        label = evc.get("label", ev).upper()
+        adjustments = [{"stage": r.get("Stage", "").strip(), "round": int(num(col(r, "Round or segment", "Round")) or 0),
+                        "pair": col(r, "Pair or team", "Pair").strip(), "vp": num(r.get("VP adjustment")),
+                        "imp": num(r.get("IMP adjustment")),
+                        "note": (r.get("Note shown on results page") or "").strip()}
+                       for r in adj_rows if (r.get("Event") or "").strip().upper() == label]
+        corrections = [{"stage": r.get("Stage", "").strip(), "round": int(num(col(r, "Round or segment", "Round")) or 0),
+                        "board": int(num(r.get("Board")) or 0), "ns": col(r, "N/S pair or team", "N/S pair").strip(),
+                        "ew": col(r, "E/W pair or team", "E/W pair").strip(), "score": int(num(r.get("Corrected N/S score")) or 0)}
+                       for r in cor_rows if (r.get("Event") or "").strip().upper() == label
+                       and num(r.get("Corrected N/S score")) is not None]
+        if evc.get("type") == "teams":
+            site_teams = evc.get("teams") or [g for g, _m in load_pairs(os.path.join(root, config.get("players_file", "players-data.js")), ev)]
+            t_fetch = evc.get("_fetch_team") or tm.fetch_team_session
+            rr = tm.build_rr(label, evc, sessions, site_teams, adjustments, fetch=t_fetch)
+            ko = tm.build_ko(label, evc, sessions, site_teams, adjustments, rr, fetch=t_fetch)
+            out["events"][ev] = {"rr": rr, "ko": ko}
+            continue
+        name_of = namer(load_pairs(os.path.join(root, config.get("players_file", "players-data.js")), ev))
+        stages_out, done = [], {}
+        found = find_segments(sessions, evc["find"], label) if evc.get("find") else []
+        for k, st in enumerate(evc["stages"]):
+            if not st.get("segments") and len(evc["stages"]) == 1 and found:
+                st = dict(st, segments=found)  # one stage: every segment, in order (for example one per day)
+            elif not st.get("segments") and k < len(found):
+                st = dict(st, segments=[found[k]])
+            rounds, pairs, adj = score_stage(label, st, sessions, name_of, adjustments, corrections, fetch)
+            n = st["rounds"]
+            complete = [k for k, r in enumerate(rounds) if r and all(v.get("complete") for v in r.values())]
+            live = [k for k, r in enumerate(rounds) if r and k not in complete]
+            totals = {p: sum(((rounds[k].get(p) or {}).get("vp") or 0) for k in complete)
+                      + sum(a["vp"] or 0 for (q, _r), l in adj.items() if q == p for a in l) for p in pairs}
+            carry = None
+            co = st.get("carryover")
+            if co and co["from"] in done and done[co["from"]]["finished"]:
+                q = done[co["from"]]
+                finalists = pairs if pairs else sorted(q["totals"], key=q["totals"].get, reverse=True)[:co["finalists"]]
+                finalists = [p for p in finalists if p in q["totals"]]
+                if len(finalists) >= 2:
+                    carry = carryover(q["rounds"], q["totals"], finalists, len(q["totals"]),
+                                      co.get("qualifier_matches", q["n"]), n, co["max_share"],
+                                      co.get("legacy_2024", False), co.get("nonq_total"))
+                    for p in carry:
+                        totals[p] = totals.get(p, 0) + carry[p]
+                    pairs = sorted(set(pairs) | set(carry))
+            if st.get("dropin_vp") is not None:
+                # A pair that joins after the start gets the average result for each
+                # completed round played before its first round (U26W drop-ins on Day 2).
+                carry = dict(carry or {})
+                for p in pairs:
+                    first = next((k for k, r in enumerate(rounds) if p in r), None)
+                    missed = len([k for k in complete if first is not None and k < first])
+                    if missed:
+                        carry[p] = carry.get(p, 0) + st["dropin_vp"] * missed
+                        totals[p] = totals.get(p, 0) + st["dropin_vp"] * missed
+                carry = carry or None
+            ranked = sorted(pairs, key=lambda p: -totals.get(p, 0))
+            rows, prev, rank = [], None, 0
+            for i, p in enumerate(ranked):
+                t = r2(totals.get(p, 0))
+                if t != prev:
+                    rank, prev = i + 1, t
+                cells = [round_cell(rounds[k].get(p) if k < len(rounds) else None, adj.get((p, k + 1), []))
+                         for k in range(max(n, len(rounds)))]
+                rows.append({"pair": p, "rank": rank if complete or carry else None,
+                             "carryover": r2(carry[p]) if carry and p in carry else None, "rounds": cells, "total": t})
+            done[st["title"]] = {"rounds": rounds, "totals": {p: totals[p] - (carry or {}).get(p, 0) for p in pairs},
+                                 "n": n, "finished": len(complete) >= n}
+            stages_out.append({"title": st["title"], "rounds": n, "complete_rounds": len(complete),
+                               "live_round": (live[0] + 1) if live else None, "rows": rows if rounds or carry else []})
+        out["events"][ev] = {"stages": stages_out}
+    if config.get("boards"):
+        namers = {evc.get("label", ev).upper(): namer(load_pairs(os.path.join(root, config.get("players_file", "players-data.js")), ev))
+                  for ev, evc in config["events"].items() if evc.get("type") != "teams"}
+
+        def pair_name_of(ev, rid, res):
+            reg = res["regs"].get(rid) or {}
+            return (namers[ev](reg) if ev in namers else None) or lb.pair_name(reg)
+        out["boards"] = bd.build_boards(config["boards"], sessions, pair_name_of, **config["boards"].get("_fetch", {}))
+    if config.get("camp"):
+        out["camp"] = tm.build_camp(config["camp"], sessions, fetch=config["camp"].get("_fetch_team") or tm.fetch_team_session)
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "config.json"))
+    ap.add_argument("--out", default="results-live.json")
+    ap.add_argument("--root", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                    help="website folder (for players-data.js)")
+    ap.add_argument("--list", metavar="TEXT", help="list LoveBridge sessions whose names contain TEXT")
+    a = ap.parse_args()
+    sessions = lb.list_sessions()
+    if a.list:
+        for s in sessions:
+            blob = " ".join(str(s.get(k, "")) for k in ("tournamentName", "eventName", "segmentName", "name"))
+            if a.list.lower() in blob.lower():
+                print(s["miniSessionId"], s.get("status"), s.get("type"), "|", blob)
+        return
+    config = json.load(open(a.config))
+    data = build(config, sessions, root=a.root)
+    old = {}
+    if os.path.exists(a.out):
+        try:
+            old = json.load(open(a.out))
+        except Exception:
+            old = {}
+    same = old.get("events") == data["events"] and old.get("boards") == data.get("boards") and old.get("camp") == data.get("camp")
+    data["updated"] = old.get("updated") if same else \
+        datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    with open(a.out, "w") as f:
+        json.dump(data, f, separators=(",", ":"))
+    for ev, e in data["events"].items():
+        if "rr" in e:
+            print(ev, "round robin matches:", len((e["rr"] or {}).get("matches", [])),
+                  "knockout matches:", sum(len(k["matches"]) for k in e["ko"]))
+            continue
+        for st in e["stages"]:
+            print(ev, st["title"], "complete rounds:", st["complete_rounds"], "live round:", st["live_round"],
+                  "pairs:", len(st["rows"]))
+
+
+if __name__ == "__main__":
+    main()
