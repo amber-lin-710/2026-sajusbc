@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261228061700">
+<meta name="build" content="20261228062200">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -1445,7 +1445,7 @@ function campResults(v) {
   // Each match: tables and score card button, then the two teams with their IMPs
   const matchRows = (list) => list.map((m) => {
     const w1 = m.a > m.b, w2 = m.b > m.a, open = st.card === m.open;
-    return `<tr class="m1${w1 ? " win" : ""}"><td class="l mt" rowspan="2"><span>${tablesTxt(m)}</span><button type="button" class="cfq" data-card="${m.open}" aria-expanded="${open}">${open ? "Hide" : "Score card"}</button></td><td class="l">${teamTxt(m.t1)}</td><td class="tot">${m.a}</td></tr>
+    return `<tr class="m1${w1 ? " win" : ""}"><td class="l mt" rowspan="2"><span>${tablesTxt(m)}</span><button type="button" class="cfq cplay" data-card="${m.open}" aria-expanded="${open}">${open ? "Hide" : "Score card"}</button></td><td class="l">${teamTxt(m.t1)}</td><td class="tot">${m.a}</td></tr>
       <tr class="m2${w2 ? " win" : ""}"><td class="l">${teamTxt2(m.t2)}</td><td class="tot">${m.b}</td></tr>`;
   }).join("");
   const half = (list) => `<div class="tblwrap fqw"><table class="fq cx cres"><thead><tr><th class="l">Match</th><th class="l">Team</th><th>IMPs</th></tr></thead><tbody>${matchRows(list)}</tbody></table></div>`;
