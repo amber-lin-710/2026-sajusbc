@@ -1034,7 +1034,7 @@ function renderSite() {
 
 // ---------- Floor plan ----------
 const FLOOR = [
-  { id: "floor-1", h: "Sun 12/27 – Tue 12/29", img: "maps/floor-plan-1.png" },
+  { id: "floor-1", h: "Mon 12/28 – Tue 12/29", img: "maps/floor-plan-1.png" },
   { id: "floor-2", h: "Wed 12/30 – Thu 12/31", img: "maps/floor-plan-2.png" },
   { id: "floor-3", h: "Fri 1/1 – Sat 1/2", img: "maps/floor-plan-3.png" },
 ];
@@ -1042,9 +1042,9 @@ function renderFloor() {
   const el = document.getElementById("page-floor");
   if (el.dataset.done) return;
   el.dataset.done = "1";
-  el.innerHTML = `<div class="rhead"><h2>${icon("map")} Floor Plan</h2><p>Mezzanine level of the Hyatt Regency Santa Clara. Room uses change during the week, so there is one map for each stage.</p><div class="links"><a class="fmaplink" href="https://drive.google.com/file/d/17HuN6sY2b3vTzRTDC--Lz-U-LWnT500P/view" target="_blank" rel="noopener">${icon("doc")}Printable PDF (all 3 maps)</a></div></div>
+  el.innerHTML = `<div class="rhead"><h2>${icon("map")} Floor Plan</h2><p>Mezzanine level of the Hyatt Regency Santa Clara. Room uses change during the week, so there is one map for each stage.</p><div class="links"><a class="fmaplink" href="https://drive.google.com/file/d/1KKnU9T4c41t-xKfuw_eOc-BPxNBn4-TW/view" target="_blank" rel="noopener">${icon("doc")}Printable PDF (all 3 maps)</a></div></div>
     <nav class="jump" aria-label="Sections">${FLOOR.map((f) => `<button type="button" data-jump="${f.id}">${esc(f.h)}</button>`).join("")}</nav>
-    ${FLOOR.map((f) => `<section class="gsec" id="${f.id}"><h3>${icon("cal")} ${esc(f.h)}</h3><a href="${f.img}?v=63d86e13" target="_blank" rel="noopener"><img class="fmap" src="${f.img}?v=63d86e13" alt="Mezzanine floor plan, ${esc(f.h)}" loading="lazy"></a></section>`).join("")}`;
+    ${FLOOR.map((f) => `<section class="gsec" id="${f.id}"><h3>${icon("cal")} ${esc(f.h)}</h3><a href="${f.img}?v=80c4e351" target="_blank" rel="noopener"><img class="fmap" src="${f.img}?v=80c4e351" alt="Mezzanine floor plan, ${esc(f.h)}" loading="lazy"></a></section>`).join("")}`;
   el.querySelectorAll("[data-jump]").forEach((b) => b.addEventListener("click", () => document.getElementById(b.dataset.jump)?.scrollIntoView({ behavior: "smooth", block: "start" })));
 }
 
