@@ -399,6 +399,7 @@ table.x.dr.rr td.bye { font-size: 11px; }
 table.x.dr.rr td { font-size: 12px; padding-inline: 2px; }
 table.x.dr.rr td.tot { font-weight: 700; }
 table.x i.run { color: var(--muted); }
+.prelim { display: table; margin: 0 auto 8px; padding: 4px 12px; background: var(--c); color: var(--surface); font-size: 12.5px; font-weight: 700; letter-spacing: .03em; }
 table.x.lv th, table.x.lv td { width: 54px; min-width: 54px; max-width: 54px; padding: 5px 4px; font-size: 12.5px; }
 table.x.lv th.l, table.x.lv td.l { min-width: 120px; max-width: none; width: auto; padding-inline: 8px; }
 table.x.lv th.rkh, table.x.lv td.rk { width: 40px; min-width: 40px; max-width: 40px; }
@@ -2135,22 +2136,27 @@ function liveResults(ev) {
   // One team's side of a match: VPs once it's complete, running IMPs (italics) while it's in play
   const side = (m, t) => {
     const k = m.a === t ? 0 : 1, adj = (m.adj || [0, 0])[k], note = ((m.notes || [[], []])[k] || []).join("; ");
-    if (!m.complete) return m.played ? `<i class="run" title="In play: ${m.played} of ${m.boards} boards">${m.imps[k] ?? 0}–${m.imps[1 - k] ?? 0}</i>` : "";
-    return `<span${note ? ` title="${esc(note)}"` : ""}>${(m.vp[k] + adj).toFixed(2)}${note ? "*" : ""}</span>`;
+    if (!m.vp) return "";
+    const tip = [m.prelim ? `Preliminary: ${m.imps[k] ?? 0}–${m.imps[1 - k] ?? 0} IMPs after ${m.played} of ${m.boards} boards` : "", note].filter(Boolean).join(". ");
+    return `<span${tip ? ` title="${esc(tip)}"` : ""}>${(m.vp[k] + adj).toFixed(2)}${note ? "*" : ""}</span>`;
   };
   const matchesOf = (t) => ((RR && RR.matches) || []).filter((m) => m.a === t || m.b === t);
   const cellOf = (a, b) => matchesOf(a).filter((m) => m.a === b || m.b === b).map((m) => side(m, a)).join("<br>");
   const byeOf = (t) => ((RR && RR.byes) || []).filter((y) => y.team === t).map((y) => Number(y.vp).toFixed(2)).join("<br>");
-  const live = RR ? { st, cell: (t, r) => { const m = matchesOf(t).find((x) => x.round === r); return m ? side(m, t) : null; } } : null;
+  // Rows in standings order while results are in (team numbers stay with each team)
+  const order = teams.map((t, i) => i);
+  if (RR) order.sort((x, y) => (st[teams[x]] ? st[teams[x]].rank : 99) - (st[teams[y]] ? st[teams[y]].rank : 99) || x - y);
+  const live = RR ? { st, order, cell: (t, r) => { const m = matchesOf(t).find((x) => x.round === r); return m ? side(m, t) : null; } } : null;
   const cross = `<div class="tblwrap"><table class="x ${RR ? "lv" : "e"}"><thead><tr><th class="rkh">Rank</th><th class="l">Team</th><th>Total</th>${teams.map((_, j) => `<th data-col="${j}">${j + 1}</th>`).join("")}<th>Bye</th></tr></thead><tbody>${
-    teams.map((a, i) => `<tr data-row="${i}"><td class="rk">${st[a] ? st[a].rank : ""}</td><td class="l team" data-row="${i}"><span class="no">${i + 1}.</span>${tm(a, roster)}</td><td class="tot">${st[a] ? st[a].total.toFixed(2) : ""}</td>${teams.map((b, j) => `<td data-col="${j}"${i === j ? ' class="self"' : ""}>${i === j ? "" : cellOf(a, b)}</td>`).join("")}<td>${byeOf(a)}</td></tr>`).join("")
+    order.map((i) => [teams[i], i]).map(([a, i]) => `<tr data-row="${i}"><td class="rk">${st[a] ? st[a].rank : ""}</td><td class="l team" data-row="${i}"><span class="no">${i + 1}.</span>${tm(a, roster)}</td><td class="tot">${st[a] ? st[a].total.toFixed(2) : ""}</td>${teams.map((b, j) => `<td data-col="${j}"${i === j ? ' class="self"' : ""}>${i === j ? "" : cellOf(a, b)}</td>`).join("")}<td>${byeOf(a)}</td></tr>`).join("")
   }</tbody></table></div>`;
   const notes = RR && RR.notes && RR.notes.length ? `<p class="xkey">* ${RR.notes.map(esc).join(" · ")}</p>` : "";
-  const key = RR ? `<p class="xkey">Numbers in <i>italics</i> are IMPs for a match still in play.</p>${notes}` : "";
+  const key = notes;
+  const prelim = RR && RR.prelim ? `<div class="prelim">Prelim: 30-min delay</div>` : "";
   const intro = RR && LIVE.updated ? `Last updated ${ptTime(LIVE.updated)} Pacific. Hover over or tap a team name to see its players.` : "Results will be posted here during the event. Hover over or tap a team name to see its players.";
   const links = RR && RR.links && RR.links.length ? linkChips([{ label: "LoveBridge", url: RR.links[RR.links.length - 1].url, kind: "lb" }]) : tbdLinks;
   return `<div class="rhead"><h2>${suit(ev)}${EVENTS[ev].name} Teams</h2><p>${intro}</p></div>
-    <section class="rsec"><h3>${icon("match")}Round robin</h3>${D ? `<div class="rrstack">${rrRoundsTable(D, roster, live)}${key}${drawTable(ev, D, roster)}</div>` : `<div class="rrpair"><div class="rrbox">${cross}<p class="xkey">Teams are listed by team number. Click a row to highlight that team.</p>${key}</div></div>`}${links}</section>
+    <section class="rsec"><h3>${icon("match")}Round robin</h3>${prelim}${D ? `<div class="rrstack">${rrRoundsTable(D, roster, live)}${key}${drawTable(ev, D, roster)}</div>` : `<div class="rrpair"><div class="rrbox">${cross}<p class="xkey">${RR ? "Teams are listed by current standing; the column numbers are team numbers." : "Teams are listed by team number."} Click a row to highlight that team.</p>${key}</div></div>`}${links}</section>
     ${["USA1", "USA2"].map((pfx) => emptyBracket(pfx, KO_2026[ev][pfx])).join("")}`;
 }
 // Round-robin results by round, laid out column for column like the draw below it
@@ -2163,7 +2169,7 @@ function rrRoundsTable(D, roster, live) {
   const bye = D.teams.map((_, i) => D.rounds.map((rd) => rd.bye === i + 1));
   return `<div class="rrbox"><div class="tblwrap"><table class="x dr rr" style="width:${rrWidth(R)}px">${rrColgroup(R, [52, 44])}<thead><tr><th class="l" rowspan="2">Results</th>${D.days.map((d, k) => `<th colspan="${d.n}"${k ? ' class="d1"' : ""}>${esc(d.label)}</th>`).join("")}<th rowspan="2">Total</th><th rowspan="2">Rank</th></tr>
     <tr>${Array.from({ length: R }, (_, k) => `<th${d1(k) ? ' class="d1"' : ""}>R${k + 1}</th>`).join("")}</tr></thead><tbody>${
-    D.teams.map((t, i) => `<tr data-row="${i}"><td class="l team"><span class="no">${i + 1}.</span>${tm(t, roster)}</td>${bye[i].map((b, k) => `<td class="${b ? "bye" : ""}${d1(k)}">${b ? "Bye" : live ? live.cell(t, k + 1) || "" : ""}</td>`).join("")}<td class="tot">${live && live.st[t] ? live.st[t].total.toFixed(2) : ""}</td><td class="rk">${live && live.st[t] ? live.st[t].rank : ""}</td></tr>`).join("")
+    (live ? live.order : D.teams.map((_, i) => i)).map((i) => [D.teams[i], i]).map(([t, i]) => `<tr data-row="${i}"><td class="l team"><span class="no">${i + 1}.</span>${tm(t, roster)}</td>${bye[i].map((b, k) => `<td class="${b ? "bye" : ""}${d1(k)}">${b ? "Bye" : live ? live.cell(t, k + 1) || "" : ""}</td>`).join("")}<td class="tot">${live && live.st[t] ? live.st[t].total.toFixed(2) : ""}</td><td class="rk">${live && live.st[t] ? live.st[t].rank : ""}</td></tr>`).join("")
   }</tbody></table></div></div>`;
 }
 // The draw: each team's opponent (by team number) in each round
