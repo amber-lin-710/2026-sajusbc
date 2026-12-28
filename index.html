@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261228033000">
+<meta name="build" content="20261228035500">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -1406,15 +1406,8 @@ function campResults(v) {
     BN.forEach((n) => { const o = nsOf(m.open, n), c = nsOf(m.closed, n), x = o === null || c === null ? 0 : impOf(o - c); bd[n] = x; if (x > 0) a += x; else b -= x; });
     return { ...m, t1: [T[m.open].ns, T[m.closed].ew], t2: [T[m.open].ew, T[m.closed].ns], a, b, bd };
   });
-  // Cross-IMPs on each board, for every pair, against all 20 tables
+  // N-S scores at all 20 tables, for cross-IMPs
   const allNS = Object.fromEntries(BN.map((n) => [n, Object.keys(T).map((t) => nsOf(t, n))]));
-  const pairs = [];
-  Object.entries(T).forEach(([t, x]) => ["ns", "ew"].forEach((dir) => {
-    const per = BN.map((n) => { const v = xImp(nsOf(t, n), allNS[n]); return v === null ? null : dir === "ns" ? v : -v; });
-    pairs.push({ t: Number(t), dir, names: x[dir], per, tot: per.reduce((s, y) => s + (y || 0), 0) });
-  }));
-  pairs.sort((p, q) => q.tot - p.tot);
-  pairs.forEach((p, i) => (p.rank = i > 0 && Math.abs(p.tot - pairs[i - 1].tot) < 1e-9 ? pairs[i - 1].rank : i + 1));
   const q = st.q.trim().toLowerCase();
   const hit = (names) => !q || names.some((n) => n.toLowerCase().includes(q));
   const tablesTxt = (m) => `Tables ${m.open} &amp; ${m.closed}`;
@@ -1433,9 +1426,6 @@ function campResults(v) {
       <tr class="m2${w2 ? " win" : ""}"><td class="l">${teamTxt2(m.t2)}</td><td class="tot">${m.b}</td></tr>${open ? scoreCard(m) : ""}`;
   }).join("");
   const matchTable = `<div class="fqbox"><div class="tblwrap fqw"><table class="fq cx cres"><thead><tr><th class="l">Match</th><th class="l">Team</th><th>IMPs</th><th></th></tr></thead><tbody>${matchRows || `<tr><td colspan="4" class="na">No players match.</td></tr>`}</tbody></table></div></div>`;
-  // Pairs ranked by cross-IMPs
-  const pairRows = pairs.filter((p) => hit(p.names)).map((p) => `<tr><td class="rk">${p.rank}</td><td class="l">${pr(p.names)}</td><td>${p.t} ${p.dir === "ns" ? "N-S" : "E-W"}</td>${p.per.map((y) => `<td>${y === null ? "" : (y > 0 ? "+" : "") + y.toFixed(1)}</td>`).join("")}<td class="tot">${xImpTxt(p.tot)}</td></tr>`).join("");
-  const pairTable = `<div class="tblwrap"><table class="st"><thead><tr><th>Rank</th><th class="l">Pair</th><th>Table</th>${BN.map((n) => `<th>B${n}</th>`).join("")}<th class="tot">Total</th></tr></thead><tbody>${pairRows || `<tr><td colspan="${BN.length + 4}" class="na">No players match.</td></tr>`}</tbody></table></div>`;
   // Boards: the deal, then every table's result
   const bn = BN.includes(Number(st.board)) ? Number(st.board) : BN[0], deal = C.deals[bn];
   const nav = `<div class="bnav">${BN.map((n) => `<button data-b="${n}"${n === bn ? ' aria-current="true"' : ""}>${n}</button>`).join("")}</div>`;
@@ -1460,7 +1450,6 @@ function campResults(v) {
     <section class="rsec"><h3>${icon("trophy")}Match results</h3><p class="rnote">10 boards, scored in IMPs. Tables 1–10 were the open room and tables 11–20 the closed room, with the same boards. Open a score card to see both rooms on every board.</p>${matchTable}</section>
     <section class="rsec" id="crboards"><h3>${icon("grid")}Board ${bn} <small>Dealer ${SEATS[deal.dealer]} · ${esc(vulTxt)}</small></h3>${nav}
       ${dealHtml(deal, bn)}${boardTable}<p class="rnote">IMPs compare the two tables of a match, from N-S's side. X-IMPs compare each N-S score with all 20 tables.</p></section>
-    <section class="rsec"><h3>${icon("match")}Pairs by cross-IMPs</h3><p class="rnote">Every pair's results compared with all 20 tables on each board (E-W totals from E-W's side). Just for fun; the match results above are the team scores.</p>${pairTable}</section>
     ${pbn}<p class="rnote pfoot">From the LoveBridge results (PBN sent by McKenzie Myers on Dec 27). Double-dummy tricks and par worked out from the deals.</p>`;
   const rerender = () => campResults(v);
   v.querySelector("#crq").addEventListener("input", (e) => { st.q = e.target.value; const pos = e.target.selectionStart; rerender(); const i = v.querySelector("#crq"); i.focus(); try { i.setSelectionRange(pos, pos); } catch {} });
