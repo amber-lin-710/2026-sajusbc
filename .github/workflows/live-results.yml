@@ -1,6 +1,8 @@
-# Live pairs results: during the event dates (scoring/config.json), each run
-# rebuilds results-live.json every 3 minutes for about 28 minutes and pushes it
-# to the live-data branch when it changes. The results page reads it from there.
+# Live results: during the event dates (scoring/config.json), each run rebuilds
+# results-live.json every 3 minutes for about 5.5 hours and pushes it to the
+# live-data branch when it changes. The results page reads it from there.
+# At the end of a run it starts the next one, so updates don't stop; the
+# schedule below is a backup in case a run fails.
 name: Live results
 on:
   schedule:
@@ -8,17 +10,26 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: live-results
   cancel-in-progress: false
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install "websockets>=14"
-      - run: python scoring/run_live.py --minutes 28 --every 3
+      - run: python scoring/run_live.py --minutes 330 --every 3
+      - name: Start the next run
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          today=$(TZ=America/Los_Angeles date +%F)
+          last=$(python -c "import json;print(json.load(open('scoring/config.json'))['active_dates'][1])")
+          if [[ "$today" < "$last" || "$today" == "$last" ]]; then gh workflow run live-results.yml --ref main; fi
