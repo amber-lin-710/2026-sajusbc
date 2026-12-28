@@ -1047,6 +1047,9 @@ let rmode = /^example-/.test(fromHash) ? "example" : "live";
 // Boards view (2024 Example): one LoveBridge segment's boards, kept in the address as #example-u26-boards-558283-usbc_558283_1_1-5
 let bview = null;
 { const m = fromHash.match(/^example-(\w+?)-boards-(\d+|p[a-z]+)(?:-([\w]+)-(\d+))?$/); if (m && ORDER.includes(m[1])) { rmode = "example"; rsub = m[1]; page = "results"; bview = { seg: m[2], mid: m[3], b: m[4] }; } }
+// The 2024 Example is kept in the code for reference but hidden from the public page. Set to true to show it again.
+const SHOW_EXAMPLE = false;
+if (!SHOW_EXAMPLE) { rmode = "live"; bview = null; }
 const rhash = () => (rmode === "example" ? "example-" : "results-") + rsub + (rmode === "example" && bview ? `-boards-${bview.seg}${bview.mid ? `-${bview.mid}-${bview.b}` : ""}` : "");
 
 function renderSite() {
@@ -1572,6 +1575,7 @@ function renderPast() {
 const fmtN = (v) => v === null || v === undefined ? "" : typeof v === "number" ? (Number.isInteger(v) ? String(v) : v.toFixed(2)) : esc(v);
 function renderResults() {
   const mode = document.getElementById("rmode");
+  mode.hidden = !SHOW_EXAMPLE;
   mode.innerHTML = [["live", "Results"], ["example", "Results (2024 Example)"]].map(([id, n]) => `<button data-id="${id}"${id === rmode ? ' aria-current="true"' : ""}>${n}</button>`).join("");
   mode.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
     rmode = b.dataset.id; bview = null;
