@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261228053000">
+<meta name="build" content="20261228054500">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -1472,7 +1472,7 @@ function campResults(v) {
   v.innerHTML = `<div class="ctools">
       <label>Search<input type="search" id="crq" placeholder="Player" value="${esc(st.q)}" autocomplete="off"></label>
       <button type="button" class="cclear" id="crclear">Clear</button>
-      <a class="cdl" href="docs/2026-u21-u26-practice-match-dec27-hand-record.pdf" download target="_blank" rel="noopener">${icon("doc")}Download Hand Record PDF</a>
+      <a class="cdl" href="docs/2026-u21-u26-practice-match-dec27-hand-record.pdf" download target="_blank" rel="noopener">${icon("doc")}Download Hand Records &amp; Commentary PDF</a>
     </div>
     <section class="rsec"><h3>${icon("trophy")}Match results</h3><p class="rnote">10 boards, scored in IMPs. Tables 1–10 were the open room and tables 11–20 the closed room, with the same boards. Open a score card to see both rooms on every board.</p>${matchTable}</section>
     <section class="rsec" id="crboards"><h3>${icon("grid")}Board ${bn} <small>Dealer ${SEATS[deal.dealer]} · ${esc(vulTxt)}</small></h3>${nav}
