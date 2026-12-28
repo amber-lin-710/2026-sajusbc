@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261228031300">
+<meta name="build" content="20261228052000">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -1308,12 +1308,11 @@ const MENTORS = ["Tom Carmichael", "Chris Chen", "Steve Chen", "Will Duan", "Cor
 // Tables come from camp-data.js. One row per player; search, filter by mentor and match group, sort by any column.
 const CAMP_TABS = [
   { id: "coaching", slug: "partnership", name: "U21/U26 Partnership Coaching", sub: "Groups and mentors" },
-  { id: "practice", slug: "practice-match", name: "U21/U26 Practice Match", sub: "Teams and mentors" },
   { id: "results", slug: "practice-results", name: "U21/U26 Practice Match Results", sub: "Scores and boards" },
 ];
-// Address of each sub-tab: #camp-partnership, #camp-practice-match, #camp-practice-results
+// Address of each sub-tab: #camp-partnership, #camp-practice-results (old #camp-practice-match links open the results)
 const campHash = (id) => "camp-" + CAMP_TABS.find((t) => t.id === id).slug;
-let csub = (() => { const h = location.hash.slice(1).replace(/^camp-/, ""), t = CAMP_TABS.find((x) => x.slug === h); return t ? t.id : CAMP_TABS.some((t) => t.id === store.get("sajusbc-csub")) ? store.get("sajusbc-csub") : "coaching"; })();
+let csub = (() => { const h = location.hash.slice(1).replace(/^camp-/, "").replace(/^practice-match$/, "practice-results"), t = CAMP_TABS.find((x) => x.slug === h); return t ? t.id : CAMP_TABS.some((t) => t.id === store.get("sajusbc-csub")) ? store.get("sajusbc-csub") : "coaching"; })();
 const cstate = { results: {}, coaching: { q: "", mentor: "", match: "", sort: null, dir: 1 }, practice: { q: "", mentor: "", match: "", sort: null, dir: 1 } };
 const UNASSIGNED = "Not yet assigned";
 function campRows(tab) {
