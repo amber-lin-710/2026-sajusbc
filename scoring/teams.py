@@ -135,6 +135,22 @@ def build_rr(label, cfg, sessions, site_teams, adjustments, fetch=fetch_team_ses
                 if t.get("impAdjustHome") or t.get("impAdjustVisiting"):
                     m["lb_adjust"] = [t.get("impAdjustHome"), t.get("impAdjustVisiting")]
                 matches.append(m)
+    # Scores entered by hand in config.json ("manual_rr": round -> [home, visiting, home IMPs, visiting IMPs]),
+    # for rounds LoveBridge could not score. They replace whatever LoveBridge has for that match.
+    for rnd, rows in (cfg.get("manual_rr") or {}).items():
+        for h, v, ih, iv in rows:
+            a, b = name_of(h) or h, name_of(v) or v
+            m = next((x for x in matches if x["round"] == int(rnd) and {x["a"], x["b"]} == {a, b}), None)
+            if m is None:
+                n = next((x["boards"] for x in matches if x["round"] == int(rnd) and x.get("boards")), None) or next((x["boards"] for x in matches if x.get("boards")), None) or cfg.get("rr_boards", 10)
+                m = {"round": int(rnd), "a": a, "b": b, "boards": n}
+                matches.append(m)
+            if m["a"] != a:
+                ih, iv = iv, ih
+            n = m["boards"]
+            vh = ps.vp(ih - iv, n)
+            m.update({"imps": [ih, iv], "played": n, "complete": True, "vp": [vh, r2(20 - vh)], "manual": True})
+            m.pop("prelim", None)
     if not matches and not byes:
         return None
     # directors' VP adjustments, by match number and team
