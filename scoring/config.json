@@ -63,7 +63,41 @@
           ],
           "bracket": "USA2"
         }
-      ]
+      ],
+      "manual_rr": {
+        "2": [
+          [
+            "Bakhshi",
+            "Eckert",
+            29,
+            28
+          ],
+          [
+            "Boge",
+            "Lefevre",
+            25,
+            20
+          ],
+          [
+            "Chen",
+            "McDonald",
+            30,
+            7
+          ],
+          [
+            "Garteiz",
+            "Zheng",
+            9,
+            58
+          ],
+          [
+            "Gong",
+            "Xu",
+            52,
+            15
+          ]
+        ]
+      }
     },
     "u21": {
       "type": "teams",
@@ -104,7 +138,29 @@
           ],
           "bracket": "USA2"
         }
-      ]
+      ],
+      "manual_rr": {
+        "2": [
+          [
+            "Blocher",
+            "Hoagland",
+            16,
+            16
+          ],
+          [
+            "Ge",
+            "Kubera",
+            17,
+            7
+          ],
+          [
+            "Hemmer",
+            "Ling",
+            59,
+            0
+          ]
+        ]
+      }
     },
     "u16": {
       "label": "U16",
