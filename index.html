@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261229011246">
+<meta name="build" content="20261229012825">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -253,7 +253,7 @@ table.x td.team { cursor: pointer; font-weight: 700; }
 .xkey { text-align: center; margin-inline: auto; max-width: 90ch; }
 table.x td.team .no { color: var(--muted); font-weight: 600; margin-right: 6px; }
 table.x tbody tr td.self { background: var(--meal); }
-table.x td small { display: block; font-size: 10px; color: var(--muted); }
+table.x td small { display: block; font-size: 10px; font-style: italic; color: var(--muted); }
 table.x td a.mlink { display: block; width: fit-content; margin-left: auto; font-size: 10px; color: var(--muted); text-decoration: none; }
 table.x td a.mlink:hover, table.x td a.mlink:focus-visible { color: var(--c); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 table.x td.tot { font-weight: 800; }
@@ -2151,7 +2151,9 @@ function liveResults(ev) {
     const k = m.a === t ? 0 : 1, adj = (m.adj || [0, 0])[k], note = ((m.notes || [[], []])[k] || []).join("; ");
     if (!m.vp) return "";
     const tip = [m.prelim ? `Preliminary: ${m.imps[k] ?? 0}–${m.imps[1 - k] ?? 0} IMPs after ${m.played} of ${m.boards} boards` : "", note].filter(Boolean).join(". ");
-    return `<span${tip ? ` title="${esc(tip)}"` : ""}>${(m.vp[k] + adj).toFixed(2)}${note ? "*" : ""}</span>`;
+    const fi = (x) => { x = Number(x) || 0; return Number.isInteger(x) ? String(x) : x.toFixed(1); };
+    const imps = m.imps && (m.complete || m.played) ? `<small>${fi(m.imps[k])}–${fi(m.imps[1 - k])}</small>` : "";
+    return `<span${tip ? ` title="${esc(tip)}"` : ""}>${(m.vp[k] + adj).toFixed(2)}${note ? "*" : ""}</span>${imps}`;
   };
   const matchesOf = (t) => ((RR && RR.matches) || []).filter((m) => m.a === t || m.b === t);
   const cellOf = (a, b) => matchesOf(a).filter((m) => m.a === b || m.b === b).map((m) => side(m, a)).join("<br>");
