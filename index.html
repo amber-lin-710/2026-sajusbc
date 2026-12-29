@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261229013811">
+<meta name="build" content="20261229015218">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -2190,7 +2190,7 @@ function liveResults(ev) {
     ${["USA1", "USA2"].map((pfx) => emptyBracket(pfx, KO_2026[ev][pfx], evLabel(ev))).join("")}`;
 }
 // Round-robin results by round, laid out column for column like the draw below it
-const RR_W = { team: 170, round: 54, tail: 104, done: 80 };
+const RR_W = { team: 125, round: 54, tail: 104, done: 80 };
 const rrColgroup = (R, tail) => `<colgroup><col style="width:${RR_W.team}px">${`<col style="width:${RR_W.round}px">`.repeat(R)}${tail.map((w) => `<col style="width:${w}px">`).join("")}</colgroup>`;
 const rrWidth = (R, extra = 0) => RR_W.team + R * RR_W.round + RR_W.tail + extra;
 function rrRoundsTable(D, roster, live) {
