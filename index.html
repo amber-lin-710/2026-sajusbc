@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261229215211">
+<meta name="build" content="20261229215353">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -254,6 +254,10 @@ table.x td.team { cursor: pointer; font-weight: 700; }
 table.x td.team .no { color: var(--muted); font-weight: 600; margin-right: 6px; }
 table.x tbody tr td.self { background: var(--meal); }
 table.x td .mno { display: block; text-align: left; font-size: 9px; line-height: 11px; font-style: normal; font-weight: 600; color: var(--muted); }
+/* U26 cross table: centered boxes, bigger team names and totals */
+table.x.xc td:not(.l) { text-align: center; }
+table.x.xc td .mno { text-align: center; }
+table.x.xc td.team, table.x.xc td.tot { font-size: 15px; }
 table.x td small { display: block; font-size: 10px; font-style: italic; color: var(--muted); }
 table.x td a.mlink { display: block; width: fit-content; margin-left: auto; font-size: 10px; color: var(--muted); text-decoration: none; }
 table.x td a.mlink:hover, table.x td a.mlink:focus-visible { color: var(--c); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
@@ -2162,7 +2166,7 @@ function liveResults(ev) {
   };
   const matchesOf = (t) => ((RR && RR.matches) || []).filter((m) => m.a === t || m.b === t);
   const cellOf = (a, b) => matchesOf(a).filter((m) => m.a === b || m.b === b).map((m) => { const v = side(m, a); return v ? `<i class="mno">M${m.round}</i>${v}` : ""; }).join("<br>");
-  const byeOf = (t) => ((RR && RR.byes) || []).filter((y) => y.team === t && y.counted !== false).map((y) => Number(y.vp).toFixed(2)).join("<br>");
+  const byeOf = (t) => ((RR && RR.byes) || []).filter((y) => y.team === t && y.counted !== false).map((y) => `<i class="mno">M${y.round}</i>${Number(y.vp).toFixed(2)}`).join("<br>");
   // Rows in standings order while results are in (team numbers stay with each team)
   const order = teams.map((t, i) => i);
   if (RR) order.sort((x, y) => (st[teams[x]] ? st[teams[x]].rank : 99) - (st[teams[y]] ? st[teams[y]].rank : 99) || x - y);
@@ -2182,7 +2186,7 @@ function liveResults(ev) {
   const live = RR ? { st, order, playing, boardsDone, cuts: QCUTS[ev], qcol: color(ev), cell: (t, r) => { const m = matchesOf(t).find((x) => x.round === r); return m ? side(m, t) : null; } } : null;
   // Columns follow the same standings order as the rows; a bold line after the last qualifying place
   const qc = (c) => (RR && (QCUTS[ev] || []).includes(c + 1) ? ' data-qc="1"' : "");
-  const cross = `<div class="tblwrap"><table class="x ${RR ? "lv" : "e"}"><thead><tr><th class="rkh">Rank</th><th class="l">Team</th><th>Total</th>${playing ? "<th class=\"bdone\">Boards completed</th>" : ""}${order.map((j, c) => `<th data-col="${j}"${qc(c)}>${j + 1}</th>`).join("")}<th>Bye</th></tr></thead><tbody>${
+  const cross = `<div class="tblwrap"><table class="x xc ${RR ? "lv" : "e"}"><thead><tr><th class="rkh">Rank</th><th class="l">Team</th><th>Total</th>${playing ? "<th class=\"bdone\">Boards completed</th>" : ""}${order.map((j, c) => `<th data-col="${j}"${qc(c)}>${j + 1}</th>`).join("")}<th>Bye</th></tr></thead><tbody>${
     order.map((i) => [teams[i], i]).map(([a, i], k) => `<tr data-row="${i}"${RR && (QCUTS[ev] || []).includes(k + 1) ? ' class="qcut"' : ""}><td class="rk">${st[a] ? st[a].rank : ""}</td><td class="l team" data-row="${i}"><span class="no">${i + 1}.</span>${tm(a, roster)}</td><td class="tot"${RR && k < Math.max(...(QCUTS[ev] || [0])) ? ` style="color:${color(ev)}"` : ""}>${st[a] ? st[a].total.toFixed(2) : ""}</td>${playing ? `<td class="bdone">${boardsDone(a)}</td>` : ""}${order.map((j, c) => `<td data-col="${j}"${i === j ? ' class="self"' : ""}${qc(c)}>${i === j ? "" : cellOf(a, teams[j])}</td>`).join("")}<td>${byeOf(a)}</td></tr>`).join("")
   }</tbody></table></div>`;
   const notes = RR && RR.notes && RR.notes.length ? `<p class="xkey">* ${RR.notes.map(esc).join(" · ")}</p>` : "";
