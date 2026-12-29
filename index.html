@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261229213327">
+<meta name="build" content="20261229213446">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -2186,7 +2186,7 @@ function liveResults(ev) {
   }</tbody></table></div>`;
   const notes = RR && RR.notes && RR.notes.length ? `<p class="xkey">* ${RR.notes.map(esc).join(" · ")}</p>` : "";
   const key = notes;
-  const prelim = RR && !RR.complete && (playing || finalRounds) ? `<div class="prelim">Prelim: 30-min delay. ${finalRounds} round${finalRounds === 1 ? " has" : "s have"} been complete.${playing ? ` Round ${inPlay} is in progress.` : ""}</div>` : "";
+  const prelim = RR && !RR.complete && (playing || finalRounds) ? `<div class="prelim">Prelim: 30-min delay. ${finalRounds} round${finalRounds === 1 ? "" : "s"} completed.${playing ? ` Round ${inPlay} is in progress.` : ""}</div>` : "";
   const intro = RR && LIVE.updated ? `Last updated ${ptTime(LIVE.updated)} Pacific. Hover over or tap a team name to see its players.` : "Results will be posted here during the event. Hover over or tap a team name to see its players.";
   const hr = (HAND_RECORDS[ev] || []).map(([t, id]) => ({ label: "Hands " + t, url: `https://drive.google.com/file/d/${id}/view`, menu: true }));
   const lbl = RR && RR.links && RR.links.length ? [{ label: "LoveBridge", url: RR.links[RR.links.length - 1].url, kind: "lb" }] : [];
