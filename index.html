@@ -404,7 +404,7 @@ table.x td.bdone { color: var(--muted); }
 table.x.lv th.bdone, table.x.lv td.bdone { width: 76px; min-width: 76px; max-width: 76px; }
 table.x.dr.rr th.bdone { width: auto; min-width: 0; max-width: none; }
 .prelim.rnotice { margin: 14px 0 4px; }
-.prelim { display: block; margin: 0 0 10px; padding: 7px 14px; background: #c62f3a; color: #fff; text-align: center; font-size: 13.5px; font-weight: 700; letter-spacing: .03em; }
+.prelim { display: block; margin: 0 0 10px; padding: 7px 14px; border: 1.5px solid #c62f3a; border-radius: 4px; color: #c62f3a; text-align: center; font-size: 13.5px; font-weight: 700; letter-spacing: .02em; }
 table.x.lv th, table.x.lv td { width: 54px; min-width: 54px; max-width: 54px; padding: 5px 4px; font-size: 12.5px; }
 table.x.lv th.l, table.x.lv td.l { min-width: 120px; max-width: none; width: auto; padding-inline: 8px; }
 table.x.lv th.rkh, table.x.lv td.rk { width: 40px; min-width: 40px; max-width: 40px; }
@@ -2098,7 +2098,7 @@ const HAND_RECORDS = {
 };
 const tbdLinks = `<div class="links">${[["match", "LoveBridge (TBD)"], ["doc", "Hand Records (TBD)"]].map(([ic, l]) => `<span class="tbd">${icon(ic)}${l}</span>`).join("")}</div>`;
 // A notice shown above the U26 and U21 results while it's set (empty string hides it)
-const TEAMS_NOTICE = "Round 2 has glitched on LoveBridge; they are working on fixing it.";
+const TEAMS_NOTICE = "Corrected Round 2 scores included below. LoveBridge is still wrong for Round 2; they are working on fixing it.";
 // Live results, written every few minutes by scoring/run_live.py (GitHub Action "Live results") to the live-data branch
 const LIVE_URL = "https://raw.githubusercontent.com/amber-lin-710/2026-sajusbc/live-data/results-live.json";
 let LIVE = null;
@@ -2177,7 +2177,7 @@ function liveResults(ev) {
   }</tbody></table></div>`;
   const notes = RR && RR.notes && RR.notes.length ? `<p class="xkey">* ${RR.notes.map(esc).join(" · ")}</p>` : "";
   const key = notes;
-  const prelim = RR && !RR.complete && (playing || finalRounds) ? `<div class="prelim">Prelim: 30-min delay. ${finalRounds} round${finalRounds === 1 ? "" : "s"} final.${playing ? ` ${ord(inPlay)} round in progress.` : ""}</div>` : "";
+  const prelim = RR && !RR.complete && (playing || finalRounds) ? `<div class="prelim">Prelim: 30-min delay. ${finalRounds} round${finalRounds === 1 ? " has" : "s have"} been complete.${playing ? ` ${ord(inPlay)} round is in progress.` : ""}</div>` : "";
   const intro = RR && LIVE.updated ? `Last updated ${ptTime(LIVE.updated)} Pacific. Hover over or tap a team name to see its players.` : "Results will be posted here during the event. Hover over or tap a team name to see its players.";
   const hr = (HAND_RECORDS[ev] || []).map(([t, id]) => ({ label: "Hands " + t, url: `https://drive.google.com/file/d/${id}/view`, menu: true }));
   const lbl = RR && RR.links && RR.links.length ? [{ label: "LoveBridge", url: RR.links[RR.links.length - 1].url, kind: "lb" }] : [];
