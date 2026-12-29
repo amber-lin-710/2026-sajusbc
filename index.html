@@ -2161,7 +2161,7 @@ function liveResults(ev) {
   if (RR) order.sort((x, y) => (st[teams[x]] ? st[teams[x]].rank : 99) - (st[teams[y]] ? st[teams[y]].rank : 99) || x - y);
   // The round in play, how many rounds are final, and each team's boards completed in the round in play
   const M = (RR && RR.matches) || [];
-  const inPlay = M.filter((m) => !m.complete && m.played).reduce((a, m) => Math.min(a, m.round), Infinity);
+  const inPlay = M.filter((m) => !m.complete).reduce((a, m) => Math.min(a, m.round), Infinity);
   const roundNos = [...new Set(M.map((m) => m.round))].sort((a, b) => a - b);
   let finalRounds = 0;
   for (const r of roundNos) { if (r === finalRounds + 1 && M.filter((m) => m.round === r).every((m) => m.complete)) finalRounds = r; else break; }
@@ -2178,7 +2178,7 @@ function liveResults(ev) {
   }</tbody></table></div>`;
   const notes = RR && RR.notes && RR.notes.length ? `<p class="xkey">* ${RR.notes.map(esc).join(" · ")}</p>` : "";
   const key = notes;
-  const prelim = RR && !RR.complete && (playing || finalRounds) ? `<div class="prelim">Prelim: 30-min delay. ${finalRounds} round${finalRounds === 1 ? " has" : "s have"} been complete.${playing ? ` ${ord(inPlay)} round is in progress.` : ""}</div>` : "";
+  const prelim = RR && !RR.complete && (playing || finalRounds) ? `<div class="prelim">Prelim: 30-min delay. ${finalRounds} round${finalRounds === 1 ? " has" : "s have"} been complete.${playing ? ` Round ${inPlay} is in progress.` : ""}</div>` : "";
   const intro = RR && LIVE.updated ? `Last updated ${ptTime(LIVE.updated)} Pacific. Hover over or tap a team name to see its players.` : "Results will be posted here during the event. Hover over or tap a team name to see its players.";
   const hr = (HAND_RECORDS[ev] || []).map(([t, id]) => ({ label: "Hands " + t, url: `https://drive.google.com/file/d/${id}/view`, menu: true }));
   const lbl = RR && RR.links && RR.links.length ? [{ label: "LoveBridge", url: RR.links[RR.links.length - 1].url, kind: "lb" }] : [];
