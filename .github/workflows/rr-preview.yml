@@ -1,0 +1,45 @@
+# Temporary: screenshots of the U26 round robin for review. Removed before merging.
+name: RR preview
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: |
+          cat > /tmp/shot.py <<'PY'
+          import subprocess, sys, time, os
+          from playwright.sync_api import sync_playwright
+          os.makedirs("preview", exist_ok=True)
+          srv = subprocess.Popen([sys.executable, "-m", "http.server", "8123"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+          time.sleep(1.5)
+          errs = []
+          with sync_playwright() as p:
+              b = p.chromium.launch()
+              pg = b.new_page(viewport={"width": 1440, "height": 900})
+              pg.on("pageerror", lambda e: errs.append(str(e)))
+              pg.goto("http://localhost:8123/index.html#results-u26")
+              pg.wait_for_timeout(4000)
+              pg.locator("table.x").first.screenshot(path="preview/u26-rr.png")
+              b.close()
+          srv.terminate()
+          open("preview/log.txt", "w").write("page errors: %r\n" % errs)
+          PY
+          python /tmp/shot.py
+      - run: |
+          git config user.name "SAJUSBC results bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add preview
+          git commit -qm "Preview" || exit 0
+          git push origin HEAD:${{ github.head_ref }}
