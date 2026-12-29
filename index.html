@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261229012825">
+<meta name="build" content="20261229013811">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -2190,7 +2190,7 @@ function liveResults(ev) {
     ${["USA1", "USA2"].map((pfx) => emptyBracket(pfx, KO_2026[ev][pfx], evLabel(ev))).join("")}`;
 }
 // Round-robin results by round, laid out column for column like the draw below it
-const RR_W = { team: 160, round: 42, tail: 96, done: 76 };
+const RR_W = { team: 170, round: 54, tail: 104, done: 80 };
 const rrColgroup = (R, tail) => `<colgroup><col style="width:${RR_W.team}px">${`<col style="width:${RR_W.round}px">`.repeat(R)}${tail.map((w) => `<col style="width:${w}px">`).join("")}</colgroup>`;
 const rrWidth = (R, extra = 0) => RR_W.team + R * RR_W.round + RR_W.tail + extra;
 function rrRoundsTable(D, roster, live) {
@@ -2198,7 +2198,7 @@ function rrRoundsTable(D, roster, live) {
   const d1 = (k) => (firsts.includes(k) && k ? " d1" : "");
   const bye = D.teams.map((_, i) => D.rounds.map((rd) => rd.bye === i + 1));
   const done = live && live.playing;
-  return `<div class="rrbox"><div class="tblwrap"><table class="x dr rr" style="width:${rrWidth(R, done ? RR_W.done : 0)}px">${rrColgroup(R, done ? [52, 44, RR_W.done] : [52, 44])}<thead><tr><th class="l" rowspan="2">Results</th>${D.days.map((d, k) => `<th colspan="${d.n}"${k ? ' class="d1"' : ""}>${esc(d.label)}</th>`).join("")}<th rowspan="2">Total</th><th rowspan="2">Rank</th>${done ? '<th rowspan="2" class="bdone">Boards completed</th>' : ""}</tr>
+  return `<div class="rrbox"><div class="tblwrap"><table class="x dr rr" style="width:${rrWidth(R, done ? RR_W.done : 0)}px">${rrColgroup(R, done ? [58, 46, RR_W.done] : [58, 46])}<thead><tr><th class="l" rowspan="2">Results</th>${D.days.map((d, k) => `<th colspan="${d.n}"${k ? ' class="d1"' : ""}>${esc(d.label)}</th>`).join("")}<th rowspan="2">Total</th><th rowspan="2">Rank</th>${done ? '<th rowspan="2" class="bdone">Boards completed</th>' : ""}</tr>
     <tr>${Array.from({ length: R }, (_, k) => `<th${d1(k) ? ' class="d1"' : ""}>R${k + 1}</th>`).join("")}</tr></thead><tbody>${
     (live ? live.order : D.teams.map((_, i) => i)).map((i) => [D.teams[i], i]).map(([t, i]) => `<tr data-row="${i}"><td class="l team"><span class="no">${i + 1}.</span>${tm(t, roster)}</td>${bye[i].map((b, k) => `<td class="${b ? "bye" : ""}${d1(k)}">${b ? "Bye" : live ? live.cell(t, k + 1) || "" : ""}</td>`).join("")}<td class="tot">${live && live.st[t] ? live.st[t].total.toFixed(2) : ""}</td><td class="rk">${live && live.st[t] ? live.st[t].rank : ""}</td>${done ? `<td class="bdone">${live.boardsDone(t)}</td>` : ""}</tr>`).join("")
   }</tbody></table></div></div>`;
