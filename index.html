@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261229034341">
+<meta name="build" content="20261229040636">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -2178,11 +2178,11 @@ function liveResults(ev) {
     if (m) return `${m.complete ? m.boards : m.played}/${m.boards}`;
     return ((RR && RR.byes) || []).some((y) => y.team === t && y.round === inPlay) ? "Bye" : "";
   };
-  const live = RR ? { st, order, playing, boardsDone, cuts: QCUTS[ev], cell: (t, r) => { const m = matchesOf(t).find((x) => x.round === r); return m ? side(m, t) : null; } } : null;
+  const live = RR ? { st, order, playing, boardsDone, cuts: QCUTS[ev], qcol: color(ev), cell: (t, r) => { const m = matchesOf(t).find((x) => x.round === r); return m ? side(m, t) : null; } } : null;
   // Columns follow the same standings order as the rows; a bold line after the last qualifying place
   const qc = (c) => (RR && (QCUTS[ev] || []).includes(c + 1) ? ' data-qc="1"' : "");
   const cross = `<div class="tblwrap"><table class="x ${RR ? "lv" : "e"}"><thead><tr><th class="rkh">Rank</th><th class="l">Team</th><th>Total</th>${playing ? "<th class=\"bdone\">Boards completed</th>" : ""}${order.map((j, c) => `<th data-col="${j}"${qc(c)}>${j + 1}</th>`).join("")}<th>Bye</th></tr></thead><tbody>${
-    order.map((i) => [teams[i], i]).map(([a, i], k) => `<tr data-row="${i}"${RR && (QCUTS[ev] || []).includes(k + 1) ? ' class="qcut"' : ""}><td class="rk">${st[a] ? st[a].rank : ""}</td><td class="l team" data-row="${i}"><span class="no">${i + 1}.</span>${tm(a, roster)}</td><td class="tot">${st[a] ? st[a].total.toFixed(2) : ""}</td>${playing ? `<td class="bdone">${boardsDone(a)}</td>` : ""}${order.map((j, c) => `<td data-col="${j}"${i === j ? ' class="self"' : ""}${qc(c)}>${i === j ? "" : cellOf(a, teams[j])}</td>`).join("")}<td>${byeOf(a)}</td></tr>`).join("")
+    order.map((i) => [teams[i], i]).map(([a, i], k) => `<tr data-row="${i}"${RR && (QCUTS[ev] || []).includes(k + 1) ? ' class="qcut"' : ""}><td class="rk">${st[a] ? st[a].rank : ""}</td><td class="l team" data-row="${i}"><span class="no">${i + 1}.</span>${tm(a, roster)}</td><td class="tot"${RR && k < Math.max(...(QCUTS[ev] || [0])) ? ` style="color:${color(ev)}"` : ""}>${st[a] ? st[a].total.toFixed(2) : ""}</td>${playing ? `<td class="bdone">${boardsDone(a)}</td>` : ""}${order.map((j, c) => `<td data-col="${j}"${i === j ? ' class="self"' : ""}${qc(c)}>${i === j ? "" : cellOf(a, teams[j])}</td>`).join("")}<td>${byeOf(a)}</td></tr>`).join("")
   }</tbody></table></div>`;
   const notes = RR && RR.notes && RR.notes.length ? `<p class="xkey">* ${RR.notes.map(esc).join(" · ")}</p>` : "";
   const key = notes;
@@ -2206,7 +2206,7 @@ function rrRoundsTable(D, roster, live) {
   const done = live && live.playing;
   return `<div class="rrbox"><div class="tblwrap"><table class="x dr rr" style="width:${rrWidth(R, done ? RR_W.done : 0)}px">${rrColgroup(R, done ? [58, 46, RR_W.done] : [58, 46])}<thead><tr><th class="l" rowspan="2">Results</th>${D.days.map((d, k) => `<th colspan="${d.n}"${k ? ' class="d1"' : ""}>${esc(d.label)}</th>`).join("")}<th rowspan="2">Total</th><th rowspan="2">Rank</th>${done ? '<th rowspan="2" class="bdone">Boards completed</th>' : ""}</tr>
     <tr>${Array.from({ length: R }, (_, k) => `<th${d1(k) ? ' class="d1"' : ""}>R${k + 1}</th>`).join("")}</tr></thead><tbody>${
-    (live ? live.order : D.teams.map((_, i) => i)).map((i) => [D.teams[i], i]).map(([t, i], k) => `<tr data-row="${i}"${live && (live.cuts || []).includes(k + 1) ? ' class="qcut"' : ""}><td class="l team"><span class="no">${i + 1}.</span>${tm(t, roster)}</td>${bye[i].map((b, k) => `<td class="${b ? "bye" : ""}${d1(k)}">${b ? "Bye" : live ? live.cell(t, k + 1) || "" : ""}</td>`).join("")}<td class="tot">${live && live.st[t] ? live.st[t].total.toFixed(2) : ""}</td><td class="rk">${live && live.st[t] ? live.st[t].rank : ""}</td>${done ? `<td class="bdone">${live.boardsDone(t)}</td>` : ""}</tr>`).join("")
+    (live ? live.order : D.teams.map((_, i) => i)).map((i) => [D.teams[i], i]).map(([t, i], k) => `<tr data-row="${i}"${live && (live.cuts || []).includes(k + 1) ? ' class="qcut"' : ""}><td class="l team"><span class="no">${i + 1}.</span>${tm(t, roster)}</td>${bye[i].map((b, k) => `<td class="${b ? "bye" : ""}${d1(k)}">${b ? "Bye" : live ? live.cell(t, k + 1) || "" : ""}</td>`).join("")}<td class="tot"${live && k < Math.max(...(live.cuts || [0])) ? ` style="color:${live.qcol};font-weight:800"` : ""}>${live && live.st[t] ? live.st[t].total.toFixed(2) : ""}</td><td class="rk">${live && live.st[t] ? live.st[t].rank : ""}</td>${done ? `<td class="bdone">${live.boardsDone(t)}</td>` : ""}</tr>`).join("")
   }</tbody></table></div></div>`;
 }
 // The draw: each team's opponent (by team number) in each round
