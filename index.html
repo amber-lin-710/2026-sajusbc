@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261229213446">
+<meta name="build" content="20261229214510">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -253,6 +253,7 @@ table.x td.team { cursor: pointer; font-weight: 700; }
 .xkey { text-align: center; margin-inline: auto; max-width: 90ch; }
 table.x td.team .no { color: var(--muted); font-weight: 600; margin-right: 6px; }
 table.x tbody tr td.self { background: var(--meal); }
+table.x td .mno { display: block; text-align: left; font-size: 9px; line-height: 11px; font-style: normal; font-weight: 600; color: var(--muted); }
 table.x td small { display: block; font-size: 10px; font-style: italic; color: var(--muted); }
 table.x td a.mlink { display: block; width: fit-content; margin-left: auto; font-size: 10px; color: var(--muted); text-decoration: none; }
 table.x td a.mlink:hover, table.x td a.mlink:focus-visible { color: var(--c); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
@@ -2160,7 +2161,7 @@ function liveResults(ev) {
     return `<span${tip ? ` title="${esc(tip)}"` : ""}>${(m.vp[k] + adj).toFixed(2)}${note ? "*" : ""}</span>${imps}`;
   };
   const matchesOf = (t) => ((RR && RR.matches) || []).filter((m) => m.a === t || m.b === t);
-  const cellOf = (a, b) => matchesOf(a).filter((m) => m.a === b || m.b === b).map((m) => side(m, a)).join("<br>");
+  const cellOf = (a, b) => matchesOf(a).filter((m) => m.a === b || m.b === b).map((m) => { const v = side(m, a); return v ? `<i class="mno">M${m.round}</i>${v}` : ""; }).join("<br>");
   const byeOf = (t) => ((RR && RR.byes) || []).filter((y) => y.team === t && y.counted !== false).map((y) => Number(y.vp).toFixed(2)).join("<br>");
   // Rows in standings order while results are in (team numbers stay with each team)
   const order = teams.map((t, i) => i);
