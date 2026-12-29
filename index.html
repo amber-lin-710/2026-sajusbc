@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261229034054">
+<meta name="build" content="20261229034341">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -420,6 +420,7 @@ table.x.dr td:not(.l) { text-align: center; }
 table.x.dr td.bye { color: var(--muted); font-size: 11px; background: var(--meal); }
 table.x.dr .d1 { border-left: 3px solid var(--rule); }
 table.x tr.qcut > td { border-bottom: 3px solid var(--rule); }
+table.x [data-qc] { border-right: 3px solid var(--rule); }
 table.x.dr thead th.l { vertical-align: bottom; font-family: var(--font-display); font-size: 13px; }
 .bm td.tbd { color: var(--muted); }
 table.st.pe th, table.st.pe td { padding-inline: 7px; }
@@ -2178,8 +2179,10 @@ function liveResults(ev) {
     return ((RR && RR.byes) || []).some((y) => y.team === t && y.round === inPlay) ? "Bye" : "";
   };
   const live = RR ? { st, order, playing, boardsDone, cuts: QCUTS[ev], cell: (t, r) => { const m = matchesOf(t).find((x) => x.round === r); return m ? side(m, t) : null; } } : null;
-  const cross = `<div class="tblwrap"><table class="x ${RR ? "lv" : "e"}"><thead><tr><th class="rkh">Rank</th><th class="l">Team</th><th>Total</th>${playing ? "<th class=\"bdone\">Boards completed</th>" : ""}${teams.map((_, j) => `<th data-col="${j}">${j + 1}</th>`).join("")}<th>Bye</th></tr></thead><tbody>${
-    order.map((i) => [teams[i], i]).map(([a, i], k) => `<tr data-row="${i}"${RR && (QCUTS[ev] || []).includes(k + 1) ? ' class="qcut"' : ""}><td class="rk">${st[a] ? st[a].rank : ""}</td><td class="l team" data-row="${i}"><span class="no">${i + 1}.</span>${tm(a, roster)}</td><td class="tot">${st[a] ? st[a].total.toFixed(2) : ""}</td>${playing ? `<td class="bdone">${boardsDone(a)}</td>` : ""}${teams.map((b, j) => `<td data-col="${j}"${i === j ? ' class="self"' : ""}>${i === j ? "" : cellOf(a, b)}</td>`).join("")}<td>${byeOf(a)}</td></tr>`).join("")
+  // Columns follow the same standings order as the rows; a bold line after the last qualifying place
+  const qc = (c) => (RR && (QCUTS[ev] || []).includes(c + 1) ? ' data-qc="1"' : "");
+  const cross = `<div class="tblwrap"><table class="x ${RR ? "lv" : "e"}"><thead><tr><th class="rkh">Rank</th><th class="l">Team</th><th>Total</th>${playing ? "<th class=\"bdone\">Boards completed</th>" : ""}${order.map((j, c) => `<th data-col="${j}"${qc(c)}>${j + 1}</th>`).join("")}<th>Bye</th></tr></thead><tbody>${
+    order.map((i) => [teams[i], i]).map(([a, i], k) => `<tr data-row="${i}"${RR && (QCUTS[ev] || []).includes(k + 1) ? ' class="qcut"' : ""}><td class="rk">${st[a] ? st[a].rank : ""}</td><td class="l team" data-row="${i}"><span class="no">${i + 1}.</span>${tm(a, roster)}</td><td class="tot">${st[a] ? st[a].total.toFixed(2) : ""}</td>${playing ? `<td class="bdone">${boardsDone(a)}</td>` : ""}${order.map((j, c) => `<td data-col="${j}"${i === j ? ' class="self"' : ""}${qc(c)}>${i === j ? "" : cellOf(a, teams[j])}</td>`).join("")}<td>${byeOf(a)}</td></tr>`).join("")
   }</tbody></table></div>`;
   const notes = RR && RR.notes && RR.notes.length ? `<p class="xkey">* ${RR.notes.map(esc).join(" · ")}</p>` : "";
   const key = notes;
