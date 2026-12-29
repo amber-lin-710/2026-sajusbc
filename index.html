@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261229030751">
+<meta name="build" content="20261229034054">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -419,6 +419,7 @@ table.x.e td { height: 30px; }
 table.x.dr td:not(.l) { text-align: center; }
 table.x.dr td.bye { color: var(--muted); font-size: 11px; background: var(--meal); }
 table.x.dr .d1 { border-left: 3px solid var(--rule); }
+table.x tr.qcut > td { border-bottom: 3px solid var(--rule); }
 table.x.dr thead th.l { vertical-align: bottom; font-family: var(--font-display); font-size: 13px; }
 .bm td.tbd { color: var(--muted); }
 table.st.pe th, table.st.pe td { padding-inline: 7px; }
@@ -2117,6 +2118,8 @@ setTimeout(loadLive, 300);
 setInterval(loadLive, 2 * 60 * 1000);
 document.addEventListener("visibilitychange", loadLive);
 const ptTime = (iso) => new Date(iso).toLocaleString("en-US", { timeZone: "America/Los_Angeles", weekday: "short", hour: "numeric", minute: "2-digit" });
+// Bold line under the last qualifying place: U26 top 4 (USA1) and next 4 (USA2), U21 top 4
+const QCUTS = { u26: [4, 8], u21: [4] };
 const evLabel = (ev) => EVENTS[ev].name.replace(/ Open$/, "");
 function liveResults(ev) {
   const P = (window.PLAYERS || {})[ev] || { groups: [] };
@@ -2174,9 +2177,9 @@ function liveResults(ev) {
     if (m) return `${m.complete ? m.boards : m.played}/${m.boards}`;
     return ((RR && RR.byes) || []).some((y) => y.team === t && y.round === inPlay) ? "Bye" : "";
   };
-  const live = RR ? { st, order, playing, boardsDone, cell: (t, r) => { const m = matchesOf(t).find((x) => x.round === r); return m ? side(m, t) : null; } } : null;
+  const live = RR ? { st, order, playing, boardsDone, cuts: QCUTS[ev], cell: (t, r) => { const m = matchesOf(t).find((x) => x.round === r); return m ? side(m, t) : null; } } : null;
   const cross = `<div class="tblwrap"><table class="x ${RR ? "lv" : "e"}"><thead><tr><th class="rkh">Rank</th><th class="l">Team</th><th>Total</th>${playing ? "<th class=\"bdone\">Boards completed</th>" : ""}${teams.map((_, j) => `<th data-col="${j}">${j + 1}</th>`).join("")}<th>Bye</th></tr></thead><tbody>${
-    order.map((i) => [teams[i], i]).map(([a, i]) => `<tr data-row="${i}"><td class="rk">${st[a] ? st[a].rank : ""}</td><td class="l team" data-row="${i}"><span class="no">${i + 1}.</span>${tm(a, roster)}</td><td class="tot">${st[a] ? st[a].total.toFixed(2) : ""}</td>${playing ? `<td class="bdone">${boardsDone(a)}</td>` : ""}${teams.map((b, j) => `<td data-col="${j}"${i === j ? ' class="self"' : ""}>${i === j ? "" : cellOf(a, b)}</td>`).join("")}<td>${byeOf(a)}</td></tr>`).join("")
+    order.map((i) => [teams[i], i]).map(([a, i], k) => `<tr data-row="${i}"${RR && (QCUTS[ev] || []).includes(k + 1) ? ' class="qcut"' : ""}><td class="rk">${st[a] ? st[a].rank : ""}</td><td class="l team" data-row="${i}"><span class="no">${i + 1}.</span>${tm(a, roster)}</td><td class="tot">${st[a] ? st[a].total.toFixed(2) : ""}</td>${playing ? `<td class="bdone">${boardsDone(a)}</td>` : ""}${teams.map((b, j) => `<td data-col="${j}"${i === j ? ' class="self"' : ""}>${i === j ? "" : cellOf(a, b)}</td>`).join("")}<td>${byeOf(a)}</td></tr>`).join("")
   }</tbody></table></div>`;
   const notes = RR && RR.notes && RR.notes.length ? `<p class="xkey">* ${RR.notes.map(esc).join(" · ")}</p>` : "";
   const key = notes;
@@ -2200,7 +2203,7 @@ function rrRoundsTable(D, roster, live) {
   const done = live && live.playing;
   return `<div class="rrbox"><div class="tblwrap"><table class="x dr rr" style="width:${rrWidth(R, done ? RR_W.done : 0)}px">${rrColgroup(R, done ? [58, 46, RR_W.done] : [58, 46])}<thead><tr><th class="l" rowspan="2">Results</th>${D.days.map((d, k) => `<th colspan="${d.n}"${k ? ' class="d1"' : ""}>${esc(d.label)}</th>`).join("")}<th rowspan="2">Total</th><th rowspan="2">Rank</th>${done ? '<th rowspan="2" class="bdone">Boards completed</th>' : ""}</tr>
     <tr>${Array.from({ length: R }, (_, k) => `<th${d1(k) ? ' class="d1"' : ""}>R${k + 1}</th>`).join("")}</tr></thead><tbody>${
-    (live ? live.order : D.teams.map((_, i) => i)).map((i) => [D.teams[i], i]).map(([t, i]) => `<tr data-row="${i}"><td class="l team"><span class="no">${i + 1}.</span>${tm(t, roster)}</td>${bye[i].map((b, k) => `<td class="${b ? "bye" : ""}${d1(k)}">${b ? "Bye" : live ? live.cell(t, k + 1) || "" : ""}</td>`).join("")}<td class="tot">${live && live.st[t] ? live.st[t].total.toFixed(2) : ""}</td><td class="rk">${live && live.st[t] ? live.st[t].rank : ""}</td>${done ? `<td class="bdone">${live.boardsDone(t)}</td>` : ""}</tr>`).join("")
+    (live ? live.order : D.teams.map((_, i) => i)).map((i) => [D.teams[i], i]).map(([t, i], k) => `<tr data-row="${i}"${live && (live.cuts || []).includes(k + 1) ? ' class="qcut"' : ""}><td class="l team"><span class="no">${i + 1}.</span>${tm(t, roster)}</td>${bye[i].map((b, k) => `<td class="${b ? "bye" : ""}${d1(k)}">${b ? "Bye" : live ? live.cell(t, k + 1) || "" : ""}</td>`).join("")}<td class="tot">${live && live.st[t] ? live.st[t].total.toFixed(2) : ""}</td><td class="rk">${live && live.st[t] ? live.st[t].rank : ""}</td>${done ? `<td class="bdone">${live.boardsDone(t)}</td>` : ""}</tr>`).join("")
   }</tbody></table></div></div>`;
 }
 // The draw: each team's opponent (by team number) in each round
