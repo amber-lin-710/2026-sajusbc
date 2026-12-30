@@ -1,0 +1,1382 @@
+{
+ "sessions": [
+  {
+   "miniSessionId": "usbc_954064_1_1",
+   "name": "U16 Qualifier Day 1 1/2",
+   "namePlus": "U16 U16 Qualifier Day 1 1/2",
+   "type": "PAIR",
+   "location": "Santa Clara",
+   "startDateTime": "2026-12-30T18:00:00Z",
+   "status": "LIVE",
+   "delay": 15,
+   "calcType": "IMP",
+   "crossTable": true,
+   "alertType": "SELF",
+   "adaptive": false,
+   "adaptiveOperation": false,
+   "adaptivePercent": 100,
+   "arrangeType": "HOWELL",
+   "bidOnly": false,
+   "boardsPerRound": 6,
+   "clubId": 0,
+   "eventId": 954063,
+   "eventName": "U16",
+   "eventOrder": 3,
+   "firstBoard": 1,
+   "firstRound": 1,
+   "miniSession": 1,
+   "numberOfRounds": 4,
+   "numberOfSessions": 2,
+   "playVisible": true,
+   "realStartDateTime": "2026-12-30T18:01:10.252668930Z",
+   "score": false,
+   "segmentId": 954064,
+   "segmentName": "U16 Qualifier Day 1",
+   "segmentOrder": 1,
+   "serverId": "usbc",
+   "session": 1,
+   "tournamentId": 940595,
+   "tournamentName": "2026 JUSBC",
+   "vugraphClosedResult": false
+  }
+ ],
+ "data": {
+  "usbc_954064_1_1": {
+   "live": {
+    "/pair-frequencies/usbc_954064_1_1/1": [
+     {
+      "registrations": {
+       "E-W": 957907,
+       "N-S": 957902
+      },
+      "declarer": "E",
+      "contract": "3C",
+      "lead": "HK",
+      "result": 0,
+      "replay": true,
+      "scores": {
+       "N-S": -110,
+       "E-W": 110
+      },
+      "points": {
+       "N-S": 4.571429,
+       "E-W": -4.571429
+      },
+      "percents": {
+       "N-S": 0.0,
+       "E-W": 0.0
+      },
+      "jury": false,
+      "juryComment": "",
+      "weightedFrequencies": []
+     },
+     {
+      "registrations": {
+       "N-S": 957901,
+       "E-W": 957908
+      },
+      "declarer": "E",
+      "contract": "3C",
+      "lead": "ST",
+      "result": 0,
+      "replay": true,
+      "scores": {
+       "N-S": -110,
+       "E-W": 110
+      },
+      "points": {
+       "N-S": 4.571429,
+       "E-W": -4.571429
+      },
+      "percents": {
+       "N-S": 0.0,
+       "E-W": 0.0
+      },
+      "jury": false,
+      "juryComment": "",
+      "weightedFrequencies": []
+     },
+     {
+      "registrations": {
+       "E-W": 957898,
+       "N-S": 957905
+      },
+      "declarer": "E",
+      "contract": "3C",
+      "lead": "ST",
+      "result": 2,
+      "replay": true,
+      "scores": {
+       "N-S": -150,
+       "E-W": 150
+      },
+      "points": {
+       "N-S": 3.4285715,
+       "E-W": -3.4285715
+      },
+      "percents": {
+       "N-S": 0.0,
+       "E-W": 0.0
+      },
+      "jury": false,
+      "juryComment": "",
+      "weightedFrequencies": []
+     },
+     {
+      "registrations": {
+       "N-S": 957896,
+       "E-W": 957906
+      },
+      "declarer": "E",
+      "contract": "2N",
+      "lead": "H5",
+      "result": 4,
+      "replay": true,
+      "scores": {
+       "N-S": -240,
+       "E-W": 240
+      },
+      "points": {
+       "N-S": 0.5714286,
+       "E-W": -0.5714286
+      },
+      "percents": {
+       "N-S": 0.0,
+       "E-W": 0.0
+      },
+      "jury": false,
+      "juryComment": "",
+      "weightedFrequencies": []
+     },
+     {
+      "registrations": {
+       "E-W": 957899,
+       "N-S": 957893
+      },
+      "declarer": "S",
+      "contract": "3H",
+      "lead": "CJ",
+      "result": -5,
+      "replay": true,
+      "scores": {
+       "N-S": -250,
+       "E-W": 250
+      },
+      "points": {
+       "N-S": 0.42857143,
+       "E-W": -0.42857143
+      },
+      "percents": {
+       "N-S": 0.0,
+       "E-W": 0.0
+      },
+      "jury": false,
+      "juryComment": "",
+      "weightedFrequencies": []
+     },
+     {
+      "registrations": {
+       "N-S": 957897,
+       "E-W": 957894
+      },
+      "declarer": "W",
+      "contract": "3N",
+      "lead": "S5",
+      "result": 0,
+      "replay": true,
+      "scores": {
+       "N-S": -400,
+       "E-W": 400
+      },
+      "points": {
+       "N-S": -3.5714285,
+       "E-W": 3.5714285
+      },
+      "percents": {
+       "N-S": 0.0,
+       "E-W": 0.0
+      },
+      "jury": false,
+      "juryComment": "",
+      "weightedFrequencies": []
+     },
+     {
+      "registrations": {
+       "E-W": 957903,
+       "N-S": 957904
+      },
+      "declarer": "W",
+      "contract": "3N",
+      "lead": "S3",
+      "result": 1,
+      "replay": true,
+      "scores": {
+       "N-S": -430,
+       "E-W": 430
+      },
+      "points": {
+       "N-S": -4.714286,
+       "E-W": 4.714286
+      },
+      "percents": {
+       "N-S": 0.0,
+       "E-W": 0.0
+      },
+      "jury": false,
+      "juryComment": "",
+      "weightedFrequencies": []
+     },
+     {
+      "registrations": {
+       "N-S": 957895,
+       "E-W": 957900
+      },
+      "declarer": "E",
+      "contract": "3N",
+      "lead": "HK",
+      "result": 2,
+      "replay": true,
+      "scores": {
+       "N-S": -460,
+       "E-W": 460
+      },
+      "points": {
+       "N-S": -5.285714,
+       "E-W": 5.285714
+      },
+      "percents": {
+       "N-S": 0.0,
+       "E-W": 0.0
+      },
+      "jury": false,
+      "juryComment": "",
+      "weightedFrequencies": []
+     }
+    ],
+    "/tables/usbc_954064_1_1/2": [
+     {
+      "tableId": "P1",
+      "tableNumber": 1,
+      "pairs": {
+       "EAST_WEST": 957903,
+       "NORTH_SOUTH": 957896
+      },
+      "commentators": "",
+      "operators": ""
+     },
+     {
+      "tableId": "P2",
+      "tableNumber": 2,
+      "pairs": {
+       "EAST_WEST": 957902,
+       "NORTH_SOUTH": 957899
+      },
+      "commentators": "",
+      "operators": ""
+     },
+     {
+      "tableId": "P3",
+      "tableNumber": 3,
+      "pairs": {
+       "NORTH_SOUTH": 957900,
+       "EAST_WEST": 957898
+      },
+      "commentators": "",
+      "operators": ""
+     },
+     {
+      "tableId": "P4",
+      "tableNumber": 4,
+      "pairs": {
+       "NORTH_SOUTH": 957906,
+       "EAST_WEST": 957901
+      },
+      "commentators": "",
+      "operators": ""
+     },
+     {
+      "tableId": "P5",
+      "tableNumber": 5,
+      "pairs": {
+       "EAST_WEST": 957895,
+       "NORTH_SOUTH": 957897
+      },
+      "commentators": "",
+      "operators": ""
+     },
+     {
+      "tableId": "P6",
+      "tableNumber": 6,
+      "pairs": {
+       "NORTH_SOUTH": 957893,
+       "EAST_WEST": 957894
+      },
+      "commentators": "",
+      "operators": ""
+     },
+     {
+      "tableId": "P7",
+      "tableNumber": 7,
+      "pairs": {
+       "EAST_WEST": 957904,
+       "NORTH_SOUTH": 957908
+      },
+      "commentators": "",
+      "operators": ""
+     },
+     {
+      "tableId": "P8",
+      "tableNumber": 8,
+      "pairs": {
+       "EAST_WEST": 957907,
+       "NORTH_SOUTH": 957905
+      },
+      "commentators": "",
+      "operators": ""
+     }
+    ],
+    "/tables/usbc_954064_1_1/1": [
+     {
+      "tableId": "P1",
+      "tableNumber": 1,
+      "pairs": {
+       "EAST_WEST": 957903,
+       "NORTH_SOUTH": 957896
+      },
+      "commentators": "",
+      "operators": ""
+     },
+     {
+      "tableId": "P2",
+      "tableNumber": 2,
+      "pairs": {
+       "EAST_WEST": 957902,
+       "NORTH_SOUTH": 957899
+      },
+      "commentators": "",
+      "operators": ""
+     },
+     {
+      "tableId": "P3",
+      "tableNumber": 3,
+      "pairs": {
+       "NORTH_SOUTH": 957900,
+       "EAST_WEST": 957898
+      },
+      "commentators": "",
+      "operators": ""
+     },
+     {
+      "tableId": "P4",
+      "tableNumber": 4,
+      "pairs": {
+       "NORTH_SOUTH": 957906,
+       "EAST_WEST": 957901
+      },
+      "commentators": "",
+      "operators": ""
+     },
+     {
+      "tableId": "P5",
+      "tableNumber": 5,
+      "pairs": {
+       "EAST_WEST": 957895,
+       "NORTH_SOUTH": 957897
+      },
+      "commentators": "",
+      "operators": ""
+     },
+     {
+      "tableId": "P6",
+      "tableNumber": 6,
+      "pairs": {
+       "NORTH_SOUTH": 957893,
+       "EAST_WEST": 957894
+      },
+      "commentators": "",
+      "operators": ""
+     },
+     {
+      "tableId": "P7",
+      "tableNumber": 7,
+      "pairs": {
+       "EAST_WEST": 957904,
+       "NORTH_SOUTH": 957908
+      },
+      "commentators": "",
+      "operators": ""
+     },
+     {
+      "tableId": "P8",
+      "tableNumber": 8,
+      "pairs": {
+       "EAST_WEST": 957907,
+       "NORTH_SOUTH": 957905
+      },
+      "commentators": "",
+      "operators": ""
+     }
+    ],
+    "/registrations/usbc_954064_1_1": {
+     "registrations": [
+      {
+       "registrationId": 957902,
+       "name": "Jessica&nbsp;Yao - Leyi&nbsp;Chen",
+       "players": [
+        {
+         "playerId": 940703,
+         "name": "Jessica Yao",
+         "surname": "Yao",
+         "bye": false
+        },
+        {
+         "playerId": 557899,
+         "name": "Leyi Chen",
+         "surname": "Chen",
+         "bye": false
+        }
+       ]
+      },
+      {
+       "registrationId": 957903,
+       "name": "Kaining&nbsp;Sheng - Samuel&nbsp;Kuang",
+       "players": [
+        {
+         "playerId": 557883,
+         "name": "Kaining Sheng",
+         "surname": "Sheng",
+         "bye": false
+        },
+        {
+         "playerId": 940719,
+         "name": "Samuel Kuang",
+         "surname": "Kuang",
+         "bye": false
+        }
+       ]
+      },
+      {
+       "registrationId": 957900,
+       "name": "Flora&nbsp;Ding - Larry&nbsp;Wei",
+       "players": [
+        {
+         "playerId": 940701,
+         "name": "Flora Ding",
+         "surname": "Ding",
+         "bye": false
+        },
+        {
+         "playerId": 940709,
+         "name": "Larry Wei",
+         "surname": "Wei",
+         "bye": false
+        }
+       ]
+      },
+      {
+       "registrationId": 957901,
+       "name": "Jayson&nbsp;Lee - Kate&nbsp;Lee",
+       "players": [
+        {
+         "playerId": 557873,
+         "name": "Jayson Lee",
+         "surname": "Lee",
+         "bye": false
+        },
+        {
+         "playerId": 557885,
+         "name": "Kate Lee",
+         "surname": "Lee",
+         "bye": false
+        }
+       ]
+      },
+      {
+       "registrationId": 957898,
+       "name": "Demian&nbsp;Li - Derek&nbsp;Deschenes",
+       "players": [
+        {
+         "playerId": 557849,
+         "name": "Demian Li",
+         "surname": "Li",
+         "bye": false
+        },
+        {
+         "playerId": 557851,
+         "name": "Derek Deschenes",
+         "surname": "Deschenes",
+         "bye": false
+        }
+       ]
+      },
+      {
+       "registrationId": 957899,
+       "name": "Emma&nbsp;Wang - Zunairah&nbsp;Khan",
+       "players": [
+        {
+         "playerId": 940699,
+         "name": "Emma Wang",
+         "surname": "Wang",
+         "bye": false
+        },
+        {
+         "playerId": 940727,
+         "name": "Zunairah Khan",
+         "surname": "Khan",
+         "bye": false
+        }
+       ]
+      },
+      {
+       "registrationId": 957896,
+       "name": "Beatrice&nbsp;Hung - Ethan&nbsp;Wu",
+       "players": [
+        {
+         "playerId": 940697,
+         "name": "Beatrice Hung",
+         "surname": "Hung",
+         "bye": false
+        },
+        {
+         "playerId": 557863,
+         "name": "Ethan Wu",
+         "surname": "Wu",
+         "bye": false
+        }
+       ]
+      },
+      {
+       "registrationId": 957897,
+       "name": "Clayton&nbsp;Kaneko - Joseph&nbsp;Hoagland",
+       "players": [
+        {
+         "playerId": 557845,
+         "name": "Clayton Kaneko",
+         "surname": "Kaneko",
+         "bye": false
+        },
+        {
+         "playerId": 557881,
+         "name": "Joseph Hoagland",
+         "surname": "Hoagland",
+         "bye": false
+        }
+       ]
+      },
+      {
+       "registrationId": 957894,
+       "name": "Alvin&nbsp;Guo - Jeremy&nbsp;Zhang",
+       "players": [
+        {
+         "playerId": 940693,
+         "name": "Alvin Guo",
+         "surname": "Guo",
+         "bye": false
+        },
+        {
+         "playerId": 557877,
+         "name": "Jeremy Zhang",
+         "surname": "Zhang",
+         "bye": false
+        }
+       ]
+      },
+      {
+       "registrationId": 957895,
+       "name": "Arjun&nbsp;Chaunal - Kevin&nbsp;Wei",
+       "players": [
+        {
+         "playerId": 557827,
+         "name": "Arjun Chaunal",
+         "surname": "Chaunal",
+         "bye": false
+        },
+        {
+         "playerId": 557891,
+         "name": "Kevin Wei",
+         "surname": "Wei",
+         "bye": false
+        }
+       ]
+      },
+      {
+       "registrationId": 957893,
+       "name": "Alex&nbsp;Zhu - Ayansh&nbsp;Falke",
+       "players": [
+        {
+         "playerId": 940691,
+         "name": "Alex Zhu",
+         "surname": "Zhu",
+         "bye": false
+        },
+        {
+         "playerId": 940695,
+         "name": "Ayansh Falke",
+         "surname": "Falke",
+         "bye": false
+        }
+       ]
+      },
+      {
+       "registrationId": 957908,
+       "name": "Victor&nbsp;Saenyasiri - Xi&nbsp;Mei",
+       "players": [
+        {
+         "playerId": 940721,
+         "name": "Victor Saenyasiri",
+         "surname": "Saenyasiri",
+         "bye": false
+        },
+        {
+         "playerId": 940723,
+         "name": "Xi Mei",
+         "surname": "Mei",
+         "bye": false
+        }
+       ]
+      },
+      {
+       "registrationId": 957906,
+       "name": "Max&nbsp;Xia - Zhouxiong&nbsp;Wu",
+       "players": [
+        {
+         "playerId": 940715,
+         "name": "Max Xia",
+         "surname": "Xia",
+         "bye": false
+        },
+        {
+         "playerId": 940725,
+         "name": "Zhouxiong Wu",
+         "surname": "Wu",
+         "bye": false
+        }
+       ]
+      },
+      {
+       "registrationId": 957907,
+       "name": "Muyi&nbsp;Chen - Ryan&nbsp;Wolpert",
+       "players": [
+        {
+         "playerId": 940717,
+         "name": "Muyi Chen",
+         "surname": "Chen",
+         "bye": false
+        },
+        {
+         "playerId": 557919,
+         "name": "Ryan Wolpert",
+         "surname": "Wolpert",
+         "bye": false
+        }
+       ]
+      },
+      {
+       "registrationId": 957904,
+       "name": "Kaitlyn&nbsp;Kuang - Louisa&nbsp;Morrill",
+       "players": [
+        {
+         "playerId": 940705,
+         "name": "Kaitlyn Kuang",
+         "surname": "Kuang",
+         "bye": false
+        },
+        {
+         "playerId": 940713,
+         "name": "Louisa Morrill",
+         "surname": "Morrill",
+         "bye": false
+        }
+       ]
+      },
+      {
+       "registrationId": 957905,
+       "name": "Kurt&nbsp;Hoisie - Liya&nbsp;Li",
+       "players": [
+        {
+         "playerId": 940707,
+         "name": "Kurt Hoisie",
+         "surname": "Hoisie",
+         "bye": false
+        },
+        {
+         "playerId": 940711,
+         "name": "Liya Li",
+         "surname": "Li",
+         "bye": false
+        }
+       ]
+      }
+     ],
+     "substitutes": []
+    }
+   },
+   "archive": {
+    "/tables/usbc_954064_1_1/1": [
+     {
+      "tableId": "P1",
+      "tableNumber": 1,
+      "pairs": {
+       "EAST_WEST": 957903,
+       "NORTH_SOUTH": 957896
+      },
+      "commentators": "",
+      "operators": ""
+     },
+     {
+      "tableId": "P2",
+      "tableNumber": 2,
+      "pairs": {
+       "EAST_WEST": 957902,
+       "NORTH_SOUTH": 957899
+      },
+      "commentators": "",
+      "operators": ""
+     },
+     {
+      "tableId": "P3",
+      "tableNumber": 3,
+      "pairs": {
+       "NORTH_SOUTH": 957900,
+       "EAST_WEST": 957898
+      },
+      "commentators": "",
+      "operators": ""
+     },
+     {
+      "tableId": "P4",
+      "tableNumber": 4,
+      "pairs": {
+       "NORTH_SOUTH": 957906,
+       "EAST_WEST": 957901
+      },
+      "commentators": "",
+      "operators": ""
+     },
+     {
+      "tableId": "P5",
+      "tableNumber": 5,
+      "pairs": {
+       "EAST_WEST": 957895,
+       "NORTH_SOUTH": 957897
+      },
+      "commentators": "",
+      "operators": ""
+     },
+     {
+      "tableId": "P6",
+      "tableNumber": 6,
+      "pairs": {
+       "NORTH_SOUTH": 957893,
+       "EAST_WEST": 957894
+      },
+      "commentators": "",
+      "operators": ""
+     },
+     {
+      "tableId": "P7",
+      "tableNumber": 7,
+      "pairs": {
+       "EAST_WEST": 957904,
+       "NORTH_SOUTH": 957908
+      },
+      "commentators": "",
+      "operators": ""
+     },
+     {
+      "tableId": "P8",
+      "tableNumber": 8,
+      "pairs": {
+       "EAST_WEST": 957907,
+       "NORTH_SOUTH": 957905
+      },
+      "commentators": "",
+      "operators": ""
+     }
+    ],
+    "/tables/usbc_954064_1_1/2": [
+     {
+      "tableId": "P1",
+      "tableNumber": 1,
+      "pairs": {
+       "EAST_WEST": 957903,
+       "NORTH_SOUTH": 957896
+      },
+      "commentators": "",
+      "operators": ""
+     },
+     {
+      "tableId": "P2",
+      "tableNumber": 2,
+      "pairs": {
+       "EAST_WEST": 957902,
+       "NORTH_SOUTH": 957899
+      },
+      "commentators": "",
+      "operators": ""
+     },
+     {
+      "tableId": "P3",
+      "tableNumber": 3,
+      "pairs": {
+       "NORTH_SOUTH": 957900,
+       "EAST_WEST": 957898
+      },
+      "commentators": "",
+      "operators": ""
+     },
+     {
+      "tableId": "P4",
+      "tableNumber": 4,
+      "pairs": {
+       "NORTH_SOUTH": 957906,
+       "EAST_WEST": 957901
+      },
+      "commentators": "",
+      "operators": ""
+     },
+     {
+      "tableId": "P5",
+      "tableNumber": 5,
+      "pairs": {
+       "EAST_WEST": 957895,
+       "NORTH_SOUTH": 957897
+      },
+      "commentators": "",
+      "operators": ""
+     },
+     {
+      "tableId": "P6",
+      "tableNumber": 6,
+      "pairs": {
+       "NORTH_SOUTH": 957893,
+       "EAST_WEST": 957894
+      },
+      "commentators": "",
+      "operators": ""
+     },
+     {
+      "tableId": "P7",
+      "tableNumber": 7,
+      "pairs": {
+       "EAST_WEST": 957904,
+       "NORTH_SOUTH": 957908
+      },
+      "commentators": "",
+      "operators": ""
+     },
+     {
+      "tableId": "P8",
+      "tableNumber": 8,
+      "pairs": {
+       "EAST_WEST": 957907,
+       "NORTH_SOUTH": 957905
+      },
+      "commentators": "",
+      "operators": ""
+     }
+    ],
+    "/pair-frequencies/usbc_954064_1_1/1": [
+     {
+      "registrations": {
+       "E-W": 957907,
+       "N-S": 957902
+      },
+      "declarer": "E",
+      "contract": "3C",
+      "lead": "HK",
+      "result": 0,
+      "replay": true,
+      "scores": {
+       "N-S": -110,
+       "E-W": 110
+      },
+      "points": {
+       "N-S": 4.571429,
+       "E-W": -4.571429
+      },
+      "percents": {
+       "N-S": 0.0,
+       "E-W": 0.0
+      },
+      "jury": false,
+      "juryComment": "",
+      "weightedFrequencies": []
+     },
+     {
+      "registrations": {
+       "N-S": 957901,
+       "E-W": 957908
+      },
+      "declarer": "E",
+      "contract": "3C",
+      "lead": "ST",
+      "result": 0,
+      "replay": true,
+      "scores": {
+       "N-S": -110,
+       "E-W": 110
+      },
+      "points": {
+       "N-S": 4.571429,
+       "E-W": -4.571429
+      },
+      "percents": {
+       "N-S": 0.0,
+       "E-W": 0.0
+      },
+      "jury": false,
+      "juryComment": "",
+      "weightedFrequencies": []
+     },
+     {
+      "registrations": {
+       "E-W": 957898,
+       "N-S": 957905
+      },
+      "declarer": "E",
+      "contract": "3C",
+      "lead": "ST",
+      "result": 2,
+      "replay": true,
+      "scores": {
+       "N-S": -150,
+       "E-W": 150
+      },
+      "points": {
+       "N-S": 3.4285715,
+       "E-W": -3.4285715
+      },
+      "percents": {
+       "N-S": 0.0,
+       "E-W": 0.0
+      },
+      "jury": false,
+      "juryComment": "",
+      "weightedFrequencies": []
+     },
+     {
+      "registrations": {
+       "N-S": 957896,
+       "E-W": 957906
+      },
+      "declarer": "E",
+      "contract": "2N",
+      "lead": "H5",
+      "result": 4,
+      "replay": true,
+      "scores": {
+       "N-S": -240,
+       "E-W": 240
+      },
+      "points": {
+       "N-S": 0.5714286,
+       "E-W": -0.5714286
+      },
+      "percents": {
+       "N-S": 0.0,
+       "E-W": 0.0
+      },
+      "jury": false,
+      "juryComment": "",
+      "weightedFrequencies": []
+     },
+     {
+      "registrations": {
+       "E-W": 957899,
+       "N-S": 957893
+      },
+      "declarer": "S",
+      "contract": "3H",
+      "lead": "CJ",
+      "result": -5,
+      "replay": true,
+      "scores": {
+       "N-S": -250,
+       "E-W": 250
+      },
+      "points": {
+       "N-S": 0.42857143,
+       "E-W": -0.42857143
+      },
+      "percents": {
+       "N-S": 0.0,
+       "E-W": 0.0
+      },
+      "jury": false,
+      "juryComment": "",
+      "weightedFrequencies": []
+     },
+     {
+      "registrations": {
+       "N-S": 957897,
+       "E-W": 957894
+      },
+      "declarer": "W",
+      "contract": "3N",
+      "lead": "S5",
+      "result": 0,
+      "replay": true,
+      "scores": {
+       "N-S": -400,
+       "E-W": 400
+      },
+      "points": {
+       "N-S": -3.5714285,
+       "E-W": 3.5714285
+      },
+      "percents": {
+       "N-S": 0.0,
+       "E-W": 0.0
+      },
+      "jury": false,
+      "juryComment": "",
+      "weightedFrequencies": []
+     },
+     {
+      "registrations": {
+       "E-W": 957903,
+       "N-S": 957904
+      },
+      "declarer": "W",
+      "contract": "3N",
+      "lead": "S3",
+      "result": 1,
+      "replay": true,
+      "scores": {
+       "N-S": -430,
+       "E-W": 430
+      },
+      "points": {
+       "N-S": -4.714286,
+       "E-W": 4.714286
+      },
+      "percents": {
+       "N-S": 0.0,
+       "E-W": 0.0
+      },
+      "jury": false,
+      "juryComment": "",
+      "weightedFrequencies": []
+     },
+     {
+      "registrations": {
+       "N-S": 957895,
+       "E-W": 957900
+      },
+      "declarer": "E",
+      "contract": "3N",
+      "lead": "HK",
+      "result": 2,
+      "replay": true,
+      "scores": {
+       "N-S": -460,
+       "E-W": 460
+      },
+      "points": {
+       "N-S": -5.285714,
+       "E-W": 5.285714
+      },
+      "percents": {
+       "N-S": 0.0,
+       "E-W": 0.0
+      },
+      "jury": false,
+      "juryComment": "",
+      "weightedFrequencies": []
+     }
+    ],
+    "/registrations/usbc_954064_1_1": [
+     {
+      "registrationId": 957902,
+      "name": "Jessica&nbsp;Yao - Leyi&nbsp;Chen",
+      "players": [
+       {
+        "playerId": 940703,
+        "name": "Jessica Yao",
+        "surname": "Yao",
+        "bye": false
+       },
+       {
+        "playerId": 557899,
+        "name": "Leyi Chen",
+        "surname": "Chen",
+        "bye": false
+       }
+      ]
+     },
+     {
+      "registrationId": 957903,
+      "name": "Kaining&nbsp;Sheng - Samuel&nbsp;Kuang",
+      "players": [
+       {
+        "playerId": 557883,
+        "name": "Kaining Sheng",
+        "surname": "Sheng",
+        "bye": false
+       },
+       {
+        "playerId": 940719,
+        "name": "Samuel Kuang",
+        "surname": "Kuang",
+        "bye": false
+       }
+      ]
+     },
+     {
+      "registrationId": 957900,
+      "name": "Flora&nbsp;Ding - Larry&nbsp;Wei",
+      "players": [
+       {
+        "playerId": 940701,
+        "name": "Flora Ding",
+        "surname": "Ding",
+        "bye": false
+       },
+       {
+        "playerId": 940709,
+        "name": "Larry Wei",
+        "surname": "Wei",
+        "bye": false
+       }
+      ]
+     },
+     {
+      "registrationId": 957901,
+      "name": "Jayson&nbsp;Lee - Kate&nbsp;Lee",
+      "players": [
+       {
+        "playerId": 557873,
+        "name": "Jayson Lee",
+        "surname": "Lee",
+        "bye": false
+       },
+       {
+        "playerId": 557885,
+        "name": "Kate Lee",
+        "surname": "Lee",
+        "bye": false
+       }
+      ]
+     },
+     {
+      "registrationId": 957898,
+      "name": "Demian&nbsp;Li - Derek&nbsp;Deschenes",
+      "players": [
+       {
+        "playerId": 557849,
+        "name": "Demian Li",
+        "surname": "Li",
+        "bye": false
+       },
+       {
+        "playerId": 557851,
+        "name": "Derek Deschenes",
+        "surname": "Deschenes",
+        "bye": false
+       }
+      ]
+     },
+     {
+      "registrationId": 957899,
+      "name": "Emma&nbsp;Wang - Zunairah&nbsp;Khan",
+      "players": [
+       {
+        "playerId": 940699,
+        "name": "Emma Wang",
+        "surname": "Wang",
+        "bye": false
+       },
+       {
+        "playerId": 940727,
+        "name": "Zunairah Khan",
+        "surname": "Khan",
+        "bye": false
+       }
+      ]
+     },
+     {
+      "registrationId": 957896,
+      "name": "Beatrice&nbsp;Hung - Ethan&nbsp;Wu",
+      "players": [
+       {
+        "playerId": 940697,
+        "name": "Beatrice Hung",
+        "surname": "Hung",
+        "bye": false
+       },
+       {
+        "playerId": 557863,
+        "name": "Ethan Wu",
+        "surname": "Wu",
+        "bye": false
+       }
+      ]
+     },
+     {
+      "registrationId": 957897,
+      "name": "Clayton&nbsp;Kaneko - Joseph&nbsp;Hoagland",
+      "players": [
+       {
+        "playerId": 557845,
+        "name": "Clayton Kaneko",
+        "surname": "Kaneko",
+        "bye": false
+       },
+       {
+        "playerId": 557881,
+        "name": "Joseph Hoagland",
+        "surname": "Hoagland",
+        "bye": false
+       }
+      ]
+     },
+     {
+      "registrationId": 957894,
+      "name": "Alvin&nbsp;Guo - Jeremy&nbsp;Zhang",
+      "players": [
+       {
+        "playerId": 940693,
+        "name": "Alvin Guo",
+        "surname": "Guo",
+        "bye": false
+       },
+       {
+        "playerId": 557877,
+        "name": "Jeremy Zhang",
+        "surname": "Zhang",
+        "bye": false
+       }
+      ]
+     },
+     {
+      "registrationId": 957895,
+      "name": "Arjun&nbsp;Chaunal - Kevin&nbsp;Wei",
+      "players": [
+       {
+        "playerId": 557827,
+        "name": "Arjun Chaunal",
+        "surname": "Chaunal",
+        "bye": false
+       },
+       {
+        "playerId": 557891,
+        "name": "Kevin Wei",
+        "surname": "Wei",
+        "bye": false
+       }
+      ]
+     },
+     {
+      "registrationId": 957893,
+      "name": "Alex&nbsp;Zhu - Ayansh&nbsp;Falke",
+      "players": [
+       {
+        "playerId": 940691,
+        "name": "Alex Zhu",
+        "surname": "Zhu",
+        "bye": false
+       },
+       {
+        "playerId": 940695,
+        "name": "Ayansh Falke",
+        "surname": "Falke",
+        "bye": false
+       }
+      ]
+     },
+     {
+      "registrationId": 957908,
+      "name": "Victor&nbsp;Saenyasiri - Xi&nbsp;Mei",
+      "players": [
+       {
+        "playerId": 940721,
+        "name": "Victor Saenyasiri",
+        "surname": "Saenyasiri",
+        "bye": false
+       },
+       {
+        "playerId": 940723,
+        "name": "Xi Mei",
+        "surname": "Mei",
+        "bye": false
+       }
+      ]
+     },
+     {
+      "registrationId": 957906,
+      "name": "Max&nbsp;Xia - Zhouxiong&nbsp;Wu",
+      "players": [
+       {
+        "playerId": 940715,
+        "name": "Max Xia",
+        "surname": "Xia",
+        "bye": false
+       },
+       {
+        "playerId": 940725,
+        "name": "Zhouxiong Wu",
+        "surname": "Wu",
+        "bye": false
+       }
+      ]
+     },
+     {
+      "registrationId": 957907,
+      "name": "Muyi&nbsp;Chen - Ryan&nbsp;Wolpert",
+      "players": [
+       {
+        "playerId": 940717,
+        "name": "Muyi Chen",
+        "surname": "Chen",
+        "bye": false
+       },
+       {
+        "playerId": 557919,
+        "name": "Ryan Wolpert",
+        "surname": "Wolpert",
+        "bye": false
+       }
+      ]
+     },
+     {
+      "registrationId": 957904,
+      "name": "Kaitlyn&nbsp;Kuang - Louisa&nbsp;Morrill",
+      "players": [
+       {
+        "playerId": 940705,
+        "name": "Kaitlyn Kuang",
+        "surname": "Kuang",
+        "bye": false
+       },
+       {
+        "playerId": 940713,
+        "name": "Louisa Morrill",
+        "surname": "Morrill",
+        "bye": false
+       }
+      ]
+     },
+     {
+      "registrationId": 957905,
+      "name": "Kurt&nbsp;Hoisie - Liya&nbsp;Li",
+      "players": [
+       {
+        "playerId": 940707,
+        "name": "Kurt Hoisie",
+        "surname": "Hoisie",
+        "bye": false
+       },
+       {
+        "playerId": 940711,
+        "name": "Liya Li",
+        "surname": "Li",
+        "bye": false
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}
