@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261230010244">
+<meta name="build" content="20261230021059">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -2108,7 +2108,10 @@ const HAND_RECORDS = {
 };
 const tbdLinks = `<div class="links">${[["match", "LoveBridge (TBD)"], ["doc", "Hand Records (TBD)"]].map(([ic, l]) => `<span class="tbd">${icon(ic)}${l}</span>`).join("")}</div>`;
 // A notice shown above the U26 and U21 results while it's set (empty string hides it)
-const TEAMS_NOTICE = "Corrected Round 2 scores included below. LoveBridge is still wrong for Round 2; they are working on fixing it.";
+const TEAMS_NOTICE = {
+  u26: "FINAL SCORES. Note that Round 2 on LoveBridge is still incorrect.",
+  u21: "Corrected Round 2 scores included below. LoveBridge is still wrong for Round 2; they are working on fixing it.",
+};
 // Live results, written every few minutes by scoring/run_live.py (GitHub Action "Live results") to the live-data branch
 const LIVE_URL = "https://raw.githubusercontent.com/amber-lin-710/2026-sajusbc/live-data/results-live.json";
 let LIVE = null;
@@ -2200,7 +2203,7 @@ function liveResults(ev) {
   const lbl = RR && RR.links && RR.links.length ? [{ label: "LoveBridge", url: RR.links[RR.links.length - 1].url, kind: "lb" }] : [];
   const links = lbl.length || hr.length ? linkChips([...lbl, ...hr]) : tbdLinks;
   return `<div class="rhead"><h2>${suit(ev)}${EVENTS[ev].name} Teams</h2><p>${intro}</p></div>
-    <section class="rsec"><h3>${icon("match")}${esc(evLabel(ev))} Round Robin</h3>${TEAMS_NOTICE ? `<div class="prelim rnotice">${esc(TEAMS_NOTICE)}</div>` : ""}${prelim}${D ? `<div class="rrstack">${rrRoundsTable(D, roster, live)}${key}${drawTable(ev, D, roster, playing ? RR_W.done : 0)}</div>` : `<div class="rrpair"><div class="rrbox">${cross}<p class="xkey">${RR ? "Teams are listed by current standing; the column numbers are team numbers." : "Teams are listed by team number."} Click a row to highlight that team.</p>${key}</div></div>`}${links}</section>
+    <section class="rsec"><h3>${icon("match")}${esc(evLabel(ev))} Round Robin</h3>${TEAMS_NOTICE[ev] ? `<div class="prelim rnotice">${esc(TEAMS_NOTICE[ev])}</div>` : ""}${prelim}${D ? `<div class="rrstack">${rrRoundsTable(D, roster, live)}${key}${drawTable(ev, D, roster, playing ? RR_W.done : 0)}</div>` : `<div class="rrpair"><div class="rrbox">${cross}<p class="xkey">${RR ? "Teams are listed by current standing; the column numbers are team numbers." : "Teams are listed by team number."} Click a row to highlight that team.</p>${key}</div></div>`}${links}</section>
     ${["USA1", "USA2"].map((pfx) => emptyBracket(pfx, KO_2026[ev][pfx], evLabel(ev))).join("")}`;
 }
 // Round-robin results by round, laid out column for column like the draw below it
