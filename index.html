@@ -507,6 +507,30 @@ table.fq tr.ctot td { font-weight: 700; border-top: 2px solid var(--rule); }
 .cfq, .cbd { border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 4px 10px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
 .cfq[aria-expanded="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
 .cbd { min-width: 30px; padding: 3px 6px; }
+/* Training Camp: materials grid (rows = category, columns = age group) */
+.mgrid { display: grid; grid-template-columns: 170px repeat(2, minmax(0, 1fr)); border: 1px solid var(--line); background: var(--surface); }
+.mgrid > div { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.mgrid > div:nth-last-child(-n+3) { border-bottom: 0; }
+.mgrid .mhd { background: var(--head); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; border-bottom: 3px solid var(--c, var(--rule)); }
+.mgrid .mcat { font-family: var(--font-display); font-weight: 800; font-size: 17px; background: var(--head); }
+.mgrid .mcell + .mcell, .mgrid .mhd + .mhd { border-left: 1px solid var(--line); }
+.mcell .mlab { display: none; }
+.mtiles { display: flex; flex-wrap: wrap; gap: 10px; }
+.mtile { box-sizing: border-box; width: 128px; height: 128px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; padding: 12px; background: var(--surface); border: 1.5px solid var(--line); border-top: 4px solid var(--c); color: var(--ink); text-decoration: none; }
+.mtile:hover, .mtile:focus-visible { border-color: var(--c); outline: none; }
+.mtile .ico { width: 20px; height: 20px; color: var(--c); }
+.mtile b { font-size: 13.5px; line-height: 1.25; }
+.mtile span { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+.mcell .na { color: var(--muted); }
+@media (max-width: 640px) {
+  .mgrid { grid-template-columns: 1fr; }
+  .mgrid .mhd { display: none; }
+  .mgrid .mcell + .mcell { border-left: 0; }
+  .mgrid > div:nth-last-child(-n+3) { border-bottom: 1px solid var(--line); }
+  .mgrid > div:last-child { border-bottom: 0; }
+  .mcell .mlab { display: block; margin-bottom: 8px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--c); }
+  .mtile { width: calc(50% - 5px); height: auto; aspect-ratio: 1; }
+}
 /* Training Camp tables */
 .ctools { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: end; margin-bottom: 12px; }
 .ctools label { display: grid; gap: 3px; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
@@ -1377,32 +1401,42 @@ const CAMP_TABS = [
 ];
 // Links to the files in the 2026 SAJUSBC Shared Folder on Google Drive
 const DRIVE = (id) => `https://drive.google.com/file/d/${id}/view`;
+const CAMP_COLS = [
+  { id: "u21", h: "U21 / U26", c: "var(--ev-u26)" },
+  { id: "u16", h: "U16", c: "var(--ev-u16)" },
+];
+// One row per category; each cell lists that group's files (n = tile label, m = file type)
 const CAMP_MATERIALS = [
-  { h: "Lectures", items: [
-    { n: "Introduction to Camp", m: "Slides (Google Slides)", url: "https://docs.google.com/presentation/d/13-5V8GkDpgIzyZnrzuQF_vF1A64n7Bk1I3IdFYaaAOU/edit?usp=sharing" },
+  { h: "Lectures", u21: [
+    { n: "Introduction to Camp", m: "Slides", url: "https://docs.google.com/presentation/d/13-5V8GkDpgIzyZnrzuQF_vF1A64n7Bk1I3IdFYaaAOU/edit?usp=sharing" },
     { n: "Non-technical Plays & Falsecards", m: "Slides (PDF)", url: DRIVE("1QjR5zVYu9-IA58qLlUECfsM_PVqutdt7") },
+  ], u16: [] },
+  { h: "Match Game", u21: [
+    { n: "Match Game", m: "PDF", url: DRIVE("1NWbrztsNzVyFq9PAjf-dc-R5vwOrbnYT") },
+    { n: "Match Game Bonus", m: "PDF", url: DRIVE("1dVMYv9sKOmfpS-GtRIGKFtiVonCtNEEO") },
+    { n: "Strong Club", m: "PDF", url: DRIVE("1UvAjc_FP53sec8vJyHqfaDh_IjI8XuBV") },
+    { n: "Strong Diamond", m: "PDF", url: DRIVE("1DRXkgphVGkf2TXvpDnMIQ8RwfiJ-WWNB") },
+  ], u16: [
+    { n: "Match Game", m: "PDF", url: DRIVE("1QvTHKY19Y36AvCtZxT-Ol-2r8l_HALtF") },
   ] },
-  { h: "Partnership discussion", items: [
-    { n: "U21/U26 Leads & Carding:\nPartnership Discussion Guide", m: "PDF", url: DRIVE("1fSoqly3Q3oIE1PaMom1USsN_JF9feNvu") },
+  { h: "Leads & Carding", u21: [
+    { n: "Partnership Discussion Guide", m: "PDF", url: DRIVE("1fSoqly3Q3oIE1PaMom1USsN_JF9feNvu") },
+  ], u16: [
+    { n: "Defensive Signaling Lesson", m: "PDF", url: DRIVE("1ftQkadQbw_5KqU27JQcLcI3-JZJ12rkQ") },
+    { n: "Defensive Signaling Practice Problems", m: "PDF", url: DRIVE("1w8CfVhgUtE3DHzZKGJD7lbdlYvcYDTcS") },
   ] },
-  { h: "Leads & Carding", items: [
-    { n: "U16 Defensive Signaling:\nLesson", m: "PDF", url: DRIVE("1ftQkadQbw_5KqU27JQcLcI3-JZJ12rkQ") },
-    { n: "U16 Defensive Signaling:\nPractice Problems", m: "PDF", url: DRIVE("1w8CfVhgUtE3DHzZKGJD7lbdlYvcYDTcS") },
-  ] },
-  { h: "Declarer & Defense", items: [
-    { n: "U16 Declarer:\nHold-up & Avoidance", m: "PDF", url: DRIVE("1wCy8CGuzGWCf4TCWWdNnSjtlrbbEcV_r") },
-    { n: "U16 Defense:\nSwitching Suits", m: "PDF", url: DRIVE("1g1fKPkP2WsDQ7LGKYgq33ItvVKROydrP") },
-  ] },
-  { h: "Match Game exercises", items: [
-    { n: "Match Game: U16", m: "PDF", url: DRIVE("1QvTHKY19Y36AvCtZxT-Ol-2r8l_HALtF") },
-    { n: "Match Game: U21/U26", m: "PDF", url: DRIVE("1NWbrztsNzVyFq9PAjf-dc-R5vwOrbnYT") },
-    { n: "Match Game: U21/U26 Bonus", m: "PDF", url: DRIVE("1dVMYv9sKOmfpS-GtRIGKFtiVonCtNEEO") },
-    { n: "Match Game: Strong Club", m: "PDF", url: DRIVE("1UvAjc_FP53sec8vJyHqfaDh_IjI8XuBV") },
-    { n: "Match Game: Strong Diamond", m: "PDF", url: DRIVE("1DRXkgphVGkf2TXvpDnMIQ8RwfiJ-WWNB") },
+  { h: "Declarer & Defense", u21: [], u16: [
+    { n: "Hold-up & Avoidance", m: "PDF", url: DRIVE("1wCy8CGuzGWCf4TCWWdNnSjtlrbbEcV_r") },
+    { n: "Defense: Switching Suits", m: "PDF", url: DRIVE("1g1fKPkP2WsDQ7LGKYgq33ItvVKROydrP") },
   ] },
 ];
 function campMaterials(v) {
-  v.innerHTML = CAMP_MATERIALS.map((g) => `<section class="gsec"><h3>${icon("doc")} ${esc(g.h)}</h3><div class="gitems">${g.items.map((it) => `<div class="gitem"><h4><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.n).replace(/\n/g, "<br>")}</a></h4><span class="meta">${esc(it.m)}</span></div>`).join("")}</div></section>`).join("");
+  const tile = (it) => `<a class="mtile" href="${esc(it.url)}" target="_blank" rel="noopener">${icon("doc")}<b>${esc(it.n)}</b><span>${esc(it.m)}</span></a>`;
+  const cell = (r, col) => `<div class="mcell" style="--c:${col.c}"><span class="mlab">${col.h}</span>${(r[col.id] || []).length ? `<div class="mtiles">${r[col.id].map(tile).join("")}</div>` : `<span class="na">–</span>`}</div>`;
+  v.innerHTML = `<div class="mgrid">
+    <div class="mhd">Category</div>${CAMP_COLS.map((c) => `<div class="mhd" style="--c:${c.c}">${c.h}</div>`).join("")}
+    ${CAMP_MATERIALS.map((r) => `<div class="mcat">${esc(r.h)}</div>${CAMP_COLS.map((c) => cell(r, c)).join("")}`).join("")}
+  </div>`;
 }
 // Address of each sub-tab: #camp-partnership, #camp-practice-results, #camp-materials (old #camp-practice-match links open the results)
 const campHash = (id) => "camp-" + CAMP_TABS.find((t) => t.id === id).slug;
@@ -1434,7 +1468,7 @@ function renderCamp() {
   const C = window.CAMP || { coaching: [], practice: [] };
   document.getElementById("chead").innerHTML = `<h2>${icon("camp")} Training Camp</h2>${csub === "results" ? "<p>Results of the U21 and Mitch Dunitz U26 practice match on Sunday, December 27.</p>" : ""}`;
   const nav = document.getElementById("ccats");
-  const count = (id) => id === "materials" ? `${CAMP_MATERIALS.reduce((n, g) => n + g.items.length, 0)} files` : id === "coaching" ? `${C.coaching.length} groups` : id === "results" ? (window.CAMP_RESULTS ? `${window.CAMP_RESULTS.matches.length} matches · ${window.CAMP_RESULTS.boards.length} boards` : "Coming soon") : `${new Set(C.practice.map((t) => t.match)).size} matches`;
+  const count = (id) => id === "materials" ? `${CAMP_MATERIALS.reduce((n, g) => n + CAMP_COLS.reduce((k, c) => k + (g[c.id] || []).length, 0), 0)} files` : id === "coaching" ? `${C.coaching.length} groups` : id === "results" ? (window.CAMP_RESULTS ? `${window.CAMP_RESULTS.matches.length} matches · ${window.CAMP_RESULTS.boards.length} boards` : "Coming soon") : `${new Set(C.practice.map((t) => t.match)).size} matches`;
   nav.innerHTML = CAMP_TABS.map((t) => `<button class="tab" role="tab" aria-selected="${t.id === csub}" data-id="${t.id}" style="--c:var(--ink)"><i aria-hidden="true">${icon(t.id === "coaching" ? "people" : t.id === "results" ? "trophy" : t.id === "materials" ? "doc" : "match")}</i><b>${t.name}</b><span>${count(t.id)}</span></button>`).join("");
   nav.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => { csub = b.dataset.id; store.set("sajusbc-csub", csub); try { history.replaceState(null, "", "#" + campHash(csub)); } catch {} renderCamp(); }));
   if (csub === "results") return campResults(document.getElementById("cview"));
