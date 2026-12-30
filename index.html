@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261230025217">
+<meta name="build" content="20261230043107">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -431,6 +431,8 @@ table.x tr.qcut > td { border-bottom: 3px solid var(--rule); }
 table.x [data-qc] { border-right: 3px solid var(--rule); }
 table.x.dr thead th.l { vertical-align: bottom; font-family: var(--font-display); font-size: 13px; }
 .bm td.tbd { color: var(--muted); }
+.bm td.sr { background: color-mix(in srgb, var(--c) 22%, var(--surface)); }
+.srkey { display: inline-block; width: 14px; height: 11px; margin-right: 6px; vertical-align: -1px; border: 1px solid var(--line); background: color-mix(in srgb, var(--c) 22%, var(--surface)); }
 table.st.pe th, table.st.pe td { padding-inline: 7px; }
 table.st.pe td:not(.l) { min-width: 26px; }
 table.st.pe th.dh { text-align: center; border-bottom: 1px solid var(--line); }
@@ -2100,6 +2102,12 @@ const KO_TEAMS = {
   u26: { USA1: { 0: [["Gong", "Chen"], ["Boge", "Xu"]] }, USA2: { 0: [["Eckert", "Zheng"], ["Lefevre", "Sun"]] } },
   u21: { USA1: { 0: [["Ge", "Hemmer"], ["Blocher", "Hoagland"]] } },
 };
+// Seating rights by segment, as the directors announce them: KO_SEATS[ev][bracket][stage index][match index] = {team: [segments]}
+const KO_SEATS = {
+  u26: { USA1: { 0: [{ Gong: [2, 3], Chen: [1, 4] }, null] }, USA2: { 0: [{ Eckert: [2, 3], Zheng: [1, 4] }, { Lefevre: [1, 4], Sun: [2, 3] }] } },
+  u21: { USA1: { 0: [{ Ge: [2, 3], Hemmer: [1, 4] }, { Blocher: [2, 3], Hoagland: [1, 4] }] } },
+};
+const hasSeat = (seats, t, k) => !!(seats && t && (seats[t] || []).includes(k + 1));
 // Pairs tables: [title, rows, round counts per day]
 const PAIRS_2026 = {
   u26w: [["Final", null, [["Thu Dec 31", 7], ["Fri Jan 1", 7], ["Sat Jan 2", 7]]]],
@@ -2119,7 +2127,7 @@ const RR_FOOTNOTES = {
 };
 const TEAMS_NOTICE = {
   u26: "FINAL STANDINGS. Note that Round 2 on LoveBridge is still incorrect.",
-  u21: "Corrected Round 2 scores included below. LoveBridge is still wrong for Round 2; they are working on fixing it.",
+  u21: "FINAL STANDINGS. Note that Round 2 on LoveBridge is still incorrect.",
 };
 // Live results, written every few minutes by scoring/run_live.py (GitHub Action "Live results") to the live-data branch
 const LIVE_URL = "https://raw.githubusercontent.com/amber-lin-710/2026-sajusbc/live-data/results-live.json";
@@ -2214,7 +2222,7 @@ function liveResults(ev) {
   const links = lbl.length || hr.length ? linkChips([...lbl, ...hr]) : tbdLinks;
   return `<div class="rhead"><h2>${suit(ev)}${EVENTS[ev].name} Teams</h2><p>${intro}</p></div>
     <section class="rsec"><h3>${icon("match")}${esc(evLabel(ev))} Round Robin</h3>${TEAMS_NOTICE[ev] ? `<div class="prelim rnotice">${esc(TEAMS_NOTICE[ev])}</div>` : ""}${prelim}${D ? `<div class="rrstack">${rrRoundsTable(D, roster, live)}${key}${drawTable(ev, D, roster, playing ? RR_W.done : 0)}</div>` : `<div class="rrpair"><div class="rrbox">${cross}<p class="xkey">${RR ? "Teams are listed by current standing; the column numbers are team numbers." : "Teams are listed by team number."} Click a row to highlight that team.</p>${key}</div></div>`}${links}</section>
-    ${["USA1", "USA2"].map((pfx) => emptyBracket(pfx, KO_2026[ev][pfx], evLabel(ev), ((KO_TEAMS[ev] || {})[pfx]) || {}, roster)).join("")}`;
+    ${["USA1", "USA2"].map((pfx) => emptyBracket(pfx, KO_2026[ev][pfx], evLabel(ev), ((KO_TEAMS[ev] || {})[pfx]) || {}, roster, ((KO_SEATS[ev] || {})[pfx]) || {})).join("")}`;
 }
 // Round-robin results by round, laid out column for column like the draw below it
 const RR_W = { team: 125, round: 54, tail: 104, done: 80 };
@@ -2252,12 +2260,13 @@ function drawTable(ev, D, roster, extra = 0) {
   }</tbody></table></div><p class="xkey">Each row shows a team's opponents in order, by team number. Hover over or tap a number to see that team. <b>H</b> = home team, with seating rights; <b>A</b> = away. On ${esc(D.days[0].label)}, the lower-numbered team is home in odd rounds and the higher-numbered team in even rounds.${ev === "u21" ? ` Tuesday's rounds repeat Monday's in reverse order, so every pair of teams meets twice; the team that was home on Monday is away on Tuesday.` : ""}</p></div>`;
 }
 // Knockout bracket with the teams still to be decided
-function emptyBracket(pfx, stages, evl, known = {}, roster = {}) {
-  const row = (n, t) => `<tr>${t ? `<td>${tm(t, roster)}</td>` : '<td class="tbd">TBD</td>'}${"<td></td>".repeat(n)}<td class="tot"></td></tr>`;
-  const card = (n, pair = []) => `<div class="bm" style="--n:${n}"><table><colgroup><col class="tc">${'<col class="sc">'.repeat(n)}<col class="totc"></colgroup><thead><tr><th></th>${Array.from({ length: n }, (_, k) => `<th>${k + 1}</th>`).join("")}<th class="tot">Total</th></tr></thead><tbody>${row(n, pair[0])}${row(n, pair[1])}</tbody></table></div>`;
-  const col = ([name, boards, m, day], i) => `<div class="bcol" data-i="${i}"><h5>${name}<small>${boards} boards · ${day}</small></h5><div class="bstack">${Array.from({ length: m }, (_, j) => card(boards / 15, (known[i] || [])[j])).join("")}</div></div>`;
+function emptyBracket(pfx, stages, evl, known = {}, roster = {}, seats = {}) {
+  const row = (n, t, st) => `<tr>${t ? `<td>${tm(t, roster)}</td>` : '<td class="tbd">TBD</td>'}${Array.from({ length: n }, (_, k) => hasSeat(st, t, k) ? '<td class="sr"></td>' : "<td></td>").join("")}<td class="tot"></td></tr>`;
+  const card = (n, pair = [], st = null) => `<div class="bm" style="--n:${n}"><table><colgroup><col class="tc">${'<col class="sc">'.repeat(n)}<col class="totc"></colgroup><thead><tr><th></th>${Array.from({ length: n }, (_, k) => `<th>${k + 1}</th>`).join("")}<th class="tot">Total</th></tr></thead><tbody>${row(n, pair[0], st)}${row(n, pair[1], st)}</tbody></table></div>`;
+  const col = ([name, boards, m, day], i) => `<div class="bcol" data-i="${i}"><h5>${name}<small>${boards} boards · ${day}</small></h5><div class="bstack">${Array.from({ length: m }, (_, j) => card(boards / 15, (known[i] || [])[j], (seats[i] || [])[j])).join("")}</div></div>`;
+  const anySeats = Object.values(seats).some((a) => (a || []).some(Boolean));
   const lines = stages.length > 3 ? [[0, 1], [2, 3]] : [stages.map((_, i) => i)];
-  return `<section class="rsec brk"><h3>${icon("trophy")}${evl ? esc(evl) + " " : ""}${pfx} Bracket</h3>${lines.map((ix) => `<div class="bracket">${ix.map((i) => col(stages[i], i)).join("")}</div>`).join("")}${tbdLinks}</section>`;
+  return `<section class="rsec brk"><h3>${icon("trophy")}${evl ? esc(evl) + " " : ""}${pfx} Bracket</h3>${lines.map((ix) => `<div class="bracket">${ix.map((i) => col(stages[i], i)).join("")}</div>`).join("")}${anySeats ? '<p class="xkey"><span class="srkey"></span>Seating rights</p>' : ""}${tbdLinks}</section>`;
 }
 // Schedule → Results draw
 function openDraw(ev) {
