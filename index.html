@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261230234035">
+<meta name="build" content="20261230234218">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -130,7 +130,7 @@ nav.site { display: flex; gap: 4px 22px; flex-wrap: wrap; padding-top: 14px; bor
 .bm table { border-collapse: separate; border-spacing: 0; font-size: 13px; table-layout: fixed; width: calc(150px + var(--n) * 52px + 66px); }
 .bm col.tc { width: 150px; } .bm col.sc { width: 52px; } .bm col.totc { width: 66px; }
 .bm th, .bm td { padding: 5px 7px; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.bm th { font-size: 10.5px; font-weight: 700; color: var(--ink); background: var(--head); padding-block: 4px 3px; border-bottom: 1px solid var(--line); }
+.bm th { font-size: 13px; font-weight: 700; color: var(--ink); background: var(--head); padding-block: 4px 3px; border-bottom: 1px solid var(--line); }
 .bm thead th:last-child { border-top-right-radius: 0; }
 .bm td:first-child { overflow: hidden; text-overflow: ellipsis; }
 .bm th:first-child, .bm td:first-child { text-align: left; padding-left: 10px; }
@@ -2422,7 +2422,7 @@ function emptyBracket(pfx, stages, evl, known = {}, roster = {}, seats = {}, liv
     return `<tr${on && lm.winner && lm.winner === t ? ' class="win"' : ""}>${t ? `<td>${tm(t, roster)}</td>` : '<td class="tbd">TBD</td>'}${Array.from({ length: n }, (_, k) => cell(k)).join("")}<td class="tot">${on ? fmtN(side ? lm.totalB : lm.totalA) : ""}</td>${bd}</tr>`;
   };
   const inPlay = (lm) => played(lm) && lm.live_segment;
-  const card = (n, pair = [], st = null, lm = null) => `<div class="bm${inPlay(lm) ? " bdn" : ""}" style="--n:${n}"><table><colgroup><col class="tc">${'<col class="sc">'.repeat(n)}<col class="totc">${inPlay(lm) ? '<col class="bdc">' : ""}</colgroup><thead><tr><th></th>${Array.from({ length: n }, (_, k) => `<th>${lm && lm.cards && lm.cards[k] ? `<a class="lbsc" href="${esc(lm.cards[k])}" target="_blank" rel="noopener" title="Segment ${k + 1} score card on LoveBridge">${k + 1}</a>` : k + 1}</th>`).join("")}<th class="tot">Total</th>${inPlay(lm) ? '<th class="bdone">Boards completed</th>' : ""}</tr></thead><tbody>${row(n, pair[0], st, lm)}${row(n, pair[1], st, lm)}</tbody></table></div>`;
+  const card = (n, pair = [], st = null, lm = null) => `<div class="bm${inPlay(lm) ? " bdn" : ""}" style="--n:${n}"><table><colgroup><col class="tc">${'<col class="sc">'.repeat(n)}<col class="totc">${inPlay(lm) ? '<col class="bdc">' : ""}</colgroup><thead><tr><th></th>${Array.from({ length: n }, (_, k) => `<th>${lm && lm.cards && lm.cards[k] ? `<a class="lbsc" href="${esc(lm.cards[k])}" target="_blank" rel="noopener" title="Quarter ${k + 1} score card on LoveBridge">Q${k + 1}</a>` : `Q${k + 1}`}</th>`).join("")}<th class="tot">Total</th>${inPlay(lm) ? '<th class="bdone">Boards completed</th>' : ""}</tr></thead><tbody>${row(n, pair[0], st, lm)}${row(n, pair[1], st, lm)}</tbody></table></div>`;
   const pairsOf = (name, i, m) => Array.from({ length: m }, (_, j) => (known[i] || [])[j] || ((liveStage(name) || { matches: [] }).matches[j] ? [liveStage(name).matches[j].teamA, liveStage(name).matches[j].teamB] : undefined));
   const col = ([name, boards, m, day], i) => `<div class="bcol" data-i="${i}"><h5>${name}<small>${boards} boards · ${day}</small></h5><div class="bstack">${pairsOf(name, i, m).map((p, j) => card(boards / 15, p, (seats[i] || [])[j], liveMatch(name, p))).join("")}</div></div>`;
   const notes = live.filter((s) => s.stage.startsWith(pfx)).flatMap((s) => s.notes || []);
