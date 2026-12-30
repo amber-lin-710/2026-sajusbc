@@ -2287,7 +2287,8 @@ function liveResults(ev) {
         const n = !c ? 0 : c.vp != null ? bpr : c.played || 0;
         return bpr ? `${n}/${bpr}` : String(n ?? "");
       };
-      const prelim = lrows && (lr || done) && done < (ls.rounds || R) ? `<div class="prelim">Prelim: 30-min delay. ${done} round${done === 1 ? "" : "s"} completed.${lr ? ` Round ${lr} is in progress.` : ""}</div>` : "";
+      const lbNote = ev === "u16" ? "LoveBridge does not include IMP &gt; VP conversions. See below for scores including IMP &gt; VP conversion.<br>" : "";
+      const prelim = lrows && (lr || done) && done < (ls.rounds || R) ? `<div class="prelim">${lbNote}Prelim: 30-min delay. ${done} round${done === 1 ? "" : "s"} completed.${lr ? ` Round ${lr} is in progress.` : ""}</div>` : "";
       const upd = lrows && LIVE && LIVE.updated ? `<p class="xkey">Last updated ${ptTime(LIVE.updated)} Pacific.</p>` : "";
       // U16: Total right after the names; qualifiers for the final above a bold line, totals in the event color
       const totFirst = ev === "u16", cut = lrows ? ((PAIR_QCUT[ev] || {})[title] || 0) : 0;
