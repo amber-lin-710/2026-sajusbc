@@ -2267,6 +2267,7 @@ function liveResults(ev) {
       const tip = c.note || "";
       if (c.bye) return `<span${tip ? ` title="${esc(tip)}"` : ""}>Bye${c.vp != null ? ` ${c.vp.toFixed(2)}` : ""}</span>`;
       if (c.vp != null) return `<span${tip ? ` title="${esc(tip)}"` : ""}>${lk(c, c.vp.toFixed(2))}${tip ? "*" : ""}</span>`;
+      if (c.live_vp != null) return `<i class="run" title="${esc(`Running VPs after ${c.played} board${c.played === 1 ? "" : "s"} (${fx(c.imps)} IMPs)${tip ? ". " + tip : ""}`)}">${lk(c, c.live_vp.toFixed(2))}</i>`;
       if (c.imps != null) return `<i class="run" title="${esc(`Running IMPs after ${c.played} board${c.played === 1 ? "" : "s"}${tip ? ". " + tip : ""}`)}">${lk(c, fx(c.imps))}</i>`;
       return "";
     };

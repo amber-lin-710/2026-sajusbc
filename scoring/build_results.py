@@ -182,8 +182,9 @@ def round_cell(res, adjs):
         return {"vp": r2(vp + extra), "bye": res.get("bye", False) or None, "note": "; ".join(notes) or None,
                 "card": res.get("card")}
     if res:
+        lv = res.get("live_vp")
         return {"imps": round(res["imps"], 1), "played": res["played"], "note": "; ".join(notes) or None,
-                "card": res.get("card")}
+                "card": res.get("card"), "live_vp": r2(lv + extra) if lv is not None else None}
     if adjs:
         return {"vp": round(extra, 2) if extra else None, "note": "; ".join(notes) or None}
     return None
@@ -254,6 +255,9 @@ def build(config, sessions, fetch=lb.fetch_pairs_session, read_tab=read_sheet_ta
             live = [k for k, r in enumerate(rounds) if r and k not in complete]
             totals = {p: sum(((rounds[k].get(p) or {}).get("vp") or 0) for k in complete)
                       + sum(a["vp"] or 0 for (q, _r), l in adj.items() if q == p for a in l) for p in pairs}
+            # the round in play counts too, at its running VPs, so the totals move as boards come in
+            live_vps = {p: sum(((rounds[k].get(p) or {}).get("live_vp") or 0) for k in live) for p in pairs}
+            totals = {p: totals[p] + live_vps[p] for p in pairs}
             carry = None
             co = st.get("carryover")
             if co and co["from"] in done and done[co["from"]]["finished"]:
@@ -286,9 +290,9 @@ def build(config, sessions, fetch=lb.fetch_pairs_session, read_tab=read_sheet_ta
                     rank, prev = i + 1, t
                 cells = [round_cell(rounds[k].get(p) if k < len(rounds) else None, adj.get((p, k + 1), []))
                          for k in range(max(n, len(rounds)))]
-                rows.append({"pair": p, "rank": rank if complete or carry else None,
+                rows.append({"pair": p, "rank": rank if complete or carry or live else None,
                              "carryover": r2(carry[p]) if carry and p in carry else None, "rounds": cells, "total": t})
-            done[st["title"]] = {"rounds": rounds, "totals": {p: totals[p] - (carry or {}).get(p, 0) for p in pairs},
+            done[st["title"]] = {"rounds": rounds, "totals": {p: totals[p] - (carry or {}).get(p, 0) - live_vps.get(p, 0) for p in pairs},
                                  "n": n, "finished": len(complete) >= n}
             stages_out.append({"title": st["title"], "rounds": n, "complete_rounds": len(complete),
                                "live_round": (live[0] + 1) if live else None,

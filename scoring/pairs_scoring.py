@@ -115,9 +115,15 @@ def score_round(board_results, boards, boards_per_round, real_pairs, finished=Fa
         n = len(run) or 1
         ns_vp = sum(vps) / len(vps) if complete and vps else None
         played = sum(1 for b in boards if (ns, b) in score)
-        out[ns] = {"vp": ns_vp, "imps": sum(run) / n, "complete": complete, "played": played, "bye": False, "opp": ew}
+        # Round in play: the running VPs, from the comparisons with boards in common so far
+        live = [v for v, o in zip(vps, [o for o in ns_pairs if o != ns])
+                if any((ns, b) in score and (o, b) in score for b in boards)] if not complete else []
+        live_vp = sum(live) / len(live) if live else None
+        out[ns] = {"vp": ns_vp, "imps": sum(run) / n, "complete": complete, "played": played, "bye": False, "opp": ew,
+                   "live_vp": live_vp}
         out[ew] = {"vp": None if ns_vp is None else 20 - ns_vp, "imps": -sum(run) / n,
-                   "complete": complete, "played": played, "bye": False, "opp": ns}
+                   "complete": complete, "played": played, "bye": False, "opp": ns,
+                   "live_vp": None if live_vp is None else 20 - live_vp}
     if complete:
         for p in real_pairs:
             if p not in seated:
