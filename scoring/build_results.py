@@ -126,9 +126,11 @@ def stage_sessions(sessions, stage):
     return sorted(mine, key=lambda s: (order[(str(s["serverId"]), str(s["segmentId"]))], s.get("session", 0), s.get("miniSession", 0)))
 
 
-def score_stage(ev_label, stage, sessions, name_of, adjustments, corrections, fetch=lb.fetch_pairs_session):
+def score_stage(ev_label, stage, sessions, name_of, adjustments, corrections, fetch=lb.fetch_pairs_session, info=None):
     rounds = []  # one {pair: result} per round, in order
     for ms in stage_sessions(sessions, stage):
+        if info is not None and ms.get("boardsPerRound"):
+            info["boards_per_round"] = ms["boardsPerRound"]
         d = fetch(ms)
         regs = {r["registrationId"]: r for r in d["registrations"]}
         names = {rid: name_of(r) for rid, r in regs.items()}
@@ -239,7 +241,8 @@ def build(config, sessions, fetch=lb.fetch_pairs_session, read_tab=read_sheet_ta
                 st = dict(st, segments=found)  # one stage: every segment, in order (for example one per day)
             elif not st.get("segments") and k < len(found):
                 st = dict(st, segments=[found[k]])
-            rounds, pairs, adj = score_stage(label, st, sessions, name_of, adjustments, corrections, fetch)
+            info = {}
+            rounds, pairs, adj = score_stage(label, st, sessions, name_of, adjustments, corrections, fetch, info=info)
             n = st["rounds"]
             complete = [k for k, r in enumerate(rounds) if r and all(v.get("complete") for v in r.values())]
             live = [k for k, r in enumerate(rounds) if r and k not in complete]
@@ -282,7 +285,8 @@ def build(config, sessions, fetch=lb.fetch_pairs_session, read_tab=read_sheet_ta
             done[st["title"]] = {"rounds": rounds, "totals": {p: totals[p] - (carry or {}).get(p, 0) for p in pairs},
                                  "n": n, "finished": len(complete) >= n}
             stages_out.append({"title": st["title"], "rounds": n, "complete_rounds": len(complete),
-                               "live_round": (live[0] + 1) if live else None, "rows": rows if rounds or carry else []})
+                               "live_round": (live[0] + 1) if live else None,
+                               "boards_per_round": info.get("boards_per_round"), "rows": rows if rounds or carry else []})
         out["events"][ev] = {"stages": stages_out}
     if config.get("boards"):
         namers = {evc.get("label", ev).upper(): namer(load_pairs(os.path.join(root, config.get("players_file", "players-data.js")), ev))

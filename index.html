@@ -121,8 +121,8 @@ nav.site { display: flex; gap: 4px 22px; flex-wrap: wrap; padding-top: 14px; bor
 .bcol > h5 small { font-weight: 400; color: var(--muted); }
 .bstack { display: flex; flex-direction: column; justify-content: space-around; gap: 16px; }
 .bm { position: relative; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 0; }
-.bm table { border-collapse: separate; border-spacing: 0; font-size: 13px; table-layout: fixed; width: calc(150px + var(--n) * 38px + 58px); }
-.bm col.tc { width: 150px; } .bm col.sc { width: 38px; } .bm col.totc { width: 58px; }
+.bm table { border-collapse: separate; border-spacing: 0; font-size: 13px; table-layout: fixed; width: calc(150px + var(--n) * 52px + 66px); }
+.bm col.tc { width: 150px; } .bm col.sc { width: 52px; } .bm col.totc { width: 66px; }
 .bm th, .bm td { padding: 5px 7px; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .bm th { font-size: 10.5px; font-weight: 700; color: var(--ink); background: var(--head); padding-block: 4px 3px; border-bottom: 1px solid var(--line); }
 .bm thead th:last-child { border-top-right-radius: 0; }
@@ -414,6 +414,7 @@ table.x.dr.rr td.team, table.x.dr.rr td.tot, table.x.dr.rr td.rk, table.x.dr.rr 
 table.x i.run { color: var(--muted); }
 table.x th.bdone { white-space: normal; line-height: 1.15; font-size: 11px; }
 table.x td.bdone { color: var(--muted); }
+table.st.pe th.bdone { white-space: normal; line-height: 1.15; font-size: 11px; width: 76px; } table.st.pe td.bdone { color: var(--muted); }
 table.x.lv th.bdone, table.x.lv td.bdone { width: 76px; min-width: 76px; max-width: 76px; }
 table.x.dr.rr th.bdone { width: auto; min-width: 0; max-width: none; }
 .prelim.rnotice { margin: 0 0 8px; }
@@ -437,6 +438,8 @@ table.x [data-qc] { border-right: 3px solid var(--rule); }
 table.x.dr thead th.l { vertical-align: bottom; font-family: var(--font-display); font-size: 13px; }
 .bm td.tbd { color: var(--muted); }
 .bm td.sr { background: color-mix(in srgb, var(--c) 22%, var(--surface)); }
+.bm.bdn table { width: calc(150px + var(--n) * 52px + 66px + 76px); } .bm col.bdc { width: 76px; }
+.bm th.bdone { white-space: normal; line-height: 1.15; font-size: 10px; } .bm td.bdone { color: var(--muted); text-align: center; vertical-align: middle; border-left: 1px solid var(--line); }
 .bm th a.lbsc { color: var(--c); text-decoration: underline; text-underline-offset: 2px; }
 .bm th a.lbsc:hover, .bm th a.lbsc:focus-visible { font-weight: 800; }
 .srkey { display: inline-block; width: 14px; height: 11px; margin-right: 6px; vertical-align: -1px; border: 1px solid var(--line); background: color-mix(in srgb, var(--c) 22%, var(--surface)); }
@@ -2243,11 +2246,21 @@ function liveResults(ev) {
       const byPair = Object.fromEntries((lrows || []).map((r) => [r.pair, r]));
       const done = ls ? ls.complete_rounds || 0 : 0;
       const firsts = days.reduce((a, d) => [...a, a[a.length - 1] + d[1]], [0]);
-      return `<section class="rsec"><h3>${icon(title === "Final" ? "trophy" : "match")}${esc(evLabel(ev))} ${title}</h3>
-        <div class="tblwrap"><table class="st pe"><thead><tr><th rowspan="2">Rank</th><th class="l" rowspan="2">Pair</th>${hasCarry ? '<th rowspan="2">Carry&shy;over</th>' : ""}${days.map(([d, k]) => `<th class="dh" colspan="${k}">${d}</th>`).join("")}<th class="tot" rowspan="2">Total</th></tr>
+      // Round in play: a banner with the rounds completed, and each pair's boards completed in that round
+      const lr = lrows && ls.live_round, bpr = ls && ls.boards_per_round;
+      const bdone = (r) => {
+        const c = r && (r.rounds || [])[lr - 1];
+        if (c && c.bye) return "Bye";
+        const n = !c ? 0 : c.vp != null ? bpr : c.played || 0;
+        return bpr ? `${n}/${bpr}` : String(n ?? "");
+      };
+      const prelim = lrows && (lr || done) && done < (ls.rounds || R) ? `<div class="prelim">Prelim: 30-min delay. ${done} round${done === 1 ? "" : "s"} completed.${lr ? ` Round ${lr} is in progress.` : ""}</div>` : "";
+      const upd = lrows && LIVE && LIVE.updated ? `<p class="xkey">Last updated ${ptTime(LIVE.updated)} Pacific.</p>` : "";
+      return `<section class="rsec"><h3>${icon(title === "Final" ? "trophy" : "match")}${esc(evLabel(ev))} ${title}</h3>${prelim}
+        <div class="tblwrap"><table class="st pe"><thead><tr><th rowspan="2">Rank</th><th class="l" rowspan="2">Pair</th>${hasCarry ? '<th rowspan="2">Carry&shy;over</th>' : ""}${days.map(([d, k]) => `<th class="dh" colspan="${k}">${d}</th>`).join("")}<th class="tot" rowspan="2">Total</th>${lr ? '<th class="bdone" rowspan="2">Boards completed</th>' : ""}</tr>
         <tr>${Array.from({ length: R }, (_, k) => `<th${firsts.includes(k) ? ' class="d1"' : ""}>R${k + 1}</th>`).join("")}</tr></thead>
-        <tbody>${rows.map((p) => { const r = byPair[p]; return `<tr><td class="rk">${r && r.rank != null ? r.rank : ""}</td><td class="l">${esc(p)}</td>${hasCarry ? `<td>${r && r.carryover != null ? r.carryover.toFixed(2) : ""}</td>` : ""}${Array.from({ length: R }, (_, k) => `<td${firsts.includes(k) ? ' class="d1"' : ""}>${r ? cell((r.rounds || [])[k]) : ""}</td>`).join("")}<td class="tot">${r && (done || hasCarry) && r.total != null ? r.total.toFixed(2) : ""}</td></tr>`; }).join("")}</tbody></table></div>
-        ${note ? `<p class="rnote">${note}</p>` : ""}${tbdLinks}</section>`;
+        <tbody>${rows.map((p) => { const r = byPair[p]; return `<tr><td class="rk">${r && r.rank != null ? r.rank : ""}</td><td class="l">${esc(p)}</td>${hasCarry ? `<td>${r && r.carryover != null ? r.carryover.toFixed(2) : ""}</td>` : ""}${Array.from({ length: R }, (_, k) => `<td${firsts.includes(k) ? ' class="d1"' : ""}>${r ? cell((r.rounds || [])[k]) : ""}</td>`).join("")}<td class="tot">${r && (done || hasCarry) && r.total != null ? r.total.toFixed(2) : ""}</td>${lr ? `<td class="bdone">${bdone(r)}</td>` : ""}</tr>`; }).join("")}</tbody></table></div>
+        ${upd}${note ? `<p class="rnote">${note}</p>` : ""}${tbdLinks}</section>`;
     };
     const upd = (LD.stages || []).some((x) => (x.rows || []).length) && LIVE && LIVE.updated ? `Last updated ${ptTime(LIVE.updated)} Pacific.` : "Results will be posted here during the event.";
     return `<div class="rhead"><h2>${suit(ev)}${EVENTS[ev].name} Pairs</h2><p>${upd}</p></div>${ev === "u16" ? u16Lineups() : ""}${PAIRS_2026[ev].map(table).join("")}`;
@@ -2356,15 +2369,22 @@ function emptyBracket(pfx, stages, evl, known = {}, roster = {}, seats = {}, liv
   const row = (n, t, st, lm) => {
     const side = lm ? (lm.teamA === t ? 0 : 1) : 0, on = played(lm);
     const cell = (k) => { const g = on && lm.segments[k], v = g ? g[side] : null; return `<td${hasSeat(st, t, k) ? ' class="sr"' : ""}>${v === null || v === undefined ? "" : fmtN(v)}</td>`; };
-    return `<tr${on && lm.winner && lm.winner === t ? ' class="win"' : ""}>${t ? `<td>${tm(t, roster)}</td>` : '<td class="tbd">TBD</td>'}${Array.from({ length: n }, (_, k) => cell(k)).join("")}<td class="tot">${on ? fmtN(side ? lm.totalB : lm.totalA) : ""}</td></tr>`;
+    const bd = inPlay(lm) ? (side ? "" : `<td class="bdone" rowspan="2">${lm.boards_done ?? 0}/${lm.segment_boards || 15}</td>`) : "";
+    return `<tr${on && lm.winner && lm.winner === t ? ' class="win"' : ""}>${t ? `<td>${tm(t, roster)}</td>` : '<td class="tbd">TBD</td>'}${Array.from({ length: n }, (_, k) => cell(k)).join("")}<td class="tot">${on ? fmtN(side ? lm.totalB : lm.totalA) : ""}</td>${bd}</tr>`;
   };
-  const card = (n, pair = [], st = null, lm = null) => `<div class="bm" style="--n:${n}"><table><colgroup><col class="tc">${'<col class="sc">'.repeat(n)}<col class="totc"></colgroup><thead><tr><th></th>${Array.from({ length: n }, (_, k) => `<th>${lm && lm.cards && lm.cards[k] ? `<a class="lbsc" href="${esc(lm.cards[k])}" target="_blank" rel="noopener" title="Segment ${k + 1} score card on LoveBridge">${k + 1}</a>` : k + 1}</th>`).join("")}<th class="tot">Total</th></tr></thead><tbody>${row(n, pair[0], st, lm)}${row(n, pair[1], st, lm)}</tbody></table></div>`;
+  const inPlay = (lm) => played(lm) && lm.live_segment;
+  const card = (n, pair = [], st = null, lm = null) => `<div class="bm${inPlay(lm) ? " bdn" : ""}" style="--n:${n}"><table><colgroup><col class="tc">${'<col class="sc">'.repeat(n)}<col class="totc">${inPlay(lm) ? '<col class="bdc">' : ""}</colgroup><thead><tr><th></th>${Array.from({ length: n }, (_, k) => `<th>${lm && lm.cards && lm.cards[k] ? `<a class="lbsc" href="${esc(lm.cards[k])}" target="_blank" rel="noopener" title="Segment ${k + 1} score card on LoveBridge">${k + 1}</a>` : k + 1}</th>`).join("")}<th class="tot">Total</th>${inPlay(lm) ? '<th class="bdone">Boards completed</th>' : ""}</tr></thead><tbody>${row(n, pair[0], st, lm)}${row(n, pair[1], st, lm)}</tbody></table></div>`;
   const pairsOf = (name, i, m) => Array.from({ length: m }, (_, j) => (known[i] || [])[j] || ((liveStage(name) || { matches: [] }).matches[j] ? [liveStage(name).matches[j].teamA, liveStage(name).matches[j].teamB] : undefined));
   const col = ([name, boards, m, day], i) => `<div class="bcol" data-i="${i}"><h5>${name}<small>${boards} boards · ${day}</small></h5><div class="bstack">${pairsOf(name, i, m).map((p, j) => card(boards / 15, p, (seats[i] || [])[j], liveMatch(name, p))).join("")}</div></div>`;
   const notes = live.filter((s) => s.stage.startsWith(pfx)).flatMap((s) => s.notes || []);
+  // Stage in play in this bracket: segments completed by every match, and the segment in progress
+  const playing = live.filter((s) => s.stage.startsWith(pfx)).map((s) => s.matches.filter(played)).find((ms) => ms.length && ms.some((m) => !m.winner && !m.segments.every((g) => g[0] !== null) || m.live_segment));
+  const segDone = playing ? Math.min(...playing.map((m) => m.segments.filter((g) => g[0] !== null).length - (m.live_segment ? 1 : 0))) : 0;
+  const segLive = playing ? Math.max(0, ...playing.map((m) => m.live_segment || 0)) : 0;
+  const prelim = playing ? `<div class="prelim">Prelim: 30-min delay. ${segDone} segment${segDone === 1 ? "" : "s"} completed.${segLive ? ` Segment ${segLive} is in progress.` : ""}</div>` : "";
   const anySeats = Object.values(seats).some((a) => (a || []).some(Boolean));
   const lines = stages.length > 3 ? [[0, 1], [2, 3]] : [stages.map((_, i) => i)];
-  return `<section class="rsec brk"><h3>${icon("trophy")}${evl ? esc(evl) + " " : ""}${pfx} Bracket</h3>${lines.map((ix) => `<div class="bracket">${ix.map((i) => col(stages[i], i)).join("")}</div>`).join("")}${anySeats ? '<p class="xkey"><span class="srkey"></span>Seating rights</p>' : ""}${notes.length ? `<p class="xkey">* ${notes.map(esc).join(" · ")}</p>` : ""}${tbdLinks}</section>`;
+  return `<section class="rsec brk"><h3>${icon("trophy")}${evl ? esc(evl) + " " : ""}${pfx} Bracket</h3>${prelim}${lines.map((ix) => `<div class="bracket">${ix.map((i) => col(stages[i], i)).join("")}</div>`).join("")}${anySeats ? '<p class="xkey"><span class="srkey"></span>Seating rights</p>' : ""}${notes.length ? `<p class="xkey">* ${notes.map(esc).join(" · ")}</p>` : ""}${tbdLinks}</section>`;
 }
 // Schedule → Results draw
 function openDraw(ev) {

@@ -255,7 +255,7 @@ def build_ko(label, cfg, sessions, site_teams, adjustments, rr, fetch=fetch_team
         name = st["name"] if st else f"Knockout {day or ''}".strip()
         boards = st["boards"] if st else len(m["segs"]) * m["bpr"]
         nseg = max(boards // m["bpr"], max(m["segs"]) + 1 if m["segs"] else 1)
-        segments, live = [], None
+        segments, live, live_done = [], None, None
         for s in range(nseg):
             x = m["segs"].get(s)
             if not x or x[2] == 0:
@@ -263,7 +263,7 @@ def build_ko(label, cfg, sessions, site_teams, adjustments, rr, fetch=fetch_team
             else:
                 segments.append([x[0], x[1]])
                 if x[2] < m["bpr"]:
-                    live = s + 1
+                    live, live_done = s + 1, x[2]
         pen, notes = [0.0, 0.0], []
         for a in adjustments:
             if a["stage"].lower() != name.lower():
@@ -283,6 +283,7 @@ def build_ko(label, cfg, sessions, site_teams, adjustments, rr, fetch=fetch_team
         stg["matches"].append({"teamA": m["teamA"], "teamB": m["teamB"], "segments": segments,
                                "totalA": r2(tot[0]), "totalB": r2(tot[1]), "winner": winner,
                                "penaltyA": pen[0] or None, "penaltyB": pen[1] or None, "live_segment": live,
+                               "boards_done": live_done, "segment_boards": m["bpr"],
                                "cards": [m["cards"].get(s) for s in range(nseg)]})
         stg["notes"] += notes
     order = [s["name"] for s in cfg["ko_stages"]]
