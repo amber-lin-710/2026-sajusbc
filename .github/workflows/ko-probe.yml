@@ -1,0 +1,20 @@
+name: KO probe
+on:
+  push:
+    branches: [ko-probe]
+    paths: [probe/ko.py, .github/workflows/ko-probe.yml]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "websockets>=14"
+      - run: python probe/ko.py
+      - run: |
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add probe/ko.json; git commit -m "probe output"; git push
