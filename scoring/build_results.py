@@ -150,7 +150,11 @@ def score_stage(ev_label, stage, sessions, name_of, adjustments, corrections, fe
                 rounds.append({})  # not started: show nothing for it
                 continue
             out = ps.score_round(res, boards, ms.get("boardsPerRound", len(boards)), real, finished=finished)
-            rounds.append({names[p]: dict(v, opp=names.get(v["opp"])) for p, v in out.items() if p in names})
+            # LoveBridge personal score card for the pair, for the session that holds this round
+            card = (f"https://vugraph.lovebridge.com/screen/{ms['serverId']}/{ms['segmentId']}"
+                    f"?screen=private-score&registrationId={{}}&session={ms.get('session') or 1}") if ms.get("serverId") and ms.get("segmentId") else None
+            rounds.append({names[p]: dict(v, opp=names.get(v["opp"]), card=card.format(p) if card and not v.get("bye") else None)
+                           for p, v in out.items() if p in names})
     pairs = sorted({p for r in rounds for p in r})
     known = {pair_key(p): p for p in pairs}
     adj = {}
@@ -175,9 +179,11 @@ def round_cell(res, adjs):
     extra = sum(a["vp"] or 0 for a in adjs)
     notes = [a["note"] for a in adjs if a["note"]]
     if res and res.get("complete"):
-        return {"vp": r2(vp + extra), "bye": res.get("bye", False) or None, "note": "; ".join(notes) or None}
+        return {"vp": r2(vp + extra), "bye": res.get("bye", False) or None, "note": "; ".join(notes) or None,
+                "card": res.get("card")}
     if res:
-        return {"imps": round(res["imps"], 1), "played": res["played"], "note": "; ".join(notes) or None}
+        return {"imps": round(res["imps"], 1), "played": res["played"], "note": "; ".join(notes) or None,
+                "card": res.get("card")}
     if adjs:
         return {"vp": round(extra, 2) if extra else None, "note": "; ".join(notes) or None}
     return None

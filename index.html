@@ -456,6 +456,8 @@ table.st.pe .d1, table.st.pe th.dh + th.dh { border-left: 2px solid var(--line);
 table.st.pe td.l { min-width: 200px; }
 table.st.pe tbody td { height: 32px; }
 table.st.pe i.run { color: var(--muted); }
+table.st.pe tr.qcut > td { border-bottom: 3px solid var(--rule); }
+table.st.pe a.pcard { color: inherit; text-decoration: underline dotted; text-underline-offset: 2px; } table.st.pe a.pcard:hover, table.st.pe a.pcard:focus-visible { color: var(--c); text-decoration: underline; text-underline-offset: 2px; }
 /* Schedule: link to the round-robin draw */
 .vhl { display: grid; justify-items: start; gap: 8px; }
 .drawbtn { display: inline-flex; align-items: center; gap: 6px; padding: 5px 13px; border: 1.5px solid var(--c); border-radius: 0; background: var(--surface); color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
@@ -2142,6 +2144,8 @@ const KO_SEATS = {
   u26: { USA1: { 0: [{ Gong: [2, 3], Chen: [1, 4] }, { Boge: [3, 4], Xu: [1, 2] }] }, USA2: { 0: [{ Eckert: [2, 3], Zheng: [1, 4] }, { Lefevre: [1, 4], Sun: [2, 3] }] } },
   u21: { USA1: { 0: [{ Ge: [2, 3], Hemmer: [1, 4] }, { Blocher: [2, 3], Hoagland: [1, 4] }] } },
 };
+// Pairs tables: places that qualify for the next stage (bold line under the last one)
+const PAIR_QCUT = { u16: { Qualifier: 8 } };
 const hasSeat = (seats, t, k) => !!(seats && t && (seats[t] || []).includes(k + 1));
 // Pairs tables: [title, rows, round counts per day]
 const PAIRS_2026 = {
@@ -2255,12 +2259,14 @@ function liveResults(ev) {
     const LD = (((LIVE || {}).events || {})[ev]) || {};
     const fx = (x) => (x > 0 ? "+" : "") + (Number.isInteger(x) ? String(x) : x.toFixed(1));
     // One round's cell: VPs once the round is complete, running IMPs (grey italics) while it's in play
+    // Each result links to the pair's LoveBridge score card for that session
+    const lk = (c, html) => c.card ? `<a class="pcard" href="${esc(c.card)}" target="_blank" rel="noopener">${html}</a>` : html;
     const cell = (c) => {
       if (!c) return "";
       const tip = c.note || "";
       if (c.bye) return `<span${tip ? ` title="${esc(tip)}"` : ""}>Bye${c.vp != null ? ` ${c.vp.toFixed(2)}` : ""}</span>`;
-      if (c.vp != null) return `<span${tip ? ` title="${esc(tip)}"` : ""}>${c.vp.toFixed(2)}${tip ? "*" : ""}</span>`;
-      if (c.imps != null) return `<i class="run" title="${esc(`Running IMPs after ${c.played} board${c.played === 1 ? "" : "s"}${tip ? ". " + tip : ""}`)}">${fx(c.imps)}</i>`;
+      if (c.vp != null) return `<span${tip ? ` title="${esc(tip)}"` : ""}>${lk(c, c.vp.toFixed(2))}${tip ? "*" : ""}</span>`;
+      if (c.imps != null) return `<i class="run" title="${esc(`Running IMPs after ${c.played} board${c.played === 1 ? "" : "s"}${tip ? ". " + tip : ""}`)}">${lk(c, fx(c.imps))}</i>`;
       return "";
     };
     const table = ([title, n, days, note]) => {
@@ -2283,10 +2289,13 @@ function liveResults(ev) {
       };
       const prelim = lrows && (lr || done) && done < (ls.rounds || R) ? `<div class="prelim">Prelim: 30-min delay. ${done} round${done === 1 ? "" : "s"} completed.${lr ? ` Round ${lr} is in progress.` : ""}</div>` : "";
       const upd = lrows && LIVE && LIVE.updated ? `<p class="xkey">Last updated ${ptTime(LIVE.updated)} Pacific.</p>` : "";
+      // U16: Total right after the names; qualifiers for the final above a bold line, totals in the event color
+      const totFirst = ev === "u16", cut = lrows ? ((PAIR_QCUT[ev] || {})[title] || 0) : 0;
+      const totHead = `<th class="tot" rowspan="2">Total</th>${lr ? '<th class="bdone" rowspan="2">Boards completed</th>' : ""}`;
       return `<section class="rsec"><h3>${icon(title === "Final" ? "trophy" : "match")}${esc(evLabel(ev))} ${title}</h3>${prelim}
-        <div class="tblwrap"><table class="st pe"><thead><tr><th rowspan="2">Rank</th><th class="l" rowspan="2">Pair</th>${hasCarry ? '<th rowspan="2">Carry&shy;over</th>' : ""}${days.map(([d, k]) => `<th class="dh" colspan="${k}">${d}</th>`).join("")}<th class="tot" rowspan="2">Total</th>${lr ? '<th class="bdone" rowspan="2">Boards completed</th>' : ""}</tr>
+        <div class="tblwrap"><table class="st pe"><thead><tr><th rowspan="2">Rank</th><th class="l" rowspan="2">Pair</th>${hasCarry ? '<th rowspan="2">Carry&shy;over</th>' : ""}${totFirst ? totHead : ""}${days.map(([d, k]) => `<th class="dh" colspan="${k}">${d}</th>`).join("")}${totFirst ? "" : totHead}</tr>
         <tr>${Array.from({ length: R }, (_, k) => `<th${firsts.includes(k) ? ' class="d1"' : ""}>R${k + 1}</th>`).join("")}</tr></thead>
-        <tbody>${rows.map((p) => { const r = byPair[p]; return `<tr><td class="rk">${r && r.rank != null ? r.rank : ""}</td><td class="l">${esc(p)}</td>${hasCarry ? `<td>${r && r.carryover != null ? r.carryover.toFixed(2) : ""}</td>` : ""}${Array.from({ length: R }, (_, k) => `<td${firsts.includes(k) ? ' class="d1"' : ""}>${r ? cell((r.rounds || [])[k]) : ""}</td>`).join("")}<td class="tot">${r && (done || hasCarry) && r.total != null ? r.total.toFixed(2) : ""}</td>${lr ? `<td class="bdone">${bdone(r)}</td>` : ""}</tr>`; }).join("")}</tbody></table></div>
+        <tbody>${rows.map((p, i) => { const r = byPair[p]; const tot = `<td class="tot"${r && i < cut ? ` style="color:${color(ev)};font-weight:800"` : ""}>${r && (done || hasCarry) && r.total != null ? r.total.toFixed(2) : ""}</td>${lr ? `<td class="bdone">${bdone(r)}</td>` : ""}`; return `<tr${lrows && cut && i === cut - 1 ? ' class="qcut"' : ""}><td class="rk">${r && r.rank != null ? r.rank : ""}</td><td class="l">${esc(p)}</td>${hasCarry ? `<td>${r && r.carryover != null ? r.carryover.toFixed(2) : ""}</td>` : ""}${totFirst ? tot : ""}${Array.from({ length: R }, (_, k) => `<td${firsts.includes(k) ? ' class="d1"' : ""}>${r ? cell((r.rounds || [])[k]) : ""}</td>`).join("")}${totFirst ? "" : tot}</tr>`; }).join("")}</tbody></table></div>
         ${upd}${note ? `<p class="rnote">${note}</p>` : ""}${tbdLinks}</section>`;
     };
     const upd = (LD.stages || []).some((x) => (x.rows || []).length) && LIVE && LIVE.updated ? `Last updated ${ptTime(LIVE.updated)} Pacific.` : "Results will be posted here during the event.";
