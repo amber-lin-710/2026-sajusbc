@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261230171329">
+<meta name="build" content="20261230173501">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -128,6 +128,7 @@ nav.site { display: flex; gap: 4px 22px; flex-wrap: wrap; padding-top: 14px; bor
 .bm thead th:last-child { border-top-right-radius: 0; }
 .bm td:first-child { overflow: hidden; text-overflow: ellipsis; }
 .bm th:first-child, .bm td:first-child { text-align: left; padding-left: 10px; }
+.bm th + th, .bm td + td { border-left: 1px solid var(--line); }
 .bm td.tot, .bm th.tot { font-weight: 700; border-left: 1px solid var(--line); padding-right: 10px; }
 .bm tr + tr td { border-top: 1px solid var(--line); }
 .bm tr.win td { font-weight: 700; background: color-mix(in srgb, var(--c) var(--shade-play), var(--surface)); }
@@ -2121,7 +2122,7 @@ const KO_TEAMS = {
 };
 // Seating rights by segment, as the directors announce them: KO_SEATS[ev][bracket][stage index][match index] = {team: [segments]}
 const KO_SEATS = {
-  u26: { USA1: { 0: [{ Gong: [2, 3], Chen: [1, 4] }, null] }, USA2: { 0: [{ Eckert: [2, 3], Zheng: [1, 4] }, { Lefevre: [1, 4], Sun: [2, 3] }] } },
+  u26: { USA1: { 0: [{ Gong: [2, 3], Chen: [1, 4] }, { Boge: [3, 4], Xu: [1, 2] }] }, USA2: { 0: [{ Eckert: [2, 3], Zheng: [1, 4] }, { Lefevre: [1, 4], Sun: [2, 3] }] } },
   u21: { USA1: { 0: [{ Ge: [2, 3], Hemmer: [1, 4] }, { Blocher: [2, 3], Hoagland: [1, 4] }] } },
 };
 const hasSeat = (seats, t, k) => !!(seats && t && (seats[t] || []).includes(k + 1));
@@ -2234,7 +2235,7 @@ function liveResults(ev) {
   const key = notes;
   const prelim = RR && !RR.complete && (playing || finalRounds) ? `<div class="prelim">Prelim: 30-min delay. ${finalRounds} round${finalRounds === 1 ? "" : "s"} completed.${playing ? ` Round ${inPlay} is in progress.` : ""}</div>` : "";
   const intro = RR && LIVE.updated ? `Last updated ${ptTime(LIVE.updated)} Pacific.` : "Results will be posted here during the event.";
-  const r2banner = (window.ROUND2 || {})[ev] ? `<div class="prelim rnotice">Round 2 results not on LoveBridge yet; we have posted <a class="r2link" href="#results-${ev}-round2">here</a>.</div>` : "";
+  const r2banner = (window.ROUND2 || {})[ev] ? `<div class="prelim rnotice">Round 2 results not on LoveBridge yet; we have posted <a class="r2link" href="#results-${ev}-round2">HERE</a>.</div>` : "";
   const hr = (HAND_RECORDS[ev] || []).map(([t, id]) => ({ label: "Hands " + t, url: `https://drive.google.com/file/d/${id}/view`, menu: true }));
   const lbl = RR && RR.links && RR.links.length ? [{ label: "LoveBridge", url: RR.links[RR.links.length - 1].url, kind: "lb" }] : [];
   const links = lbl.length || hr.length ? linkChips([...lbl, ...hr]) : tbdLinks;
