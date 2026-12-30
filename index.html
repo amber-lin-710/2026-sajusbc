@@ -437,6 +437,8 @@ table.x [data-qc] { border-right: 3px solid var(--rule); }
 table.x.dr thead th.l { vertical-align: bottom; font-family: var(--font-display); font-size: 13px; }
 .bm td.tbd { color: var(--muted); }
 .bm td.sr { background: color-mix(in srgb, var(--c) 22%, var(--surface)); }
+.bm th a.lbsc { color: var(--c); text-decoration: underline; text-underline-offset: 2px; }
+.bm th a.lbsc:hover, .bm th a.lbsc:focus-visible { font-weight: 800; }
 .srkey { display: inline-block; width: 14px; height: 11px; margin-right: 6px; vertical-align: -1px; border: 1px solid var(--line); background: color-mix(in srgb, var(--c) 22%, var(--surface)); }
 table.st.pe th, table.st.pe td { padding-inline: 7px; }
 table.st.pe td:not(.l) { min-width: 26px; }
@@ -2301,7 +2303,7 @@ function liveResults(ev) {
   const key = notes;
   const prelim = RR && !RR.complete && (playing || finalRounds) ? `<div class="prelim">Prelim: 30-min delay. ${finalRounds} round${finalRounds === 1 ? "" : "s"} completed.${playing ? ` Round ${inPlay} is in progress.` : ""}</div>` : "";
   const intro = RR && LIVE.updated ? `Last updated ${ptTime(LIVE.updated)} Pacific.` : "Results will be posted here during the event.";
-  const r2banner = (window.ROUND2 || {})[ev] ? `<div class="prelim rnotice">Round 2 results not on LoveBridge yet; we have posted <a class="r2link" href="#results-${ev}-round2">HERE</a>.</div>` : "";
+  const r2banner = (window.ROUND2 || {})[ev] ? `<div class="prelim rnotice">Round Robin Round 2 results not on LoveBridge yet; we have posted <a class="r2link" href="#results-${ev}-round2">HERE</a>.</div>` : "";
   const hr = (HAND_RECORDS[ev] || []).map(([t, id]) => ({ label: "Hands " + t, url: `https://drive.google.com/file/d/${id}/view`, menu: true }));
   const lbl = RR && RR.links && RR.links.length ? [{ label: "LoveBridge", url: RR.links[RR.links.length - 1].url, kind: "lb" }] : [];
   const links = lbl.length || hr.length ? linkChips([...lbl, ...hr]) : tbdLinks;
@@ -2356,7 +2358,7 @@ function emptyBracket(pfx, stages, evl, known = {}, roster = {}, seats = {}, liv
     const cell = (k) => { const g = on && lm.segments[k], v = g ? g[side] : null; return `<td${hasSeat(st, t, k) ? ' class="sr"' : ""}>${v === null || v === undefined ? "" : fmtN(v)}</td>`; };
     return `<tr${on && lm.winner && lm.winner === t ? ' class="win"' : ""}>${t ? `<td>${tm(t, roster)}</td>` : '<td class="tbd">TBD</td>'}${Array.from({ length: n }, (_, k) => cell(k)).join("")}<td class="tot">${on ? fmtN(side ? lm.totalB : lm.totalA) : ""}</td></tr>`;
   };
-  const card = (n, pair = [], st = null, lm = null) => `<div class="bm" style="--n:${n}"><table><colgroup><col class="tc">${'<col class="sc">'.repeat(n)}<col class="totc"></colgroup><thead><tr><th></th>${Array.from({ length: n }, (_, k) => `<th>${k + 1}</th>`).join("")}<th class="tot">Total</th></tr></thead><tbody>${row(n, pair[0], st, lm)}${row(n, pair[1], st, lm)}</tbody></table></div>`;
+  const card = (n, pair = [], st = null, lm = null) => `<div class="bm" style="--n:${n}"><table><colgroup><col class="tc">${'<col class="sc">'.repeat(n)}<col class="totc"></colgroup><thead><tr><th></th>${Array.from({ length: n }, (_, k) => `<th>${lm && lm.cards && lm.cards[k] ? `<a class="lbsc" href="${esc(lm.cards[k])}" target="_blank" rel="noopener" title="Segment ${k + 1} score card on LoveBridge">${k + 1}</a>` : k + 1}</th>`).join("")}<th class="tot">Total</th></tr></thead><tbody>${row(n, pair[0], st, lm)}${row(n, pair[1], st, lm)}</tbody></table></div>`;
   const pairsOf = (name, i, m) => Array.from({ length: m }, (_, j) => (known[i] || [])[j] || ((liveStage(name) || { matches: [] }).matches[j] ? [liveStage(name).matches[j].teamA, liveStage(name).matches[j].teamB] : undefined));
   const col = ([name, boards, m, day], i) => `<div class="bcol" data-i="${i}"><h5>${name}<small>${boards} boards · ${day}</small></h5><div class="bstack">${pairsOf(name, i, m).map((p, j) => card(boards / 15, p, (seats[i] || [])[j], liveMatch(name, p))).join("")}</div></div>`;
   const notes = live.filter((s) => s.stage.startsWith(pfx)).flatMap((s) => s.notes || []);

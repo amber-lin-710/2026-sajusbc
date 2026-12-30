@@ -211,7 +211,7 @@ def build_ko(label, cfg, sessions, site_teams, adjustments, rr, fetch=fetch_team
         bpr = ms.get("boardsPerRound") or 15
         first = ms.get("firstBoard", 1)
         seg0 = ((ms.get("firstRound") or 1) - 1)  # segment number within the match before this session
-        tabs = {}
+        tabs, cards = {}, {}
         for b in d["boards"]:
             for f in d["freqs"].get(b, []):
                 reg = f.get("registrations") or {}
@@ -222,6 +222,10 @@ def build_ko(label, cfg, sessions, site_teams, adjustments, rr, fetch=fetch_team
                 k = (b - first) // bpr
                 t = tabs.setdefault((a, c), {})
                 seg = t.setdefault(seg0 + k, [0, 0, 0])
+                calc = f.get("calculatedTableId")
+                if calc is not None:  # LoveBridge score card for this match and segment
+                    cards.setdefault((a, c), {})[seg0 + k] = (
+                        f"{vugraph_url(ms)}?screen=score-card&calcTableId={calc}&round={f.get('round') or seg0 + k + 1}")
                 if not (f.get("openResult") and f.get("closedResult")):
                     continue  # board not finished in both rooms yet
                 seg[0] += f.get("homeImp") or 0
@@ -231,10 +235,11 @@ def build_ko(label, cfg, sessions, site_teams, adjustments, rr, fetch=fetch_team
             key = frozenset((a, c))
             m = raw.get(key)
             if m is None or (m["done"] and day and m["days"] and day > max(m["days"])):
-                m = raw[key] = {"teamA": a, "teamB": c, "segs": {}, "days": [], "done": False, "bpr": bpr}
+                m = raw[key] = {"teamA": a, "teamB": c, "segs": {}, "cards": {}, "days": [], "done": False, "bpr": bpr}
             flip = m["teamA"] != a
             for s, (x, y, n) in segs.items():
                 m["segs"][s] = [y, x, n] if flip else [x, y, n]
+            m["cards"].update(cards.get((a, c), {}))
             if day and day not in m["days"]:
                 m["days"].append(day)
     # place each match in a stage: USA1 while both teams are still unbeaten in USA1
@@ -277,7 +282,8 @@ def build_ko(label, cfg, sessions, site_teams, adjustments, rr, fetch=fetch_team
         stg = stages.setdefault(name, {"stage": name, "boards": boards, "matches": [], "notes": []})
         stg["matches"].append({"teamA": m["teamA"], "teamB": m["teamB"], "segments": segments,
                                "totalA": r2(tot[0]), "totalB": r2(tot[1]), "winner": winner,
-                               "penaltyA": pen[0] or None, "penaltyB": pen[1] or None, "live_segment": live})
+                               "penaltyA": pen[0] or None, "penaltyB": pen[1] or None, "live_segment": live,
+                               "cards": [m["cards"].get(s) for s in range(nseg)]})
         stg["notes"] += notes
     order = [s["name"] for s in cfg["ko_stages"]]
     return sorted(stages.values(), key=lambda s: order.index(s["stage"]) if s["stage"] in order else 99)
