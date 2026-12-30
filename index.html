@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261230021217">
+<meta name="build" content="20261230022604">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -2104,10 +2104,14 @@ const PAIRS_2026 = {
 // Round robin hand records (PDFs in the shared Drive folder): [label, Drive file id]
 const HAND_RECORDS = {
   u21: [["M1–3", "1b2aSPwa825wrN0eX10Ggiewo-C_RCX2f"], ["M4–7", "1tHlTs9Yt2abOJQy1zFL75cYvaWrtnvih"], ["M8–10", "14gLcHk9g358lJL2l0liq6JEPONPEFWNE"]],
-  u26: [["M1–3", "1KtjjS76-JDgb6KamtQpO1F5TLG8a8HPN"], ["M4–6", "1KEspZ64yiIAQU6w9T5KnH7BsgnYORuo1"], ["M7–9", "1V3bytFoPDLp8jN6-AMDC0QBkh6ewHQeS"]],
+  u26: [["M1–3", "1KtjjS76-JDgb6KamtQpO1F5TLG8a8HPN"], ["M4–6", "1KEspZ64yiIAQU6w9T5KnH7BsgnYORuo1"], ["M7–9", "1V3bytFoPDLp8jN6-AMDC0QBkh6ewHQeS"], ["M10–11", "1EPWYY_zZ37bZV0F6El5tdDFdxj0wKie0"]],
 };
 const tbdLinks = `<div class="links">${[["match", "LoveBridge (TBD)"], ["doc", "Hand Records (TBD)"]].map(([ic, l]) => `<span class="tbd">${icon(ic)}${l}</span>`).join("")}</div>`;
 // A notice shown above the U26 and U21 results while it's set (empty string hides it)
+// Extra round robin footnotes, marked † in the match boxes
+const RR_FOOTNOTES = {
+  u26: [{ round: 10, teams: ["Bakhshi", "Sun"], text: "Match 10, Bakhshi v Sun: 21–37 after a scoring adjustment. LoveBridge does not match this score either." }],
+};
 const TEAMS_NOTICE = {
   u26: "FINAL STANDINGS. Note that Round 2 on LoveBridge is still incorrect.",
   u21: "Corrected Round 2 scores included below. LoveBridge is still wrong for Round 2; they are working on fixing it.",
@@ -2168,7 +2172,8 @@ function liveResults(ev) {
     const tip = [m.prelim ? `Preliminary: ${m.imps[k] ?? 0}–${m.imps[1 - k] ?? 0} IMPs after ${m.played} of ${m.boards} boards` : "", note].filter(Boolean).join(". ");
     const fi = (x) => { x = Number(x) || 0; return Number.isInteger(x) ? String(x) : x.toFixed(1); };
     const imps = m.imps && (m.complete || m.played) ? `<small>${fi(m.imps[k])}–${fi(m.imps[1 - k])}</small>` : "";
-    return `<span${tip ? ` title="${esc(tip)}"` : ""}>${(m.vp[k] + adj).toFixed(2)}${note ? "*" : ""}</span>${imps}`;
+    const fn = (RR_FOOTNOTES[ev] || []).some((f) => f.round === m.round && f.teams.includes(m.a) && f.teams.includes(m.b));
+    return `<span${tip ? ` title="${esc(tip)}"` : ""}>${(m.vp[k] + adj).toFixed(2)}${note ? "*" : ""}${fn ? "†" : ""}</span>${imps}`;
   };
   const matchesOf = (t) => ((RR && RR.matches) || []).filter((m) => m.a === t || m.b === t);
   const cellOf = (a, b) => matchesOf(a).filter((m) => m.a === b || m.b === b).map((m) => { const v = side(m, a); return v ? `<i class="mno">M${m.round}</i>${v}` : ""; }).join("<br>");
@@ -2195,7 +2200,7 @@ function liveResults(ev) {
   const cross = `<div class="tblwrap"><table class="x xc ${RR ? "lv" : "e"}"><thead><tr><th class="rkh">Rank</th><th class="l">Team</th><th>Total</th>${playing ? "<th class=\"bdone\">Boards completed</th>" : ""}${order.map((j, c) => `<th data-col="${j}"${qc(c)}>${j + 1}</th>`).join("")}<th>Bye</th></tr></thead><tbody>${
     order.map((i) => [teams[i], i]).map(([a, i], k) => `<tr data-row="${i}"${RR && (QCUTS[ev] || []).includes(k + 1) ? ' class="qcut"' : ""}><td class="rk">${st[a] ? st[a].rank : ""}</td><td class="l team" data-row="${i}"><span class="no">${i + 1}.</span>${tm(a, roster)}</td><td class="tot"${RR && k < Math.max(...(QCUTS[ev] || [0])) ? ` style="color:${color(ev)}"` : ""}>${st[a] ? st[a].total.toFixed(2) : ""}</td>${playing ? `<td class="bdone">${boardsDone(a)}</td>` : ""}${order.map((j, c) => `<td data-col="${j}"${i === j ? ' class="self"' : ""}${qc(c)}>${i === j ? "" : cellOf(a, teams[j])}</td>`).join("")}<td>${byeOf(a)}</td></tr>`).join("")
   }</tbody></table></div>`;
-  const notes = RR && RR.notes && RR.notes.length ? `<p class="xkey">* ${RR.notes.map(esc).join(" · ")}</p>` : "";
+  const notes = (RR && RR.notes && RR.notes.length ? `<p class="xkey">* ${RR.notes.map(esc).join(" · ")}</p>` : "") + (RR ? (RR_FOOTNOTES[ev] || []).map((f) => `<p class="xkey">† ${esc(f.text)}</p>`).join("") : "");
   const key = notes;
   const prelim = RR && !RR.complete && (playing || finalRounds) ? `<div class="prelim">Prelim: 30-min delay. ${finalRounds} round${finalRounds === 1 ? "" : "s"} completed.${playing ? ` Round ${inPlay} is in progress.` : ""}</div>` : "";
   const intro = RR && LIVE.updated ? `Last updated ${ptTime(LIVE.updated)} Pacific. Hover over or tap a team name to see its players.` : "Results will be posted here during the event. Hover over or tap a team name to see its players.";
