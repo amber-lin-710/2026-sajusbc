@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261230175350">
+<meta name="build" content="20261230184619">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -444,6 +444,7 @@ table.st.pe th.dh { text-align: center; border-bottom: 1px solid var(--line); }
 table.st.pe .d1, table.st.pe th.dh + th.dh { border-left: 2px solid var(--line); }
 table.st.pe td.l { min-width: 200px; }
 table.st.pe tbody td { height: 32px; }
+table.st.pe i.run { color: var(--muted); }
 /* Schedule: link to the round-robin draw */
 .vhl { display: grid; justify-items: start; gap: 8px; }
 .drawbtn { display: inline-flex; align-items: center; gap: 6px; padding: 5px 13px; border: 1.5px solid var(--c); border-radius: 0; background: var(--surface); color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
@@ -2218,16 +2219,36 @@ function liveResults(ev) {
   if (ev === "chal") return `<section class="pending"><h2>${EVENTS[ev].name}</h2><p>The format depends on the number of pairs and will be announced later. Results will be posted here during the event.</p></section>`;
   if (EVENTS[ev].sub !== "Teams") {
     const pairs = P.groups.map((g) => g.name);
+    if (!LIVE) loadLive();
+    const LD = (((LIVE || {}).events || {})[ev]) || {};
+    const fx = (x) => (x > 0 ? "+" : "") + (Number.isInteger(x) ? String(x) : x.toFixed(1));
+    // One round's cell: VPs once the round is complete, running IMPs (grey italics) while it's in play
+    const cell = (c) => {
+      if (!c) return "";
+      const tip = c.note || "";
+      if (c.bye) return `<span${tip ? ` title="${esc(tip)}"` : ""}>Bye${c.vp != null ? ` ${c.vp.toFixed(2)}` : ""}</span>`;
+      if (c.vp != null) return `<span${tip ? ` title="${esc(tip)}"` : ""}>${c.vp.toFixed(2)}${tip ? "*" : ""}</span>`;
+      if (c.imps != null) return `<i class="run" title="${esc(`Running IMPs after ${c.played} board${c.played === 1 ? "" : "s"}${tip ? ". " + tip : ""}`)}">${fx(c.imps)}</i>`;
+      return "";
+    };
     const table = ([title, n, days, note]) => {
-      const R = days.reduce((a, d) => a + d[1], 0), rows = n ? Array.from({ length: n }, () => "") : pairs;
+      const R = days.reduce((a, d) => a + d[1], 0);
+      const ls = (LD.stages || []).find((x) => x.title === title);
+      const lrows = ls && ls.rows && ls.rows.length ? [...ls.rows] : null;
+      if (lrows && lrows.some((r) => r.rank != null)) lrows.sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999));
+      const hasCarry = !!(lrows && lrows.some((r) => r.carryover != null));
+      const rows = lrows ? lrows.map((r) => r.pair) : n ? Array.from({ length: n }, () => "") : pairs;
+      const byPair = Object.fromEntries((lrows || []).map((r) => [r.pair, r]));
+      const done = ls ? ls.complete_rounds || 0 : 0;
       const firsts = days.reduce((a, d) => [...a, a[a.length - 1] + d[1]], [0]);
       return `<section class="rsec"><h3>${icon(title === "Final" ? "trophy" : "match")}${esc(evLabel(ev))} ${title}</h3>
-        <div class="tblwrap"><table class="st pe"><thead><tr><th rowspan="2">Rank</th><th class="l" rowspan="2">Pair</th>${days.map(([d, k]) => `<th class="dh" colspan="${k}">${d}</th>`).join("")}<th class="tot" rowspan="2">Total</th></tr>
+        <div class="tblwrap"><table class="st pe"><thead><tr><th rowspan="2">Rank</th><th class="l" rowspan="2">Pair</th>${hasCarry ? '<th rowspan="2">Carry&shy;over</th>' : ""}${days.map(([d, k]) => `<th class="dh" colspan="${k}">${d}</th>`).join("")}<th class="tot" rowspan="2">Total</th></tr>
         <tr>${Array.from({ length: R }, (_, k) => `<th${firsts.includes(k) ? ' class="d1"' : ""}>R${k + 1}</th>`).join("")}</tr></thead>
-        <tbody>${rows.map((p) => `<tr><td class="rk"></td><td class="l">${esc(p)}</td>${Array.from({ length: R }, (_, k) => `<td${firsts.includes(k) ? ' class="d1"' : ""}></td>`).join("")}<td class="tot"></td></tr>`).join("")}</tbody></table></div>
+        <tbody>${rows.map((p) => { const r = byPair[p]; return `<tr><td class="rk">${r && r.rank != null ? r.rank : ""}</td><td class="l">${esc(p)}</td>${hasCarry ? `<td>${r && r.carryover != null ? r.carryover.toFixed(2) : ""}</td>` : ""}${Array.from({ length: R }, (_, k) => `<td${firsts.includes(k) ? ' class="d1"' : ""}>${r ? cell((r.rounds || [])[k]) : ""}</td>`).join("")}<td class="tot">${r && (done || hasCarry) && r.total != null ? r.total.toFixed(2) : ""}</td></tr>`; }).join("")}</tbody></table></div>
         ${note ? `<p class="rnote">${note}</p>` : ""}${tbdLinks}</section>`;
     };
-    return `<div class="rhead"><h2>${suit(ev)}${EVENTS[ev].name} Pairs</h2><p>Results will be posted here during the event.</p></div>${ev === "u16" ? u16Lineups() : ""}${PAIRS_2026[ev].map(table).join("")}`;
+    const upd = (LD.stages || []).some((x) => (x.rows || []).length) && LIVE && LIVE.updated ? `Last updated ${ptTime(LIVE.updated)} Pacific.` : "Results will be posted here during the event.";
+    return `<div class="rhead"><h2>${suit(ev)}${EVENTS[ev].name} Pairs</h2><p>${upd}</p></div>${ev === "u16" ? u16Lineups() : ""}${PAIRS_2026[ev].map(table).join("")}`;
   }
   // Teams: rosters for the player popover
   const roster = {};
