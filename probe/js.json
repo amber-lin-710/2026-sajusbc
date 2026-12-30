@@ -1,0 +1,333 @@
+{
+ "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <link rel=\"icon\" href=\"/favicon.ico\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>LoveBridge - Vugraph</title>\n\n    <script>\n        function isEmbeddedPage() {\n            try {\n                return window.self !== window.top;\n            } catch (e) {\n                return true;\n            }\n        }\n\n        window.VUGRAPH_IS_EMBEDDED = isEmbeddedPage();\n        window.VUGRAPH_ADS_ENABLED = !window.VUGRAPH_IS_EMBEDDED;\n\n        window.dataLayer = window.dataLayer || [];\n        window.dataLayer.push({\n            vugraphEmbedded: window.VUGRAPH_IS_EMBEDDED,\n            vugraphAdsEnabled: window.VUGRAPH_ADS_ENABLED\n        });\n\n        function loadScript(src, options = {}) {\n            const script = document.createElement('script');\n            script.async = true;\n            script.src = src;\n\n            if (options.crossOrigin) {\n                script.crossOrigin = options.crossOrigin;\n            }\n\n            document.head.appendChild(script);\n            return script;\n        }\n\n        if (window.VUGRAPH_ADS_ENABLED) {\n            loadScript(\n                'https://fundingchoicesmessages.google.com/i/pub-1847460618508750?ers=1'\n            );\n\n            (function() {\n                function signalGooglefcPresent() {\n                    if (!window.frames['googlefcPresent']) {\n                        if (document.body) {\n                            const iframe = document.createElement('iframe');\n                            iframe.style = 'width: 0; height: 0; border: none; z-index: -1000; left: -1000px; top: -1000px;';\n                            iframe.style.display = 'none';\n                            iframe.name = 'googlefcPresent';\n                            document.body.appendChild(iframe);\n                        } else {\n                            setTimeout(signalGooglefcPresent, 0);\n                        }\n                    }\n                }\n\n                signalGooglefcPresent();\n            })();\n\n            loadScript(\n                'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1847460618508750',\n                {crossOrigin: 'anonymous'}\n            );\n\n            window.googletag = window.googletag || {cmd: []};\n\n            loadScript(\n                'https://securepubads.g.doubleclick.net/tag/js/gpt.js',\n                {crossOrigin: 'anonymous'}\n            );\n\n            googletag.cmd.push(function() {\n                const responsiveAdMapping = googletag.sizeMapping()\n                    .addSize([1280, 0], [[1280, 60]])\n                    .addSize([1024, 0], [[970, 90], [728, 90]])\n                    .addSize([768, 0], [[728, 90], [468, 60]])\n                    .addSize([0, 0], [[320, 50], [300, 50]])\n                    .build();\n\n                googletag\n                    .defineSlot(\n                        '/23355039564/vugraphTopU",
+ "hits": [
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "score-card",
+   "([e.rowClass(y),\"frequency--tr\"])},[p.status===\"POSTPONED_NOT_PLAYED\"||p.status===\"POSTPONED_PLAYED\"?(r(),l(\"td\",Vy,g(p.calculatedTableId),1)):(r(),l(\"td\",Fy,[i(\"a\",{class:$([\"clickable number-btn\",e.isMobile()?\"mobile\":\"\"]),onClick:C=>e.goToScreen(\"score-card\",{calcTableId:p.calculatedTableId,round:e.round})},g(p.calculatedTableId),11,Wy)])),i(\"td\",Uy,[e.screenMiniSession.arrangeType===\"KNOCK_OUT\"?(r(),l(\"span\",{key:0,\"vugraph-tooltip\":e.$store.registration.members(p.registrations.HOME),class:\"left bold "
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "score-card",
+   "(\"infoNavigation\")*(this.isPortraitMobile()?.9:.75)),this.paddingX=Math.min(1,e.infoPadding()),this.paddingY=Math.min(1,e.infoPadding()),this.fontSizeChanged=!0},gotoScoreCard(){this.stopPlaying(),this.$store.screen.goChoose(this.$store.screen.zoom,\"score-card\",{calcTableId:this.game.calcTableId,round:this.game.roundNumber})},gotoFrequency(){this.stopPlaying(),this.$parent.miniSession.type===\"PAIR\"?this.frequencyEnabled?this.$store.screen.goChoose(this.$store.screen.zoom,\"frequency\",{board:this.game.board"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "score-card",
+   "(\"infoNavigation\")*(this.isPortraitMobile()?.9:.75)),this.paddingX=Math.min(1,e.infoPadding()),this.paddingY=Math.min(1,e.infoPadding()),this.fontSizeChanged=!0},gotoScoreCard(){this.stopPlaying(),this.$store.screen.goChoose(this.$store.screen.zoom,\"score-card\",{calcTableId:this.game.calcTableId,round:this.game.roundNumber})},gotoFrequency(){this.stopPlaying(),this.$parent.miniSession.type===\"PAIR\"?this.frequencyEnabled?this.$store.screen.goChoose(this.$store.screen.zoom,\"frequency\",{board:this.game.board"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "score-card",
+   "is.goToErrorPage(this.miniSession.miniSessionId);return}this.scores=e},isRender(e){return e.juryComment===\"\"},isTeamRender(e){return e!=null},goScoreCard(e,t){this.$router.replace(`/screen/${e}`),this.$store.screen.zoomIn(0),this.$store.screen.go(0,\"score-card\",{calcTableId:t,round:99999})},sessionSelected(e){this.session!==e&&this.$store.screen.go(this.screen,\"private-score\",{registrationId:this.registrationId,session:e})},expand(e){this.expanded.has(e)?(this.expanded.delete(e),this.expanded=new Set(this"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "score-card",
+   "\",{class:\"clickable number-btn\",onClick:b=>e.$store.screen.goChoose(e.screen,\"tables\",{round:h.round}),innerHTML:h.round},null,8,S9)]),h.tableClickable?(r(),l(\"td\",$9,[i(\"a\",{class:\"clickable number-btn\",onClick:b=>e.$store.screen.goChoose(e.screen,\"score-card\",{calcTableId:h.calcTableId,round:h.round}),innerHTML:h.calcTableId},null,8,w9)])):(r(),l(\"td\",C9,g(h.calcTableId),1))],64)),i(\"td\",null,[i(\"a\",{class:\"clickable\",onClick:b=>e.$store.screen.goChoose(e.screen,\"private-score\",{registrationId:h.team.OP"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "score-card",
+   "f(e.history.length){let s=e.history.length-1,n=!1;for(;s>=0&&!n;)e.history[s].component===\"frequency\"||e.history[s].component===\"privateScore\"||e.history[s].component===\"private-score\"||e.history[s].component===\"scoreCard\"||e.history[s].component===\"score-card\"?(n=!0,t=e.history[s],t!==null&&sessionStorage.setItem(`${sn}_${this.screen}`,JSON.stringify({previousScreen:t}))):s--}},play(){this.interval=setInterval(()=>this.nextStep(),kd),this.setEnables(),this.playVisible=!1,this.stopVisible=!0},pause(){clea"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "score-card",
+   "):t.component===\"frequency\"&&_(\"get\",`/api/archive/pair-frequencies/${this.miniSessionId}/${this.board}`).then(s=>this.$refs.historyController.nextDisabled=!this.hasNextFreq(s)):this.screenMiniSession.type===\"TEAM\"&&this.round!=null&&(t.component===\"score-card\"||t.component===\"scoreCard\"?this.boardByBoardNumber(this.board+1)!=null&&_(\"get\",`/api/archive/score-card/${this.miniSessionId}/${this._game.calcTableId}/${this.round}`).then(n=>this.$refs.historyController.nextDisabled=!this.hasNextScoreCard(n)):t."
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "score-card",
+   "then(s=>this.$refs.historyController.nextDisabled=!this.hasNextFreq(s)):this.screenMiniSession.type===\"TEAM\"&&this.round!=null&&(t.component===\"score-card\"||t.component===\"scoreCard\"?this.boardByBoardNumber(this.board+1)!=null&&_(\"get\",`/api/archive/score-card/${this.miniSessionId}/${this._game.calcTableId}/${this.round}`).then(n=>this.$refs.historyController.nextDisabled=!this.hasNextScoreCard(n)):t.component===\"frequency\"&&_(\"get\",`/api/archive/team-frequencies/${this.miniSessionId}/${this.board}`).then"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "score-card",
+   "):t.component===\"frequency\"&&_(\"get\",`/api/archive/pair-frequencies/${this.miniSessionId}/${this.board}`).then(s=>this.$refs.historyController.prevDisabled=!this.hasPrevFreq(s)):this.screenMiniSession.type===\"TEAM\"&&this.round!=null&&(t.component===\"score-card\"||t.component===\"scoreCard\"?this.boardByBoardNumber(this.board-1)!=null&&_(\"get\",`/api/archive/score-card/${this.miniSessionId}/${this._game.calcTableId}/${this.round}`).then(n=>this.$refs.historyController.prevDisabled=!this.hasPrevScoreCard(n)):t."
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "score-card",
+   "then(s=>this.$refs.historyController.prevDisabled=!this.hasPrevFreq(s)):this.screenMiniSession.type===\"TEAM\"&&this.round!=null&&(t.component===\"score-card\"||t.component===\"scoreCard\"?this.boardByBoardNumber(this.board-1)!=null&&_(\"get\",`/api/archive/score-card/${this.miniSessionId}/${this._game.calcTableId}/${this.round}`).then(n=>this.$refs.historyController.prevDisabled=!this.hasPrevScoreCard(n)):t.component===\"frequency\"&&_(\"get\",`/api/archive/team-frequencies/${this.miniSessionId}/${this.board}`).then"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "score-card",
+   "/${t.params.registrationId}`).then(this.nextPrivate)):t.component===\"frequency\"&&_(\"get\",`/api/archive/pair-frequencies/${this.miniSessionId}/${this.board}`).then(this.nextFreq):this.screenMiniSession.type===\"TEAM\"&&this.round!=null&&(t.component===\"score-card\"||t.component===\"scoreCard\"?this.boardByBoardNumber(this.board+1)!=null&&_(\"get\",`/api/archive/score-card/${this.miniSessionId}/${this._game.calcTableId}/${this.round}`).then(this.nextScoreCard):t.component===\"frequency\"&&_(\"get\",`/api/archive/team-"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "score-card",
+   "r-frequencies/${this.miniSessionId}/${this.board}`).then(this.nextFreq):this.screenMiniSession.type===\"TEAM\"&&this.round!=null&&(t.component===\"score-card\"||t.component===\"scoreCard\"?this.boardByBoardNumber(this.board+1)!=null&&_(\"get\",`/api/archive/score-card/${this.miniSessionId}/${this._game.calcTableId}/${this.round}`).then(this.nextScoreCard):t.component===\"frequency\"&&_(\"get\",`/api/archive/team-frequencies/${this.miniSessionId}/${this.board}`).then(this.nextFreq)))},linkLogicPrev(){this.findScreen()"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "score-card",
+   "/${t.params.registrationId}`).then(this.prevPrivate)):t.component===\"frequency\"&&_(\"get\",`/api/archive/pair-frequencies/${this.miniSessionId}/${this.board}`).then(this.prevFreq):this.screenMiniSession.type===\"TEAM\"&&this.round!=null&&(t.component===\"score-card\"||t.component===\"scoreCard\"?this.boardByBoardNumber(this.board-1)!=null&&_(\"get\",`/api/archive/score-card/${this.miniSessionId}/${this._game.calcTableId}/${this.round}`).then(this.prevScoreCard):t.component===\"frequency\"&&_(\"get\",`/api/archive/team-"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "scoreCard",
+   "s.game.trickCount(ge.N),this.ewTrickCount=this.game.trickCount(ge.E))},setGame(e){this.game=e}}},qw={props:{game:{},left:!0,replay:!1},data(){return{fontSizeChanged:!1,fontSize:16,paddingX:1,paddingY:1,frequencyEnabled:!1,previousFrequencyEnabled:!1,scoreCardEnabled:!1}},computed:{streamExist(){const e=this.$store.miniSession.connectedUpcomingAndLiveMiniSessions(this.$parent.miniSession.miniSessionId);let t=!1;return e.forEach(s=>{s.streams.length&&(t=!0)}),t}},methods:{updateFontSize(e){this.fontSize=Ma"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "scoreCard",
+   "ility(){this.matchView||(this.infoNavigationBox.frequencyEnabled=this.game.frequencyEnabled&&this.boardAvailability(),this.infoNavigationBox.previousFrequencyEnabled=this.game.previousFrequencyEnabled&&this.boardAvailability(),this.infoNavigationBox.scoreCardEnabled=this.game.arrangeType===\"KNOCK_OUT\"||this.game.scoreCardEnabled,this.toScreenBoardLabel())}boardAvailability(){return this.adaptiveOperation?this.vueContext.$store.board.screens[this.vueContext.screen].boards.some(t=>t.boardNumber===this.game"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "scoreCard",
+   "=this.game.frequencyEnabled&&this.boardAvailability(),this.infoNavigationBox.previousFrequencyEnabled=this.game.previousFrequencyEnabled&&this.boardAvailability(),this.infoNavigationBox.scoreCardEnabled=this.game.arrangeType===\"KNOCK_OUT\"||this.game.scoreCardEnabled,this.toScreenBoardLabel())}boardAvailability(){return this.adaptiveOperation?this.vueContext.$store.board.screens[this.vueContext.screen].boards.some(t=>t.boardNumber===this.game.boardNumber):!0}setButtonAvailability(t){this.game.frequencyEna"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "scoreCard",
+   "text.$store.board.screens[this.vueContext.screen].boards.some(t=>t.boardNumber===this.game.boardNumber):!0}setButtonAvailability(t){this.game.frequencyEnabled=t.frequencyEnabled,this.game.previousFrequencyEnabled=t.previousFrequencyEnabled,this.game.scoreCardEnabled=t.scoreCardEnabled,this.refreshButtonAvailability()}bidFromFile(t){const a=t.split(\"_\");if(t===\"PASS\")return new Ae(new se(2.5,10+7*(345.7+121)),new Ie(260,345.7));if(t===\"DBL\")return new Ae(new se(264+3.5,10+7*(345.7+121)),new Ie(262,345.7))"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "scoreCard",
+   "creens[this.vueContext.screen].boards.some(t=>t.boardNumber===this.game.boardNumber):!0}setButtonAvailability(t){this.game.frequencyEnabled=t.frequencyEnabled,this.game.previousFrequencyEnabled=t.previousFrequencyEnabled,this.game.scoreCardEnabled=t.scoreCardEnabled,this.refreshButtonAvailability()}bidFromFile(t){const a=t.split(\"_\");if(t===\"PASS\")return new Ae(new se(2.5,10+7*(345.7+121)),new Ie(260,345.7));if(t===\"DBL\")return new Ae(new se(264+3.5,10+7*(345.7+121)),new Ie(262,345.7));if(t===\"RDBL\")retu"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "scoreCard",
+   " this.lastTrick().playedCards)this.inPlayContainer.push(this.lastTrick().playedCards[s])}}if(this.allTricks=[],t.tr)for(let s in t.tr)this.allTricks.push(new to(t.tr[s],this.board));this.frequencyEnabled=t.fe,this.previousFrequencyEnabled=t.pfe,this.scoreCardEnabled=t.sce,this.contract==null?this.gameStatus=ht.BID:this.gameStatus=ht.PLAY,this.claimInProgress=t.clpr,t.clpr&&(this.claimInstance=new wd(t.claim)),this.ddsProgress=!1,this.ddsValues=new Map,this.knockoutCorrections=new Map,this.otherRoomVisibl"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "scoreCard",
+   "t\"},\"SPLIT\",-1))],4)],512)),[[nt,e.fontSizeChanged]]):f(\"\",!0)])}const yu=ee(V4,[[\"render\",Y4]]),q4={props:{game:{},left:!0,replay:!1},data(){return{fontSizeChanged:!1,fontSize:16,paddingX:1,paddingY:1,frequencyEnabled:!1,previousFrequencyEnabled:!1,scoreCardEnabled:!1}},computed:{streamExist(){const e=this.$store.miniSession.connectedUpcomingAndLiveMiniSessions(this.$parent.miniSession.miniSessionId);let t=!1;return e.forEach(s=>{s.streams.length&&(t=!0)}),t}},methods:{updateFontSize(e){this.fontSize=Ma"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "scoreCard",
+   "isPortraitMobile()?(r(),l(S,{key:0},[i(\"a\",{onClick:t[0]||(t[0]=a=>e.$parent.$parent.goMain())},t[36]||(t[36]=[i(\"div\",{class:\"btn btn-info-nav w-100 fw-bold d-flex\"},[i(\"div\",{class:\"nav-text\"},\"Home\")],-1)])),e.$parent.miniSession.type===\"TEAM\"&&e.scoreCardEnabled?(r(),l(\"a\",{key:0,onClick:t[1]||(t[1]=(...a)=>e.gotoScoreCard&&e.gotoScoreCard(...a))},[i(\"div\",{style:v({fontSize:`${e.fontSize}px`,padding:`${e.fontSize/64}rem ${e.fontSize/42.66}rem`}),class:\"btn btn-info-nav w-100 fw-bold d-flex\"},[i(\"div"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "scoreCard",
+   "(\"img\",{style:v({width:`${e.fontSize*1.2}px`}),src:un},null,4)]),t[37]||(t[37]=i(\"div\",{class:\"nav-text\"},\" Score card \",-1)),i(\"div\",Q4,[i(\"img\",{style:v({width:`${e.fontSize*.5}px`}),src:We},null,4)])],4)])):e.$parent.miniSession.type===\"TEAM\"&&!e.scoreCardEnabled?(r(),l(\"a\",x4,[i(\"div\",{style:v({fontSize:`${e.fontSize}px`,padding:`${e.fontSize/64}rem ${e.fontSize/42.66}rem`}),class:\"btn btn-info-nav w-100 fw-bold d-flex disabled\"},[i(\"div\",e6,[i(\"img\",{style:v({width:`${e.fontSize*1.2}px`}),src:un},nu"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "scoreCard",
+   "|(t[17]=a=>e.$parent.$parent.goMain())},[i(\"div\",D6,[i(\"span\",{class:\"icon icon-home\",style:v({fontSize:`${e.fontSize}px`,marginRight:`${e.fontSize/2}px`})},null,4),t[54]||(t[54]=i(\"span\",null,\"Home\",-1))])],4),e.$parent.miniSession.type===\"TEAM\"&&e.scoreCardEnabled?(r(),l(\"li\",{key:0,class:\"fw-bold cursor-pointer\",style:v({fontSize:`${e.fontSize}px`,paddingLeft:`${e.fontSize*1.35}px`,paddingRight:`${e.fontSize*1.35}px`,paddingTop:`${e.fontSize*.6}px`,paddingBottom:`${e.fontSize*.6}px`}),onClick:t[18]||("
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "scoreCard",
+   "coreCard(...a))},[i(\"div\",H6,[i(\"span\",{style:v(`margin-right: ${e.fontSize/2}px;`)},[i(\"img\",{src:un,style:v(`width: ${e.fontSize}px;`),alt:\"\"},null,4)],4),t[55]||(t[55]=i(\"span\",null,\"Score card\",-1))])],4)):e.$parent.miniSession.type===\"TEAM\"&&!e.scoreCardEnabled?(r(),l(\"li\",{key:1,disabled:\"\",class:\"fw-bold cursor-pointer\",style:v({fontSize:`${e.fontSize}px`,paddingLeft:`${e.fontSize*1.35}px`,paddingRight:`${e.fontSize*1.35}px`,paddingTop:`${e.fontSize*.6}px`,paddingBottom:`${e.fontSize*.6}px`})},[i("
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "scoreCard",
+   "reen.screens[this.screen];let t=null;if(e.history.length){let s=e.history.length-1,n=!1;for(;s>=0&&!n;)e.history[s].component===\"frequency\"||e.history[s].component===\"privateScore\"||e.history[s].component===\"private-score\"||e.history[s].component===\"scoreCard\"||e.history[s].component===\"score-card\"?(n=!0,t=e.history[s],t!==null&&sessionStorage.setItem(`${sn}_${this.screen}`,JSON.stringify({previousScreen:t}))):s--}},play(){this.interval=setInterval(()=>this.nextStep(),kd),this.setEnables(),this.playVisib"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "scoreCard",
+   "&this.checkFreqReplay(e,n)&&(o=!0);if(o){let d=Math.floor(n/2),a=n%2===0?\"HOME\":\"VISITING\";this.$store.screen.go(this.screen,\"replay\",{ns:e[d].registrations[a],board:this.board,round:this.round})}}},hasPrevScoreCard(e){let t=this.board-1;for(let s=e.scoreCardLines.length-1;s>=0;s--){let n=e.scoreCardLines[s];if(n.board===t){if(this._game.roomType===\"OPEN\"&&(n.openResult.replay===!0||n.openResult.contract===\"Passed out\")||this._game.roomType===\"CLOSED\"&&(n.closedResult.replay===!0||n.closedResult.contract"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "registrationId",
+   "onId}`).then(s=>this.load(s)):t.type===\"TEAM\"&&_(\"get\",`/api/archive/teams/${t.miniSessionId}`).then(s=>this.load(s)),_(\"get\",`/api/archive/substitutes/${t.miniSessionId}`).then(s=>this.loadSubs(s))))},load(e){this.registrations=e.reduce((t,s)=>(t[s.registrationId]=s,this.loaded=!0,t),{})},loadSubs(e){this.substitutes.splice(0,this.substitutes.length),this.substitutes=e},getRegistrationName(e){return this.registrations[e]?this.registrations[e].name:\"\"},getRegistrationNameByPair(e,t){return e!==-1&&this.regist"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "registrationId",
+   "e){for(const t in this.registrations){const s=this.registrations[t].players;for(let n=0;n<s.length;n++)if(s[n].playerId===e)return Number(t)}for(const t in this.substitutes)if(this.substitutes[t].player.playerId===e)return Number(this.substitutes[t].registrationId);return-1},getRegistrationIdByPair(e,t){for(const s in this.registrations){const n=this.registrations[s].players;for(let o=0;o<n.length;o++)if(n[o].playerId===e||n[o].playerId===t)return Number(s)}return-1},members(e){if(this.registrations[e]==null)"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "registrationId",
+   "(e.screen,\"replay\",{ns:p.registrations[\"N-S\"],board:e.board,session:e.session})},t[21]||(t[21]=[i(\"img\",{src:Je},null,-1)]),8,_b)):f(\"\",!0)])):f(\"\",!0),i(\"td\",Db,[i(\"a\",{class:\"clickable\",onClick:C=>e.$store.screen.goChoose(e.screen,\"private-score\",{registrationId:p.registrations[\"N-S\"],session:e.session}),innerHTML:e.$store.registration.getRegistrationName(p.registrations[\"N-S\"])},null,8,Hb)]),i(\"td\",Bb,[i(\"a\",{class:\"clickable\",onClick:C=>e.$store.screen.goChoose(e.screen,\"private-score\",{registrationId:p.r"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "registrationId",
+   "e\",{registrationId:p.registrations[\"N-S\"],session:e.session}),innerHTML:e.$store.registration.getRegistrationName(p.registrations[\"N-S\"])},null,8,Hb)]),i(\"td\",Bb,[i(\"a\",{class:\"clickable\",onClick:C=>e.$store.screen.goChoose(e.screen,\"private-score\",{registrationId:p.registrations[\"E-W\"],session:e.session}),innerHTML:e.$store.registration.getRegistrationName(p.registrations[\"E-W\"])},null,8,Vb)]),p.weightedFrequencies.length?(r(),l(S,{key:1},[i(\"td\",{class:$([e.isExpanded(y)?\"td-expanded\":\"\",\"center\"])},[i(\"div"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "registrationId",
+   "(e.screen,\"replay\",{ns:p.registrations[\"N-S\"],board:e.board,session:e.session})},t[37]||(t[37]=[i(\"img\",{src:Je},null,-1)]),8,Fv)):f(\"\",!0)])):f(\"\",!0),i(\"td\",Wv,[i(\"a\",{class:\"clickable\",onClick:C=>e.$store.screen.goChoose(e.screen,\"private-score\",{registrationId:p.registrations[\"N-S\"],session:e.session}),innerHTML:e.$store.registration.getRegistrationName(p.registrations[\"N-S\"])},null,8,Uv)]),i(\"td\",Kv,[i(\"a\",{class:\"clickable\",onClick:C=>e.$store.screen.goChoose(e.screen,\"private-score\",{registrationId:p.r"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "registrationId",
+   "e\",{registrationId:p.registrations[\"N-S\"],session:e.session}),innerHTML:e.$store.registration.getRegistrationName(p.registrations[\"N-S\"])},null,8,Uv)]),i(\"td\",Kv,[i(\"a\",{class:\"clickable\",onClick:C=>e.$store.screen.goChoose(e.screen,\"private-score\",{registrationId:p.registrations[\"E-W\"],session:e.session}),innerHTML:e.$store.registration.getRegistrationName(p.registrations[\"E-W\"])},null,8,jv)]),p.weightedFrequencies.length?(r(),l(S,{key:1},[i(\"td\",{class:$([e.isExpanded(y)?\"td-expanded\":\"\",\"center\"])},[i(\"div"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "registrationId",
+   "egistrations.HOME),class:\"left bold frequency--team-name\",\"vugraph-tooltip-position\":\"right\"},g(e.$store.registration.getRegistrationName(p.registrations.HOME)),9,Ky)):(r(),l(\"a\",{key:1,class:\"left clickable\",onClick:C=>e.goToScreen(\"private-score\",{registrationId:p.registrations.HOME}),innerHTML:e.$store.registration.getRegistrationName(p.registrations.HOME)},null,8,jy))]),i(\"td\",Gy,[e.screenMiniSession.arrangeType===\"KNOCK_OUT\"?(r(),l(\"span\",{key:0,\"vugraph-tooltip\":e.$store.registration.members(p.registrat"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "registrationId",
+   "ions.VISITING),class:\"left bold frequency--team-name\",\"vugraph-tooltip-position\":\"right\"},g(e.$store.registration.getRegistrationName(p.registrations.VISITING)),9,Yy)):(r(),l(\"a\",{key:1,class:\"left clickable\",onClick:C=>e.goToScreen(\"private-score\",{registrationId:p.registrations.VISITING}),innerHTML:e.$store.registration.getRegistrationName(p.registrations.VISITING)},null,8,qy))]),!e.isMobile()&&!e.$miniSessionHelper.isAdaptiveBidOnly(e.screenMiniSession)?(r(),l(\"td\",Xy,[e.isRenderReplayButton(p.openResult)?"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "registrationId",
+   "ted(){this.miniSession=this.$store.miniSession.getMiniSession(this.miniSessionId)},methods:{setBattleField(e){this.battleField=e},personalScore(e){const t=e?this.pairLines[4]:this.pairLines[5];this.$store.screen.goChoose(this.screen,\"private-score\",{registrationId:this.$store.registration.getRegistrationIdByPlayerId(t.playerId),session:this.battleField.game.sessionNumber})},live(){return this.battleField.game.live},pressOR(){this.battleField.flyToOtherTable(this.roundProp)},otherTableNsId(){return this.battle"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "registrationId",
+   "lScoreEnabled:!1}},methods:{setBattleField(e){this.battleField=e},personalScore(e){const t=e?this.battleField.game.registrations.get(ge.N):this.battleField.game.registrations.get(ge.E);this.$store.screen.goChoose(this.$parent.screen,\"private-score\",{registrationId:t,session:this.battleField.game.sessionNumber})},updateFontSize(e){this.fontSize=e.fontSize(\"roundResultInfo\"),this.headerFontSize=e.fontSize(\"roundResultInfoHeader\"),this.impFontSize=e.fontSize(\"roundResultInfoImp\")}}},Fw={data(){return{visible:!1,"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "registrationId",
+   "tFollowId(this.$parent.screen,this.left(),null),this.close()},privateScore(){if(this.miniSession.type===\"PAIR\"){const e=this.$store.miniSession.sessionOfMiniSession(this.miniSessionId);this.$store.screen.goChoose(this.$parent.screen,\"private-score\",{registrationId:this.unitId,session:e})}else this.miniSession.type===\"TEAM\"&&this.$store.screen.goChoose(this.$parent.screen,\"private-score\",{registrationId:this.unitId});this.close()},close(){this.playerId=null,this.unitId=null,this.visible=!1},updateFontSize(e){t"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "registrationId",
+   "on.sessionOfMiniSession(this.miniSessionId);this.$store.screen.goChoose(this.$parent.screen,\"private-score\",{registrationId:this.unitId,session:e})}else this.miniSession.type===\"TEAM\"&&this.$store.screen.goChoose(this.$parent.screen,\"private-score\",{registrationId:this.unitId});this.close()},close(){this.playerId=null,this.unitId=null,this.visible=!1},updateFontSize(e){this.fontSize=e.fontSize(\"playerMenu\")*(this.mobile?1.3:1)},kibitzingEnable(){return this.playerId!==this.$store.follow.getKibitzId(this.$pare"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "registrationId",
+   "dingClientRect(),this.caseClientRect=this.caseCanvas.getBoundingClientRect()}}class Tr{constructor(t){this.playerId=t.playerId,this.name=t.name,this.surname=t.surname,this.bye=t.bye,this.profileURL=t.profileURL}}class eo{constructor(t){this.teamId=t.registrationId,this.name=t.name,this.bye=t.bye}}class dl{constructor(t){this.declarer=R[t.dec],this.bid=ts[`${t.suit}${t.level}`],this.modifier=ts[t.mod],this.modifierStringVal=\"\",this.modifier===ts.D?this.modifierStringVal=\"x\":this.modifier===ts.R&&(this.modifier"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "calcTableId",
+   "ded=new Set(this.expanded)):this.expanded=new Set(this.expanded.add(e))},isExpanded(e){return this.expanded.has(e)},goToReplay(e,t,s,n,o){this.matchView?this.$mitt.emit(\"goToMatchViewScreen\",{component:\"replay\",params:{ns:e,board:t,round:s,tableId:n,calcTableId:o}}):this.$store.screen.goChoose(this.screen,\"replay\",{ns:e,board:t,round:s})},showPairBiddingHistory(e,t){if(this.$store.screen.zoom===null)return;const s=t.currentTarget.getBoundingClientRect();_(\"get\",`/api/archive/pair-bidding-histories/${this.s"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "calcTableId",
+   "y),\"frequency--tr\"])},[p.status===\"POSTPONED_NOT_PLAYED\"||p.status===\"POSTPONED_PLAYED\"?(r(),l(\"td\",Vy,g(p.calculatedTableId),1)):(r(),l(\"td\",Fy,[i(\"a\",{class:$([\"clickable number-btn\",e.isMobile()?\"mobile\":\"\"]),onClick:C=>e.goToScreen(\"score-card\",{calcTableId:p.calculatedTableId,round:e.round})},g(p.calculatedTableId),11,Wy)])),i(\"td\",Uy,[e.screenMiniSession.arrangeType===\"KNOCK_OUT\"?(r(),l(\"span\",{key:0,\"vugraph-tooltip\":e.$store.registration.members(p.registrations.HOME),class:\"left bold frequency--tea"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "calcTableId",
+   "):f(\"\",!0)}const du=ee(r$,[[\"render\",O$]]),P$={components:{suit:hi},props:{screen:Number,miniSessionId:String,bidOnly:Boolean,replay:Boolean,roundProp:Number},data(){return{miniSession:null,battleField:null,visible:this.isPortraitMobile(),round:null,calcTableId:null,pairLines:[],pairRoundResult:null,nsPairRoundResult:null,ewPairRoundResult:null,teamLines:{tournamentName:null,room:null,label:null,ns:null,nsName:null,nsPoints:null,ew:null,ewName:null,ewPoints:null},personalScoreEnabled:!1,disabled:!0,otherRo"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "calcTableId",
+   "show=!1,this.boardResult.contract=null,this.boardResult.suit=null,this.boardResult.modifier=null,this.boardResult.result=null,this.boardResult.score=null,this.boardResult.value=null,this.boardResult.show=!1}}},Vw={data(){return{visible:!1,round:null,calcTableId:null,fontSize:16,headerFontSize:20,impFontSize:18,pairLines:[],pairRoundResult:null,nsPairRoundResult:null,ewPairRoundResult:null,teamLines:{tournamentName:null,room:null,label:null,ns:null,nsName:null,nsPoints:null,ew:null,ewName:null,ewPoints:null"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "calcTableId",
+   "ion\")*(this.isPortraitMobile()?.9:.75)),this.paddingX=Math.min(1,e.infoPadding()),this.paddingY=Math.min(1,e.infoPadding()),this.fontSizeChanged=!0},gotoScoreCard(){this.stopPlaying(),this.$store.screen.goChoose(this.$store.screen.zoom,\"score-card\",{calcTableId:this.game.calcTableId,round:this.game.roundNumber})},gotoFrequency(){this.stopPlaying(),this.$parent.miniSession.type===\"PAIR\"?this.frequencyEnabled?this.$store.screen.goChoose(this.$store.screen.zoom,\"frequency\",{board:this.game.boardNumber,session"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "calcTableId",
+   "Mobile()?.9:.75)),this.paddingX=Math.min(1,e.infoPadding()),this.paddingY=Math.min(1,e.infoPadding()),this.fontSizeChanged=!0},gotoScoreCard(){this.stopPlaying(),this.$store.screen.goChoose(this.$store.screen.zoom,\"score-card\",{calcTableId:this.game.calcTableId,round:this.game.roundNumber})},gotoFrequency(){this.stopPlaying(),this.$parent.miniSession.type===\"PAIR\"?this.frequencyEnabled?this.$store.screen.goChoose(this.$store.screen.zoom,\"frequency\",{board:this.game.boardNumber,session:this.game.sessionNumb"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "calcTableId",
+   "}else if(this.teamLines.visitingPoints!=null)return`${this.teamLines.visitingPoints} MP`;return\"\"}},methods:{setBattleField(e){this.battleField=e,this._subscription=this.$ws.subscribe(`/match-view-result/${this.miniSessionId}/${this.battleField.game.calcTableId}`,({body:t})=>{this.processMessage(JSON.parse(t))})},updateFontSize(e){this.fontSize=e.fontSize(\"roundResultInfo\"),this.headerFontSize=e.fontSize(\"roundResultInfoHeader\"),this.impFontSize=e.fontSize(\"roundResultInfoImp\")},processMessage(e){this.batt"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "calcTableId",
+   "lean},data(){return{fontSize:16}},methods:{setBattleField(e){this.battleField=e},updateFontSize(e){this.fontSize=e.fontSize(\"matchViewLiveButton\")},goToLiveTable(){this.$parent.$parent.$parent.goToPlay(`${this.left?\"OP\":\"CL\"} ${this.battleField.game.calcTableId}`,null,this.left)}}},r4={props:{left:Boolean,adaptiveOperation:Boolean},computed:{frequencyEnabled(){return this.$store.board.screens[this.$parent.screen].boards.length&&this.boardAvailability()}},methods:{boardAvailability(){return this.adaptiveOpe"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "calcTableId",
+   ".matchViewRoundResultInfo.visible=!0,this.matchViewRoundResultInfo.teamLines.room=`${De.fixText(\"table.name\")}: ${this.game.tableId}, ${this.game.roomType} ROOM`,this.matchViewRoundResultInfo.teamLines.label=`${De.fixText(\"table.name\")}: ${this.game.calcTableId}, ${De.fixText(\"round\")}: ${this.game.roundNumber}`,this.game.homeTeam&&(this.matchViewRoundResultInfo.teamLines.homeName!==null&&this.matchViewRoundResultInfo.teamLines.homeName!==this.game.homeTeam.name&&this.goToLiveFromMatchView(),this.matchView"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "calcTableId",
+   ".fixText(\"table.name\")}: ${this.game.tableId}, ${De.fixText(\"round\")}: ${this.game.roundNumber}`),this.roundResultInfo.teamLines.ns=\"N-S:\",this.roundResultInfo.teamLines.ew=\"E-W:\",this.roundResultInfo.round=this.game.roundNumber,this.roundResultInfo.calcTableId=this.game.calcTableId,this.game.roomType===\"OPEN\"?(this.game.homeTeam&&(this.roundResultInfo.teamLines.nsName=this.game.homeTeam.name),this.game.calculationType===\"IMP\"?this.roundResultInfo.teamLines.nsPoints=`${this.game.getHomeImp()} IMP`:this.rou"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "calcTableId",
+   "}: ${this.game.tableId}, ${De.fixText(\"round\")}: ${this.game.roundNumber}`),this.roundResultInfo.teamLines.ns=\"N-S:\",this.roundResultInfo.teamLines.ew=\"E-W:\",this.roundResultInfo.round=this.game.roundNumber,this.roundResultInfo.calcTableId=this.game.calcTableId,this.game.roomType===\"OPEN\"?(this.game.homeTeam&&(this.roundResultInfo.teamLines.nsName=this.game.homeTeam.name),this.game.calculationType===\"IMP\"?this.roundResultInfo.teamLines.nsPoints=`${this.game.getHomeImp()} IMP`:this.roundResultInfo.teamLines"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "calcTableId",
+   "ed(t,s){s.vueContext.$mitt.emit(\"goToMatchViewScreen\",{component:\"replay\",params:{ns:s.game.otherTableId.startsWith(\"OP\")?s.game.homeTeam.teamId:s.game.visitingTeam.teamId,board:s.game.boardNumber,round:s.game.roundNumber,tableId:s.game.otherTableId,calcTableId:s.game.calcTableId}})}toScreenInPlayContainer(){if(this.vueContext.$store.screen.showHandDiagram){this.clearArea(this.measurement.tableRect),this.toScreenTable(!1),this.toScreenDummyTriangle(),this.toScreenScreen(!1);for(let t in this.game.inPlayCon"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "calcTableId",
+   "t.$mitt.emit(\"goToMatchViewScreen\",{component:\"replay\",params:{ns:s.game.otherTableId.startsWith(\"OP\")?s.game.homeTeam.teamId:s.game.visitingTeam.teamId,board:s.game.boardNumber,round:s.game.roundNumber,tableId:s.game.otherTableId,calcTableId:s.game.calcTableId}})}toScreenInPlayContainer(){if(this.vueContext.$store.screen.showHandDiagram){this.clearArea(this.measurement.tableRect),this.toScreenTable(!1),this.toScreenDummyTriangle(),this.toScreenScreen(!1);for(let t in this.game.inPlayContainer){t=Number(t)"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "personal",
+   "nId}/${this.$store.miniSession.firstBoardOfRound(e[0],this.$miniSessionHelper.calcRealRound(this.lastRound,e[0]))}`).then(t=>{this.lastRoundDisabled=!this.$miniSessionHelper.hasResult(t)}):(this.lastRoundScreen===\"cross-imp\"||this.lastRoundScreen===\"personal-cross-imp\")&&_(\"get\",`/api/archive/cross-imps/${e[0].miniSessionId}/${this.lastRound}`).then(t=>{this.lastRoundDisabled=!t.length}):this.lastRoundDisabled=!1}}else this.lastRoundDisabled=!1},hasLiveMiniSession(){return this.$store.miniSession.connec"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "personal",
+   "s.isPortraitMobile(),round:null,calcTableId:null,pairLines:[],pairRoundResult:null,nsPairRoundResult:null,ewPairRoundResult:null,teamLines:{tournamentName:null,room:null,label:null,ns:null,nsName:null,nsPoints:null,ew:null,ewName:null,ewPoints:null},personalScoreEnabled:!1,disabled:!0,otherRoom:{teamLines:{otherRoom:null,otherRoomResult:{declarer:null,levelSuit:null,modifier:null,result:null}}},otherRoomButtonVisible:!1}},computed:{showOtherRoomButton(){return!this.disabled&&this.bidOnly?this.otherRoomB"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "personal",
+   "tonVisible:!1}},computed:{showOtherRoomButton(){return!this.disabled&&this.bidOnly?this.otherRoomButtonVisible:!0}},created(){this.miniSession=this.$store.miniSession.getMiniSession(this.miniSessionId)},methods:{setBattleField(e){this.battleField=e},personalScore(e){const t=e?this.pairLines[4]:this.pairLines[5];this.$store.screen.goChoose(this.screen,\"private-score\",{registrationId:this.$store.registration.getRegistrationIdByPlayerId(t.playerId),session:this.battleField.game.sessionNumber})},live(){retu"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "personal",
+   "v\",B$,[t[6]||(t[6]=i(\"span\",{class:\"round-result-info--line\"},\"N-S:\",-1)),i(\"span\",null,g(e.nsPairRoundResult),1)]),t[8]||(t[8]=i(\"div\",{class:\"col-1\"},null,-1)),i(\"div\",V$,[i(\"button\",{class:\"btn btn-turquoise score-button\",onClick:t[0]||(t[0]=c=>e.personalScore(!0))},\"N-S SCORE\")]),t[9]||(t[9]=i(\"div\",{class:\"col-2\"},null,-1))]),i(\"div\",F$,[t[11]||(t[11]=i(\"div\",{class:\"col-1\"},null,-1)),i(\"div\",W$,[t[10]||(t[10]=i(\"span\",{class:\"round-result-info--line\"},\"E-W:\",-1)),i(\"span\",null,g(e.ewPairRoundResul"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "personal",
+   "$,[t[10]||(t[10]=i(\"span\",{class:\"round-result-info--line\"},\"E-W:\",-1)),i(\"span\",null,g(e.ewPairRoundResult),1)]),t[12]||(t[12]=i(\"div\",{class:\"col-1\"},null,-1)),i(\"div\",U$,[i(\"button\",{class:\"btn btn-turquoise score-button\",onClick:t[1]||(t[1]=c=>e.personalScore(!1))},\"E-W SCORE\")]),t[13]||(t[13]=i(\"div\",{class:\"col-2\"},null,-1))])])])])):(r(),l(\"div\",K$,[i(\"div\",j$,[i(\"div\",G$,[i(\"span\",Y$,g(e.pairLines[0]),1),t[14]||(t[14]=i(\"br\",null,null,-1)),i(\"span\",q$,g(e.pairLines[1]),1)]),i(\"div\",X$,[i(\"div\",J"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "personal",
+   "\"div\",K$,[i(\"div\",j$,[i(\"div\",G$,[i(\"span\",Y$,g(e.pairLines[0]),1),t[14]||(t[14]=i(\"br\",null,null,-1)),i(\"span\",q$,g(e.pairLines[1]),1)]),i(\"div\",X$,[i(\"div\",J$,[i(\"div\",Z$,[i(\"button\",{class:\"btn btn-turquoise score-button\",onClick:t[2]||(t[2]=c=>e.personalScore(!0))},\"N-S SCORE\")]),i(\"div\",Q$,[i(\"button\",{class:\"btn btn-turquoise score-button\",onClick:t[3]||(t[3]=c=>e.personalScore(!1))},\"E-W SCORE\")])])])])]))],64)):f(\"\",!0),e.miniSession.type===\"TEAM\"?(r(),l(\"div\",x$,[i(\"div\",ew,[i(\"div\",tw,g(e.team"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "personal",
+   "Lines[1]),1)]),i(\"div\",X$,[i(\"div\",J$,[i(\"div\",Z$,[i(\"button\",{class:\"btn btn-turquoise score-button\",onClick:t[2]||(t[2]=c=>e.personalScore(!0))},\"N-S SCORE\")]),i(\"div\",Q$,[i(\"button\",{class:\"btn btn-turquoise score-button\",onClick:t[3]||(t[3]=c=>e.personalScore(!1))},\"E-W SCORE\")])])])])]))],64)):f(\"\",!0),e.miniSession.type===\"TEAM\"?(r(),l(\"div\",x$,[i(\"div\",ew,[i(\"div\",tw,g(e.teamLines.label),1),i(\"div\",sw,[i(\"div\",iw,[i(\"span\",nw,g(e.teamLines.ns),1),i(\"span\",null,g(e.teamLines.nsName),1)]),i(\"div\",o"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "personal",
+   "ull,fontSize:16,headerFontSize:20,impFontSize:18,pairLines:[],pairRoundResult:null,nsPairRoundResult:null,ewPairRoundResult:null,teamLines:{tournamentName:null,room:null,label:null,ns:null,nsName:null,nsPoints:null,ew:null,ewName:null,ewPoints:null},personalScoreEnabled:!1}},methods:{setBattleField(e){this.battleField=e},personalScore(e){const t=e?this.battleField.game.registrations.get(ge.N):this.battleField.game.registrations.get(ge.E);this.$store.screen.goChoose(this.$parent.screen,\"private-score\",{r"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "personal",
+   "sult:null,nsPairRoundResult:null,ewPairRoundResult:null,teamLines:{tournamentName:null,room:null,label:null,ns:null,nsName:null,nsPoints:null,ew:null,ewName:null,ewPoints:null},personalScoreEnabled:!1}},methods:{setBattleField(e){this.battleField=e},personalScore(e){const t=e?this.battleField.game.registrations.get(ge.N):this.battleField.game.registrations.get(ge.E);this.$store.screen.goChoose(this.$parent.screen,\"private-score\",{registrationId:t,session:this.battleField.game.sessionNumber})},updateFont"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "personal",
+   "ull,fontSize:16,headerFontSize:20,impFontSize:18,pairLines:[],pairRoundResult:null,nsPairRoundResult:null,ewPairRoundResult:null,teamLines:{tournamentName:null,room:null,label:null,ns:null,nsName:null,nsPoints:null,ew:null,ewName:null,ewPoints:null},personalScoreEnabled:!1}},methods:{setBattleField(e){this.battleField=e},personalScore(e){const t=e?this.battleField.game.registrations.get(ge.N):this.battleField.game.registrations.get(ge.E);this.$store.screen.goChoose(this.$parent.screen,\"private-score\",{r"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "personal",
+   "sult:null,nsPairRoundResult:null,ewPairRoundResult:null,teamLines:{tournamentName:null,room:null,label:null,ns:null,nsName:null,nsPoints:null,ew:null,ewName:null,ewPoints:null},personalScoreEnabled:!1}},methods:{setBattleField(e){this.battleField=e},personalScore(e){const t=e?this.battleField.game.registrations.get(ge.N):this.battleField.game.registrations.get(ge.E);this.$store.screen.goChoose(this.$parent.screen,\"private-score\",{registrationId:t,session:this.battleField.game.sessionNumber})},updateFont"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "personal",
+   ":v(`font-size: ${e.impFontSize}px;`),class:\"col-6 text-start ns-line ps-4\"},[t[5]||(t[5]=i(\"span\",{class:\"round-result-info--line pe-1\"},\"N-S:\",-1)),i(\"span\",null,g(e.nsPairRoundResult),1)],4),i(\"div\",gC,[i(\"a\",{class:\"ps-2\",onClick:t[0]||(t[0]=a=>e.personalScore(!0))},[i(\"div\",{style:v({fontSize:`${e.fontSize}px`,padding:`${e.fontSize/64}rem ${e.fontSize/42.66}rem`}),class:\"btn btn-turquoise\"},\" Personal score \",4)])])]),t[7]||(t[7]=i(\"div\",{class:\"row\"},[i(\"div\",{class:\"col\"},[i(\"hr\",{class:\"m-0\"})])]"
+  ],
+  [
+   ".lovebridge.com/assets/index-Bqhf4VUI.js",
+   "personal",
+   ":v(`font-size: ${e.impFontSize}px;`),class:\"col-6 text-start ew-line ps-4\"},[t[6]||(t[6]=i(\"span\",{class:\"round-result-info--line pe-1\"},\"E-W:\",-1)),i(\"span\",null,g(e.ewPairRoundResult),1)],4),i(\"div\",vC,[i(\"a\",{class:\"ps-2\",onClick:t[1]||(t[1]=a=>e.personalScore(!1))},[i(\"div\",{style:v({fontSize:`${e.fontSize}px`,padding:`${e.fontSize/64}rem ${e.fontSize/42.66}rem`}),class:\"btn btn-turquoise\"},\" Personal score \",4)])])])])])])])):(r(),l(\"div\",yC,[i(\"div\",SC,[i(\"div\",{class:$([e.isMobile()&&!e.isPortrai"
+  ]
+ ],
+ "srcs": [
+  "/assets/index-Bqhf4VUI.js"
+ ]
+}
