@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261230165555">
+<meta name="build" content="20261230171329">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -474,6 +474,7 @@ table.fq.cx th { width: auto !important; }
 table.fq.cx td, table.fq.cx th { overflow: visible; }
 table.fq.cres td .ctm { display: grid; gap: 2px; text-align: left; }
 table.fq.cres td .ctm span { white-space: nowrap; }
+table.fq.cres td .ctm span.ctn { font-weight: 700; font-size: 14px; }
 table.fq.cres tr.win td { background: color-mix(in srgb, var(--ink) 6%, var(--surface)); }
 table.fq.cres tr.win td.tot { font-weight: 800; }
 table.fq.cres td.tot { font-size: 15px; font-weight: 600; }
@@ -812,6 +813,7 @@ footer { margin-top: 28px; font-size: 13px; color: var(--muted); }
 <script src="draw-data.js?v=5b14b1e4"></script>
 <script src="camp-data.js?v=20261227a"></script>
 <script src="camp-results-data.js?v=20261228c"></script>
+<script src="round2-data.js?v=20261230a"></script>
 <script>
 const EVENTS = {
   u26:  { name: "Mitch Dunitz U26 Open", plain: "U26 Open", sub: "Teams", suit: "♠" },
@@ -1067,8 +1069,12 @@ let bview = null;
 { const m = fromHash.match(/^example-(\w+?)-boards-(\d+|p[a-z]+)(?:-([\w]+)-(\d+))?$/); if (m && ORDER.includes(m[1])) { rmode = "example"; rsub = m[1]; page = "results"; bview = { seg: m[2], mid: m[3], b: m[4] }; } }
 // The 2024 Example is kept in the code for reference but hidden from the public page. Set to true to show it again.
 const SHOW_EXAMPLE = false;
+// Round 2 page of the U26 / U21 round robin (#results-u26-round2), from round2-data.js
+let r2 = null;
+{ const m = fromHash.match(/^results-(u26|u21)-round2$/); if (m) { page = "results"; rsub = m[1]; r2 = m[1]; } }
+const r2st = { u26: { q: "", board: null, sort: "match", card: null }, u21: { q: "", board: null, sort: "match", card: null } };
 if (!SHOW_EXAMPLE) { rmode = "live"; bview = null; }
-const rhash = () => (rmode === "example" ? "example-" : "results-") + rsub + (rmode === "example" && bview ? `-boards-${bview.seg}${bview.mid ? `-${bview.mid}-${bview.b}` : ""}` : "");
+const rhash = () => (rmode === "example" ? "example-" : "results-") + rsub + (rmode === "example" && bview ? `-boards-${bview.seg}${bview.mid ? `-${bview.mid}-${bview.b}` : ""}` : "") + (rmode === "live" && r2 === rsub ? "-round2" : "");
 
 function renderSite() {
   const el = document.getElementById("site");
@@ -1473,37 +1479,39 @@ function bboLink(deal, bn, tb) {
   return "https://www.bridgebase.com/tools/handviewer.html?lin=" + encodeURIComponent(s);
 }
 const cres = { q: "", board: 1, sort: "match", card: null };
-function campResults(v) {
-  const C = window.CAMP_RESULTS;
+// Also used for Round 2 of the U26 and U21 round robins (round2-data.js), with opt: r2 (labels by match), note, bnote, pdf.
+function campResults(v, C = window.CAMP_RESULTS, st = cres, opt = {}) {
   if (!C) { v.innerHTML = `<section class="pending"><h2>Results</h2><p>Results will be posted here after the match.</p></section>`; return; }
-  const T = C.tables, BN = C.boards, st = cres;
+  const T = C.tables, BN = C.boards;
   const pr = (p) => p.map(esc).join(" &amp; ");
   const nsOf = (t, n) => { const x = (T[t].b[n] || [])[4]; return x === null || x === undefined ? null : Number(x); };
   const M = C.matches.map((m) => {
     let a = 0, b = 0; const bd = {};
-    BN.forEach((n) => { const o = nsOf(m.open, n), c = nsOf(m.closed, n), x = o === null || c === null ? 0 : impOf(o - c); bd[n] = x; if (x > 0) a += x; else b -= x; });
+    BN.forEach((n) => { const o = nsOf(m.open, n), c = nsOf(m.closed, n), x = (m.adj || {})[n] !== undefined ? m.adj[n] : o === null || c === null ? 0 : impOf(o - c); bd[n] = x; if (x > 0) a += x; else b -= x; });
     return { ...m, t1: [T[m.open].ns, T[m.closed].ew], t2: [T[m.open].ew, T[m.closed].ns], a, b, bd };
   });
   // N-S scores at all 20 tables, for cross-IMPs
   const allNS = Object.fromEntries(BN.map((n) => [n, Object.keys(T).map((t) => nsOf(t, n))]));
   const q = st.q.trim().toLowerCase();
   const hit = (names) => !q || names.some((n) => n.toLowerCase().includes(q));
-  const tablesTxt = (m) => `Tables ${m.open} &amp; ${m.closed}`;
-  const teamTxt = (t) => `<span class="ctm"><span>Open N-S: <b>${pr(t[0])}</b></span><span>Closed E-W: <b>${pr(t[1])}</b></span></span>`;
-  const teamTxt2 = (t) => `<span class="ctm"><span>Open E-W: <b>${pr(t[0])}</b></span><span>Closed N-S: <b>${pr(t[1])}</b></span></span>`;
+  const tablesTxt = (m) => opt.r2 ? `Table ${m.table}` : `Tables ${m.open} &amp; ${m.closed}`;
+  const tname = (t) => opt.r2 ? (C.matches.find((m) => m.open === Number(t) || m.closed === Number(t)) || {}).table : t;
+  const tmName = (m, k) => m.teams ? `<span class="ctn">${esc(m.teams[k])}</span>` : "";
+  const teamTxt = (t, m) => `<span class="ctm">${m ? tmName(m, 0) : ""}<span>Open N-S: <b>${pr(t[0])}</b></span><span>Closed E-W: <b>${pr(t[1])}</b></span></span>`;
+  const teamTxt2 = (t, m) => `<span class="ctm">${m ? tmName(m, 1) : ""}<span>Open E-W: <b>${pr(t[0])}</b></span><span>Closed N-S: <b>${pr(t[1])}</b></span></span>`;
   const mine = M.filter((m) => hit([...m.t1.flat(), ...m.t2.flat()]));
   // Score card of one match: both rooms on every board
   const tricks = (x) => x && x[0] && !/^pass/i.test(x[0]) && x[3] !== null && x[3] !== undefined ? Number(x[0][0]) + 6 + Number(x[3]) : "";
   const roomCells = (x) => x ? `<td class="rm">${contractHtml(x[0])}${declHtml(x[1])}</td><td>${leadHtml(x[2])}</td><td>${tricks(x)}</td><td>${signed(x[4])}</td>` : `<td class="rm"></td><td></td><td></td><td></td>`;
   // Score card of the open match: shown full width under the two columns
-  const scoreCard = (m) => `<div class="ccardbox"><h4>Score card · Tables ${m.open} &amp; ${m.closed} <button type="button" class="cfq" data-card="${m.open}">Hide</button></h4><div class="tblwrap fqw"><table class="fq cx"><thead><tr><th rowspan="2">Board</th><th colspan="4" class="rm">Open room (table ${m.open})</th><th colspan="4" class="rm">Closed room (table ${m.closed})</th><th colspan="2" class="rm">IMPs</th></tr><tr><th class="rm">Contract</th><th>Lead</th><th>Tricks</th><th>N-S</th><th class="rm">Contract</th><th>Lead</th><th>Tricks</th><th>N-S</th><th class="rm" title="${esc(m.t1.map((p) => p.join(" & ")).join(", "))}">Open N-S team</th><th title="${esc(m.t2.map((p) => p.join(" & ")).join(", "))}">Open E-W team</th></tr></thead><tbody>${
+  const scoreCard = (m) => `<div class="ccardbox"><h4>Score card · ${opt.r2 ? `${esc(m.teams.join(" v "))}` : `Tables ${m.open} &amp; ${m.closed}`} <button type="button" class="cfq" data-card="${m.open}">Hide</button></h4><div class="tblwrap fqw"><table class="fq cx"><thead><tr><th rowspan="2">Board</th><th colspan="4" class="rm">Open room${opt.r2 ? "" : ` (table ${m.open})`}</th><th colspan="4" class="rm">Closed room${opt.r2 ? "" : ` (table ${m.closed})`}</th><th colspan="2" class="rm">IMPs</th></tr><tr><th class="rm">Contract</th><th>Lead</th><th>Tricks</th><th>N-S</th><th class="rm">Contract</th><th>Lead</th><th>Tricks</th><th>N-S</th><th class="rm" title="${esc(m.t1.map((p) => p.join(" & ")).join(", "))}">${m.teams ? esc(m.teams[0]) : "Open N-S team"}</th><th title="${esc(m.t2.map((p) => p.join(" & ")).join(", "))}">${m.teams ? esc(m.teams[1]) : "Open E-W team"}</th></tr></thead><tbody>${
     BN.map((n) => `<tr class="sc"><td><button type="button" class="cbd" data-b="${n}" title="Show board ${n}">${n}</button></td>${roomCells(T[m.open].b[n])}${roomCells(T[m.closed].b[n])}<td class="rm">${m.bd[n] > 0 ? m.bd[n] : ""}</td><td>${m.bd[n] < 0 ? -m.bd[n] : ""}</td></tr>`).join("")
   }<tr class="sc ctot"><td class="l" colspan="9">Total</td><td class="rm">${m.a}</td><td>${m.b}</td></tr></tbody></table></div></div>`;
   // Each match: tables and score card button, then the two teams with their IMPs
   const matchRows = (list) => list.map((m) => {
     const w1 = m.a > m.b, w2 = m.b > m.a, open = st.card === m.open;
-    return `<tr class="m1${w1 ? " win" : ""}"><td class="l mt" rowspan="2"><span>${tablesTxt(m)}</span><button type="button" class="cfq cplay" data-card="${m.open}" aria-expanded="${open}">${open ? "Hide" : "Score card"}</button></td><td class="l">${teamTxt(m.t1)}</td><td class="tot">${m.a}</td></tr>
-      <tr class="m2${w2 ? " win" : ""}"><td class="l">${teamTxt2(m.t2)}</td><td class="tot">${m.b}</td></tr>`;
+    return `<tr class="m1${w1 ? " win" : ""}"><td class="l mt" rowspan="2"><span>${tablesTxt(m)}</span><button type="button" class="cfq cplay" data-card="${m.open}" aria-expanded="${open}">${open ? "Hide" : "Score card"}</button></td><td class="l">${teamTxt(m.t1, m)}</td><td class="tot">${m.a}</td></tr>
+      <tr class="m2${w2 ? " win" : ""}"><td class="l">${teamTxt2(m.t2, m)}</td><td class="tot">${m.b}</td></tr>`;
   }).join("");
   const half = (list) => `<div class="tblwrap fqw"><table class="fq cx cres"><thead><tr><th class="l">Match</th><th class="l">Team</th><th>IMPs</th></tr></thead><tbody>${matchRows(list)}</tbody></table></div>`;
   const cut = Math.ceil(mine.length / 2), openM = mine.find((m) => m.open === st.card);
@@ -1512,7 +1520,7 @@ function campResults(v) {
   const bn = BN.includes(Number(st.board)) ? Number(st.board) : BN[0], deal = C.deals[bn];
   const nav = `<div class="bnav">${BN.map((n) => `<button data-b="${n}"${n === bn ? ' aria-current="true"' : ""}>${n}</button>`).join("")}</div>`;
   const tbl = (t, room, imp) => { const x = T[t].b[bn], s = nsOf(t, bn); return { t, room, ns: T[t].ns, ew: T[t].ew, x, imp, xi: xImp(s, allNS[bn]), s: s === null ? -Infinity : s }; };
-  const cells = (r) => `<td class="l">${r.room} · ${r.t}</td><td class="l">${pr(r.ns)}</td><td class="l">${pr(r.ew)}</td>${roomCells(r.x)}<td class="rm">${signed(r.imp)}</td><td>${xImpTxt(r.xi)}</td><td class="cplaytd"><a class="cfq cplay" href="${esc(bboLink(deal, bn, T[r.t]))}" target="_blank" rel="noopener" title="Open this table in BBO's hand viewer">Play</a></td>`;
+  const cells = (r) => `<td class="l">${r.room} · ${tname(r.t)}</td><td class="l">${pr(r.ns)}</td><td class="l">${pr(r.ew)}</td>${roomCells(r.x)}<td class="rm">${signed(r.imp)}</td><td>${xImpTxt(r.xi)}</td><td class="cplaytd">${r.x && r.x[0] === "Adjusted" ? "" : `<a class="cfq cplay" href="${esc(bboLink(deal, bn, T[r.t]))}" target="_blank" rel="noopener" title="Open this table in BBO's hand viewer">Play</a>`}</td>`;
   let body;
   if (st.sort === "score") {
     body = mine.flatMap((m) => [tbl(m.open, "Open", m.bd[bn]), tbl(m.closed, "Closed", -m.bd[bn])]).sort((a, b) => b.s - a.s).map((r) => `<tr class="sc">${cells(r)}</tr>`).join("");
@@ -1528,13 +1536,13 @@ function campResults(v) {
   v.innerHTML = `<div class="ctools">
       <label>Search<input type="search" id="crq" placeholder="Player" value="${esc(st.q)}" autocomplete="off"></label>
       <button type="button" class="cclear" id="crclear">Clear</button>
-      <a class="cdl" href="docs/2026-u21-u26-practice-match-dec27-hand-record.pdf" download target="_blank" rel="noopener">${icon("doc")}Download Hand Records &amp; Commentary PDF</a>
+      ${opt.pdf === null ? "" : `<a class="cdl" href="docs/2026-u21-u26-practice-match-dec27-hand-record.pdf" download target="_blank" rel="noopener">${icon("doc")}Download Hand Records &amp; Commentary PDF</a>`}
     </div>
-    <section class="rsec"><h3>${icon("trophy")}Match results</h3><p class="rnote">10 boards, scored in IMPs. Tables 1–10 were the open room and tables 11–20 the closed room, with the same boards. Open a score card to see both rooms on every board.</p>${matchTable}</section>
+    <section class="rsec"><h3>${icon("trophy")}Match results</h3>${opt.note !== undefined ? opt.note : `<p class="rnote">10 boards, scored in IMPs. Tables 1–10 were the open room and tables 11–20 the closed room, with the same boards. Open a score card to see both rooms on every board.</p>`}${matchTable}</section>
     <section class="rsec" id="crboards"><h3>${icon("grid")}Board ${bn} <small>Dealer ${SEATS[deal.dealer]} · ${esc(vulTxt)}</small></h3>${nav}
-      ${dealHtml(deal, bn)}${boardTable}<p class="rnote">IMPs compare the two tables of a match, from N-S's side. X-IMPs compare each N-S score with all 20 tables. Play opens that table in BBO's hand viewer in a new tab.</p></section>
+      ${dealHtml(deal, bn)}${boardTable}${opt.bnote !== undefined ? opt.bnote : `<p class="rnote">IMPs compare the two tables of a match, from N-S's side. X-IMPs compare each N-S score with all 20 tables. Play opens that table in BBO's hand viewer in a new tab.</p>`}</section>
     ${pbn}`;
-  const rerender = () => campResults(v);
+  const rerender = () => campResults(v, C, st, opt);
   v.querySelector("#crq").addEventListener("input", (e) => { st.q = e.target.value; const pos = e.target.selectionStart; rerender(); const i = v.querySelector("#crq"); i.focus(); try { i.setSelectionRange(pos, pos); } catch {} });
   v.querySelector("#crclear").addEventListener("click", () => { st.q = ""; rerender(); });
   v.querySelectorAll("[data-card]").forEach((b) => b.addEventListener("click", () => { const k = Number(b.dataset.card); st.card = st.card === k ? null : k; rerender(); if (st.card) v.querySelector(".ccardbox")?.scrollIntoView({ block: "nearest" }); }));
@@ -1605,16 +1613,25 @@ function renderResults() {
   el.innerHTML = ORDER.map((id) => `<button class="tab" role="tab" id="rtab-${id}" aria-selected="${id === rsub}" data-id="${id}" style="--c:${color(id)}"><i aria-hidden="true">${EVENTS[id].suit}\uFE0E</i><b>${EVENTS[id].name}</b><span>${EVENTS[id].sub}</span></button>`).join("")
     + `<a class="tab lu" href="https://usbf.org/apps/teamlineups/public/index.php" target="_blank" rel="noopener"><i aria-hidden="true">${icon("match")}</i><b>Line-ups</b><span>Team events ↗</span></a>`;
   el.querySelectorAll("button.tab").forEach((b) => b.addEventListener("click", () => {
-    rsub = b.dataset.id; store.set("sajusbc-rsub", rsub); bview = null;
+    rsub = b.dataset.id; store.set("sajusbc-rsub", rsub); bview = null; r2 = null;
     try { history.replaceState(null, "", "#" + rhash()); } catch {}
     renderResults();
   }));
   const R = window.RESULTS || {};
   const v = document.getElementById("rview");
   v.style.setProperty("--c", color(rsub));
-  if (rmode === "live") {
+  if (rmode === "live" && r2 === rsub && (window.ROUND2 || {})[rsub]) {
+    const C = window.ROUND2[rsub];
+    v.innerHTML = `<div class="rhead"><h2>${suit(rsub)}${esc(evLabel(rsub))} Round 2</h2><p><a href="#results-${rsub}" class="r2back">← Back to ${esc(evLabel(rsub))} results</a></p></div><div id="r2view"></div>`;
+    v.querySelector(".r2back").addEventListener("click", (e) => { e.preventDefault(); r2 = null; try { history.replaceState(null, "", "#" + rhash()); } catch {} renderResults(); window.scrollTo({ top: 0 }); });
+    campResults(v.querySelector("#r2view"), C, r2st[rsub], { r2: true, pdf: null,
+      note: `<p class="rnote">${C.boards.length} boards (${C.boards[0]}–${C.boards[C.boards.length - 1]}), scored in IMPs. Open a score card to see both rooms on every board.</p>`,
+      bnote: `<p class="rnote">IMPs compare the two tables of a match, from N-S's side. X-IMPs compare each N-S score with every table in the event. Play opens that table in BBO's hand viewer in a new tab.</p>` });
+  } else if (rmode === "live") {
+    r2 = null;
     v.innerHTML = liveResults(rsub);
     markBracketWraps();
+    v.querySelectorAll("a.r2link").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); r2 = rsub; try { history.replaceState(null, "", "#" + rhash()); } catch {} renderResults(); window.scrollTo({ top: 0 }); }));
   } else if (rsub === "chal" || !R[rsub]) {
     v.innerHTML = `<section class="pending"><h2>${EVENTS[rsub].name}</h2><p>In progress. Check back closer to the event.</p></section>`;
   } else if (bview) {
@@ -2140,7 +2157,7 @@ async function loadLive() {
     const d = await r.json();
     const changed = !LIVE || d.updated !== LIVE.updated;
     LIVE = d;
-    if (changed && page === "results" && rmode === "live") renderResults();
+    if (changed && page === "results" && rmode === "live" && r2 !== rsub) renderResults();
   } catch {}
 }
 setTimeout(loadLive, 300);
@@ -2216,11 +2233,12 @@ function liveResults(ev) {
   const notes = (RR && RR.notes && RR.notes.length ? `<p class="xkey">* ${RR.notes.map(esc).join(" · ")}</p>` : "") + (RR ? (RR_FOOTNOTES[ev] || []).map((f) => `<p class="xkey">† ${esc(f.text)}</p>`).join("") : "");
   const key = notes;
   const prelim = RR && !RR.complete && (playing || finalRounds) ? `<div class="prelim">Prelim: 30-min delay. ${finalRounds} round${finalRounds === 1 ? "" : "s"} completed.${playing ? ` Round ${inPlay} is in progress.` : ""}</div>` : "";
-  const intro = RR && LIVE.updated ? `Last updated ${ptTime(LIVE.updated)} Pacific. Hover over or tap a team name to see its players.` : "Results will be posted here during the event. Hover over or tap a team name to see its players.";
+  const intro = RR && LIVE.updated ? `Last updated ${ptTime(LIVE.updated)} Pacific.` : "Results will be posted here during the event.";
+  const r2banner = (window.ROUND2 || {})[ev] ? `<div class="prelim rnotice">Round 2 results not on LoveBridge yet; we have posted <a class="r2link" href="#results-${ev}-round2">here</a>.</div>` : "";
   const hr = (HAND_RECORDS[ev] || []).map(([t, id]) => ({ label: "Hands " + t, url: `https://drive.google.com/file/d/${id}/view`, menu: true }));
   const lbl = RR && RR.links && RR.links.length ? [{ label: "LoveBridge", url: RR.links[RR.links.length - 1].url, kind: "lb" }] : [];
   const links = lbl.length || hr.length ? linkChips([...lbl, ...hr]) : tbdLinks;
-  return `<div class="rhead"><h2>${suit(ev)}${EVENTS[ev].name} Teams</h2><p>${intro}</p></div>
+  return `<div class="rhead"><h2>${suit(ev)}${EVENTS[ev].name} Teams</h2><p>${intro}</p></div>${r2banner}
     ${["USA1", "USA2"].map((pfx) => emptyBracket(pfx, KO_2026[ev][pfx], evLabel(ev), ((KO_TEAMS[ev] || {})[pfx]) || {}, roster, ((KO_SEATS[ev] || {})[pfx]) || {})).join("")}
     <section class="rsec"><h3>${icon("match")}${esc(evLabel(ev))} Round Robin</h3>${TEAMS_NOTICE[ev] ? `<div class="prelim rnotice">${esc(TEAMS_NOTICE[ev])}</div>` : ""}${prelim}${D ? `<div class="rrstack">${rrRoundsTable(D, roster, live)}${key}${drawTable(ev, D, roster, playing ? RR_W.done : 0)}</div>` : `<div class="rrpair"><div class="rrbox">${cross}<p class="xkey">${RR ? "Teams are listed by current standing; the column numbers are team numbers." : "Teams are listed by team number."} Click a row to highlight that team.</p>${key}</div></div>`}${links}</section>`;
 }
