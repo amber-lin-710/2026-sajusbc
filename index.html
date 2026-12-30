@@ -1406,10 +1406,14 @@ const CAMP_COLS = [
 ];
 // One row per category; each cell lists that group's files (n = tile label, m = file type)
 const CAMP_MATERIALS = [
-  { h: "Lectures", u21: [
+  { h: "Group Sessions", u21: [
     { n: "Introduction to Camp", m: "Slides", url: "https://docs.google.com/presentation/d/13-5V8GkDpgIzyZnrzuQF_vF1A64n7Bk1I3IdFYaaAOU/edit?usp=sharing" },
     { n: "Non-technical Plays & Falsecards", m: "Slides (PDF)", url: DRIVE("1QjR5zVYu9-IA58qLlUECfsM_PVqutdt7") },
-  ], u16: [] },
+  ], u16: [
+    { n: "Scoring Game", m: "Slides (PDF)", url: DRIVE("1ejpgUmqGrEsxunU1l-k7HJn0r8OqWo2Q") },
+    { n: "Scoring Game Instructions", m: "PDF", url: DRIVE("1w9Esac47K3geVNzmMZ_fQxSdpurcsAXq") },
+    { n: "Bridge Trivia", m: "Slides", url: "https://docs.google.com/presentation/d/1iRDXiG19CvwQqaw1A6OD-EVF96Nj9zgwmN3Az6DnaU0/edit?usp=sharing" },
+  ] },
   { h: "Match Game", u21: [
     { n: "Match Game", m: "PDF", url: DRIVE("1NWbrztsNzVyFq9PAjf-dc-R5vwOrbnYT") },
     { n: "Match Game Bonus", m: "PDF", url: DRIVE("1dVMYv9sKOmfpS-GtRIGKFtiVonCtNEEO") },
@@ -1427,6 +1431,13 @@ const CAMP_MATERIALS = [
   { h: "Declarer & Defense", u21: [], u16: [
     { n: "Hold-up & Avoidance", m: "PDF", url: DRIVE("1wCy8CGuzGWCf4TCWWdNnSjtlrbbEcV_r") },
     { n: "Defense: Switching Suits", m: "PDF", url: DRIVE("1g1fKPkP2WsDQ7LGKYgq33ItvVKROydrP") },
+  ] },
+  { h: "Suit Combo Quiz", u21: [
+    { n: "Suit Combo Quiz", m: "PDF", url: DRIVE("15Qh9uMXnYiiaTVEBUgCvYWwGt0SL-EU3") },
+    { n: "Answer Key", m: "PDF", url: DRIVE("16c0_En-1EiNG8cKwnXEDXYIH4o3EKNlW") },
+  ], u16: [
+    { n: "Suit Combo Quiz", m: "PDF", url: DRIVE("10zLdtDsQWwc8A5bBZf_W8a3XKMGkO94r") },
+    { n: "Answer Key", m: "PDF", url: DRIVE("1rje3mWyi4WIS-l3rn0_hNyI_8zEpyAXU") },
   ] },
 ];
 function campMaterials(v) {
