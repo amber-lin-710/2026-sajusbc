@@ -105,6 +105,12 @@ nav.site { display: flex; gap: 4px 22px; flex-wrap: wrap; padding-top: 14px; bor
 .rsec { margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--line); display: grid; gap: 12px; }
 .rsec > h3 { margin: 0; font-family: var(--font-display); font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
 .rsec > h3 .ico { width: 18px; height: 18px; color: var(--c); }
+.adjs summary { cursor: pointer; list-style: none; } .adjs summary::-webkit-details-marker { display: none; }
+.adjs summary h3 { margin: 0; font-family: var(--font-display); font-size: 18px; font-weight: 800; display: inline-flex; align-items: center; gap: 8px; }
+.adjs summary h3 .ico { width: 18px; height: 18px; color: var(--c); }
+.adjs summary h3::after { content: "▸"; font-size: 13px; color: var(--muted); margin-left: 4px; } .adjs details[open] summary h3::after { content: "▾"; }
+.adjl { margin: 10px 0 0; padding-left: 22px; font-size: 13.5px; max-width: 90ch; } .adjl > li { margin: 0 0 12px; }
+.adjl p { margin: 3px 0; } .adjl ul { margin: 2px 0 0; padding-left: 18px; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .champs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
 .champ { background: color-mix(in srgb, var(--c) var(--shade-camp), var(--surface)); box-shadow: inset 4px 0 0 var(--c); border-radius: 0; padding: 12px 14px 12px 18px; display: grid; gap: 2px; min-width: 0; }
 .champ .k { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--c); display: flex; align-items: center; gap: 6px; }
@@ -2154,6 +2160,27 @@ const tbdLinks = `<div class="links">${[["match", "LoveBridge (TBD)"], ["doc", "
 const RR_FOOTNOTES = {
   u26: [{ round: 10, teams: ["Bakhshi", "Sun"], text: "Match 10, Bakhshi v Sun: 21–37 after a scoring adjustment. LoveBridge does not match this score either." }],
 };
+// Scoring adjustments, from the Director in Charge's emails to the teams. Newest first. [heading, explanation, result, calculation lines]
+const SCORING_ADJ = {
+  u26: [
+    ["USA2 Stage 1, Segment 1 · Eckert v Zheng · Board 15", "The Closed Room table was very slow, so Board 15 was cancelled in that room to start Segment 2 on time. The Open Room result was cross-IMPed against every other table that played the board.", "Eckert +6.44 (6 4/9) IMPs",
+      ["Open Room: 4H by West, down 1, Eckert N/S +50", "Other N/S results and IMPs to Eckert:", "+100 (1 table): -2", "+50 (2 tables): 0", "-300 (1 table): +8", "-420 (3 tables): +10 each", "-480 (1 table): +11", "-500 (1 table): +11", "Total +58, divided by 9 = +6.44"]],
+    ["USA1 Semifinal, Segment 1 · Boge v Xu · Board 15", "The Closed Room table was very slow, so Board 15 was cancelled in that room to start Segment 2 on time. The Open Room result was cross-IMPed against every other table that played the board.", "Boge +6.44 (6 4/9) IMPs",
+      ["Open Room: 6S by East, down 1, Boge N/S +50", "Other N/S results and IMPs to Boge:", "+100 (1 table): -2", "+50 (2 tables): 0", "-300 (1 table): +8", "-420 (3 tables): +10 each", "-480 (1 table): +11", "-500 (1 table): +11", "Total +58, divided by 9 = +6.44"]],
+    ["Round Robin, Match 10 · Bakhshi v Sun", "Scoring adjustment. The match score is 21–37; LoveBridge does not show this score.", "", []],
+    ["Round Robin, Match 1 · Xu", "Tardiness penalty.", "Xu -1 VP", []],
+  ],
+  u21: [
+    ["Round Robin, Round 9 · Kubera v Ling · Board 16", "The Open Room could not play Board 16 without delaying the start of the next match. The Closed Room result was cross-IMPed against every other table that played the board.", "Kubera +2.75 IMPs, rounded to 3 IMPs because the VP scale does not use fractional IMPs",
+      ["Closed Room: 4S by East, making 4, Ling N/S -620", "Other N/S results and IMPs to Ling:", "+100 (1 table): -12", "-620 (2 tables): 0", "-650 (1 table): +1", "Total -11, divided by 4 = -2.75"]],
+    ["Round Robin, Round 8 · Ling v Song · Boards 7 and 8", "The Closed Room table fell behind on time, so Boards 7 and 8 were removed from that table to start the next match on time. The Open Room results were cross-IMPed against every other table that played the boards.", "Ling +2.75 IMPs (Board 7: Song +3.25; Board 8: Ling +6.00), rounded to 3 IMPs because the VP scale does not use fractional IMPs",
+      ["Board 7, Open Room: 4S by West, making 4, Ling N/S -620", "Other N/S results and IMPs to Ling:", "+100 (1 table): -12", "-600 (1 table): -1", "-620 (2 tables): 0", "Total -13, divided by 4 = -3.25",
+       "Board 8, Open Room: 4H by North, making 5, Ling N/S +450", "Other N/S results and IMPs to Ling:", "+430 (1 table): +1", "+420 (1 table): +1", "-50 (2 tables): +11 each", "Total +24, divided by 4 = +6.00"]],
+    ["Round Robin, Round 7 · Ling", "Tardiness penalty.", "Ling -1 VP", []],
+    ["Round Robin, Round 3 · Ge", "Tardiness penalty.", "Ge -1 VP", []],
+  ],
+};
+const adjSection = (ev) => (SCORING_ADJ[ev] || []).length ? `<section class="rsec adjs"><details><summary><h3>${icon("doc")}${esc(evLabel(ev))} Scoring Adjustments</h3></summary><ol class="adjl">${SCORING_ADJ[ev].map(([h, why, res, calc]) => `<li><b>${esc(h)}</b><p>${esc(why)}${res ? ` <b>Result:</b> ${esc(res)}.` : ""}</p>${calc.length ? `<ul>${calc.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}</li>`).join("")}</ol></details></section>` : "";
 const TEAMS_NOTICE = {
   u26: "FINAL STANDINGS. Note that Round 2 on LoveBridge is still incorrect.",
   u21: "FINAL STANDINGS. Note that Round 2 on LoveBridge is still incorrect.",
@@ -2322,7 +2349,8 @@ function liveResults(ev) {
   const links = lbl.length || hr.length ? linkChips([...lbl, ...hr]) : tbdLinks;
   return `<div class="rhead"><h2>${suit(ev)}${EVENTS[ev].name} Teams</h2><p>${intro}</p></div>${r2banner}
     ${["USA1", "USA2"].map((pfx) => emptyBracket(pfx, KO_2026[ev][pfx], evLabel(ev), ((KO_TEAMS[ev] || {})[pfx]) || {}, roster, ((KO_SEATS[ev] || {})[pfx]) || {}, ((((LIVE || {}).events || {})[ev]) || {}).ko || [])).join("")}
-    <section class="rsec"><h3>${icon("match")}${esc(evLabel(ev))} Round Robin</h3>${TEAMS_NOTICE[ev] ? `<div class="prelim rnotice">${esc(TEAMS_NOTICE[ev])}</div>` : ""}${prelim}${D ? `<div class="rrstack">${rrRoundsTable(D, roster, live)}${key}${drawTable(ev, D, roster, playing ? RR_W.done : 0)}</div>` : `<div class="rrpair"><div class="rrbox">${cross}<p class="xkey">${RR ? "Teams are listed by current standing; the column numbers are team numbers." : "Teams are listed by team number."} Click a row to highlight that team.</p>${key}</div></div>`}${links}</section>`;
+    <section class="rsec"><h3>${icon("match")}${esc(evLabel(ev))} Round Robin</h3>${TEAMS_NOTICE[ev] ? `<div class="prelim rnotice">${esc(TEAMS_NOTICE[ev])}</div>` : ""}${prelim}${D ? `<div class="rrstack">${rrRoundsTable(D, roster, live)}${key}${drawTable(ev, D, roster, playing ? RR_W.done : 0)}</div>` : `<div class="rrpair"><div class="rrbox">${cross}<p class="xkey">${RR ? "Teams are listed by current standing; the column numbers are team numbers." : "Teams are listed by team number."} Click a row to highlight that team.</p>${key}</div></div>`}${links}</section>
+    ${adjSection(ev)}`;
 }
 // Round-robin results by round, laid out column for column like the draw below it
 const RR_W = { team: 125, round: 54, tail: 104, done: 80 };
