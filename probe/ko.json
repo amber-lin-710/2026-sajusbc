@@ -1,0 +1,3301 @@
+{
+ "sessions": [
+  {
+   "miniSessionId": "usbc_940816_6_1",
+   "name": "Round Robin 6/14",
+   "namePlus": "U21 Round Robin 6/14",
+   "type": "TEAM",
+   "location": "Santa Clara",
+   "startDateTime": "2026-12-29T00:40:00Z",
+   "status": "CLOSED",
+   "delay": 30,
+   "calcType": "IMP",
+   "crossTable": true,
+   "alertType": "SELF",
+   "adaptive": true,
+   "adaptiveOperation": false,
+   "adaptivePercent": 100,
+   "arrangeType": "IMPORT",
+   "bidOnly": false,
+   "boardsPerRound": 8,
+   "clubId": 0,
+   "eventId": 940815,
+   "eventName": "U21",
+   "eventOrder": 2,
+   "firstBoard": 41,
+   "firstRound": 6,
+   "miniSession": 1,
+   "numberOfRounds": 1,
+   "numberOfSessions": 14,
+   "playVisible": true,
+   "realStartDateTime": "2026-12-29T00:40:00.876Z",
+   "roundGroups": 1,
+   "score": false,
+   "segmentId": 940816,
+   "segmentName": "Round Robin",
+   "segmentOrder": 1,
+   "serverId": "usbc",
+   "session": 6,
+   "tournamentId": 940595,
+   "tournamentName": "2026 JUSBC",
+   "vugraphClosedResult": false
+  },
+  {
+   "miniSessionId": "usbc_954031_1_1",
+   "name": "USA2 Stage 1 1/2",
+   "namePlus": "Mitch Dunitz U26 USA2 Stage 1 1/2",
+   "type": "TEAM",
+   "location": "Santa Clara",
+   "startDateTime": "2026-12-30T18:00:00Z",
+   "status": "LIVE",
+   "delay": 30,
+   "calcType": "IMP",
+   "crossTable": false,
+   "alertType": "SELF",
+   "adaptive": true,
+   "adaptiveOperation": false,
+   "adaptivePercent": 100,
+   "arrangeType": "KNOCK_OUT",
+   "bidOnly": false,
+   "boardsPerRound": 15,
+   "clubId": 0,
+   "eventId": 940802,
+   "eventName": "Mitch Dunitz U26",
+   "eventOrder": 1,
+   "firstBoard": 1,
+   "firstRound": 1,
+   "miniSession": 1,
+   "numberOfRounds": 2,
+   "numberOfSessions": 2,
+   "playVisible": true,
+   "realStartDateTime": "2026-12-30T18:00:57.003544291Z",
+   "roundGroups": 4,
+   "score": false,
+   "segmentId": 954031,
+   "segmentName": "USA2 Stage 1",
+   "segmentOrder": 3,
+   "serverId": "usbc",
+   "session": 1,
+   "tournamentId": 940595,
+   "tournamentName": "2026 JUSBC",
+   "vugraphClosedResult": false
+  },
+  {
+   "miniSessionId": "usbc_940803_6_1",
+   "name": "Round Robin 6/11",
+   "namePlus": "Mitch Dunitz U26 Round Robin 6/11",
+   "type": "TEAM",
+   "location": "Santa Clara",
+   "startDateTime": "2026-12-29T01:55:00Z",
+   "status": "CLOSED",
+   "delay": 30,
+   "calcType": "IMP",
+   "crossTable": true,
+   "alertType": "SELF",
+   "adaptive": true,
+   "adaptiveOperation": false,
+   "adaptivePercent": 100,
+   "arrangeType": "IMPORT",
+   "bidOnly": false,
+   "boardsPerRound": 10,
+   "clubId": 0,
+   "eventId": 940802,
+   "eventName": "Mitch Dunitz U26",
+   "eventOrder": 1,
+   "firstBoard": 51,
+   "firstRound": 6,
+   "miniSession": 1,
+   "numberOfRounds": 1,
+   "numberOfSessions": 11,
+   "playVisible": true,
+   "realStartDateTime": "2026-12-29T01:55:01.168Z",
+   "score": false,
+   "segmentId": 940803,
+   "segmentName": "Round Robin",
+   "segmentOrder": 1,
+   "serverId": "usbc",
+   "session": 6,
+   "tournamentId": 940595,
+   "tournamentName": "2026 JUSBC",
+   "vugraphClosedResult": false
+  },
+  {
+   "miniSessionId": "usbc_940816_14_1",
+   "name": "Round Robin 14/14",
+   "namePlus": "U21 Round Robin 14/14",
+   "type": "TEAM",
+   "location": "Santa Clara",
+   "startDateTime": "2026-12-30T01:45:00Z",
+   "status": "CLOSED",
+   "delay": 30,
+   "calcType": "IMP",
+   "crossTable": true,
+   "alertType": "SELF",
+   "adaptive": true,
+   "adaptiveOperation": false,
+   "adaptivePercent": 100,
+   "arrangeType": "IMPORT",
+   "bidOnly": false,
+   "boardsPerRound": 8,
+   "clubId": 0,
+   "eventId": 940815,
+   "eventName": "U21",
+   "eventOrder": 2,
+   "firstBoard": 49,
+   "firstRound": 14,
+   "miniSession": 1,
+   "numberOfRounds": 1,
+   "numberOfSessions": 14,
+   "playVisible": true,
+   "realStartDateTime": "2026-12-30T01:45:55.813Z",
+   "roundGroups": 1,
+   "score": false,
+   "segmentId": 940816,
+   "segmentName": "Round Robin",
+   "segmentOrder": 1,
+   "serverId": "usbc",
+   "session": 14,
+   "tournamentId": 940595,
+   "tournamentName": "2026 JUSBC",
+   "vugraphClosedResult": false
+  },
+  {
+   "miniSessionId": "usbc_940816_5_1",
+   "name": "Round Robin 5/14",
+   "namePlus": "U21 Round Robin 5/14",
+   "type": "TEAM",
+   "location": "Santa Clara",
+   "startDateTime": "2026-12-28T23:35:00Z",
+   "status": "CLOSED",
+   "delay": 30,
+   "calcType": "IMP",
+   "crossTable": true,
+   "alertType": "SELF",
+   "adaptive": true,
+   "adaptiveOperation": false,
+   "adaptivePercent": 100,
+   "arrangeType": "IMPORT",
+   "bidOnly": false,
+   "boardsPerRound": 8,
+   "clubId": 0,
+   "eventId": 940815,
+   "eventName": "U21",
+   "eventOrder": 2,
+   "firstBoard": 33,
+   "firstRound": 5,
+   "miniSession": 1,
+   "numberOfRounds": 1,
+   "numberOfSessions": 14,
+   "playVisible": true,
+   "realStartDateTime": "2026-12-28T23:35:00.529Z",
+   "roundGroups": 1,
+   "score": false,
+   "segmentId": 940816,
+   "segmentName": "Round Robin",
+   "segmentOrder": 1,
+   "serverId": "usbc",
+   "session": 5,
+   "tournamentId": 940595,
+   "tournamentName": "2026 JUSBC",
+   "vugraphClosedResult": false
+  },
+  {
+   "miniSessionId": "usbc_940803_5_1",
+   "name": "Round Robin 5/11",
+   "namePlus": "Mitch Dunitz U26 Round Robin 5/11",
+   "type": "TEAM",
+   "location": "Santa Clara",
+   "startDateTime": "2026-12-29T00:35:00Z",
+   "status": "CLOSED",
+   "delay": 30,
+   "calcType": "IMP",
+   "crossTable": true,
+   "alertType": "SELF",
+   "adaptive": true,
+   "adaptiveOperation": false,
+   "adaptivePercent": 100,
+   "arrangeType": "IMPORT",
+   "bidOnly": false,
+   "boardsPerRound": 10,
+   "clubId": 0,
+   "eventId": 940802,
+   "eventName": "Mitch Dunitz U26",
+   "eventOrder": 1,
+   "firstBoard": 41,
+   "firstRound": 5,
+   "miniSession": 1,
+   "numberOfRounds": 1,
+   "numberOfSessions": 11,
+   "playVisible": true,
+   "realStartDateTime": "2026-12-29T00:35:25.340Z",
+   "score": false,
+   "segmentId": 940803,
+   "segmentName": "Round Robin",
+   "segmentOrder": 1,
+   "serverId": "usbc",
+   "session": 5,
+   "tournamentId": 940595,
+   "tournamentName": "2026 JUSBC",
+   "vugraphClosedResult": false
+  },
+  {
+   "miniSessionId": "usbc_954043_1_1",
+   "name": "USA1 Semifinal 1/2",
+   "namePlus": "U21 USA1 Semifinal 1/2",
+   "type": "TEAM",
+   "location": "Santa Clara",
+   "startDateTime": "2026-12-30T18:00:00Z",
+   "status": "LIVE",
+   "delay": 30,
+   "calcType": "IMP",
+   "crossTable": false,
+   "alertType": "SELF",
+   "adaptive": true,
+   "adaptiveOperation": false,
+   "adaptivePercent": 100,
+   "arrangeType": "KNOCK_OUT",
+   "bidOnly": false,
+   "boardsPerRound": 15,
+   "clubId": 0,
+   "eventId": 940815,
+   "eventName": "U21",
+   "eventOrder": 2,
+   "firstBoard": 1,
+   "firstRound": 1,
+   "miniSession": 1,
+   "numberOfRounds": 2,
+   "numberOfSessions": 2,
+   "playVisible": true,
+   "realStartDateTime": "2026-12-30T18:00:56.939020621Z",
+   "roundGroups": 4,
+   "score": false,
+   "segmentId": 954043,
+   "segmentName": "USA1 Semifinal",
+   "segmentOrder": 2,
+   "serverId": "usbc",
+   "session": 1,
+   "tournamentId": 940595,
+   "tournamentName": "2026 JUSBC",
+   "vugraphClosedResult": false
+  },
+  {
+   "miniSessionId": "usbc_940803_10_1",
+   "name": "Round Robin 10/11",
+   "namePlus": "Mitch Dunitz U26 Round Robin 10/11",
+   "type": "TEAM",
+   "location": "Santa Clara",
+   "startDateTime": "2026-12-29T23:15:00Z",
+   "status": "CLOSED",
+   "delay": 30,
+   "calcType": "IMP",
+   "crossTable": true,
+   "alertType": "SELF",
+   "adaptive": true,
+   "adaptiveOperation": false,
+   "adaptivePercent": 100,
+   "arrangeType": "IMPORT",
+   "bidOnly": false,
+   "boardsPerRound": 10,
+   "clubId": 0,
+   "eventId": 940802,
+   "eventName": "Mitch Dunitz U26",
+   "eventOrder": 1,
+   "firstBoard": 31,
+   "firstRound": 10,
+   "miniSession": 1,
+   "numberOfRounds": 1,
+   "numberOfSessions": 11,
+   "playVisible": true,
+   "realStartDateTime": "2026-12-29T23:15:26.713Z",
+   "score": false,
+   "segmentId": 940803,
+   "segmentName": "Round Robin",
+   "segmentOrder": 1,
+   "serverId": "usbc",
+   "session": 10,
+   "tournamentId": 940595,
+   "tournamentName": "2026 JUSBC",
+   "vugraphClosedResult": false
+  },
+  {
+   "miniSessionId": "usbc_940803_8_1",
+   "name": "Round Robin 8/11",
+   "namePlus": "Mitch Dunitz U26 Round Robin 8/11",
+   "type": "TEAM",
+   "location": "Santa Clara",
+   "startDateTime": "2026-12-29T19:20:00Z",
+   "status": "CLOSED",
+   "delay": 30,
+   "calcType": "IMP",
+   "crossTable": true,
+   "alertType": "SELF",
+   "adaptive": true,
+   "adaptiveOperation": false,
+   "adaptivePercent": 100,
+   "arrangeType": "IMPORT",
+   "bidOnly": false,
+   "boardsPerRound": 10,
+   "clubId": 0,
+   "eventId": 940802,
+   "eventName": "Mitch Dunitz U26",
+   "eventOrder": 1,
+   "firstBoard": 11,
+   "firstRound": 8,
+   "miniSession": 1,
+   "numberOfRounds": 1,
+   "numberOfSessions": 11,
+   "playVisible": true,
+   "realStartDateTime": "2026-12-29T19:20:34.826Z",
+   "score": false,
+   "segmentId": 940803,
+   "segmentName": "Round Robin",
+   "segmentOrder": 1,
+   "serverId": "usbc",
+   "session": 8,
+   "tournamentId": 940595,
+   "tournamentName": "2026 JUSBC",
+   "vugraphClosedResult": false
+  },
+  {
+   "miniSessionId": "usbc_940816_8_1",
+   "name": "Round Robin 8/14",
+   "namePlus": "U21 Round Robin 8/14",
+   "type": "TEAM",
+   "location": "Santa Clara",
+   "startDateTime": "2026-12-29T18:00:00Z",
+   "status": "CLOSED",
+   "delay": 15,
+   "calcType": "IMP",
+   "crossTable": true,
+   "alertType": "SELF",
+   "adaptive": true,
+   "adaptiveOperation": false,
+   "adaptivePercent": 100,
+   "arrangeType": "IMPORT",
+   "bidOnly": false,
+   "boardsPerRound": 8,
+   "clubId": 0,
+   "eventId": 940815,
+   "eventName": "U21",
+   "eventOrder": 2,
+   "firstBoard": 1,
+   "firstRound": 8,
+   "miniSession": 1,
+   "numberOfRounds": 1,
+   "numberOfSessions": 14,
+   "playVisible": true,
+   "realStartDateTime": "2026-12-29T18:00:26.531Z",
+   "roundGroups": 1,
+   "score": false,
+   "segmentId": 940816,
+   "segmentName": "Round Robin",
+   "segmentOrder": 1,
+   "serverId": "usbc",
+   "session": 8,
+   "tournamentId": 940595,
+   "tournamentName": "2026 JUSBC",
+   "vugraphClosedResult": false
+  },
+  {
+   "miniSessionId": "usbc_940816_7_1",
+   "name": "Round Robin 7/14",
+   "namePlus": "U21 Round Robin 7/14",
+   "type": "TEAM",
+   "location": "Santa Clara",
+   "startDateTime": "2026-12-29T01:45:00Z",
+   "status": "CLOSED",
+   "delay": 30,
+   "calcType": "IMP",
+   "crossTable": true,
+   "alertType": "SELF",
+   "adaptive": true,
+   "adaptiveOperation": false,
+   "adaptivePercent": 100,
+   "arrangeType": "IMPORT",
+   "bidOnly": false,
+   "boardsPerRound": 8,
+   "clubId": 0,
+   "eventId": 940815,
+   "eventName": "U21",
+   "eventOrder": 2,
+   "firstBoard": 49,
+   "firstRound": 7,
+   "miniSession": 1,
+   "numberOfRounds": 1,
+   "numberOfSessions": 14,
+   "playVisible": true,
+   "realStartDateTime": "2026-12-29T01:47:13.929Z",
+   "roundGroups": 1,
+   "score": false,
+   "segmentId": 940816,
+   "segmentName": "Round Robin",
+   "segmentOrder": 1,
+   "serverId": "usbc",
+   "session": 7,
+   "tournamentId": 940595,
+   "tournamentName": "2026 JUSBC",
+   "vugraphClosedResult": false
+  },
+  {
+   "miniSessionId": "usbc_940803_7_1",
+   "name": "Round Robin 7/11",
+   "namePlus": "Mitch Dunitz U26 Round Robin 7/11",
+   "type": "TEAM",
+   "location": "Santa Clara",
+   "startDateTime": "2026-12-29T18:00:00Z",
+   "status": "CLOSED",
+   "delay": 15,
+   "calcType": "IMP",
+   "crossTable": true,
+   "alertType": "SELF",
+   "adaptive": true,
+   "adaptiveOperation": false,
+   "adaptivePercent": 100,
+   "arrangeType": "IMPORT",
+   "bidOnly": false,
+   "boardsPerRound": 10,
+   "clubId": 0,
+   "eventId": 940802,
+   "eventName": "Mitch Dunitz U26",
+   "eventOrder": 1,
+   "firstBoard": 1,
+   "firstRound": 7,
+   "miniSession": 1,
+   "numberOfRounds": 1,
+   "numberOfSessions": 11,
+   "playVisible": true,
+   "realStartDateTime": "2026-12-29T18:00:26.588Z",
+   "score": false,
+   "segmentId": 940803,
+   "segmentName": "Round Robin",
+   "segmentOrder": 1,
+   "serverId": "usbc",
+   "session": 7,
+   "tournamentId": 940595,
+   "tournamentName": "2026 JUSBC",
+   "vugraphClosedResult": false
+  },
+  {
+   "miniSessionId": "usbc_954016_1_1",
+   "name": "USA1 Semifinal 1/2",
+   "namePlus": "Mitch Dunitz U26 USA1 Semifinal 1/2",
+   "type": "TEAM",
+   "location": "Santa Clara",
+   "startDateTime": "2026-12-30T18:00:00Z",
+   "status": "LIVE",
+   "delay": 30,
+   "calcType": "IMP",
+   "crossTable": false,
+   "alertType": "SELF",
+   "adaptive": true,
+   "adaptiveOperation": false,
+   "adaptivePercent": 100,
+   "arrangeType": "KNOCK_OUT",
+   "bidOnly": false,
+   "boardsPerRound": 15,
+   "clubId": 0,
+   "eventId": 940802,
+   "eventName": "Mitch Dunitz U26",
+   "eventOrder": 1,
+   "firstBoard": 1,
+   "firstRound": 1,
+   "miniSession": 1,
+   "numberOfRounds": 2,
+   "numberOfSessions": 2,
+   "playVisible": true,
+   "realStartDateTime": "2026-12-30T18:00:56.895454675Z",
+   "roundGroups": 4,
+   "score": false,
+   "segmentId": 954016,
+   "segmentName": "USA1 Semifinal",
+   "segmentOrder": 2,
+   "serverId": "usbc",
+   "session": 1,
+   "tournamentId": 940595,
+   "tournamentName": "2026 JUSBC",
+   "vugraphClosedResult": false
+  },
+  {
+   "miniSessionId": "usbc_940803_1_1",
+   "name": "Round Robin 1/11",
+   "namePlus": "Mitch Dunitz U26 Round Robin 1/11",
+   "type": "TEAM",
+   "location": "Santa Clara",
+   "startDateTime": "2026-12-28T18:00:00Z",
+   "status": "CLOSED",
+   "delay": 30,
+   "calcType": "IMP",
+   "crossTable": true,
+   "alertType": "SELF",
+   "adaptive": true,
+   "adaptiveOperation": false,
+   "adaptivePercent": 100,
+   "arrangeType": "IMPORT",
+   "bidOnly": false,
+   "boardsPerRound": 10,
+   "clubId": 0,
+   "eventId": 940802,
+   "eventName": "Mitch Dunitz U26",
+   "eventOrder": 1,
+   "firstBoard": 1,
+   "firstRound": 1,
+   "miniSession": 1,
+   "numberOfRounds": 1,
+   "numberOfSessions": 11,
+   "playVisible": true,
+   "realStartDateTime": "2026-12-28T18:01:38.968Z",
+   "score": false,
+   "segmentId": 940803,
+   "segmentName": "Round Robin",
+   "segmentOrder": 1,
+   "serverId": "usbc",
+   "session": 1,
+   "tournamentId": 940595,
+   "tournamentName": "2026 JUSBC",
+   "vugraphClosedResult": false
+  },
+  {
+   "miniSessionId": "usbc_940816_2_1",
+   "name": "Round Robin 2/14",
+   "namePlus": "U21 Round Robin 2/14",
+   "type": "TEAM",
+   "location": "Santa Clara",
+   "startDateTime": "2026-12-28T19:05:00Z",
+   "status": "LIVE",
+   "delay": 30,
+   "calcType": "IMP",
+   "crossTable": true,
+   "alertType": "SELF",
+   "adaptive": true,
+   "adaptiveOperation": false,
+   "adaptivePercent": 100,
+   "arrangeType": "IMPORT",
+   "bidOnly": false,
+   "boardsPerRound": 8,
+   "clubId": 0,
+   "eventId": 940815,
+   "eventName": "U21",
+   "eventOrder": 2,
+   "firstBoard": 9,
+   "firstRound": 2,
+   "miniSession": 1,
+   "numberOfRounds": 1,
+   "numberOfSessions": 14,
+   "playVisible": true,
+   "realStartDateTime": "2026-12-28T19:05:43.420Z",
+   "roundGroups": 1,
+   "score": false,
+   "segmentId": 940816,
+   "segmentName": "Round Robin",
+   "segmentOrder": 1,
+   "serverId": "usbc",
+   "session": 2,
+   "tournamentId": 940595,
+   "tournamentName": "2026 JUSBC",
+   "vugraphClosedResult": false
+  },
+  {
+   "miniSessionId": "usbc_940816_10_1",
+   "name": "Round Robin 10/14",
+   "namePlus": "U21 Round Robin 10/14",
+   "type": "TEAM",
+   "location": "Santa Clara",
+   "startDateTime": "2026-12-29T20:10:00Z",
+   "status": "CLOSED",
+   "delay": 30,
+   "calcType": "IMP",
+   "crossTable": true,
+   "alertType": "SELF",
+   "adaptive": true,
+   "adaptiveOperation": false,
+   "adaptivePercent": 100,
+   "arrangeType": "IMPORT",
+   "bidOnly": false,
+   "boardsPerRound": 8,
+   "clubId": 0,
+   "eventId": 940815,
+   "eventName": "U21",
+   "eventOrder": 2,
+   "firstBoard": 17,
+   "firstRound": 10,
+   "miniSession": 1,
+   "numberOfRounds": 1,
+   "numberOfSessions": 14,
+   "playVisible": true,
+   "realStartDateTime": "2026-12-29T20:10:51.150Z",
+   "roundGroups": 1,
+   "score": false,
+   "segmentId": 940816,
+   "segmentName": "Round Robin",
+   "segmentOrder": 1,
+   "serverId": "usbc",
+   "session": 10,
+   "tournamentId": 940595,
+   "tournamentName": "2026 JUSBC",
+   "vugraphClosedResult": false
+  },
+  {
+   "miniSessionId": "usbc_940816_1_1",
+   "name": "Round Robin 1/14",
+   "namePlus": "U21 Round Robin 1/14",
+   "type": "TEAM",
+   "location": "Santa Clara",
+   "startDateTime": "2026-12-28T18:00:00Z",
+   "status": "CLOSED",
+   "delay": 30,
+   "calcType": "IMP",
+   "crossTable": true,
+   "alertType": "SELF",
+   "adaptive": true,
+   "adaptiveOperation": false,
+   "adaptivePercent": 100,
+   "arrangeType": "IMPORT",
+   "bidOnly": false,
+   "boardsPerRound": 8,
+   "clubId": 0,
+   "eventId": 940815,
+   "eventName": "U21",
+   "eventOrder": 2,
+   "firstBoard": 1,
+   "firstRound": 1,
+   "miniSession": 1,
+   "numberOfRounds": 1,
+   "numberOfSessions": 14,
+   "playVisible": true,
+   "realStartDateTime": "2026-12-28T18:01:39.031Z",
+   "roundGroups": 1,
+   "score": false,
+   "segmentId": 940816,
+   "segmentName": "Round Robin",
+   "segmentOrder": 1,
+   "serverId": "usbc",
+   "session": 1,
+   "tournamentId": 940595,
+   "tournamentName": "2026 JUSBC",
+   "vugraphClosedResult": false
+  },
+  {
+   "miniSessionId": "usbc_940803_9_1",
+   "name": "Round Robin 9/11",
+   "namePlus": "Mitch Dunitz U26 Round Robin 9/11",
+   "type": "TEAM",
+   "location": "Santa Clara",
+   "startDateTime": "2026-12-29T20:40:00Z",
+   "status": "CLOSED",
+   "delay": 30,
+   "calcType": "IMP",
+   "crossTable": true,
+   "alertType": "SELF",
+   "adaptive": true,
+   "adaptiveOperation": false,
+   "adaptivePercent": 100,
+   "arrangeType": "IMPORT",
+   "bidOnly": false,
+   "boardsPerRound": 10,
+   "clubId": 0,
+   "eventId": 940802,
+   "eventName": "Mitch Dunitz U26",
+   "eventOrder": 1,
+   "firstBoard": 21,
+   "firstRound": 9,
+   "miniSession": 1,
+   "numberOfRounds": 1,
+   "numberOfSessions": 11,
+   "playVisible": true,
+   "realStartDateTime": "2026-12-29T20:40:34.330Z",
+   "score": false,
+   "segmentId": 940803,
+   "segmentName": "Round Robin",
+   "segmentOrder": 1,
+   "serverId": "usbc",
+   "session": 9,
+   "tournamentId": 940595,
+   "tournamentName": "2026 JUSBC",
+   "vugraphClosedResult": false
+  },
+  {
+   "miniSessionId": "usbc_940816_11_1",
+   "name": "Round Robin 11/14",
+   "namePlus": "U21 Round Robin 11/14",
+   "type": "TEAM",
+   "location": "Santa Clara",
+   "startDateTime": "2026-12-29T22:30:00Z",
+   "status": "CLOSED",
+   "delay": 30,
+   "calcType": "IMP",
+   "crossTable": true,
+   "alertType": "SELF",
+   "adaptive": true,
+   "adaptiveOperation": false,
+   "adaptivePercent": 100,
+   "arrangeType": "IMPORT",
+   "bidOnly": false,
+   "boardsPerRound": 8,
+   "clubId": 0,
+   "eventId": 940815,
+   "eventName": "U21",
+   "eventOrder": 2,
+   "firstBoard": 25,
+   "firstRound": 11,
+   "miniSession": 1,
+   "numberOfRounds": 1,
+   "numberOfSessions": 14,
+   "playVisible": true,
+   "realStartDateTime": "2026-12-29T22:30:04.152Z",
+   "roundGroups": 1,
+   "score": false,
+   "segmentId": 940816,
+   "segmentName": "Round Robin",
+   "segmentOrder": 1,
+   "serverId": "usbc",
+   "session": 11,
+   "tournamentId": 940595,
+   "tournamentName": "2026 JUSBC",
+   "vugraphClosedResult": false
+  },
+  {
+   "miniSessionId": "usbc_940803_11_1",
+   "name": "Round Robin 11/11",
+   "namePlus": "Mitch Dunitz U26 Round Robin 11/11",
+   "type": "TEAM",
+   "location": "Santa Clara",
+   "startDateTime": "2026-12-30T00:35:00Z",
+   "status": "CLOSED",
+   "delay": 30,
+   "calcType": "IMP",
+   "crossTable": true,
+   "alertType": "SELF",
+   "adaptive": true,
+   "adaptiveOperation": false,
+   "adaptivePercent": 100,
+   "arrangeType": "IMPORT",
+   "bidOnly": false,
+   "boardsPerRound": 10,
+   "clubId": 0,
+   "eventId": 940802,
+   "eventName": "Mitch Dunitz U26",
+   "eventOrder": 1,
+   "firstBoard": 41,
+   "firstRound": 11,
+   "miniSession": 1,
+   "numberOfRounds": 1,
+   "numberOfSessions": 11,
+   "playVisible": true,
+   "realStartDateTime": "2026-12-30T00:36:29.387Z",
+   "score": false,
+   "segmentId": 940803,
+   "segmentName": "Round Robin",
+   "segmentOrder": 1,
+   "serverId": "usbc",
+   "session": 11,
+   "tournamentId": 940595,
+   "tournamentName": "2026 JUSBC",
+   "vugraphClosedResult": false
+  },
+  {
+   "miniSessionId": "usbc_940816_9_1",
+   "name": "Round Robin 9/14",
+   "namePlus": "U21 Round Robin 9/14",
+   "type": "TEAM",
+   "location": "Santa Clara",
+   "startDateTime": "2026-12-29T19:05:00Z",
+   "status": "CLOSED",
+   "delay": 30,
+   "calcType": "IMP",
+   "crossTable": true,
+   "alertType": "SELF",
+   "adaptive": true,
+   "adaptiveOperation": false,
+   "adaptivePercent": 100,
+   "arrangeType": "IMPORT",
+   "bidOnly": false,
+   "boardsPerRound": 8,
+   "clubId": 0,
+   "eventId": 940815,
+   "eventName": "U21",
+   "eventOrder": 2,
+   "firstBoard": 9,
+   "firstRound": 9,
+   "miniSession": 1,
+   "numberOfRounds": 1,
+   "numberOfSessions": 14,
+   "playVisible": true,
+   "realStartDateTime": "2026-12-29T19:05:40.954Z",
+   "roundGroups": 1,
+   "score": false,
+   "segmentId": 940816,
+   "segmentName": "Round Robin",
+   "segmentOrder": 1,
+   "serverId": "usbc",
+   "session": 9,
+   "tournamentId": 940595,
+   "tournamentName": "2026 JUSBC",
+   "vugraphClosedResult": false
+  },
+  {
+   "miniSessionId": "usbc_940816_4_1",
+   "name": "Round Robin 4/14",
+   "namePlus": "U21 Round Robin 4/14",
+   "type": "TEAM",
+   "location": "Santa Clara",
+   "startDateTime": "2026-12-28T22:30:00Z",
+   "status": "CLOSED",
+   "delay": 30,
+   "calcType": "IMP",
+   "crossTable": true,
+   "alertType": "SELF",
+   "adaptive": true,
+   "adaptiveOperation": false,
+   "adaptivePercent": 100,
+   "arrangeType": "IMPORT",
+   "bidOnly": false,
+   "boardsPerRound": 8,
+   "clubId": 0,
+   "eventId": 940815,
+   "eventName": "U21",
+   "eventOrder": 2,
+   "firstBoard": 25,
+   "firstRound": 4,
+   "miniSession": 1,
+   "numberOfRounds": 1,
+   "numberOfSessions": 14,
+   "playVisible": true,
+   "realStartDateTime": "2026-12-28T22:31:04.169Z",
+   "roundGroups": 1,
+   "score": false,
+   "segmentId": 940816,
+   "segmentName": "Round Robin",
+   "segmentOrder": 1,
+   "serverId": "usbc",
+   "session": 4,
+   "tournamentId": 940595,
+   "tournamentName": "2026 JUSBC",
+   "vugraphClosedResult": false
+  },
+  {
+   "miniSessionId": "usbc_940803_4_1",
+   "name": "Round Robin 4/11",
+   "namePlus": "Mitch Dunitz U26 Round Robin 4/11",
+   "type": "TEAM",
+   "location": "Santa Clara",
+   "startDateTime": "2026-12-28T23:15:00Z",
+   "status": "CLOSED",
+   "delay": 30,
+   "calcType": "IMP",
+   "crossTable": true,
+   "alertType": "SELF",
+   "adaptive": true,
+   "adaptiveOperation": false,
+   "adaptivePercent": 100,
+   "arrangeType": "IMPORT",
+   "bidOnly": false,
+   "boardsPerRound": 10,
+   "clubId": 0,
+   "eventId": 940802,
+   "eventName": "Mitch Dunitz U26",
+   "eventOrder": 1,
+   "firstBoard": 31,
+   "firstRound": 4,
+   "miniSession": 1,
+   "numberOfRounds": 1,
+   "numberOfSessions": 11,
+   "playVisible": true,
+   "realStartDateTime": "2026-12-28T23:15:35.056Z",
+   "score": false,
+   "segmentId": 940803,
+   "segmentName": "Round Robin",
+   "segmentOrder": 1,
+   "serverId": "usbc",
+   "session": 4,
+   "tournamentId": 940595,
+   "tournamentName": "2026 JUSBC",
+   "vugraphClosedResult": false
+  },
+  {
+   "miniSessionId": "usbc_940816_12_1",
+   "name": "Round Robin 12/14",
+   "namePlus": "U21 Round Robin 12/14",
+   "type": "TEAM",
+   "location": "Santa Clara",
+   "startDateTime": "2026-12-29T23:35:00Z",
+   "status": "CLOSED",
+   "delay": 30,
+   "calcType": "IMP",
+   "crossTable": true,
+   "alertType": "SELF",
+   "adaptive": true,
+   "adaptiveOperation": false,
+   "adaptivePercent": 100,
+   "arrangeType": "IMPORT",
+   "bidOnly": false,
+   "boardsPerRound": 8,
+   "clubId": 0,
+   "eventId": 940815,
+   "eventName": "U21",
+   "eventOrder": 2,
+   "firstBoard": 33,
+   "firstRound": 12,
+   "miniSession": 1,
+   "numberOfRounds": 1,
+   "numberOfSessions": 14,
+   "playVisible": true,
+   "realStartDateTime": "2026-12-29T23:35:07.112Z",
+   "roundGroups": 1,
+   "score": false,
+   "segmentId": 940816,
+   "segmentName": "Round Robin",
+   "segmentOrder": 1,
+   "serverId": "usbc",
+   "session": 12,
+   "tournamentId": 940595,
+   "tournamentName": "2026 JUSBC",
+   "vugraphClosedResult": false
+  },
+  {
+   "miniSessionId": "usbc_940803_2_1",
+   "name": "Round Robin 2/11",
+   "namePlus": "Mitch Dunitz U26 Round Robin 2/11",
+   "type": "TEAM",
+   "location": "Santa Clara",
+   "startDateTime": "2026-12-28T19:20:00Z",
+   "status": "LIVE",
+   "delay": 30,
+   "calcType": "IMP",
+   "crossTable": true,
+   "alertType": "SELF",
+   "adaptive": true,
+   "adaptiveOperation": false,
+   "adaptivePercent": 100,
+   "arrangeType": "IMPORT",
+   "bidOnly": false,
+   "boardsPerRound": 10,
+   "clubId": 0,
+   "eventId": 940802,
+   "eventName": "Mitch Dunitz U26",
+   "eventOrder": 1,
+   "firstBoard": 11,
+   "firstRound": 2,
+   "miniSession": 1,
+   "numberOfRounds": 1,
+   "numberOfSessions": 11,
+   "playVisible": true,
+   "realStartDateTime": "2026-12-28T19:20:30.158Z",
+   "score": false,
+   "segmentId": 940803,
+   "segmentName": "Round Robin",
+   "segmentOrder": 1,
+   "serverId": "usbc",
+   "session": 2,
+   "tournamentId": 940595,
+   "tournamentName": "2026 JUSBC",
+   "vugraphClosedResult": false
+  },
+  {
+   "miniSessionId": "usbc_940816_3_1",
+   "name": "Round Robin 3/14",
+   "namePlus": "U21 Round Robin 3/14",
+   "type": "TEAM",
+   "location": "Santa Clara",
+   "startDateTime": "2026-12-28T20:10:00Z",
+   "status": "CLOSED",
+   "delay": 30,
+   "calcType": "IMP",
+   "crossTable": true,
+   "alertType": "SELF",
+   "adaptive": true,
+   "adaptiveOperation": false,
+   "adaptivePercent": 100,
+   "arrangeType": "IMPORT",
+   "bidOnly": false,
+   "boardsPerRound": 8,
+   "clubId": 0,
+   "eventId": 940815,
+   "eventName": "U21",
+   "eventOrder": 2,
+   "firstBoard": 17,
+   "firstRound": 3,
+   "miniSession": 1,
+   "numberOfRounds": 1,
+   "numberOfSessions": 14,
+   "playVisible": true,
+   "realStartDateTime": "2026-12-28T20:10:17.736Z",
+   "roundGroups": 1,
+   "score": false,
+   "segmentId": 940816,
+   "segmentName": "Round Robin",
+   "segmentOrder": 1,
+   "serverId": "usbc",
+   "session": 3,
+   "tournamentId": 940595,
+   "tournamentName": "2026 JUSBC",
+   "vugraphClosedResult": false
+  },
+  {
+   "miniSessionId": "usbc_940803_3_1",
+   "name": "Round Robin 3/11",
+   "namePlus": "Mitch Dunitz U26 Round Robin 3/11",
+   "type": "TEAM",
+   "location": "Santa Clara",
+   "startDateTime": "2026-12-28T20:40:00Z",
+   "status": "CLOSED",
+   "delay": 30,
+   "calcType": "IMP",
+   "crossTable": true,
+   "alertType": "SELF",
+   "adaptive": true,
+   "adaptiveOperation": false,
+   "adaptivePercent": 100,
+   "arrangeType": "IMPORT",
+   "bidOnly": false,
+   "boardsPerRound": 10,
+   "clubId": 0,
+   "eventId": 940802,
+   "eventName": "Mitch Dunitz U26",
+   "eventOrder": 1,
+   "firstBoard": 21,
+   "firstRound": 3,
+   "miniSession": 1,
+   "numberOfRounds": 1,
+   "numberOfSessions": 11,
+   "playVisible": true,
+   "realStartDateTime": "2026-12-28T20:41:27.331Z",
+   "score": false,
+   "segmentId": 940803,
+   "segmentName": "Round Robin",
+   "segmentOrder": 1,
+   "serverId": "usbc",
+   "session": 3,
+   "tournamentId": 940595,
+   "tournamentName": "2026 JUSBC",
+   "vugraphClosedResult": false
+  },
+  {
+   "miniSessionId": "usbc_940816_13_1",
+   "name": "Round Robin 13/14",
+   "namePlus": "U21 Round Robin 13/14",
+   "type": "TEAM",
+   "location": "Santa Clara",
+   "startDateTime": "2026-12-30T00:40:00Z",
+   "status": "CLOSED",
+   "delay": 30,
+   "calcType": "IMP",
+   "crossTable": true,
+   "alertType": "SELF",
+   "adaptive": true,
+   "adaptiveOperation": false,
+   "adaptivePercent": 100,
+   "arrangeType": "IMPORT",
+   "bidOnly": false,
+   "boardsPerRound": 8,
+   "clubId": 0,
+   "eventId": 940815,
+   "eventName": "U21",
+   "eventOrder": 2,
+   "firstBoard": 41,
+   "firstRound": 13,
+   "miniSession": 1,
+   "numberOfRounds": 1,
+   "numberOfSessions": 14,
+   "playVisible": true,
+   "realStartDateTime": "2026-12-30T00:41:21.362Z",
+   "roundGroups": 1,
+   "score": false,
+   "segmentId": 940816,
+   "segmentName": "Round Robin",
+   "segmentOrder": 1,
+   "serverId": "usbc",
+   "session": 13,
+   "tournamentId": 940595,
+   "tournamentName": "2026 JUSBC",
+   "vugraphClosedResult": false
+  }
+ ],
+ "data": {
+  "usbc_954031_1_1": {
+   "live": {
+    "/team-frequencies/usbc_954031_1_1/3": [
+     {
+      "calculatedTableId": "3",
+      "registrations": {
+       "HOME": 941101,
+       "VISITING": 941108
+      },
+      "round": 1,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "4",
+      "registrations": {
+       "HOME": 941104,
+       "VISITING": 941106
+      },
+      "round": 1,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954031_1_1/1": [
+     {
+      "calculatedTableId": "3",
+      "registrations": {
+       "HOME": 941101,
+       "VISITING": 941108
+      },
+      "openResult": {
+       "contract": "5C",
+       "decl": "N",
+       "lead": "DK",
+       "result": 1,
+       "score": 420,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 0.0
+      },
+      "closedResult": {
+       "contract": "3N",
+       "decl": "N",
+       "lead": "D7",
+       "result": 1,
+       "score": 430,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 0.0
+      },
+      "round": 1,
+      "homeImp": 0.0,
+      "visitingImp": 0.0,
+      "homeMp": 0.0,
+      "visitingMp": 2.0,
+      "crossImp": true,
+      "openNsCross": 1.0,
+      "openEwCross": -1.0,
+      "closedNsCross": 1.33,
+      "closedEwCross": -1.33,
+      "openNs": [
+       178907,
+       178897
+      ],
+      "openEw": [
+       557901,
+       557931
+      ],
+      "closedNs": [
+       557929,
+       940659
+      ],
+      "closedEw": [
+       179077,
+       179083
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "4",
+      "registrations": {
+       "HOME": 941104,
+       "VISITING": 941106
+      },
+      "openResult": {
+       "contract": "3Dx",
+       "decl": "E",
+       "lead": "C5",
+       "result": -2,
+       "score": 300,
+       "replay": true,
+       "imp": -4.0,
+       "mp": 0.0
+      },
+      "closedResult": {
+       "contract": "3N",
+       "decl": "N",
+       "lead": "D5",
+       "result": 1,
+       "score": 430,
+       "replay": true,
+       "imp": -4.0,
+       "mp": 0.0
+      },
+      "round": 1,
+      "visitingImp": 4.0,
+      "homeMp": 0.0,
+      "visitingMp": 2.0,
+      "crossImp": true,
+      "openNsCross": -3.67,
+      "openEwCross": 3.67,
+      "closedNsCross": 1.33,
+      "closedEwCross": -1.33,
+      "openNs": [
+       940635,
+       940621
+      ],
+      "openEw": [
+       557941,
+       940627
+      ],
+      "closedNs": [
+       940667,
+       940629
+      ],
+      "closedEw": [
+       940655,
+       940677
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954031_1_1/2": [
+     {
+      "calculatedTableId": "3",
+      "registrations": {
+       "HOME": 941101,
+       "VISITING": 941108
+      },
+      "openResult": {
+       "contract": "4S",
+       "decl": "E",
+       "lead": "HT",
+       "result": 1,
+       "score": -450,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "closedResult": {
+       "contract": "4S",
+       "decl": "E",
+       "lead": "HT",
+       "result": 1,
+       "score": -450,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "round": 1,
+      "homeImp": 0.0,
+      "visitingImp": 0.0,
+      "homeMp": 1.0,
+      "visitingMp": 1.0,
+      "crossImp": true,
+      "openNsCross": 0.0,
+      "openEwCross": 0.0,
+      "closedNsCross": 0.0,
+      "closedEwCross": 0.0,
+      "openNs": [
+       178907,
+       178897
+      ],
+      "openEw": [
+       557901,
+       557931
+      ],
+      "closedNs": [
+       557929,
+       940659
+      ],
+      "closedEw": [
+       179077,
+       179083
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "4",
+      "registrations": {
+       "HOME": 941104,
+       "VISITING": 941106
+      },
+      "openResult": {
+       "contract": "4S",
+       "decl": "E",
+       "lead": "S7",
+       "result": 1,
+       "score": -450,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "closedResult": {
+       "contract": "4S",
+       "decl": "E",
+       "lead": "S7",
+       "result": 1,
+       "score": -450,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "round": 1,
+      "homeImp": 0.0,
+      "visitingImp": 0.0,
+      "homeMp": 1.0,
+      "visitingMp": 1.0,
+      "crossImp": true,
+      "openNsCross": 0.0,
+      "openEwCross": 0.0,
+      "closedNsCross": 0.0,
+      "closedEwCross": 0.0,
+      "openNs": [
+       940635,
+       940621
+      ],
+      "openEw": [
+       557941,
+       940627
+      ],
+      "closedNs": [
+       940667,
+       940629
+      ],
+      "closedEw": [
+       940655,
+       940677
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954031_1_1/4": [
+     {
+      "calculatedTableId": "3",
+      "registrations": {
+       "HOME": 941101,
+       "VISITING": 941108
+      },
+      "round": 1,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "4",
+      "registrations": {
+       "HOME": 941104,
+       "VISITING": 941106
+      },
+      "round": 1,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/tables/usbc_954031_1_1/1": [
+     {
+      "calcTableId": "3",
+      "round": 1,
+      "home": 941101,
+      "visiting": 941108,
+      "vpHome": 10.0,
+      "vpVisiting": 10.0,
+      "impHome": 0.0,
+      "impVisiting": 0.0,
+      "mpHome": 10.0,
+      "mpVisiting": 10.0,
+      "impAdjustHome": 0.0,
+      "impAdjustVisiting": 0.0,
+      "readableImpAdjustHome": "",
+      "readableImpAdjustVisiting": "",
+      "openTableId": "OP 3",
+      "closeTableId": "CL 3",
+      "openPlayers": {
+       "SOUTH": 178897,
+       "EAST": 557901,
+       "NORTH": 178907,
+       "WEST": 557931
+      },
+      "closePlayers": {
+       "EAST": 179077,
+       "WEST": 179083,
+       "SOUTH": 940659,
+       "NORTH": 557929
+      },
+      "based": 2,
+      "watchable": true,
+      "openRunning": true,
+      "closeRunning": true,
+      "openCommentators": "",
+      "closedCommentators": "",
+      "openOperators": "",
+      "closedOperators": "",
+      "boardCount": 15,
+      "openPlayed": 2,
+      "closedPlayed": 2
+     },
+     {
+      "calcTableId": "4",
+      "round": 1,
+      "home": 941104,
+      "visiting": 941106,
+      "vpHome": 9.11,
+      "vpVisiting": 10.89,
+      "impHome": 0.0,
+      "impVisiting": 4.0,
+      "mpHome": 9.11,
+      "mpVisiting": 10.89,
+      "impAdjustHome": 0.0,
+      "impAdjustVisiting": 0.0,
+      "readableImpAdjustHome": "",
+      "readableImpAdjustVisiting": "",
+      "openTableId": "OP 4",
+      "closeTableId": "CL 4",
+      "openPlayers": {
+       "WEST": 940627,
+       "NORTH": 940635,
+       "SOUTH": 940621,
+       "EAST": 557941
+      },
+      "closePlayers": {
+       "WEST": 940677,
+       "EAST": 940655,
+       "SOUTH": 940629,
+       "NORTH": 940667
+      },
+      "based": 2,
+      "watchable": true,
+      "openRunning": true,
+      "closeRunning": true,
+      "openCommentators": "",
+      "closedCommentators": "",
+      "openOperators": "",
+      "closedOperators": "",
+      "boardCount": 15,
+      "openPlayed": 2,
+      "closedPlayed": 2
+     }
+    ]
+   },
+   "archive": {
+    "/tables/usbc_954031_1_1/1": [
+     {
+      "calcTableId": "3",
+      "round": 1,
+      "home": 941101,
+      "visiting": 941108,
+      "vpHome": 10.0,
+      "vpVisiting": 10.0,
+      "impHome": 0.0,
+      "impVisiting": 0.0,
+      "mpHome": 10.0,
+      "mpVisiting": 10.0,
+      "impAdjustHome": 0.0,
+      "impAdjustVisiting": 0.0,
+      "readableImpAdjustHome": "",
+      "readableImpAdjustVisiting": "",
+      "openTableId": "OP 3",
+      "closeTableId": "CL 3",
+      "openPlayers": {
+       "SOUTH": 178897,
+       "EAST": 557901,
+       "NORTH": 178907,
+       "WEST": 557931
+      },
+      "closePlayers": {
+       "EAST": 179077,
+       "WEST": 179083,
+       "SOUTH": 940659,
+       "NORTH": 557929
+      },
+      "based": 2,
+      "watchable": true,
+      "openRunning": true,
+      "closeRunning": true,
+      "openCommentators": "",
+      "closedCommentators": "",
+      "openOperators": "",
+      "closedOperators": "",
+      "boardCount": 15,
+      "openPlayed": 2,
+      "closedPlayed": 2
+     },
+     {
+      "calcTableId": "4",
+      "round": 1,
+      "home": 941104,
+      "visiting": 941106,
+      "vpHome": 9.11,
+      "vpVisiting": 10.89,
+      "impHome": 0.0,
+      "impVisiting": 4.0,
+      "mpHome": 9.11,
+      "mpVisiting": 10.89,
+      "impAdjustHome": 0.0,
+      "impAdjustVisiting": 0.0,
+      "readableImpAdjustHome": "",
+      "readableImpAdjustVisiting": "",
+      "openTableId": "OP 4",
+      "closeTableId": "CL 4",
+      "openPlayers": {
+       "WEST": 940627,
+       "NORTH": 940635,
+       "SOUTH": 940621,
+       "EAST": 557941
+      },
+      "closePlayers": {
+       "WEST": 940677,
+       "EAST": 940655,
+       "SOUTH": 940629,
+       "NORTH": 940667
+      },
+      "based": 2,
+      "watchable": true,
+      "openRunning": true,
+      "closeRunning": true,
+      "openCommentators": "",
+      "closedCommentators": "",
+      "openOperators": "",
+      "closedOperators": "",
+      "boardCount": 15,
+      "openPlayed": 2,
+      "closedPlayed": 2
+     }
+    ],
+    "/team-frequencies/usbc_954031_1_1/1": [
+     {
+      "calculatedTableId": "3",
+      "registrations": {
+       "HOME": 941101,
+       "VISITING": 941108
+      },
+      "openResult": {
+       "contract": "5C",
+       "decl": "N",
+       "lead": "DK",
+       "result": 1,
+       "score": 420,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 0.0
+      },
+      "closedResult": {
+       "contract": "3N",
+       "decl": "N",
+       "lead": "D7",
+       "result": 1,
+       "score": 430,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 0.0
+      },
+      "round": 1,
+      "homeImp": 0.0,
+      "visitingImp": 0.0,
+      "homeMp": 0.0,
+      "visitingMp": 2.0,
+      "crossImp": true,
+      "openNsCross": 1.0,
+      "openEwCross": -1.0,
+      "closedNsCross": 1.33,
+      "closedEwCross": -1.33,
+      "openNs": [
+       178907,
+       178897
+      ],
+      "openEw": [
+       557901,
+       557931
+      ],
+      "closedNs": [
+       557929,
+       940659
+      ],
+      "closedEw": [
+       179077,
+       179083
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "4",
+      "registrations": {
+       "HOME": 941104,
+       "VISITING": 941106
+      },
+      "openResult": {
+       "contract": "3Dx",
+       "decl": "E",
+       "lead": "C5",
+       "result": -2,
+       "score": 300,
+       "replay": true,
+       "imp": -4.0,
+       "mp": 0.0
+      },
+      "closedResult": {
+       "contract": "3N",
+       "decl": "N",
+       "lead": "D5",
+       "result": 1,
+       "score": 430,
+       "replay": true,
+       "imp": -4.0,
+       "mp": 0.0
+      },
+      "round": 1,
+      "visitingImp": 4.0,
+      "homeMp": 0.0,
+      "visitingMp": 2.0,
+      "crossImp": true,
+      "openNsCross": -3.67,
+      "openEwCross": 3.67,
+      "closedNsCross": 1.33,
+      "closedEwCross": -1.33,
+      "openNs": [
+       940635,
+       940621
+      ],
+      "openEw": [
+       557941,
+       940627
+      ],
+      "closedNs": [
+       940667,
+       940629
+      ],
+      "closedEw": [
+       940655,
+       940677
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954031_1_1/2": [
+     {
+      "calculatedTableId": "3",
+      "registrations": {
+       "HOME": 941101,
+       "VISITING": 941108
+      },
+      "openResult": {
+       "contract": "4S",
+       "decl": "E",
+       "lead": "HT",
+       "result": 1,
+       "score": -450,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "closedResult": {
+       "contract": "4S",
+       "decl": "E",
+       "lead": "HT",
+       "result": 1,
+       "score": -450,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "round": 1,
+      "homeImp": 0.0,
+      "visitingImp": 0.0,
+      "homeMp": 1.0,
+      "visitingMp": 1.0,
+      "crossImp": true,
+      "openNsCross": 0.0,
+      "openEwCross": 0.0,
+      "closedNsCross": 0.0,
+      "closedEwCross": 0.0,
+      "openNs": [
+       178907,
+       178897
+      ],
+      "openEw": [
+       557901,
+       557931
+      ],
+      "closedNs": [
+       557929,
+       940659
+      ],
+      "closedEw": [
+       179077,
+       179083
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "4",
+      "registrations": {
+       "HOME": 941104,
+       "VISITING": 941106
+      },
+      "openResult": {
+       "contract": "4S",
+       "decl": "E",
+       "lead": "S7",
+       "result": 1,
+       "score": -450,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "closedResult": {
+       "contract": "4S",
+       "decl": "E",
+       "lead": "S7",
+       "result": 1,
+       "score": -450,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "round": 1,
+      "homeImp": 0.0,
+      "visitingImp": 0.0,
+      "homeMp": 1.0,
+      "visitingMp": 1.0,
+      "crossImp": true,
+      "openNsCross": 0.0,
+      "openEwCross": 0.0,
+      "closedNsCross": 0.0,
+      "closedEwCross": 0.0,
+      "openNs": [
+       940635,
+       940621
+      ],
+      "openEw": [
+       557941,
+       940627
+      ],
+      "closedNs": [
+       940667,
+       940629
+      ],
+      "closedEw": [
+       940655,
+       940677
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954031_1_1/3": [
+     {
+      "calculatedTableId": "3",
+      "registrations": {
+       "HOME": 941101,
+       "VISITING": 941108
+      },
+      "round": 1,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "4",
+      "registrations": {
+       "HOME": 941104,
+       "VISITING": 941106
+      },
+      "round": 1,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954031_1_1/4": [
+     {
+      "calculatedTableId": "3",
+      "registrations": {
+       "HOME": 941101,
+       "VISITING": 941108
+      },
+      "round": 1,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "4",
+      "registrations": {
+       "HOME": 941104,
+       "VISITING": 941106
+      },
+      "round": 1,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ]
+   }
+  },
+  "usbc_954043_1_1": {
+   "live": {
+    "/team-frequencies/usbc_954043_1_1/4": [
+     {
+      "calculatedTableId": "5",
+      "registrations": {
+       "HOME": 940843,
+       "VISITING": 940844
+      },
+      "round": 1,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "6",
+      "registrations": {
+       "HOME": 940842,
+       "VISITING": 940845
+      },
+      "round": 1,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954043_1_1/1": [
+     {
+      "calculatedTableId": "5",
+      "registrations": {
+       "HOME": 940843,
+       "VISITING": 940844
+      },
+      "openResult": {
+       "contract": "4S",
+       "decl": "N",
+       "lead": "DA",
+       "result": 1,
+       "score": 450,
+       "replay": true,
+       "imp": -2.0,
+       "mp": 0.0
+      },
+      "closedResult": {
+       "contract": "4Dx",
+       "decl": "E",
+       "lead": "C5",
+       "result": -3,
+       "score": 500,
+       "replay": true,
+       "imp": -2.0,
+       "mp": 0.0
+      },
+      "round": 1,
+      "visitingImp": 2.0,
+      "homeMp": 0.0,
+      "visitingMp": 2.0,
+      "crossImp": true,
+      "openNsCross": 0.0,
+      "openEwCross": 0.0,
+      "closedNsCross": 2.33,
+      "closedEwCross": -2.33,
+      "openNs": [
+       940625,
+       557839
+      ],
+      "openEw": [
+       557813,
+       940631
+      ],
+      "closedNs": [
+       557821,
+       940647
+      ],
+      "closedEw": [
+       557875,
+       557861
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "6",
+      "registrations": {
+       "HOME": 940842,
+       "VISITING": 940845
+      },
+      "openResult": {
+       "contract": "3Dx",
+       "decl": "E",
+       "lead": "C5",
+       "result": -2,
+       "score": 300,
+       "replay": true,
+       "imp": -5.0,
+       "mp": 0.0
+      },
+      "closedResult": {
+       "contract": "4Dx",
+       "decl": "E",
+       "lead": "C2",
+       "result": -3,
+       "score": 500,
+       "replay": true,
+       "imp": -5.0,
+       "mp": 0.0
+      },
+      "round": 1,
+      "visitingImp": 5.0,
+      "homeMp": 0.0,
+      "visitingMp": 2.0,
+      "crossImp": true,
+      "openNsCross": -4.67,
+      "openEwCross": 4.67,
+      "closedNsCross": 2.33,
+      "closedEwCross": -2.33,
+      "openNs": [
+       557943,
+       557855
+      ],
+      "openEw": [
+       557889,
+       557893
+      ],
+      "closedNs": [
+       557907,
+       940833
+      ],
+      "closedEw": [
+       557897,
+       557835
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954043_1_1/2": [
+     {
+      "calculatedTableId": "5",
+      "registrations": {
+       "HOME": 940843,
+       "VISITING": 940844
+      },
+      "openResult": {
+       "contract": "4S",
+       "decl": "E",
+       "lead": "HT",
+       "result": 1,
+       "score": -450,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "closedResult": {
+       "contract": "4S",
+       "decl": "E",
+       "lead": "S7",
+       "result": 1,
+       "score": -450,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "round": 1,
+      "homeImp": 0.0,
+      "visitingImp": 0.0,
+      "homeMp": 1.0,
+      "visitingMp": 1.0,
+      "crossImp": true,
+      "openNsCross": -0.67,
+      "openEwCross": 0.67,
+      "closedNsCross": -0.67,
+      "closedEwCross": 0.67,
+      "openNs": [
+       940625,
+       557839
+      ],
+      "openEw": [
+       557813,
+       940631
+      ],
+      "closedNs": [
+       557821,
+       940647
+      ],
+      "closedEw": [
+       557875,
+       557861
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "6",
+      "registrations": {
+       "HOME": 940842,
+       "VISITING": 940845
+      },
+      "openResult": {
+       "contract": "3N",
+       "decl": "E",
+       "lead": "HT",
+       "result": 0,
+       "score": -400,
+       "replay": true,
+       "imp": 2.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "4S",
+       "decl": "E",
+       "lead": "HT",
+       "result": 1,
+       "score": -450,
+       "replay": true,
+       "imp": 2.0,
+       "mp": 2.0
+      },
+      "round": 1,
+      "homeImp": 2.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": true,
+      "openNsCross": 2.0,
+      "openEwCross": -2.0,
+      "closedNsCross": -0.67,
+      "closedEwCross": 0.67,
+      "openNs": [
+       557943,
+       557855
+      ],
+      "openEw": [
+       557889,
+       557893
+      ],
+      "closedNs": [
+       557907,
+       940833
+      ],
+      "closedEw": [
+       557897,
+       557835
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954043_1_1/3": [
+     {
+      "calculatedTableId": "5",
+      "registrations": {
+       "HOME": 940843,
+       "VISITING": 940844
+      },
+      "closedResult": {
+       "contract": "4D",
+       "decl": "S",
+       "lead": "CA",
+       "result": -2,
+       "score": -100,
+       "replay": true
+      },
+      "round": 1,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "6",
+      "registrations": {
+       "HOME": 940842,
+       "VISITING": 940845
+      },
+      "openResult": {
+       "contract": "4H",
+       "decl": "S",
+       "lead": "D2",
+       "result": 0,
+       "score": 420,
+       "replay": true,
+       "imp": 10.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "4H",
+       "decl": "S",
+       "lead": "D2",
+       "result": -1,
+       "score": -50,
+       "replay": true,
+       "imp": 10.0,
+       "mp": 2.0
+      },
+      "round": 1,
+      "homeImp": 10.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/tables/usbc_954043_1_1/1": [
+     {
+      "calcTableId": "5",
+      "round": 1,
+      "home": 940843,
+      "visiting": 940844,
+      "vpHome": 9.55,
+      "vpVisiting": 10.45,
+      "impHome": 0.0,
+      "impVisiting": 2.0,
+      "mpHome": 9.55,
+      "mpVisiting": 10.45,
+      "impAdjustHome": 0.0,
+      "impAdjustVisiting": 0.0,
+      "readableImpAdjustHome": "",
+      "readableImpAdjustVisiting": "",
+      "openTableId": "OP 5",
+      "closeTableId": "CL 5",
+      "openPlayers": {
+       "NORTH": 940625,
+       "WEST": 940631,
+       "EAST": 557813,
+       "SOUTH": 557839
+      },
+      "closePlayers": {
+       "WEST": 557861,
+       "SOUTH": 940647,
+       "NORTH": 557821,
+       "EAST": 557875
+      },
+      "based": 2,
+      "watchable": true,
+      "openRunning": true,
+      "closeRunning": true,
+      "openCommentators": "",
+      "closedCommentators": "",
+      "openOperators": "",
+      "closedOperators": "",
+      "boardCount": 15,
+      "openPlayed": 2,
+      "closedPlayed": 3
+     },
+     {
+      "calcTableId": "6",
+      "round": 1,
+      "home": 940842,
+      "visiting": 940845,
+      "vpHome": 11.52,
+      "vpVisiting": 8.48,
+      "impHome": 12.0,
+      "impVisiting": 5.0,
+      "mpHome": 11.52,
+      "mpVisiting": 8.48,
+      "impAdjustHome": 0.0,
+      "impAdjustVisiting": 0.0,
+      "readableImpAdjustHome": "",
+      "readableImpAdjustVisiting": "",
+      "openTableId": "OP 6",
+      "closeTableId": "CL 6",
+      "openPlayers": {
+       "NORTH": 557943,
+       "SOUTH": 557855,
+       "EAST": 557889,
+       "WEST": 557893
+      },
+      "closePlayers": {
+       "WEST": 557835,
+       "EAST": 557897,
+       "SOUTH": 940833,
+       "NORTH": 557907
+      },
+      "based": 3,
+      "watchable": true,
+      "openRunning": true,
+      "closeRunning": true,
+      "openCommentators": "",
+      "closedCommentators": "",
+      "openOperators": "",
+      "closedOperators": "",
+      "boardCount": 15,
+      "openPlayed": 3,
+      "closedPlayed": 3
+     }
+    ]
+   },
+   "archive": {
+    "/tables/usbc_954043_1_1/1": [
+     {
+      "calcTableId": "5",
+      "round": 1,
+      "home": 940843,
+      "visiting": 940844,
+      "vpHome": 9.55,
+      "vpVisiting": 10.45,
+      "impHome": 0.0,
+      "impVisiting": 2.0,
+      "mpHome": 9.55,
+      "mpVisiting": 10.45,
+      "impAdjustHome": 0.0,
+      "impAdjustVisiting": 0.0,
+      "readableImpAdjustHome": "",
+      "readableImpAdjustVisiting": "",
+      "openTableId": "OP 5",
+      "closeTableId": "CL 5",
+      "openPlayers": {
+       "NORTH": 940625,
+       "WEST": 940631,
+       "EAST": 557813,
+       "SOUTH": 557839
+      },
+      "closePlayers": {
+       "WEST": 557861,
+       "SOUTH": 940647,
+       "NORTH": 557821,
+       "EAST": 557875
+      },
+      "based": 2,
+      "watchable": true,
+      "openRunning": true,
+      "closeRunning": true,
+      "openCommentators": "",
+      "closedCommentators": "",
+      "openOperators": "",
+      "closedOperators": "",
+      "boardCount": 15,
+      "openPlayed": 2,
+      "closedPlayed": 3
+     },
+     {
+      "calcTableId": "6",
+      "round": 1,
+      "home": 940842,
+      "visiting": 940845,
+      "vpHome": 11.52,
+      "vpVisiting": 8.48,
+      "impHome": 12.0,
+      "impVisiting": 5.0,
+      "mpHome": 11.52,
+      "mpVisiting": 8.48,
+      "impAdjustHome": 0.0,
+      "impAdjustVisiting": 0.0,
+      "readableImpAdjustHome": "",
+      "readableImpAdjustVisiting": "",
+      "openTableId": "OP 6",
+      "closeTableId": "CL 6",
+      "openPlayers": {
+       "NORTH": 557943,
+       "SOUTH": 557855,
+       "EAST": 557889,
+       "WEST": 557893
+      },
+      "closePlayers": {
+       "WEST": 557835,
+       "EAST": 557897,
+       "SOUTH": 940833,
+       "NORTH": 557907
+      },
+      "based": 3,
+      "watchable": true,
+      "openRunning": true,
+      "closeRunning": true,
+      "openCommentators": "",
+      "closedCommentators": "",
+      "openOperators": "",
+      "closedOperators": "",
+      "boardCount": 15,
+      "openPlayed": 3,
+      "closedPlayed": 3
+     }
+    ],
+    "/team-frequencies/usbc_954043_1_1/1": [
+     {
+      "calculatedTableId": "5",
+      "registrations": {
+       "HOME": 940843,
+       "VISITING": 940844
+      },
+      "openResult": {
+       "contract": "4S",
+       "decl": "N",
+       "lead": "DA",
+       "result": 1,
+       "score": 450,
+       "replay": true,
+       "imp": -2.0,
+       "mp": 0.0
+      },
+      "closedResult": {
+       "contract": "4Dx",
+       "decl": "E",
+       "lead": "C5",
+       "result": -3,
+       "score": 500,
+       "replay": true,
+       "imp": -2.0,
+       "mp": 0.0
+      },
+      "round": 1,
+      "visitingImp": 2.0,
+      "homeMp": 0.0,
+      "visitingMp": 2.0,
+      "crossImp": true,
+      "openNsCross": 0.0,
+      "openEwCross": 0.0,
+      "closedNsCross": 2.33,
+      "closedEwCross": -2.33,
+      "openNs": [
+       940625,
+       557839
+      ],
+      "openEw": [
+       557813,
+       940631
+      ],
+      "closedNs": [
+       557821,
+       940647
+      ],
+      "closedEw": [
+       557875,
+       557861
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "6",
+      "registrations": {
+       "HOME": 940842,
+       "VISITING": 940845
+      },
+      "openResult": {
+       "contract": "3Dx",
+       "decl": "E",
+       "lead": "C5",
+       "result": -2,
+       "score": 300,
+       "replay": true,
+       "imp": -5.0,
+       "mp": 0.0
+      },
+      "closedResult": {
+       "contract": "4Dx",
+       "decl": "E",
+       "lead": "C2",
+       "result": -3,
+       "score": 500,
+       "replay": true,
+       "imp": -5.0,
+       "mp": 0.0
+      },
+      "round": 1,
+      "visitingImp": 5.0,
+      "homeMp": 0.0,
+      "visitingMp": 2.0,
+      "crossImp": true,
+      "openNsCross": -4.67,
+      "openEwCross": 4.67,
+      "closedNsCross": 2.33,
+      "closedEwCross": -2.33,
+      "openNs": [
+       557943,
+       557855
+      ],
+      "openEw": [
+       557889,
+       557893
+      ],
+      "closedNs": [
+       557907,
+       940833
+      ],
+      "closedEw": [
+       557897,
+       557835
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954043_1_1/2": [
+     {
+      "calculatedTableId": "5",
+      "registrations": {
+       "HOME": 940843,
+       "VISITING": 940844
+      },
+      "openResult": {
+       "contract": "4S",
+       "decl": "E",
+       "lead": "HT",
+       "result": 1,
+       "score": -450,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "closedResult": {
+       "contract": "4S",
+       "decl": "E",
+       "lead": "S7",
+       "result": 1,
+       "score": -450,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "round": 1,
+      "homeImp": 0.0,
+      "visitingImp": 0.0,
+      "homeMp": 1.0,
+      "visitingMp": 1.0,
+      "crossImp": true,
+      "openNsCross": -0.67,
+      "openEwCross": 0.67,
+      "closedNsCross": -0.67,
+      "closedEwCross": 0.67,
+      "openNs": [
+       940625,
+       557839
+      ],
+      "openEw": [
+       557813,
+       940631
+      ],
+      "closedNs": [
+       557821,
+       940647
+      ],
+      "closedEw": [
+       557875,
+       557861
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "6",
+      "registrations": {
+       "HOME": 940842,
+       "VISITING": 940845
+      },
+      "openResult": {
+       "contract": "3N",
+       "decl": "E",
+       "lead": "HT",
+       "result": 0,
+       "score": -400,
+       "replay": true,
+       "imp": 2.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "4S",
+       "decl": "E",
+       "lead": "HT",
+       "result": 1,
+       "score": -450,
+       "replay": true,
+       "imp": 2.0,
+       "mp": 2.0
+      },
+      "round": 1,
+      "homeImp": 2.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": true,
+      "openNsCross": 2.0,
+      "openEwCross": -2.0,
+      "closedNsCross": -0.67,
+      "closedEwCross": 0.67,
+      "openNs": [
+       557943,
+       557855
+      ],
+      "openEw": [
+       557889,
+       557893
+      ],
+      "closedNs": [
+       557907,
+       940833
+      ],
+      "closedEw": [
+       557897,
+       557835
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954043_1_1/3": [
+     {
+      "calculatedTableId": "5",
+      "registrations": {
+       "HOME": 940843,
+       "VISITING": 940844
+      },
+      "closedResult": {
+       "contract": "4D",
+       "decl": "S",
+       "lead": "CA",
+       "result": -2,
+       "score": -100,
+       "replay": true
+      },
+      "round": 1,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "6",
+      "registrations": {
+       "HOME": 940842,
+       "VISITING": 940845
+      },
+      "openResult": {
+       "contract": "4H",
+       "decl": "S",
+       "lead": "D2",
+       "result": 0,
+       "score": 420,
+       "replay": true,
+       "imp": 10.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "4H",
+       "decl": "S",
+       "lead": "D2",
+       "result": -1,
+       "score": -50,
+       "replay": true,
+       "imp": 10.0,
+       "mp": 2.0
+      },
+      "round": 1,
+      "homeImp": 10.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954043_1_1/4": [
+     {
+      "calculatedTableId": "5",
+      "registrations": {
+       "HOME": 940843,
+       "VISITING": 940844
+      },
+      "round": 1,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "6",
+      "registrations": {
+       "HOME": 940842,
+       "VISITING": 940845
+      },
+      "round": 1,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ]
+   }
+  },
+  "usbc_954016_1_1": {
+   "live": {
+    "/team-frequencies/usbc_954016_1_1/4": [
+     {
+      "calculatedTableId": "1",
+      "registrations": {
+       "HOME": 941103,
+       "VISITING": 941100
+      },
+      "round": 1,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "2",
+      "registrations": {
+       "HOME": 941099,
+       "VISITING": 941107
+      },
+      "round": 1,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954016_1_1/2": [
+     {
+      "calculatedTableId": "1",
+      "registrations": {
+       "HOME": 941103,
+       "VISITING": 941100
+      },
+      "openResult": {
+       "contract": "4S",
+       "decl": "E",
+       "lead": "HT",
+       "result": 1,
+       "score": -450,
+       "replay": true
+      },
+      "round": 1,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "2",
+      "registrations": {
+       "HOME": 941099,
+       "VISITING": 941107
+      },
+      "openResult": {
+       "contract": "4S",
+       "decl": "E",
+       "lead": "HT",
+       "result": 0,
+       "score": -420,
+       "replay": true,
+       "imp": 1.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "3N",
+       "decl": "E",
+       "lead": "H9",
+       "result": 2,
+       "score": -460,
+       "replay": true,
+       "imp": 1.0,
+       "mp": 2.0
+      },
+      "round": 1,
+      "homeImp": 1.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954016_1_1/3": [
+     {
+      "calculatedTableId": "1",
+      "registrations": {
+       "HOME": 941103,
+       "VISITING": 941100
+      },
+      "round": 1,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "2",
+      "registrations": {
+       "HOME": 941099,
+       "VISITING": 941107
+      },
+      "round": 1,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954016_1_1/1": [
+     {
+      "calculatedTableId": "1",
+      "registrations": {
+       "HOME": 941103,
+       "VISITING": 941100
+      },
+      "openResult": {
+       "contract": "4S",
+       "decl": "S",
+       "lead": "D9",
+       "result": 0,
+       "score": 420,
+       "replay": true,
+       "imp": 10.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "3N",
+       "decl": "N",
+       "lead": "H9",
+       "result": -1,
+       "score": -50,
+       "replay": true,
+       "imp": 10.0,
+       "mp": 2.0
+      },
+      "round": 1,
+      "homeImp": 10.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": true,
+      "openNsCross": 6.67,
+      "openEwCross": -6.67,
+      "closedNsCross": -6.67,
+      "closedEwCross": 6.67,
+      "openNs": [
+       178913,
+       178911
+      ],
+      "openEw": [
+       940685,
+       940643
+      ],
+      "closedNs": [
+       940683,
+       940665
+      ],
+      "closedEw": [
+       557833,
+       178915
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "2",
+      "registrations": {
+       "HOME": 941099,
+       "VISITING": 941107
+      },
+      "openResult": {
+       "contract": "5C",
+       "decl": "N",
+       "lead": "DK",
+       "result": 1,
+       "score": 420,
+       "replay": true,
+       "imp": 10.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "6C",
+       "decl": "S",
+       "lead": "D4",
+       "result": -1,
+       "score": -50,
+       "replay": true,
+       "imp": 10.0,
+       "mp": 2.0
+      },
+      "round": 1,
+      "homeImp": 10.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": true,
+      "openNsCross": 6.67,
+      "openEwCross": -6.67,
+      "closedNsCross": -6.67,
+      "closedEwCross": 6.67,
+      "openNs": [
+       178941,
+       178955
+      ],
+      "openEw": [
+       178949,
+       178905
+      ],
+      "closedNs": [
+       2563,
+       178961
+      ],
+      "closedEw": [
+       178963,
+       178959
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/tables/usbc_954016_1_1/1": [
+     {
+      "calcTableId": "1",
+      "round": 1,
+      "home": 941103,
+      "visiting": 941100,
+      "vpHome": 12.11,
+      "vpVisiting": 7.89,
+      "impHome": 10.0,
+      "impVisiting": 0.0,
+      "mpHome": 12.11,
+      "mpVisiting": 7.89,
+      "impAdjustHome": 0.0,
+      "impAdjustVisiting": 0.0,
+      "readableImpAdjustHome": "",
+      "readableImpAdjustVisiting": "",
+      "openTableId": "OP 1",
+      "closeTableId": "CL 1",
+      "openPlayers": {
+       "SOUTH": 178911,
+       "NORTH": 178913,
+       "EAST": 940685,
+       "WEST": 940643
+      },
+      "closePlayers": {
+       "WEST": 178915,
+       "EAST": 557833,
+       "SOUTH": 940665,
+       "NORTH": 940683
+      },
+      "based": 1,
+      "watchable": true,
+      "openRunning": true,
+      "closeRunning": true,
+      "openCommentators": "",
+      "closedCommentators": "",
+      "openOperators": "",
+      "closedOperators": "",
+      "boardCount": 15,
+      "openPlayed": 2,
+      "closedPlayed": 1
+     },
+     {
+      "calcTableId": "2",
+      "round": 1,
+      "home": 941099,
+      "visiting": 941107,
+      "vpHome": 12.3,
+      "vpVisiting": 7.7,
+      "impHome": 11.0,
+      "impVisiting": 0.0,
+      "mpHome": 12.3,
+      "mpVisiting": 7.7,
+      "impAdjustHome": 0.0,
+      "impAdjustVisiting": 0.0,
+      "readableImpAdjustHome": "",
+      "readableImpAdjustVisiting": "",
+      "openTableId": "OP 2",
+      "closeTableId": "CL 2",
+      "openPlayers": {
+       "NORTH": 178941,
+       "EAST": 178949,
+       "SOUTH": 178955,
+       "WEST": 178905
+      },
+      "closePlayers": {
+       "WEST": 178959,
+       "EAST": 178963,
+       "NORTH": 2563,
+       "SOUTH": 178961
+      },
+      "based": 2,
+      "watchable": true,
+      "openRunning": true,
+      "closeRunning": true,
+      "openCommentators": "",
+      "closedCommentators": "",
+      "openOperators": "",
+      "closedOperators": "",
+      "boardCount": 15,
+      "openPlayed": 2,
+      "closedPlayed": 2
+     }
+    ]
+   },
+   "archive": {
+    "/tables/usbc_954016_1_1/1": [
+     {
+      "calcTableId": "1",
+      "round": 1,
+      "home": 941103,
+      "visiting": 941100,
+      "vpHome": 12.11,
+      "vpVisiting": 7.89,
+      "impHome": 10.0,
+      "impVisiting": 0.0,
+      "mpHome": 12.11,
+      "mpVisiting": 7.89,
+      "impAdjustHome": 0.0,
+      "impAdjustVisiting": 0.0,
+      "readableImpAdjustHome": "",
+      "readableImpAdjustVisiting": "",
+      "openTableId": "OP 1",
+      "closeTableId": "CL 1",
+      "openPlayers": {
+       "SOUTH": 178911,
+       "NORTH": 178913,
+       "EAST": 940685,
+       "WEST": 940643
+      },
+      "closePlayers": {
+       "WEST": 178915,
+       "EAST": 557833,
+       "SOUTH": 940665,
+       "NORTH": 940683
+      },
+      "based": 1,
+      "watchable": true,
+      "openRunning": true,
+      "closeRunning": true,
+      "openCommentators": "",
+      "closedCommentators": "",
+      "openOperators": "",
+      "closedOperators": "",
+      "boardCount": 15,
+      "openPlayed": 2,
+      "closedPlayed": 1
+     },
+     {
+      "calcTableId": "2",
+      "round": 1,
+      "home": 941099,
+      "visiting": 941107,
+      "vpHome": 12.3,
+      "vpVisiting": 7.7,
+      "impHome": 11.0,
+      "impVisiting": 0.0,
+      "mpHome": 12.3,
+      "mpVisiting": 7.7,
+      "impAdjustHome": 0.0,
+      "impAdjustVisiting": 0.0,
+      "readableImpAdjustHome": "",
+      "readableImpAdjustVisiting": "",
+      "openTableId": "OP 2",
+      "closeTableId": "CL 2",
+      "openPlayers": {
+       "NORTH": 178941,
+       "EAST": 178949,
+       "SOUTH": 178955,
+       "WEST": 178905
+      },
+      "closePlayers": {
+       "WEST": 178959,
+       "EAST": 178963,
+       "NORTH": 2563,
+       "SOUTH": 178961
+      },
+      "based": 2,
+      "watchable": true,
+      "openRunning": true,
+      "closeRunning": true,
+      "openCommentators": "",
+      "closedCommentators": "",
+      "openOperators": "",
+      "closedOperators": "",
+      "boardCount": 15,
+      "openPlayed": 2,
+      "closedPlayed": 2
+     }
+    ],
+    "/team-frequencies/usbc_954016_1_1/1": [
+     {
+      "calculatedTableId": "1",
+      "registrations": {
+       "HOME": 941103,
+       "VISITING": 941100
+      },
+      "openResult": {
+       "contract": "4S",
+       "decl": "S",
+       "lead": "D9",
+       "result": 0,
+       "score": 420,
+       "replay": true,
+       "imp": 10.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "3N",
+       "decl": "N",
+       "lead": "H9",
+       "result": -1,
+       "score": -50,
+       "replay": true,
+       "imp": 10.0,
+       "mp": 2.0
+      },
+      "round": 1,
+      "homeImp": 10.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": true,
+      "openNsCross": 6.67,
+      "openEwCross": -6.67,
+      "closedNsCross": -6.67,
+      "closedEwCross": 6.67,
+      "openNs": [
+       178913,
+       178911
+      ],
+      "openEw": [
+       940685,
+       940643
+      ],
+      "closedNs": [
+       940683,
+       940665
+      ],
+      "closedEw": [
+       557833,
+       178915
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "2",
+      "registrations": {
+       "HOME": 941099,
+       "VISITING": 941107
+      },
+      "openResult": {
+       "contract": "5C",
+       "decl": "N",
+       "lead": "DK",
+       "result": 1,
+       "score": 420,
+       "replay": true,
+       "imp": 10.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "6C",
+       "decl": "S",
+       "lead": "D4",
+       "result": -1,
+       "score": -50,
+       "replay": true,
+       "imp": 10.0,
+       "mp": 2.0
+      },
+      "round": 1,
+      "homeImp": 10.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": true,
+      "openNsCross": 6.67,
+      "openEwCross": -6.67,
+      "closedNsCross": -6.67,
+      "closedEwCross": 6.67,
+      "openNs": [
+       178941,
+       178955
+      ],
+      "openEw": [
+       178949,
+       178905
+      ],
+      "closedNs": [
+       2563,
+       178961
+      ],
+      "closedEw": [
+       178963,
+       178959
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954016_1_1/2": [
+     {
+      "calculatedTableId": "1",
+      "registrations": {
+       "HOME": 941103,
+       "VISITING": 941100
+      },
+      "openResult": {
+       "contract": "4S",
+       "decl": "E",
+       "lead": "HT",
+       "result": 1,
+       "score": -450,
+       "replay": true
+      },
+      "round": 1,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "2",
+      "registrations": {
+       "HOME": 941099,
+       "VISITING": 941107
+      },
+      "openResult": {
+       "contract": "4S",
+       "decl": "E",
+       "lead": "HT",
+       "result": 0,
+       "score": -420,
+       "replay": true,
+       "imp": 1.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "3N",
+       "decl": "E",
+       "lead": "H9",
+       "result": 2,
+       "score": -460,
+       "replay": true,
+       "imp": 1.0,
+       "mp": 2.0
+      },
+      "round": 1,
+      "homeImp": 1.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954016_1_1/3": [
+     {
+      "calculatedTableId": "1",
+      "registrations": {
+       "HOME": 941103,
+       "VISITING": 941100
+      },
+      "round": 1,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "2",
+      "registrations": {
+       "HOME": 941099,
+       "VISITING": 941107
+      },
+      "round": 1,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954016_1_1/4": [
+     {
+      "calculatedTableId": "1",
+      "registrations": {
+       "HOME": 941103,
+       "VISITING": 941100
+      },
+      "round": 1,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "2",
+      "registrations": {
+       "HOME": 941099,
+       "VISITING": 941107
+      },
+      "round": 1,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ]
+   }
+  }
+ }
+}
