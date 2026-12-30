@@ -2,7 +2,7 @@ name: KO probe
 on:
   push:
     branches: [ko-probe]
-    paths: [probe/ko.py, .github/workflows/ko-probe.yml]
+    paths: [probe/ko.py, probe/u16.py, .github/workflows/ko-probe.yml]
 permissions:
   contents: write
 jobs:
@@ -14,7 +14,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install "websockets>=14"
-      - run: python probe/ko.py
+      - run: python probe/u16.py
       - run: |
           git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
-          git add probe/ko.json; git commit -m "probe output"; git push
+          git add probe/u16.json; git commit -m "probe output"; git push
