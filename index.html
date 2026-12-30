@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261230043107">
+<meta name="build" content="20261230165555">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -2221,8 +2221,8 @@ function liveResults(ev) {
   const lbl = RR && RR.links && RR.links.length ? [{ label: "LoveBridge", url: RR.links[RR.links.length - 1].url, kind: "lb" }] : [];
   const links = lbl.length || hr.length ? linkChips([...lbl, ...hr]) : tbdLinks;
   return `<div class="rhead"><h2>${suit(ev)}${EVENTS[ev].name} Teams</h2><p>${intro}</p></div>
-    <section class="rsec"><h3>${icon("match")}${esc(evLabel(ev))} Round Robin</h3>${TEAMS_NOTICE[ev] ? `<div class="prelim rnotice">${esc(TEAMS_NOTICE[ev])}</div>` : ""}${prelim}${D ? `<div class="rrstack">${rrRoundsTable(D, roster, live)}${key}${drawTable(ev, D, roster, playing ? RR_W.done : 0)}</div>` : `<div class="rrpair"><div class="rrbox">${cross}<p class="xkey">${RR ? "Teams are listed by current standing; the column numbers are team numbers." : "Teams are listed by team number."} Click a row to highlight that team.</p>${key}</div></div>`}${links}</section>
-    ${["USA1", "USA2"].map((pfx) => emptyBracket(pfx, KO_2026[ev][pfx], evLabel(ev), ((KO_TEAMS[ev] || {})[pfx]) || {}, roster, ((KO_SEATS[ev] || {})[pfx]) || {})).join("")}`;
+    ${["USA1", "USA2"].map((pfx) => emptyBracket(pfx, KO_2026[ev][pfx], evLabel(ev), ((KO_TEAMS[ev] || {})[pfx]) || {}, roster, ((KO_SEATS[ev] || {})[pfx]) || {})).join("")}
+    <section class="rsec"><h3>${icon("match")}${esc(evLabel(ev))} Round Robin</h3>${TEAMS_NOTICE[ev] ? `<div class="prelim rnotice">${esc(TEAMS_NOTICE[ev])}</div>` : ""}${prelim}${D ? `<div class="rrstack">${rrRoundsTable(D, roster, live)}${key}${drawTable(ev, D, roster, playing ? RR_W.done : 0)}</div>` : `<div class="rrpair"><div class="rrbox">${cross}<p class="xkey">${RR ? "Teams are listed by current standing; the column numbers are team numbers." : "Teams are listed by team number."} Click a row to highlight that team.</p>${key}</div></div>`}${links}</section>`;
 }
 // Round-robin results by round, laid out column for column like the draw below it
 const RR_W = { team: 125, round: 54, tail: 104, done: 80 };
