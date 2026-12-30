@@ -1113,34 +1113,6 @@
  "data": {
   "usbc_954031_1_1": {
    "live": {
-    "/team-frequencies/usbc_954031_1_1/3": [
-     {
-      "calculatedTableId": "3",
-      "registrations": {
-       "HOME": 941101,
-       "VISITING": 941108
-      },
-      "round": 1,
-      "crossImp": false,
-      "status": "NORMAL",
-      "jury": false,
-      "openReplay": false,
-      "closedReplay": false
-     },
-     {
-      "calculatedTableId": "4",
-      "registrations": {
-       "HOME": 941104,
-       "VISITING": 941106
-      },
-      "round": 1,
-      "crossImp": false,
-      "status": "NORMAL",
-      "jury": false,
-      "openReplay": false,
-      "closedReplay": false
-     }
-    ],
     "/team-frequencies/usbc_954031_1_1/1": [
      {
       "calculatedTableId": "3",
@@ -1372,6 +1344,235 @@
       "closedReplay": true
      }
     ],
+    "/team-frequencies/usbc_954031_1_1/7": [
+     {
+      "calculatedTableId": "3",
+      "registrations": {
+       "HOME": 941101,
+       "VISITING": 941108
+      },
+      "openResult": {
+       "contract": "3N",
+       "decl": "N",
+       "lead": "D6",
+       "result": 0,
+       "score": 600,
+       "replay": true,
+       "imp": -1.0,
+       "mp": 0.0
+      },
+      "closedResult": {
+       "contract": "3N",
+       "decl": "N",
+       "lead": "H6",
+       "result": 1,
+       "score": 630,
+       "replay": true,
+       "imp": -1.0,
+       "mp": 0.0
+      },
+      "round": 1,
+      "visitingImp": 1.0,
+      "homeMp": 0.0,
+      "visitingMp": 2.0,
+      "crossImp": true,
+      "openNsCross": -1.33,
+      "openEwCross": 1.33,
+      "closedNsCross": 0.0,
+      "closedEwCross": 0.0,
+      "openNs": [
+       178907,
+       178897
+      ],
+      "openEw": [
+       557901,
+       557931
+      ],
+      "closedNs": [
+       557929,
+       940659
+      ],
+      "closedEw": [
+       179077,
+       179083
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "4",
+      "registrations": {
+       "HOME": 941104,
+       "VISITING": 941106
+      },
+      "openResult": {
+       "contract": "3N",
+       "decl": "N",
+       "lead": "H3",
+       "result": 1,
+       "score": 630,
+       "replay": true,
+       "imp": -1.0,
+       "mp": 0.0
+      },
+      "closedResult": {
+       "contract": "3N",
+       "decl": "S",
+       "lead": "D8",
+       "result": 2,
+       "score": 660,
+       "replay": true,
+       "imp": -1.0,
+       "mp": 0.0
+      },
+      "round": 1,
+      "visitingImp": 1.0,
+      "homeMp": 0.0,
+      "visitingMp": 2.0,
+      "crossImp": true,
+      "openNsCross": 0.0,
+      "openEwCross": 0.0,
+      "closedNsCross": 1.33,
+      "closedEwCross": -1.33,
+      "openNs": [
+       940635,
+       940621
+      ],
+      "openEw": [
+       557941,
+       940627
+      ],
+      "closedNs": [
+       940667,
+       940629
+      ],
+      "closedEw": [
+       940655,
+       940677
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954031_1_1/8": [
+     {
+      "calculatedTableId": "3",
+      "registrations": {
+       "HOME": 941101,
+       "VISITING": 941108
+      },
+      "openResult": {
+       "contract": "4Hx",
+       "decl": "S",
+       "lead": "SA",
+       "result": -1,
+       "score": -100,
+       "replay": true,
+       "imp": 14.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "7Hx",
+       "decl": "S",
+       "lead": "SA",
+       "result": -5,
+       "score": -1100,
+       "replay": true,
+       "imp": 14.0,
+       "mp": 2.0
+      },
+      "round": 1,
+      "homeImp": 14.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": true,
+      "openNsCross": 1.33,
+      "openEwCross": -1.33,
+      "closedNsCross": -14.67,
+      "closedEwCross": 14.67,
+      "openNs": [
+       178907,
+       178897
+      ],
+      "openEw": [
+       557901,
+       557931
+      ],
+      "closedNs": [
+       557929,
+       940659
+      ],
+      "closedEw": [
+       179077,
+       179083
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "4",
+      "registrations": {
+       "HOME": 941104,
+       "VISITING": 941106
+      },
+      "openResult": {
+       "contract": "3C",
+       "decl": "S",
+       "lead": "H2",
+       "result": 0,
+       "score": 110,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "closedResult": {
+       "contract": "3D",
+       "decl": "N",
+       "lead": "SJ",
+       "result": 0,
+       "score": 110,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "round": 1,
+      "homeImp": 0.0,
+      "visitingImp": 0.0,
+      "homeMp": 1.0,
+      "visitingMp": 1.0,
+      "crossImp": true,
+      "openNsCross": 6.67,
+      "openEwCross": -6.67,
+      "closedNsCross": 6.67,
+      "closedEwCross": -6.67,
+      "openNs": [
+       940635,
+       940621
+      ],
+      "openEw": [
+       557941,
+       940627
+      ],
+      "closedNs": [
+       940667,
+       940629
+      ],
+      "closedEw": [
+       940655,
+       940677
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
     "/team-frequencies/usbc_954031_1_1/4": [
      {
       "calculatedTableId": "3",
@@ -1379,7 +1580,1156 @@
        "HOME": 941101,
        "VISITING": 941108
       },
+      "openResult": {
+       "contract": "2N",
+       "decl": "S",
+       "lead": "C7",
+       "result": -3,
+       "score": -300,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "closedResult": {
+       "contract": "2N",
+       "decl": "S",
+       "lead": "C7",
+       "result": -3,
+       "score": -300,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
       "round": 1,
+      "homeImp": 0.0,
+      "visitingImp": 0.0,
+      "homeMp": 1.0,
+      "visitingMp": 1.0,
+      "crossImp": true,
+      "openNsCross": 0.0,
+      "openEwCross": 0.0,
+      "closedNsCross": 0.0,
+      "closedEwCross": 0.0,
+      "openNs": [
+       178907,
+       178897
+      ],
+      "openEw": [
+       557901,
+       557931
+      ],
+      "closedNs": [
+       557929,
+       940659
+      ],
+      "closedEw": [
+       179077,
+       179083
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "4",
+      "registrations": {
+       "HOME": 941104,
+       "VISITING": 941106
+      },
+      "openResult": {
+       "contract": "2N",
+       "decl": "S",
+       "lead": "C7",
+       "result": -3,
+       "score": -300,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "closedResult": {
+       "contract": "3N",
+       "decl": "N",
+       "lead": "S4",
+       "result": -3,
+       "score": -300,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "round": 1,
+      "homeImp": 0.0,
+      "visitingImp": 0.0,
+      "homeMp": 1.0,
+      "visitingMp": 1.0,
+      "crossImp": true,
+      "openNsCross": 0.0,
+      "openEwCross": 0.0,
+      "closedNsCross": 0.0,
+      "closedEwCross": 0.0,
+      "openNs": [
+       940635,
+       940621
+      ],
+      "openEw": [
+       557941,
+       940627
+      ],
+      "closedNs": [
+       940667,
+       940629
+      ],
+      "closedEw": [
+       940655,
+       940677
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954031_1_1/6": [
+     {
+      "calculatedTableId": "3",
+      "registrations": {
+       "HOME": 941101,
+       "VISITING": 941108
+      },
+      "openResult": {
+       "contract": "3D",
+       "decl": "S",
+       "lead": "SQ",
+       "result": 0,
+       "score": 110,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "5C",
+       "decl": "W",
+       "lead": "DQ",
+       "result": -1,
+       "score": 100,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 2.0
+      },
+      "round": 1,
+      "homeImp": 0.0,
+      "visitingImp": 0.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": true,
+      "openNsCross": -1.0,
+      "openEwCross": 1.0,
+      "closedNsCross": -1.0,
+      "closedEwCross": 1.0,
+      "openNs": [
+       178907,
+       178897
+      ],
+      "openEw": [
+       557901,
+       557931
+      ],
+      "closedNs": [
+       557929,
+       940659
+      ],
+      "closedEw": [
+       179077,
+       179083
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "4",
+      "registrations": {
+       "HOME": 941104,
+       "VISITING": 941106
+      },
+      "openResult": {
+       "contract": "4S",
+       "decl": "W",
+       "lead": "CQ",
+       "result": -1,
+       "score": 100,
+       "replay": true,
+       "imp": -3.0,
+       "mp": 0.0
+      },
+      "closedResult": {
+       "contract": "4S",
+       "decl": "W",
+       "lead": "H3",
+       "result": -2,
+       "score": 200,
+       "replay": true,
+       "imp": -3.0,
+       "mp": 0.0
+      },
+      "round": 1,
+      "visitingImp": 3.0,
+      "homeMp": 0.0,
+      "visitingMp": 2.0,
+      "crossImp": true,
+      "openNsCross": -1.0,
+      "openEwCross": 1.0,
+      "closedNsCross": 3.0,
+      "closedEwCross": -3.0,
+      "openNs": [
+       940635,
+       940621
+      ],
+      "openEw": [
+       557941,
+       940627
+      ],
+      "closedNs": [
+       940667,
+       940629
+      ],
+      "closedEw": [
+       940655,
+       940677
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954031_1_1/10": [
+     {
+      "calculatedTableId": "3",
+      "registrations": {
+       "HOME": 941101,
+       "VISITING": 941108
+      },
+      "openResult": {
+       "contract": "4H",
+       "decl": "N",
+       "lead": "C4",
+       "result": 1,
+       "score": 650,
+       "replay": true,
+       "imp": 1.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "4H",
+       "decl": "N",
+       "lead": "C5",
+       "result": 0,
+       "score": 620,
+       "replay": true,
+       "imp": 1.0,
+       "mp": 2.0
+      },
+      "round": 1,
+      "homeImp": 1.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": true,
+      "openNsCross": 3.67,
+      "openEwCross": -3.67,
+      "closedNsCross": 2.33,
+      "closedEwCross": -2.33,
+      "openNs": [
+       178907,
+       178897
+      ],
+      "openEw": [
+       557901,
+       557931
+      ],
+      "closedNs": [
+       557929,
+       940659
+      ],
+      "closedEw": [
+       179077,
+       179083
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "4",
+      "registrations": {
+       "HOME": 941104,
+       "VISITING": 941106
+      },
+      "openResult": {
+       "contract": "3H",
+       "decl": "N",
+       "lead": "D5",
+       "result": 2,
+       "score": 200,
+       "replay": true,
+       "imp": -10.0,
+       "mp": 0.0
+      },
+      "closedResult": {
+       "contract": "4H",
+       "decl": "N",
+       "lead": "D5",
+       "result": 1,
+       "score": 650,
+       "replay": true,
+       "imp": -10.0,
+       "mp": 0.0
+      },
+      "round": 1,
+      "visitingImp": 10.0,
+      "homeMp": 0.0,
+      "visitingMp": 2.0,
+      "crossImp": true,
+      "openNsCross": -9.67,
+      "openEwCross": 9.67,
+      "closedNsCross": 3.67,
+      "closedEwCross": -3.67,
+      "openNs": [
+       940635,
+       940621
+      ],
+      "openEw": [
+       557941,
+       940627
+      ],
+      "closedNs": [
+       940667,
+       940629
+      ],
+      "closedEw": [
+       940655,
+       940677
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954031_1_1/11": [
+     {
+      "calculatedTableId": "3",
+      "registrations": {
+       "HOME": 941101,
+       "VISITING": 941108
+      },
+      "openResult": {
+       "contract": "1N",
+       "decl": "N",
+       "lead": "S3",
+       "result": 0,
+       "score": 90,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 0.0
+      },
+      "closedResult": {
+       "contract": "2H",
+       "decl": "E",
+       "lead": "ST",
+       "result": -2,
+       "score": 100,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 0.0
+      },
+      "round": 1,
+      "homeImp": 0.0,
+      "visitingImp": 0.0,
+      "homeMp": 0.0,
+      "visitingMp": 2.0,
+      "crossImp": true,
+      "openNsCross": -2.67,
+      "openEwCross": 2.67,
+      "closedNsCross": -2.67,
+      "closedEwCross": 2.67,
+      "openNs": [
+       178907,
+       178897
+      ],
+      "openEw": [
+       557901,
+       557931
+      ],
+      "closedNs": [
+       557929,
+       940659
+      ],
+      "closedEw": [
+       179077,
+       179083
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "4",
+      "registrations": {
+       "HOME": 941104,
+       "VISITING": 941106
+      },
+      "openResult": {
+       "contract": "2D",
+       "decl": "S",
+       "lead": "C8",
+       "result": 2,
+       "score": 130,
+       "replay": true,
+       "imp": -7.0,
+       "mp": 0.0
+      },
+      "closedResult": {
+       "contract": "3N",
+       "decl": "N",
+       "lead": "H2",
+       "result": 0,
+       "score": 400,
+       "replay": true,
+       "imp": -7.0,
+       "mp": 0.0
+      },
+      "round": 1,
+      "visitingImp": 7.0,
+      "homeMp": 0.0,
+      "visitingMp": 2.0,
+      "crossImp": true,
+      "openNsCross": -1.67,
+      "openEwCross": 1.67,
+      "closedNsCross": 7.0,
+      "closedEwCross": -7.0,
+      "openNs": [
+       940635,
+       940621
+      ],
+      "openEw": [
+       557941,
+       940627
+      ],
+      "closedNs": [
+       940667,
+       940629
+      ],
+      "closedEw": [
+       940655,
+       940677
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954031_1_1/9": [
+     {
+      "calculatedTableId": "3",
+      "registrations": {
+       "HOME": 941101,
+       "VISITING": 941108
+      },
+      "openResult": {
+       "contract": "4H",
+       "decl": "S",
+       "lead": "DQ",
+       "result": 0,
+       "score": 420,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "closedResult": {
+       "contract": "4H",
+       "decl": "S",
+       "lead": "C8",
+       "result": 0,
+       "score": 420,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "round": 1,
+      "homeImp": 0.0,
+      "visitingImp": 0.0,
+      "homeMp": 1.0,
+      "visitingMp": 1.0,
+      "crossImp": true,
+      "openNsCross": 6.67,
+      "openEwCross": -6.67,
+      "closedNsCross": 6.67,
+      "closedEwCross": -6.67,
+      "openNs": [
+       178907,
+       178897
+      ],
+      "openEw": [
+       557901,
+       557931
+      ],
+      "closedNs": [
+       557929,
+       940659
+      ],
+      "closedEw": [
+       179077,
+       179083
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "4",
+      "registrations": {
+       "HOME": 941104,
+       "VISITING": 941106
+      },
+      "openResult": {
+       "contract": "4H",
+       "decl": "S",
+       "lead": "DQ",
+       "result": -1,
+       "score": -50,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "closedResult": {
+       "contract": "4H",
+       "decl": "S",
+       "lead": "C8",
+       "result": -1,
+       "score": -50,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "round": 1,
+      "homeImp": 0.0,
+      "visitingImp": 0.0,
+      "homeMp": 1.0,
+      "visitingMp": 1.0,
+      "crossImp": true,
+      "openNsCross": -6.67,
+      "openEwCross": 6.67,
+      "closedNsCross": -6.67,
+      "closedEwCross": 6.67,
+      "openNs": [
+       940635,
+       940621
+      ],
+      "openEw": [
+       557941,
+       940627
+      ],
+      "closedNs": [
+       940667,
+       940629
+      ],
+      "closedEw": [
+       940655,
+       940677
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954031_1_1/5": [
+     {
+      "calculatedTableId": "3",
+      "registrations": {
+       "HOME": 941101,
+       "VISITING": 941108
+      },
+      "openResult": {
+       "contract": "2S",
+       "decl": "S",
+       "lead": "C9",
+       "result": 0,
+       "score": 110,
+       "replay": true,
+       "imp": 6.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "2H",
+       "decl": "E",
+       "lead": "DK",
+       "result": 0,
+       "score": -110,
+       "replay": true,
+       "imp": 6.0,
+       "mp": 2.0
+      },
+      "round": 1,
+      "homeImp": 6.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": true,
+      "openNsCross": 2.67,
+      "openEwCross": -2.67,
+      "closedNsCross": -5.33,
+      "closedEwCross": 5.33,
+      "openNs": [
+       178907,
+       178897
+      ],
+      "openEw": [
+       557901,
+       557931
+      ],
+      "closedNs": [
+       557929,
+       940659
+      ],
+      "closedEw": [
+       179077,
+       179083
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "4",
+      "registrations": {
+       "HOME": 941104,
+       "VISITING": 941106
+      },
+      "openResult": {
+       "contract": "2H",
+       "decl": "E",
+       "lead": "DK",
+       "result": -1,
+       "score": 50,
+       "replay": true,
+       "imp": -2.0,
+       "mp": 0.0
+      },
+      "closedResult": {
+       "contract": "2S",
+       "decl": "N",
+       "lead": "HA",
+       "result": 0,
+       "score": 110,
+       "replay": true,
+       "imp": -2.0,
+       "mp": 0.0
+      },
+      "round": 1,
+      "visitingImp": 2.0,
+      "homeMp": 0.0,
+      "visitingMp": 2.0,
+      "crossImp": true,
+      "openNsCross": 0.0,
+      "openEwCross": 0.0,
+      "closedNsCross": 2.67,
+      "closedEwCross": -2.67,
+      "openNs": [
+       940635,
+       940621
+      ],
+      "openEw": [
+       557941,
+       940627
+      ],
+      "closedNs": [
+       940667,
+       940629
+      ],
+      "closedEw": [
+       940655,
+       940677
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954031_1_1/3": [
+     {
+      "calculatedTableId": "3",
+      "registrations": {
+       "HOME": 941101,
+       "VISITING": 941108
+      },
+      "openResult": {
+       "contract": "4H",
+       "decl": "S",
+       "lead": "D2",
+       "result": -2,
+       "score": -100,
+       "replay": true,
+       "imp": -2.0,
+       "mp": 0.0
+      },
+      "closedResult": {
+       "contract": "4H",
+       "decl": "S",
+       "lead": "D2",
+       "result": -1,
+       "score": -50,
+       "replay": true,
+       "imp": -2.0,
+       "mp": 0.0
+      },
+      "round": 1,
+      "visitingImp": 2.0,
+      "homeMp": 0.0,
+      "visitingMp": 2.0,
+      "crossImp": true,
+      "openNsCross": -2.33,
+      "openEwCross": 2.33,
+      "closedNsCross": 0.0,
+      "closedEwCross": 0.0,
+      "openNs": [
+       178907,
+       178897
+      ],
+      "openEw": [
+       557901,
+       557931
+      ],
+      "closedNs": [
+       557929,
+       940659
+      ],
+      "closedEw": [
+       179077,
+       179083
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "4",
+      "registrations": {
+       "HOME": 941104,
+       "VISITING": 941106
+      },
+      "openResult": {
+       "contract": "3D",
+       "decl": "N",
+       "lead": "C2",
+       "result": 0,
+       "score": 110,
+       "replay": true,
+       "imp": 5.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "4H",
+       "decl": "S",
+       "lead": "D2",
+       "result": -2,
+       "score": -100,
+       "replay": true,
+       "imp": 5.0,
+       "mp": 2.0
+      },
+      "round": 1,
+      "homeImp": 5.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": true,
+      "openNsCross": 4.67,
+      "openEwCross": -4.67,
+      "closedNsCross": -2.33,
+      "closedEwCross": 2.33,
+      "openNs": [
+       940635,
+       940621
+      ],
+      "openEw": [
+       557941,
+       940627
+      ],
+      "closedNs": [
+       940667,
+       940629
+      ],
+      "closedEw": [
+       940655,
+       940677
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954031_1_1/13": [
+     {
+      "calculatedTableId": "3",
+      "registrations": {
+       "HOME": 941101,
+       "VISITING": 941108
+      },
+      "openResult": {
+       "contract": "3H",
+       "decl": "W",
+       "lead": "D7",
+       "result": -1,
+       "score": 100,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "closedResult": {
+       "contract": "4H",
+       "decl": "W",
+       "lead": "D8",
+       "result": -1,
+       "score": 100,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "round": 1,
+      "homeImp": 0.0,
+      "visitingImp": 0.0,
+      "homeMp": 1.0,
+      "visitingMp": 1.0,
+      "crossImp": true,
+      "openNsCross": 6.0,
+      "openEwCross": -6.0,
+      "closedNsCross": 6.0,
+      "closedEwCross": -6.0,
+      "openNs": [
+       178907,
+       178897
+      ],
+      "openEw": [
+       557901,
+       557931
+      ],
+      "closedNs": [
+       557929,
+       940659
+      ],
+      "closedEw": [
+       179077,
+       179083
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "4",
+      "registrations": {
+       "HOME": 941104,
+       "VISITING": 941106
+      },
+      "openResult": {
+       "contract": "1N",
+       "decl": "N",
+       "lead": "H3",
+       "result": -4,
+       "score": -400,
+       "replay": true,
+       "imp": -5.0,
+       "mp": 0.0
+      },
+      "closedResult": {
+       "contract": "4Dx",
+       "decl": "S",
+       "lead": "C7",
+       "result": -1,
+       "score": -200,
+       "replay": true,
+       "imp": -5.0,
+       "mp": 0.0
+      },
+      "round": 1,
+      "visitingImp": 5.0,
+      "homeMp": 0.0,
+      "visitingMp": 2.0,
+      "crossImp": true,
+      "openNsCross": -9.0,
+      "openEwCross": 9.0,
+      "closedNsCross": -3.0,
+      "closedEwCross": 3.0,
+      "openNs": [
+       940635,
+       940621
+      ],
+      "openEw": [
+       557941,
+       940627
+      ],
+      "closedNs": [
+       940667,
+       940629
+      ],
+      "closedEw": [
+       940655,
+       940677
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954031_1_1/14": [
+     {
+      "calculatedTableId": "3",
+      "registrations": {
+       "HOME": 941101,
+       "VISITING": 941108
+      },
+      "openResult": {
+       "contract": "3N",
+       "decl": "W",
+       "lead": "H3",
+       "result": 1,
+       "score": -430,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "closedResult": {
+       "contract": "4N",
+       "decl": "E",
+       "lead": "ST",
+       "result": 0,
+       "score": -430,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "round": 1,
+      "homeImp": 0.0,
+      "visitingImp": 0.0,
+      "homeMp": 1.0,
+      "visitingMp": 1.0,
+      "crossImp": true,
+      "openNsCross": 4.0,
+      "openEwCross": -4.0,
+      "closedNsCross": 4.0,
+      "closedEwCross": -4.0,
+      "openNs": [
+       178907,
+       178897
+      ],
+      "openEw": [
+       557901,
+       557931
+      ],
+      "closedNs": [
+       557929,
+       940659
+      ],
+      "closedEw": [
+       179077,
+       179083
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "4",
+      "registrations": {
+       "HOME": 941104,
+       "VISITING": 941106
+      },
+      "openResult": {
+       "contract": "6N",
+       "decl": "E",
+       "lead": "HA",
+       "result": 0,
+       "score": -990,
+       "replay": true,
+       "imp": -11.0,
+       "mp": 0.0
+      },
+      "closedResult": {
+       "contract": "4N",
+       "decl": "E",
+       "lead": "HJ",
+       "result": 1,
+       "score": -460,
+       "replay": true,
+       "imp": -11.0,
+       "mp": 0.0
+      },
+      "round": 1,
+      "visitingImp": 11.0,
+      "homeMp": 0.0,
+      "visitingMp": 2.0,
+      "crossImp": true,
+      "openNsCross": -11.0,
+      "openEwCross": 11.0,
+      "closedNsCross": 3.0,
+      "closedEwCross": -3.0,
+      "openNs": [
+       940635,
+       940621
+      ],
+      "openEw": [
+       557941,
+       940627
+      ],
+      "closedNs": [
+       940667,
+       940629
+      ],
+      "closedEw": [
+       940655,
+       940677
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954031_1_1/16": [
+     {
+      "calculatedTableId": "3",
+      "registrations": {
+       "HOME": 941101,
+       "VISITING": 941108
+      },
+      "openResult": {
+       "contract": "4S",
+       "decl": "E",
+       "lead": "CJ",
+       "result": 0,
+       "score": -620,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "closedResult": {
+       "contract": "4S",
+       "decl": "E",
+       "lead": "CJ",
+       "result": 0,
+       "score": -620,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "round": 2,
+      "homeImp": 0.0,
+      "visitingImp": 0.0,
+      "homeMp": 1.0,
+      "visitingMp": 1.0,
+      "crossImp": true,
+      "openNsCross": 0.33,
+      "openEwCross": -0.33,
+      "closedNsCross": 0.33,
+      "closedEwCross": -0.33,
+      "openNs": [
+       179083,
+       179077
+      ],
+      "openEw": [
+       940659,
+       557929
+      ],
+      "closedNs": [
+       557931,
+       557901
+      ],
+      "closedEw": [
+       178897,
+       178907
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "4",
+      "registrations": {
+       "HOME": 941104,
+       "VISITING": 941106
+      },
+      "openResult": {
+       "contract": "4S",
+       "decl": "E",
+       "lead": "CJ",
+       "result": 1,
+       "score": -650,
+       "replay": true,
+       "imp": -1.0,
+       "mp": 0.0
+      },
+      "closedResult": {
+       "contract": "4S",
+       "decl": "E",
+       "lead": "DJ",
+       "result": 0,
+       "score": -620,
+       "replay": true,
+       "imp": -1.0,
+       "mp": 0.0
+      },
+      "round": 2,
+      "visitingImp": 1.0,
+      "homeMp": 0.0,
+      "visitingMp": 2.0,
+      "crossImp": true,
+      "openNsCross": -1.0,
+      "openEwCross": 1.0,
+      "closedNsCross": 0.33,
+      "closedEwCross": -0.33,
+      "openNs": [
+       940635,
+       940621
+      ],
+      "openEw": [
+       557941,
+       940627
+      ],
+      "closedNs": [
+       940667,
+       940629
+      ],
+      "closedEw": [
+       940655,
+       940677
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954031_1_1/18": [
+     {
+      "calculatedTableId": "3",
+      "registrations": {
+       "HOME": 941101,
+       "VISITING": 941108
+      },
+      "round": 2,
       "crossImp": false,
       "status": "NORMAL",
       "jury": false,
@@ -1392,7 +2742,599 @@
        "HOME": 941104,
        "VISITING": 941106
       },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954031_1_1/12": [
+     {
+      "calculatedTableId": "3",
+      "registrations": {
+       "HOME": 941101,
+       "VISITING": 941108
+      },
+      "openResult": {
+       "contract": "4H",
+       "decl": "W",
+       "lead": "H4",
+       "result": 0,
+       "score": -420,
+       "replay": true,
+       "imp": 1.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "4H",
+       "decl": "W",
+       "lead": "D8",
+       "result": 1,
+       "score": -450,
+       "replay": true,
+       "imp": 1.0,
+       "mp": 2.0
+      },
       "round": 1,
+      "homeImp": 1.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": true,
+      "openNsCross": 0.33,
+      "openEwCross": -0.33,
+      "closedNsCross": -1.0,
+      "closedEwCross": 1.0,
+      "openNs": [
+       178907,
+       178897
+      ],
+      "openEw": [
+       557901,
+       557931
+      ],
+      "closedNs": [
+       557929,
+       940659
+      ],
+      "closedEw": [
+       179077,
+       179083
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "4",
+      "registrations": {
+       "HOME": 941104,
+       "VISITING": 941106
+      },
+      "openResult": {
+       "contract": "4H",
+       "decl": "E",
+       "lead": "D5",
+       "result": 0,
+       "score": -420,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "closedResult": {
+       "contract": "4H",
+       "decl": "W",
+       "lead": "D6",
+       "result": 0,
+       "score": -420,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "round": 1,
+      "homeImp": 0.0,
+      "visitingImp": 0.0,
+      "homeMp": 1.0,
+      "visitingMp": 1.0,
+      "crossImp": true,
+      "openNsCross": 0.33,
+      "openEwCross": -0.33,
+      "closedNsCross": 0.33,
+      "closedEwCross": -0.33,
+      "openNs": [
+       940635,
+       940621
+      ],
+      "openEw": [
+       557941,
+       940627
+      ],
+      "closedNs": [
+       940667,
+       940629
+      ],
+      "closedEw": [
+       940655,
+       940677
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954031_1_1/15": [
+     {
+      "calculatedTableId": "3",
+      "registrations": {
+       "HOME": 941101,
+       "VISITING": 941108
+      },
+      "openResult": {
+       "contract": "4H",
+       "decl": "W",
+       "lead": "CK",
+       "result": -1,
+       "score": 50,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 6.44,
+       "jury": true
+      },
+      "closedResult": {
+       "contract": "Not played",
+       "replay": false,
+       "imp": 0.0,
+       "mp": 6.44,
+       "jury": true
+      },
+      "round": 1,
+      "homeImp": 6.44,
+      "visitingImp": -6.44,
+      "homeMp": 6.44,
+      "visitingMp": -4.44,
+      "crossImp": true,
+      "openNsCross": 5.5,
+      "openEwCross": -5.5,
+      "closedNsCross": 0.0,
+      "closedEwCross": 0.0,
+      "openNs": [
+       178907,
+       178897
+      ],
+      "openEw": [
+       557901,
+       557931
+      ],
+      "status": "NORMAL",
+      "jury": true,
+      "openReplay": true,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "4",
+      "registrations": {
+       "HOME": 941104,
+       "VISITING": 941106
+      },
+      "openResult": {
+       "contract": "4S",
+       "decl": "E",
+       "lead": "HK",
+       "result": 2,
+       "score": -480,
+       "replay": true,
+       "imp": -11.0,
+       "mp": 0.0
+      },
+      "closedResult": {
+       "contract": "4H",
+       "decl": "W",
+       "lead": "CK",
+       "result": -1,
+       "score": 50,
+       "replay": true,
+       "imp": -11.0,
+       "mp": 0.0
+      },
+      "round": 1,
+      "visitingImp": 11.0,
+      "homeMp": 0.0,
+      "visitingMp": 2.0,
+      "crossImp": true,
+      "openNsCross": -11.0,
+      "openEwCross": 11.0,
+      "closedNsCross": 5.5,
+      "closedEwCross": -5.5,
+      "openNs": [
+       940635,
+       940621
+      ],
+      "openEw": [
+       557941,
+       940627
+      ],
+      "closedNs": [
+       940667,
+       940629
+      ],
+      "closedEw": [
+       940655,
+       940677
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954031_1_1/17": [
+     {
+      "calculatedTableId": "3",
+      "registrations": {
+       "HOME": 941101,
+       "VISITING": 941108
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "4",
+      "registrations": {
+       "HOME": 941104,
+       "VISITING": 941106
+      },
+      "openResult": {
+       "contract": "2Dx",
+       "decl": "E",
+       "lead": "D4",
+       "result": -2,
+       "score": 300,
+       "replay": true
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954031_1_1/19": [
+     {
+      "calculatedTableId": "3",
+      "registrations": {
+       "HOME": 941101,
+       "VISITING": 941108
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "4",
+      "registrations": {
+       "HOME": 941104,
+       "VISITING": 941106
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954031_1_1/22": [
+     {
+      "calculatedTableId": "3",
+      "registrations": {
+       "HOME": 941101,
+       "VISITING": 941108
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "4",
+      "registrations": {
+       "HOME": 941104,
+       "VISITING": 941106
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954031_1_1/20": [
+     {
+      "calculatedTableId": "3",
+      "registrations": {
+       "HOME": 941101,
+       "VISITING": 941108
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "4",
+      "registrations": {
+       "HOME": 941104,
+       "VISITING": 941106
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954031_1_1/28": [
+     {
+      "calculatedTableId": "3",
+      "registrations": {
+       "HOME": 941101,
+       "VISITING": 941108
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "4",
+      "registrations": {
+       "HOME": 941104,
+       "VISITING": 941106
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954031_1_1/23": [
+     {
+      "calculatedTableId": "3",
+      "registrations": {
+       "HOME": 941101,
+       "VISITING": 941108
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "4",
+      "registrations": {
+       "HOME": 941104,
+       "VISITING": 941106
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954031_1_1/24": [
+     {
+      "calculatedTableId": "3",
+      "registrations": {
+       "HOME": 941101,
+       "VISITING": 941108
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "4",
+      "registrations": {
+       "HOME": 941104,
+       "VISITING": 941106
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954031_1_1/21": [
+     {
+      "calculatedTableId": "3",
+      "registrations": {
+       "HOME": 941101,
+       "VISITING": 941108
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "4",
+      "registrations": {
+       "HOME": 941104,
+       "VISITING": 941106
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954031_1_1/30": [
+     {
+      "calculatedTableId": "3",
+      "registrations": {
+       "HOME": 941101,
+       "VISITING": 941108
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "4",
+      "registrations": {
+       "HOME": 941104,
+       "VISITING": 941106
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954031_1_1/26": [
+     {
+      "calculatedTableId": "3",
+      "registrations": {
+       "HOME": 941101,
+       "VISITING": 941108
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "4",
+      "registrations": {
+       "HOME": 941104,
+       "VISITING": 941106
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954031_1_1/25": [
+     {
+      "calculatedTableId": "3",
+      "registrations": {
+       "HOME": 941101,
+       "VISITING": 941108
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "4",
+      "registrations": {
+       "HOME": 941104,
+       "VISITING": 941106
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954031_1_1/27": [
+     {
+      "calculatedTableId": "3",
+      "registrations": {
+       "HOME": 941101,
+       "VISITING": 941108
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "4",
+      "registrations": {
+       "HOME": 941104,
+       "VISITING": 941106
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954031_1_1/29": [
+     {
+      "calculatedTableId": "3",
+      "registrations": {
+       "HOME": 941101,
+       "VISITING": 941108
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "4",
+      "registrations": {
+       "HOME": 941104,
+       "VISITING": 941106
+      },
+      "round": 2,
       "crossImp": false,
       "status": "NORMAL",
       "jury": false,
@@ -1406,12 +3348,12 @@
       "round": 1,
       "home": 941101,
       "visiting": 941108,
-      "vpHome": 10.0,
-      "vpVisiting": 10.0,
-      "impHome": 0.0,
-      "impVisiting": 0.0,
-      "mpHome": 10.0,
-      "mpVisiting": 10.0,
+      "vpHome": 14.65,
+      "vpVisiting": 5.35,
+      "impHome": 28.44,
+      "impVisiting": 3.0,
+      "mpHome": 14.65,
+      "mpVisiting": 5.35,
       "impAdjustHome": 0.0,
       "impAdjustVisiting": 0.0,
       "readableImpAdjustHome": "",
@@ -1419,40 +3361,40 @@
       "openTableId": "OP 3",
       "closeTableId": "CL 3",
       "openPlayers": {
-       "SOUTH": 178897,
-       "EAST": 557901,
-       "NORTH": 178907,
-       "WEST": 557931
+       "SOUTH": 179077,
+       "NORTH": 179083,
+       "EAST": 940659,
+       "WEST": 557929
       },
       "closePlayers": {
-       "EAST": 179077,
-       "WEST": 179083,
-       "SOUTH": 940659,
-       "NORTH": 557929
+       "EAST": 178897,
+       "NORTH": 557931,
+       "WEST": 178907,
+       "SOUTH": 557901
       },
-      "based": 2,
+      "based": 15,
       "watchable": true,
-      "openRunning": true,
-      "closeRunning": true,
+      "openRunning": false,
+      "closeRunning": false,
       "openCommentators": "",
       "closedCommentators": "",
       "openOperators": "",
       "closedOperators": "",
       "boardCount": 15,
-      "openPlayed": 2,
-      "closedPlayed": 2
+      "openPlayed": 15,
+      "closedPlayed": 15
      },
      {
       "calcTableId": "4",
       "round": 1,
       "home": 941104,
       "visiting": 941106,
-      "vpHome": 9.11,
-      "vpVisiting": 10.89,
-      "impHome": 0.0,
-      "impVisiting": 4.0,
-      "mpHome": 9.11,
-      "mpVisiting": 10.89,
+      "vpHome": 2.34,
+      "vpVisiting": 17.66,
+      "impHome": 5.0,
+      "impVisiting": 55.0,
+      "mpHome": 2.34,
+      "mpVisiting": 17.66,
       "impAdjustHome": 0.0,
       "impAdjustVisiting": 0.0,
       "readableImpAdjustHome": "",
@@ -1461,17 +3403,101 @@
       "closeTableId": "CL 4",
       "openPlayers": {
        "WEST": 940627,
-       "NORTH": 940635,
        "SOUTH": 940621,
-       "EAST": 557941
+       "EAST": 557941,
+       "NORTH": 940635
       },
       "closePlayers": {
        "WEST": 940677,
        "EAST": 940655,
-       "SOUTH": 940629,
-       "NORTH": 940667
+       "NORTH": 940667,
+       "SOUTH": 940629
       },
-      "based": 2,
+      "based": 16,
+      "watchable": true,
+      "openRunning": false,
+      "closeRunning": false,
+      "openCommentators": "",
+      "closedCommentators": "",
+      "openOperators": "",
+      "closedOperators": "",
+      "boardCount": 15,
+      "openPlayed": 15,
+      "closedPlayed": 15
+     }
+    ],
+    "/tables/usbc_954031_1_1/2": [
+     {
+      "calcTableId": "3",
+      "round": 2,
+      "home": 941101,
+      "visiting": 941108,
+      "vpHome": 14.65,
+      "vpVisiting": 5.35,
+      "impHome": 28.44,
+      "impVisiting": 3.0,
+      "mpHome": 14.65,
+      "mpVisiting": 5.35,
+      "impAdjustHome": 0.0,
+      "impAdjustVisiting": 0.0,
+      "readableImpAdjustHome": "",
+      "readableImpAdjustVisiting": "",
+      "openTableId": "OP 3",
+      "closeTableId": "CL 3",
+      "openPlayers": {
+       "SOUTH": 179077,
+       "NORTH": 179083,
+       "EAST": 940659,
+       "WEST": 557929
+      },
+      "closePlayers": {
+       "EAST": 178897,
+       "NORTH": 557931,
+       "WEST": 178907,
+       "SOUTH": 557901
+      },
+      "based": 15,
+      "watchable": true,
+      "openRunning": true,
+      "closeRunning": true,
+      "openCommentators": "",
+      "closedCommentators": "",
+      "openOperators": "",
+      "closedOperators": "",
+      "boardCount": 15,
+      "openPlayed": 1,
+      "closedPlayed": 1
+     },
+     {
+      "calcTableId": "4",
+      "round": 2,
+      "home": 941104,
+      "visiting": 941106,
+      "vpHome": 2.34,
+      "vpVisiting": 17.66,
+      "impHome": 5.0,
+      "impVisiting": 55.0,
+      "mpHome": 2.34,
+      "mpVisiting": 17.66,
+      "impAdjustHome": 0.0,
+      "impAdjustVisiting": 0.0,
+      "readableImpAdjustHome": "",
+      "readableImpAdjustVisiting": "",
+      "openTableId": "OP 4",
+      "closeTableId": "CL 4",
+      "openPlayers": {
+       "WEST": 940627,
+       "SOUTH": 940621,
+       "EAST": 557941,
+       "NORTH": 940635
+      },
+      "closePlayers": {
+       "WEST": 940677,
+       "EAST": 940655,
+       "NORTH": 940667,
+       "SOUTH": 940629
+      },
+      "based": 16,
       "watchable": true,
       "openRunning": true,
       "closeRunning": true,
@@ -1481,399 +3507,71 @@
       "closedOperators": "",
       "boardCount": 15,
       "openPlayed": 2,
-      "closedPlayed": 2
+      "closedPlayed": 1
      }
     ]
    },
-   "archive": {
-    "/tables/usbc_954031_1_1/1": [
-     {
-      "calcTableId": "3",
-      "round": 1,
-      "home": 941101,
-      "visiting": 941108,
-      "vpHome": 10.0,
-      "vpVisiting": 10.0,
-      "impHome": 0.0,
-      "impVisiting": 0.0,
-      "mpHome": 10.0,
-      "mpVisiting": 10.0,
-      "impAdjustHome": 0.0,
-      "impAdjustVisiting": 0.0,
-      "readableImpAdjustHome": "",
-      "readableImpAdjustVisiting": "",
-      "openTableId": "OP 3",
-      "closeTableId": "CL 3",
-      "openPlayers": {
-       "SOUTH": 178897,
-       "EAST": 557901,
-       "NORTH": 178907,
-       "WEST": 557931
-      },
-      "closePlayers": {
-       "EAST": 179077,
-       "WEST": 179083,
-       "SOUTH": 940659,
-       "NORTH": 557929
-      },
-      "based": 2,
-      "watchable": true,
-      "openRunning": true,
-      "closeRunning": true,
-      "openCommentators": "",
-      "closedCommentators": "",
-      "openOperators": "",
-      "closedOperators": "",
-      "boardCount": 15,
-      "openPlayed": 2,
-      "closedPlayed": 2
-     },
-     {
-      "calcTableId": "4",
-      "round": 1,
-      "home": 941104,
-      "visiting": 941106,
-      "vpHome": 9.11,
-      "vpVisiting": 10.89,
-      "impHome": 0.0,
-      "impVisiting": 4.0,
-      "mpHome": 9.11,
-      "mpVisiting": 10.89,
-      "impAdjustHome": 0.0,
-      "impAdjustVisiting": 0.0,
-      "readableImpAdjustHome": "",
-      "readableImpAdjustVisiting": "",
-      "openTableId": "OP 4",
-      "closeTableId": "CL 4",
-      "openPlayers": {
-       "WEST": 940627,
-       "NORTH": 940635,
-       "SOUTH": 940621,
-       "EAST": 557941
-      },
-      "closePlayers": {
-       "WEST": 940677,
-       "EAST": 940655,
-       "SOUTH": 940629,
-       "NORTH": 940667
-      },
-      "based": 2,
-      "watchable": true,
-      "openRunning": true,
-      "closeRunning": true,
-      "openCommentators": "",
-      "closedCommentators": "",
-      "openOperators": "",
-      "closedOperators": "",
-      "boardCount": 15,
-      "openPlayed": 2,
-      "closedPlayed": 2
-     }
-    ],
-    "/team-frequencies/usbc_954031_1_1/1": [
-     {
-      "calculatedTableId": "3",
-      "registrations": {
-       "HOME": 941101,
-       "VISITING": 941108
-      },
-      "openResult": {
-       "contract": "5C",
-       "decl": "N",
-       "lead": "DK",
-       "result": 1,
-       "score": 420,
-       "replay": true,
-       "imp": 0.0,
-       "mp": 0.0
-      },
-      "closedResult": {
-       "contract": "3N",
-       "decl": "N",
-       "lead": "D7",
-       "result": 1,
-       "score": 430,
-       "replay": true,
-       "imp": 0.0,
-       "mp": 0.0
-      },
-      "round": 1,
-      "homeImp": 0.0,
-      "visitingImp": 0.0,
-      "homeMp": 0.0,
-      "visitingMp": 2.0,
-      "crossImp": true,
-      "openNsCross": 1.0,
-      "openEwCross": -1.0,
-      "closedNsCross": 1.33,
-      "closedEwCross": -1.33,
-      "openNs": [
-       178907,
-       178897
-      ],
-      "openEw": [
-       557901,
-       557931
-      ],
-      "closedNs": [
-       557929,
-       940659
-      ],
-      "closedEw": [
-       179077,
-       179083
-      ],
-      "status": "NORMAL",
-      "jury": false,
-      "openReplay": true,
-      "closedReplay": true
-     },
-     {
-      "calculatedTableId": "4",
-      "registrations": {
-       "HOME": 941104,
-       "VISITING": 941106
-      },
-      "openResult": {
-       "contract": "3Dx",
-       "decl": "E",
-       "lead": "C5",
-       "result": -2,
-       "score": 300,
-       "replay": true,
-       "imp": -4.0,
-       "mp": 0.0
-      },
-      "closedResult": {
-       "contract": "3N",
-       "decl": "N",
-       "lead": "D5",
-       "result": 1,
-       "score": 430,
-       "replay": true,
-       "imp": -4.0,
-       "mp": 0.0
-      },
-      "round": 1,
-      "visitingImp": 4.0,
-      "homeMp": 0.0,
-      "visitingMp": 2.0,
-      "crossImp": true,
-      "openNsCross": -3.67,
-      "openEwCross": 3.67,
-      "closedNsCross": 1.33,
-      "closedEwCross": -1.33,
-      "openNs": [
-       940635,
-       940621
-      ],
-      "openEw": [
-       557941,
-       940627
-      ],
-      "closedNs": [
-       940667,
-       940629
-      ],
-      "closedEw": [
-       940655,
-       940677
-      ],
-      "status": "NORMAL",
-      "jury": false,
-      "openReplay": true,
-      "closedReplay": true
-     }
-    ],
-    "/team-frequencies/usbc_954031_1_1/2": [
-     {
-      "calculatedTableId": "3",
-      "registrations": {
-       "HOME": 941101,
-       "VISITING": 941108
-      },
-      "openResult": {
-       "contract": "4S",
-       "decl": "E",
-       "lead": "HT",
-       "result": 1,
-       "score": -450,
-       "replay": true,
-       "imp": 0.0,
-       "mp": 1.0
-      },
-      "closedResult": {
-       "contract": "4S",
-       "decl": "E",
-       "lead": "HT",
-       "result": 1,
-       "score": -450,
-       "replay": true,
-       "imp": 0.0,
-       "mp": 1.0
-      },
-      "round": 1,
-      "homeImp": 0.0,
-      "visitingImp": 0.0,
-      "homeMp": 1.0,
-      "visitingMp": 1.0,
-      "crossImp": true,
-      "openNsCross": 0.0,
-      "openEwCross": 0.0,
-      "closedNsCross": 0.0,
-      "closedEwCross": 0.0,
-      "openNs": [
-       178907,
-       178897
-      ],
-      "openEw": [
-       557901,
-       557931
-      ],
-      "closedNs": [
-       557929,
-       940659
-      ],
-      "closedEw": [
-       179077,
-       179083
-      ],
-      "status": "NORMAL",
-      "jury": false,
-      "openReplay": true,
-      "closedReplay": true
-     },
-     {
-      "calculatedTableId": "4",
-      "registrations": {
-       "HOME": 941104,
-       "VISITING": 941106
-      },
-      "openResult": {
-       "contract": "4S",
-       "decl": "E",
-       "lead": "S7",
-       "result": 1,
-       "score": -450,
-       "replay": true,
-       "imp": 0.0,
-       "mp": 1.0
-      },
-      "closedResult": {
-       "contract": "4S",
-       "decl": "E",
-       "lead": "S7",
-       "result": 1,
-       "score": -450,
-       "replay": true,
-       "imp": 0.0,
-       "mp": 1.0
-      },
-      "round": 1,
-      "homeImp": 0.0,
-      "visitingImp": 0.0,
-      "homeMp": 1.0,
-      "visitingMp": 1.0,
-      "crossImp": true,
-      "openNsCross": 0.0,
-      "openEwCross": 0.0,
-      "closedNsCross": 0.0,
-      "closedEwCross": 0.0,
-      "openNs": [
-       940635,
-       940621
-      ],
-      "openEw": [
-       557941,
-       940627
-      ],
-      "closedNs": [
-       940667,
-       940629
-      ],
-      "closedEw": [
-       940655,
-       940677
-      ],
-      "status": "NORMAL",
-      "jury": false,
-      "openReplay": true,
-      "closedReplay": true
-     }
-    ],
-    "/team-frequencies/usbc_954031_1_1/3": [
-     {
-      "calculatedTableId": "3",
-      "registrations": {
-       "HOME": 941101,
-       "VISITING": 941108
-      },
-      "round": 1,
-      "crossImp": false,
-      "status": "NORMAL",
-      "jury": false,
-      "openReplay": false,
-      "closedReplay": false
-     },
-     {
-      "calculatedTableId": "4",
-      "registrations": {
-       "HOME": 941104,
-       "VISITING": 941106
-      },
-      "round": 1,
-      "crossImp": false,
-      "status": "NORMAL",
-      "jury": false,
-      "openReplay": false,
-      "closedReplay": false
-     }
-    ],
-    "/team-frequencies/usbc_954031_1_1/4": [
-     {
-      "calculatedTableId": "3",
-      "registrations": {
-       "HOME": 941101,
-       "VISITING": 941108
-      },
-      "round": 1,
-      "crossImp": false,
-      "status": "NORMAL",
-      "jury": false,
-      "openReplay": false,
-      "closedReplay": false
-     },
-     {
-      "calculatedTableId": "4",
-      "registrations": {
-       "HOME": 941104,
-       "VISITING": 941106
-      },
-      "round": 1,
-      "crossImp": false,
-      "status": "NORMAL",
-      "jury": false,
-      "openReplay": false,
-      "closedReplay": false
-     }
-    ]
-   }
+   "archive": {}
   },
   "usbc_954043_1_1": {
    "live": {
-    "/team-frequencies/usbc_954043_1_1/4": [
+    "/team-frequencies/usbc_954043_1_1/2": [
      {
       "calculatedTableId": "5",
       "registrations": {
        "HOME": 940843,
        "VISITING": 940844
       },
+      "openResult": {
+       "contract": "4S",
+       "decl": "E",
+       "lead": "HT",
+       "result": 1,
+       "score": -450,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "closedResult": {
+       "contract": "4S",
+       "decl": "E",
+       "lead": "S7",
+       "result": 1,
+       "score": -450,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
       "round": 1,
-      "crossImp": false,
+      "homeImp": 0.0,
+      "visitingImp": 0.0,
+      "homeMp": 1.0,
+      "visitingMp": 1.0,
+      "crossImp": true,
+      "openNsCross": -0.67,
+      "openEwCross": 0.67,
+      "closedNsCross": -0.67,
+      "closedEwCross": 0.67,
+      "openNs": [
+       940625,
+       557839
+      ],
+      "openEw": [
+       557813,
+       940631
+      ],
+      "closedNs": [
+       557821,
+       940647
+      ],
+      "closedEw": [
+       557875,
+       557861
+      ],
       "status": "NORMAL",
       "jury": false,
-      "openReplay": false,
-      "closedReplay": false
+      "openReplay": true,
+      "closedReplay": true
      },
      {
       "calculatedTableId": "6",
@@ -1881,12 +3579,971 @@
        "HOME": 940842,
        "VISITING": 940845
       },
+      "openResult": {
+       "contract": "3N",
+       "decl": "E",
+       "lead": "HT",
+       "result": 0,
+       "score": -400,
+       "replay": true,
+       "imp": 2.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "4S",
+       "decl": "E",
+       "lead": "HT",
+       "result": 1,
+       "score": -450,
+       "replay": true,
+       "imp": 2.0,
+       "mp": 2.0
+      },
       "round": 1,
-      "crossImp": false,
+      "homeImp": 2.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": true,
+      "openNsCross": 2.0,
+      "openEwCross": -2.0,
+      "closedNsCross": -0.67,
+      "closedEwCross": 0.67,
+      "openNs": [
+       557943,
+       557855
+      ],
+      "openEw": [
+       557889,
+       557893
+      ],
+      "closedNs": [
+       557907,
+       940833
+      ],
+      "closedEw": [
+       557897,
+       557835
+      ],
       "status": "NORMAL",
       "jury": false,
-      "openReplay": false,
-      "closedReplay": false
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954043_1_1/10": [
+     {
+      "calculatedTableId": "5",
+      "registrations": {
+       "HOME": 940843,
+       "VISITING": 940844
+      },
+      "openResult": {
+       "contract": "4H",
+       "decl": "N",
+       "lead": "C4",
+       "result": 1,
+       "score": 650,
+       "replay": true,
+       "imp": 1.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "4H",
+       "decl": "N",
+       "lead": "C4",
+       "result": 0,
+       "score": 620,
+       "replay": true,
+       "imp": 1.0,
+       "mp": 2.0
+      },
+      "round": 1,
+      "homeImp": 1.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": true,
+      "openNsCross": 3.67,
+      "openEwCross": -3.67,
+      "closedNsCross": 2.33,
+      "closedEwCross": -2.33,
+      "openNs": [
+       940625,
+       557839
+      ],
+      "openEw": [
+       557813,
+       940631
+      ],
+      "closedNs": [
+       557821,
+       940647
+      ],
+      "closedEw": [
+       557875,
+       557861
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "6",
+      "registrations": {
+       "HOME": 940842,
+       "VISITING": 940845
+      },
+      "openResult": {
+       "contract": "3H",
+       "decl": "S",
+       "lead": "DQ",
+       "result": 2,
+       "score": 200,
+       "replay": true,
+       "imp": -10.0,
+       "mp": 0.0
+      },
+      "closedResult": {
+       "contract": "4H",
+       "decl": "N",
+       "lead": "C4",
+       "result": 1,
+       "score": 650,
+       "replay": true,
+       "imp": -10.0,
+       "mp": 0.0
+      },
+      "round": 1,
+      "visitingImp": 10.0,
+      "homeMp": 0.0,
+      "visitingMp": 2.0,
+      "crossImp": true,
+      "openNsCross": -9.67,
+      "openEwCross": 9.67,
+      "closedNsCross": 3.67,
+      "closedEwCross": -3.67,
+      "openNs": [
+       557943,
+       557855
+      ],
+      "openEw": [
+       557889,
+       557893
+      ],
+      "closedNs": [
+       557907,
+       940833
+      ],
+      "closedEw": [
+       557897,
+       557835
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954043_1_1/8": [
+     {
+      "calculatedTableId": "5",
+      "registrations": {
+       "HOME": 940843,
+       "VISITING": 940844
+      },
+      "openResult": {
+       "contract": "3D",
+       "decl": "N",
+       "lead": "HA",
+       "result": 0,
+       "score": 110,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "closedResult": {
+       "contract": "3C",
+       "decl": "S",
+       "lead": "SA",
+       "result": 0,
+       "score": 110,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "round": 1,
+      "homeImp": 0.0,
+      "visitingImp": 0.0,
+      "homeMp": 1.0,
+      "visitingMp": 1.0,
+      "crossImp": true,
+      "openNsCross": -3.33,
+      "openEwCross": 3.33,
+      "closedNsCross": -3.33,
+      "closedEwCross": 3.33,
+      "openNs": [
+       940625,
+       557839
+      ],
+      "openEw": [
+       557813,
+       940631
+      ],
+      "closedNs": [
+       557821,
+       940647
+      ],
+      "closedEw": [
+       557875,
+       557861
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "6",
+      "registrations": {
+       "HOME": 940842,
+       "VISITING": 940845
+      },
+      "openResult": {
+       "contract": "3D",
+       "decl": "N",
+       "lead": "SJ",
+       "result": 1,
+       "score": 130,
+       "replay": true,
+       "imp": -9.0,
+       "mp": 0.0
+      },
+      "closedResult": {
+       "contract": "3Sx",
+       "decl": "E",
+       "lead": "D9",
+       "result": -3,
+       "score": 500,
+       "replay": true,
+       "imp": -9.0,
+       "mp": 0.0
+      },
+      "round": 1,
+      "visitingImp": 9.0,
+      "homeMp": 0.0,
+      "visitingMp": 2.0,
+      "crossImp": true,
+      "openNsCross": -2.33,
+      "openEwCross": 2.33,
+      "closedNsCross": 9.0,
+      "closedEwCross": -9.0,
+      "openNs": [
+       557943,
+       557855
+      ],
+      "openEw": [
+       557889,
+       557893
+      ],
+      "closedNs": [
+       557907,
+       940833
+      ],
+      "closedEw": [
+       557897,
+       557835
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954043_1_1/3": [
+     {
+      "calculatedTableId": "5",
+      "registrations": {
+       "HOME": 940843,
+       "VISITING": 940844
+      },
+      "openResult": {
+       "contract": "4S",
+       "decl": "S",
+       "lead": "D2",
+       "result": -1,
+       "score": -50,
+       "replay": true,
+       "imp": 2.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "4D",
+       "decl": "S",
+       "lead": "CA",
+       "result": -2,
+       "score": -100,
+       "replay": true,
+       "imp": 2.0,
+       "mp": 2.0
+      },
+      "round": 1,
+      "homeImp": 2.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": true,
+      "openNsCross": -2.67,
+      "openEwCross": 2.67,
+      "closedNsCross": -5.0,
+      "closedEwCross": 5.0,
+      "openNs": [
+       940625,
+       557839
+      ],
+      "openEw": [
+       557813,
+       940631
+      ],
+      "closedNs": [
+       557821,
+       940647
+      ],
+      "closedEw": [
+       557875,
+       557861
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "6",
+      "registrations": {
+       "HOME": 940842,
+       "VISITING": 940845
+      },
+      "openResult": {
+       "contract": "4H",
+       "decl": "S",
+       "lead": "D2",
+       "result": 0,
+       "score": 420,
+       "replay": true,
+       "imp": 10.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "4H",
+       "decl": "S",
+       "lead": "D2",
+       "result": -1,
+       "score": -50,
+       "replay": true,
+       "imp": 10.0,
+       "mp": 2.0
+      },
+      "round": 1,
+      "homeImp": 10.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": true,
+      "openNsCross": 10.33,
+      "openEwCross": -10.33,
+      "closedNsCross": -2.67,
+      "closedEwCross": 2.67,
+      "openNs": [
+       557943,
+       557855
+      ],
+      "openEw": [
+       557889,
+       557893
+      ],
+      "closedNs": [
+       557907,
+       940833
+      ],
+      "closedEw": [
+       557897,
+       557835
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954043_1_1/5": [
+     {
+      "calculatedTableId": "5",
+      "registrations": {
+       "HOME": 940843,
+       "VISITING": 940844
+      },
+      "openResult": {
+       "contract": "2H",
+       "decl": "E",
+       "lead": "DK",
+       "result": 0,
+       "score": -110,
+       "replay": true,
+       "imp": 1.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "2H",
+       "decl": "E",
+       "lead": "DQ",
+       "result": 1,
+       "score": -140,
+       "replay": true,
+       "imp": 1.0,
+       "mp": 2.0
+      },
+      "round": 1,
+      "homeImp": 1.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": true,
+      "openNsCross": -1.0,
+      "openEwCross": 1.0,
+      "closedNsCross": -2.33,
+      "closedEwCross": 2.33,
+      "openNs": [
+       940625,
+       557839
+      ],
+      "openEw": [
+       557813,
+       940631
+      ],
+      "closedNs": [
+       557821,
+       940647
+      ],
+      "closedEw": [
+       557875,
+       557861
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "6",
+      "registrations": {
+       "HOME": 940842,
+       "VISITING": 940845
+      },
+      "openResult": {
+       "contract": "1N",
+       "decl": "E",
+       "lead": "S2",
+       "result": 1,
+       "score": -120,
+       "replay": true,
+       "imp": -5.0,
+       "mp": 0.0
+      },
+      "closedResult": {
+       "contract": "2H",
+       "decl": "E",
+       "lead": "DK",
+       "result": -1,
+       "score": 50,
+       "replay": true,
+       "imp": -5.0,
+       "mp": 0.0
+      },
+      "round": 1,
+      "visitingImp": 5.0,
+      "homeMp": 0.0,
+      "visitingMp": 2.0,
+      "crossImp": true,
+      "openNsCross": -1.33,
+      "openEwCross": 1.33,
+      "closedNsCross": 4.67,
+      "closedEwCross": -4.67,
+      "openNs": [
+       557943,
+       557855
+      ],
+      "openEw": [
+       557889,
+       557893
+      ],
+      "closedNs": [
+       557907,
+       940833
+      ],
+      "closedEw": [
+       557897,
+       557835
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954043_1_1/11": [
+     {
+      "calculatedTableId": "5",
+      "registrations": {
+       "HOME": 940843,
+       "VISITING": 940844
+      },
+      "openResult": {
+       "contract": "3N",
+       "decl": "S",
+       "lead": "H3",
+       "result": 1,
+       "score": 430,
+       "replay": true,
+       "imp": 10.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "3N",
+       "decl": "N",
+       "lead": "D3",
+       "result": -1,
+       "score": -50,
+       "replay": true,
+       "imp": 10.0,
+       "mp": 2.0
+      },
+      "round": 1,
+      "homeImp": 10.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": true,
+      "openNsCross": 7.0,
+      "openEwCross": -7.0,
+      "closedNsCross": -6.0,
+      "closedEwCross": 6.0,
+      "openNs": [
+       940625,
+       557839
+      ],
+      "openEw": [
+       557813,
+       940631
+      ],
+      "closedNs": [
+       557821,
+       940647
+      ],
+      "closedEw": [
+       557875,
+       557861
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "6",
+      "registrations": {
+       "HOME": 940842,
+       "VISITING": 940845
+      },
+      "openResult": {
+       "contract": "3N",
+       "decl": "N",
+       "lead": "C4",
+       "result": -2,
+       "score": -100,
+       "replay": true,
+       "imp": -11.0,
+       "mp": 0.0
+      },
+      "closedResult": {
+       "contract": "3N",
+       "decl": "N",
+       "lead": "C4",
+       "result": 1,
+       "score": 430,
+       "replay": true,
+       "imp": -11.0,
+       "mp": 0.0
+      },
+      "round": 1,
+      "visitingImp": 11.0,
+      "homeMp": 0.0,
+      "visitingMp": 2.0,
+      "crossImp": true,
+      "openNsCross": -8.0,
+      "openEwCross": 8.0,
+      "closedNsCross": 7.0,
+      "closedEwCross": -7.0,
+      "openNs": [
+       557943,
+       557855
+      ],
+      "openEw": [
+       557889,
+       557893
+      ],
+      "closedNs": [
+       557907,
+       940833
+      ],
+      "closedEw": [
+       557897,
+       557835
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954043_1_1/9": [
+     {
+      "calculatedTableId": "5",
+      "registrations": {
+       "HOME": 940843,
+       "VISITING": 940844
+      },
+      "openResult": {
+       "contract": "4H",
+       "decl": "S",
+       "lead": "DQ",
+       "result": -1,
+       "score": -50,
+       "replay": true,
+       "imp": -10.0,
+       "mp": 0.0
+      },
+      "closedResult": {
+       "contract": "4H",
+       "decl": "S",
+       "lead": "DQ",
+       "result": 0,
+       "score": 420,
+       "replay": true,
+       "imp": -10.0,
+       "mp": 0.0
+      },
+      "round": 1,
+      "visitingImp": 10.0,
+      "homeMp": 0.0,
+      "visitingMp": 2.0,
+      "crossImp": true,
+      "openNsCross": -3.33,
+      "openEwCross": 3.33,
+      "closedNsCross": 10.0,
+      "closedEwCross": -10.0,
+      "openNs": [
+       940625,
+       557839
+      ],
+      "openEw": [
+       557813,
+       940631
+      ],
+      "closedNs": [
+       557821,
+       940647
+      ],
+      "closedEw": [
+       557875,
+       557861
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "6",
+      "registrations": {
+       "HOME": 940842,
+       "VISITING": 940845
+      },
+      "openResult": {
+       "contract": "4H",
+       "decl": "S",
+       "lead": "C8",
+       "result": -1,
+       "score": -50,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "closedResult": {
+       "contract": "4H",
+       "decl": "S",
+       "lead": "C8",
+       "result": -1,
+       "score": -50,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "round": 1,
+      "homeImp": 0.0,
+      "visitingImp": 0.0,
+      "homeMp": 1.0,
+      "visitingMp": 1.0,
+      "crossImp": true,
+      "openNsCross": -3.33,
+      "openEwCross": 3.33,
+      "closedNsCross": -3.33,
+      "closedEwCross": 3.33,
+      "openNs": [
+       557943,
+       557855
+      ],
+      "openEw": [
+       557889,
+       557893
+      ],
+      "closedNs": [
+       557907,
+       940833
+      ],
+      "closedEw": [
+       557897,
+       557835
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954043_1_1/6": [
+     {
+      "calculatedTableId": "5",
+      "registrations": {
+       "HOME": 940843,
+       "VISITING": 940844
+      },
+      "openResult": {
+       "contract": "2S",
+       "decl": "W",
+       "lead": "CQ",
+       "result": 1,
+       "score": -140,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "closedResult": {
+       "contract": "2S",
+       "decl": "W",
+       "lead": "DQ",
+       "result": 1,
+       "score": -140,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "round": 1,
+      "homeImp": 0.0,
+      "visitingImp": 0.0,
+      "homeMp": 1.0,
+      "visitingMp": 1.0,
+      "crossImp": true,
+      "openNsCross": -2.0,
+      "openEwCross": 2.0,
+      "closedNsCross": -2.0,
+      "closedEwCross": 2.0,
+      "openNs": [
+       940625,
+       557839
+      ],
+      "openEw": [
+       557813,
+       940631
+      ],
+      "closedNs": [
+       557821,
+       940647
+      ],
+      "closedEw": [
+       557875,
+       557861
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "6",
+      "registrations": {
+       "HOME": 940842,
+       "VISITING": 940845
+      },
+      "openResult": {
+       "contract": "2S",
+       "decl": "W",
+       "lead": "DQ",
+       "result": 1,
+       "score": -140,
+       "replay": true,
+       "imp": -6.0,
+       "mp": 0.0
+      },
+      "closedResult": {
+       "contract": "3D",
+       "decl": "S",
+       "lead": "SQ",
+       "result": 0,
+       "score": 110,
+       "replay": true,
+       "imp": -6.0,
+       "mp": 0.0
+      },
+      "round": 1,
+      "visitingImp": 6.0,
+      "homeMp": 0.0,
+      "visitingMp": 2.0,
+      "crossImp": true,
+      "openNsCross": -2.0,
+      "openEwCross": 2.0,
+      "closedNsCross": 6.0,
+      "closedEwCross": -6.0,
+      "openNs": [
+       557943,
+       557855
+      ],
+      "openEw": [
+       557889,
+       557893
+      ],
+      "closedNs": [
+       557907,
+       940833
+      ],
+      "closedEw": [
+       557897,
+       557835
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954043_1_1/7": [
+     {
+      "calculatedTableId": "5",
+      "registrations": {
+       "HOME": 940843,
+       "VISITING": 940844
+      },
+      "openResult": {
+       "contract": "3N",
+       "decl": "S",
+       "lead": "ST",
+       "result": 2,
+       "score": 660,
+       "replay": true,
+       "imp": 1.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "3N",
+       "decl": "N",
+       "lead": "D6",
+       "result": 1,
+       "score": 630,
+       "replay": true,
+       "imp": 1.0,
+       "mp": 2.0
+      },
+      "round": 1,
+      "homeImp": 1.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": true,
+      "openNsCross": 0.33,
+      "openEwCross": -0.33,
+      "closedNsCross": -1.0,
+      "closedEwCross": 1.0,
+      "openNs": [
+       940625,
+       557839
+      ],
+      "openEw": [
+       557813,
+       940631
+      ],
+      "closedNs": [
+       557821,
+       940647
+      ],
+      "closedEw": [
+       557875,
+       557861
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "6",
+      "registrations": {
+       "HOME": 940842,
+       "VISITING": 940845
+      },
+      "openResult": {
+       "contract": "3N",
+       "decl": "N",
+       "lead": "S8",
+       "result": 2,
+       "score": 660,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "closedResult": {
+       "contract": "3N",
+       "decl": "N",
+       "lead": "S6",
+       "result": 2,
+       "score": 660,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "round": 1,
+      "homeImp": 0.0,
+      "visitingImp": 0.0,
+      "homeMp": 1.0,
+      "visitingMp": 1.0,
+      "crossImp": true,
+      "openNsCross": 0.33,
+      "openEwCross": -0.33,
+      "closedNsCross": 0.33,
+      "closedEwCross": -0.33,
+      "openNs": [
+       557943,
+       557855
+      ],
+      "openEw": [
+       557889,
+       557893
+      ],
+      "closedNs": [
+       557907,
+       940833
+      ],
+      "closedEw": [
+       557897,
+       557835
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
      }
     ],
     "/team-frequencies/usbc_954043_1_1/1": [
@@ -2003,7 +4660,235 @@
       "closedReplay": true
      }
     ],
-    "/team-frequencies/usbc_954043_1_1/2": [
+    "/team-frequencies/usbc_954043_1_1/4": [
+     {
+      "calculatedTableId": "5",
+      "registrations": {
+       "HOME": 940843,
+       "VISITING": 940844
+      },
+      "openResult": {
+       "contract": "2N",
+       "decl": "S",
+       "lead": "S9",
+       "result": 1,
+       "score": 150,
+       "replay": true,
+       "imp": 8.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "2N",
+       "decl": "S",
+       "lead": "S9",
+       "result": -2,
+       "score": -200,
+       "replay": true,
+       "imp": 8.0,
+       "mp": 2.0
+      },
+      "round": 1,
+      "homeImp": 8.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": true,
+      "openNsCross": 9.67,
+      "openEwCross": -9.67,
+      "closedNsCross": 0.0,
+      "closedEwCross": 0.0,
+      "openNs": [
+       940625,
+       557839
+      ],
+      "openEw": [
+       557813,
+       940631
+      ],
+      "closedNs": [
+       557821,
+       940647
+      ],
+      "closedEw": [
+       557875,
+       557861
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "6",
+      "registrations": {
+       "HOME": 940842,
+       "VISITING": 940845
+      },
+      "openResult": {
+       "contract": "3N",
+       "decl": "S",
+       "lead": "C7",
+       "result": -4,
+       "score": -400,
+       "replay": true,
+       "imp": -3.0,
+       "mp": 0.0
+      },
+      "closedResult": {
+       "contract": "3N",
+       "decl": "S",
+       "lead": "S9",
+       "result": -3,
+       "score": -300,
+       "replay": true,
+       "imp": -3.0,
+       "mp": 0.0
+      },
+      "round": 1,
+      "visitingImp": 3.0,
+      "homeMp": 0.0,
+      "visitingMp": 2.0,
+      "crossImp": true,
+      "openNsCross": -6.33,
+      "openEwCross": 6.33,
+      "closedNsCross": -3.33,
+      "closedEwCross": 3.33,
+      "openNs": [
+       557943,
+       557855
+      ],
+      "openEw": [
+       557889,
+       557893
+      ],
+      "closedNs": [
+       557907,
+       940833
+      ],
+      "closedEw": [
+       557897,
+       557835
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954043_1_1/12": [
+     {
+      "calculatedTableId": "5",
+      "registrations": {
+       "HOME": 940843,
+       "VISITING": 940844
+      },
+      "openResult": {
+       "contract": "4H",
+       "decl": "W",
+       "lead": "S5",
+       "result": 0,
+       "score": -420,
+       "replay": true,
+       "imp": 1.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "4H",
+       "decl": "W",
+       "lead": "H4",
+       "result": 1,
+       "score": -450,
+       "replay": true,
+       "imp": 1.0,
+       "mp": 2.0
+      },
+      "round": 1,
+      "homeImp": 1.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": true,
+      "openNsCross": -7.67,
+      "openEwCross": 7.67,
+      "closedNsCross": -8.67,
+      "closedEwCross": 8.67,
+      "openNs": [
+       940625,
+       557839
+      ],
+      "openEw": [
+       557813,
+       940631
+      ],
+      "closedNs": [
+       557821,
+       940647
+      ],
+      "closedEw": [
+       557875,
+       557861
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "6",
+      "registrations": {
+       "HOME": 940842,
+       "VISITING": 940845
+      },
+      "openResult": {
+       "contract": "6Nx",
+       "decl": "E",
+       "lead": "D3",
+       "result": -3,
+       "score": 500,
+       "replay": true,
+       "imp": 10.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "4H",
+       "decl": "W",
+       "lead": "D6",
+       "result": -1,
+       "score": 50,
+       "replay": true,
+       "imp": 10.0,
+       "mp": 2.0
+      },
+      "round": 1,
+      "homeImp": 10.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": true,
+      "openNsCross": 12.67,
+      "openEwCross": -12.67,
+      "closedNsCross": 3.67,
+      "closedEwCross": -3.67,
+      "openNs": [
+       557943,
+       557855
+      ],
+      "openEw": [
+       557889,
+       557893
+      ],
+      "closedNs": [
+       557907,
+       940833
+      ],
+      "closedEw": [
+       557897,
+       557835
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954043_1_1/16": [
      {
       "calculatedTableId": "5",
       "registrations": {
@@ -2013,19 +4898,426 @@
       "openResult": {
        "contract": "4S",
        "decl": "E",
-       "lead": "HT",
+       "lead": "CJ",
+       "result": 0,
+       "score": -620,
+       "replay": true,
+       "imp": 1.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "4S",
+       "decl": "E",
+       "lead": "S4",
        "result": 1,
-       "score": -450,
+       "score": -650,
+       "replay": true,
+       "imp": 1.0,
+       "mp": 2.0
+      },
+      "round": 2,
+      "homeImp": 1.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": true,
+      "openNsCross": -3.0,
+      "openEwCross": 3.0,
+      "closedNsCross": -4.33,
+      "closedEwCross": 4.33,
+      "openNs": [
+       437104,
+       557887
+      ],
+      "openEw": [
+       557813,
+       940631
+      ],
+      "closedNs": [
+       557821,
+       940647
+      ],
+      "closedEw": [
+       557875,
+       557861
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "6",
+      "registrations": {
+       "HOME": 940842,
+       "VISITING": 940845
+      },
+      "openResult": {
+       "contract": "3S",
+       "decl": "E",
+       "lead": "CJ",
+       "result": 0,
+       "score": -140,
+       "replay": true,
+       "imp": 10.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "4S",
+       "decl": "E",
+       "lead": "CJ",
+       "result": 0,
+       "score": -620,
+       "replay": true,
+       "imp": 10.0,
+       "mp": 2.0
+      },
+      "round": 2,
+      "homeImp": 10.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": true,
+      "openNsCross": 10.33,
+      "openEwCross": -10.33,
+      "closedNsCross": -3.0,
+      "closedEwCross": 3.0,
+      "openNs": [
+       557897,
+       557835
+      ],
+      "openEw": [
+       557889,
+       557893
+      ],
+      "closedNs": [
+       557907,
+       940833
+      ],
+      "closedEw": [
+       557943,
+       557855
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954043_1_1/18": [
+     {
+      "calculatedTableId": "5",
+      "registrations": {
+       "HOME": 940843,
+       "VISITING": 940844
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "6",
+      "registrations": {
+       "HOME": 940842,
+       "VISITING": 940845
+      },
+      "openResult": {
+       "contract": "3Sx",
+       "decl": "S",
+       "lead": "DA",
+       "result": 0,
+       "score": 730,
+       "replay": true
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954043_1_1/20": [
+     {
+      "calculatedTableId": "5",
+      "registrations": {
+       "HOME": 940843,
+       "VISITING": 940844
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "6",
+      "registrations": {
+       "HOME": 940842,
+       "VISITING": 940845
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954043_1_1/13": [
+     {
+      "calculatedTableId": "5",
+      "registrations": {
+       "HOME": 940843,
+       "VISITING": 940844
+      },
+      "openResult": {
+       "contract": "5D",
+       "decl": "N",
+       "lead": "H2",
+       "result": -2,
+       "score": -200,
+       "replay": true,
+       "imp": -9.0,
+       "mp": 0.0
+      },
+      "closedResult": {
+       "contract": "4Hx",
+       "decl": "W",
+       "lead": "D8",
+       "result": -1,
+       "score": 200,
+       "replay": true,
+       "imp": -9.0,
+       "mp": 0.0
+      },
+      "round": 1,
+      "visitingImp": 9.0,
+      "homeMp": 0.0,
+      "visitingMp": 2.0,
+      "crossImp": true,
+      "openNsCross": -4.67,
+      "openEwCross": 4.67,
+      "closedNsCross": 8.0,
+      "closedEwCross": -8.0,
+      "openNs": [
+       940625,
+       557839
+      ],
+      "openEw": [
+       557813,
+       940631
+      ],
+      "closedNs": [
+       557821,
+       940647
+      ],
+      "closedEw": [
+       557875,
+       557861
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "6",
+      "registrations": {
+       "HOME": 940842,
+       "VISITING": 940845
+      },
+      "openResult": {
+       "contract": "3H",
+       "decl": "E",
+       "lead": "SJ",
+       "result": 0,
+       "score": -140,
+       "replay": true,
+       "imp": -1.0,
+       "mp": 0.0
+      },
+      "closedResult": {
+       "contract": "4D",
+       "decl": "S",
+       "lead": "C7",
+       "result": -1,
+       "score": -100,
+       "replay": true,
+       "imp": -1.0,
+       "mp": 0.0
+      },
+      "round": 1,
+      "visitingImp": 1.0,
+      "homeMp": 0.0,
+      "visitingMp": 2.0,
+      "crossImp": true,
+      "openNsCross": -2.33,
+      "openEwCross": 2.33,
+      "closedNsCross": -1.0,
+      "closedEwCross": 1.0,
+      "openNs": [
+       557943,
+       557855
+      ],
+      "openEw": [
+       557889,
+       557893
+      ],
+      "closedNs": [
+       557907,
+       940833
+      ],
+      "closedEw": [
+       557897,
+       557835
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954043_1_1/28": [
+     {
+      "calculatedTableId": "5",
+      "registrations": {
+       "HOME": 940843,
+       "VISITING": 940844
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "6",
+      "registrations": {
+       "HOME": 940842,
+       "VISITING": 940845
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954043_1_1/24": [
+     {
+      "calculatedTableId": "5",
+      "registrations": {
+       "HOME": 940843,
+       "VISITING": 940844
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "6",
+      "registrations": {
+       "HOME": 940842,
+       "VISITING": 940845
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954043_1_1/17": [
+     {
+      "calculatedTableId": "5",
+      "registrations": {
+       "HOME": 940843,
+       "VISITING": 940844
+      },
+      "openResult": {
+       "contract": "4S",
+       "decl": "S",
+       "lead": "C2",
+       "result": -2,
+       "score": -100,
+       "replay": true
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "6",
+      "registrations": {
+       "HOME": 940842,
+       "VISITING": 940845
+      },
+      "openResult": {
+       "contract": "2Dx",
+       "decl": "E",
+       "lead": "H5",
+       "result": -4,
+       "score": 800,
+       "replay": true,
+       "imp": 11.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "2Dx",
+       "decl": "E",
+       "lead": "H5",
+       "result": -2,
+       "score": 300,
+       "replay": true,
+       "imp": 11.0,
+       "mp": 2.0
+      },
+      "round": 2,
+      "homeImp": 11.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954043_1_1/14": [
+     {
+      "calculatedTableId": "5",
+      "registrations": {
+       "HOME": 940843,
+       "VISITING": 940844
+      },
+      "openResult": {
+       "contract": "4N",
+       "decl": "E",
+       "lead": "HJ",
+       "result": 2,
+       "score": -490,
        "replay": true,
        "imp": 0.0,
        "mp": 1.0
       },
       "closedResult": {
-       "contract": "4S",
+       "contract": "3N",
        "decl": "E",
-       "lead": "S7",
-       "result": 1,
-       "score": -450,
+       "lead": "HJ",
+       "result": 3,
+       "score": -490,
        "replay": true,
        "imp": 0.0,
        "mp": 1.0
@@ -2036,10 +5328,10 @@
       "homeMp": 1.0,
       "visitingMp": 1.0,
       "crossImp": true,
-      "openNsCross": -0.67,
-      "openEwCross": 0.67,
-      "closedNsCross": -0.67,
-      "closedEwCross": 0.67,
+      "openNsCross": -1.33,
+      "openEwCross": 1.33,
+      "closedNsCross": -1.33,
+      "closedEwCross": 1.33,
       "openNs": [
        940625,
        557839
@@ -2070,32 +5362,33 @@
       "openResult": {
        "contract": "3N",
        "decl": "E",
-       "lead": "HT",
-       "result": 0,
-       "score": -400,
+       "lead": "D5",
+       "result": 1,
+       "score": -430,
        "replay": true,
-       "imp": 2.0,
-       "mp": 2.0
+       "imp": 0.0,
+       "mp": 1.0
       },
       "closedResult": {
-       "contract": "4S",
-       "decl": "E",
-       "lead": "HT",
+       "contract": "3N",
+       "decl": "W",
+       "lead": "C6",
        "result": 1,
-       "score": -450,
+       "score": -430,
        "replay": true,
-       "imp": 2.0,
-       "mp": 2.0
+       "imp": 0.0,
+       "mp": 1.0
       },
       "round": 1,
-      "homeImp": 2.0,
-      "homeMp": 2.0,
-      "visitingMp": 0.0,
+      "homeImp": 0.0,
+      "visitingImp": 0.0,
+      "homeMp": 1.0,
+      "visitingMp": 1.0,
       "crossImp": true,
-      "openNsCross": 2.0,
-      "openEwCross": -2.0,
-      "closedNsCross": -0.67,
-      "closedEwCross": 0.67,
+      "openNsCross": 1.33,
+      "openEwCross": -1.33,
+      "closedNsCross": 1.33,
+      "closedEwCross": -1.33,
       "openNs": [
        557943,
        557855
@@ -2118,26 +5411,117 @@
       "closedReplay": true
      }
     ],
-    "/team-frequencies/usbc_954043_1_1/3": [
+    "/team-frequencies/usbc_954043_1_1/22": [
      {
       "calculatedTableId": "5",
       "registrations": {
        "HOME": 940843,
        "VISITING": 940844
       },
-      "closedResult": {
-       "contract": "4D",
-       "decl": "S",
-       "lead": "CA",
-       "result": -2,
-       "score": -100,
-       "replay": true
-      },
-      "round": 1,
+      "round": 2,
       "crossImp": false,
       "status": "NORMAL",
       "jury": false,
       "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "6",
+      "registrations": {
+       "HOME": 940842,
+       "VISITING": 940845
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954043_1_1/21": [
+     {
+      "calculatedTableId": "5",
+      "registrations": {
+       "HOME": 940843,
+       "VISITING": 940844
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "6",
+      "registrations": {
+       "HOME": 940842,
+       "VISITING": 940845
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954043_1_1/15": [
+     {
+      "calculatedTableId": "5",
+      "registrations": {
+       "HOME": 940843,
+       "VISITING": 940844
+      },
+      "openResult": {
+       "contract": "2N",
+       "decl": "N",
+       "lead": "SK",
+       "result": -3,
+       "score": -300,
+       "replay": true,
+       "imp": 3.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "4S",
+       "decl": "E",
+       "lead": "S7",
+       "result": 0,
+       "score": -420,
+       "replay": true,
+       "imp": 3.0,
+       "mp": 2.0
+      },
+      "round": 1,
+      "homeImp": 3.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": true,
+      "openNsCross": 3.67,
+      "openEwCross": -3.67,
+      "closedNsCross": -0.33,
+      "closedEwCross": 0.33,
+      "openNs": [
+       940625,
+       557839
+      ],
+      "openEw": [
+       557813,
+       940631
+      ],
+      "closedNs": [
+       557821,
+       940647
+      ],
+      "closedEw": [
+       557875,
+       557861
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
       "closedReplay": true
      },
      {
@@ -2147,48 +5531,264 @@
        "VISITING": 940845
       },
       "openResult": {
-       "contract": "4H",
-       "decl": "S",
-       "lead": "D2",
+       "contract": "4S",
+       "decl": "E",
+       "lead": "CT",
        "result": 0,
-       "score": 420,
+       "score": -420,
        "replay": true,
-       "imp": 10.0,
+       "imp": 2.0,
        "mp": 2.0
       },
       "closedResult": {
-       "contract": "4H",
-       "decl": "S",
-       "lead": "D2",
-       "result": -1,
-       "score": -50,
+       "contract": "4Cx",
+       "decl": "N",
+       "lead": "SK",
+       "result": -2,
+       "score": -500,
        "replay": true,
-       "imp": 10.0,
+       "imp": 2.0,
        "mp": 2.0
       },
       "round": 1,
-      "homeImp": 10.0,
+      "homeImp": 2.0,
       "homeMp": 2.0,
       "visitingMp": 0.0,
-      "crossImp": false,
+      "crossImp": true,
+      "openNsCross": -0.33,
+      "openEwCross": 0.33,
+      "closedNsCross": -3.0,
+      "closedEwCross": 3.0,
+      "openNs": [
+       557943,
+       557855
+      ],
+      "openEw": [
+       557889,
+       557893
+      ],
+      "closedNs": [
+       557907,
+       940833
+      ],
+      "closedEw": [
+       557897,
+       557835
+      ],
       "status": "NORMAL",
       "jury": false,
       "openReplay": true,
       "closedReplay": true
      }
     ],
-    "/tables/usbc_954043_1_1/1": [
+    "/team-frequencies/usbc_954043_1_1/26": [
+     {
+      "calculatedTableId": "5",
+      "registrations": {
+       "HOME": 940843,
+       "VISITING": 940844
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "6",
+      "registrations": {
+       "HOME": 940842,
+       "VISITING": 940845
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954043_1_1/25": [
+     {
+      "calculatedTableId": "5",
+      "registrations": {
+       "HOME": 940843,
+       "VISITING": 940844
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "6",
+      "registrations": {
+       "HOME": 940842,
+       "VISITING": 940845
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954043_1_1/19": [
+     {
+      "calculatedTableId": "5",
+      "registrations": {
+       "HOME": 940843,
+       "VISITING": 940844
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "6",
+      "registrations": {
+       "HOME": 940842,
+       "VISITING": 940845
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954043_1_1/23": [
+     {
+      "calculatedTableId": "5",
+      "registrations": {
+       "HOME": 940843,
+       "VISITING": 940844
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "6",
+      "registrations": {
+       "HOME": 940842,
+       "VISITING": 940845
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954043_1_1/29": [
+     {
+      "calculatedTableId": "5",
+      "registrations": {
+       "HOME": 940843,
+       "VISITING": 940844
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "6",
+      "registrations": {
+       "HOME": 940842,
+       "VISITING": 940845
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954043_1_1/27": [
+     {
+      "calculatedTableId": "5",
+      "registrations": {
+       "HOME": 940843,
+       "VISITING": 940844
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "6",
+      "registrations": {
+       "HOME": 940842,
+       "VISITING": 940845
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954043_1_1/30": [
+     {
+      "calculatedTableId": "5",
+      "registrations": {
+       "HOME": 940843,
+       "VISITING": 940844
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "6",
+      "registrations": {
+       "HOME": 940842,
+       "VISITING": 940845
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/tables/usbc_954043_1_1/2": [
      {
       "calcTableId": "5",
-      "round": 1,
+      "round": 2,
       "home": 940843,
       "visiting": 940844,
-      "vpHome": 9.55,
-      "vpVisiting": 10.45,
-      "impHome": 0.0,
-      "impVisiting": 2.0,
-      "mpHome": 9.55,
-      "mpVisiting": 10.45,
+      "vpHome": 11.52,
+      "vpVisiting": 8.48,
+      "impHome": 28.0,
+      "impVisiting": 21.0,
+      "mpHome": 11.52,
+      "mpVisiting": 8.48,
       "impAdjustHome": 0.0,
       "impAdjustVisiting": 0.0,
       "readableImpAdjustHome": "",
@@ -2196,18 +5796,18 @@
       "openTableId": "OP 5",
       "closeTableId": "CL 5",
       "openPlayers": {
-       "NORTH": 940625,
        "WEST": 940631,
        "EAST": 557813,
-       "SOUTH": 557839
+       "NORTH": 437104,
+       "SOUTH": 557887
       },
       "closePlayers": {
-       "WEST": 557861,
+       "EAST": 557875,
        "SOUTH": 940647,
        "NORTH": 557821,
-       "EAST": 557875
+       "WEST": 557861
       },
-      "based": 2,
+      "based": 16,
       "watchable": true,
       "openRunning": true,
       "closeRunning": true,
@@ -2217,19 +5817,19 @@
       "closedOperators": "",
       "boardCount": 15,
       "openPlayed": 2,
-      "closedPlayed": 3
+      "closedPlayed": 1
      },
      {
       "calcTableId": "6",
-      "round": 1,
+      "round": 2,
       "home": 940842,
       "visiting": 940845,
-      "vpHome": 11.52,
-      "vpVisiting": 8.48,
-      "impHome": 12.0,
-      "impVisiting": 5.0,
-      "mpHome": 11.52,
-      "mpVisiting": 8.48,
+      "vpHome": 8.89,
+      "vpVisiting": 11.11,
+      "impHome": 45.0,
+      "impVisiting": 50.0,
+      "mpHome": 8.89,
+      "mpVisiting": 11.11,
       "impAdjustHome": 0.0,
       "impAdjustVisiting": 0.0,
       "readableImpAdjustHome": "",
@@ -2237,18 +5837,18 @@
       "openTableId": "OP 6",
       "closeTableId": "CL 6",
       "openPlayers": {
-       "NORTH": 557943,
-       "SOUTH": 557855,
        "EAST": 557889,
-       "WEST": 557893
+       "WEST": 557893,
+       "NORTH": 557897,
+       "SOUTH": 557835
       },
       "closePlayers": {
-       "WEST": 557835,
-       "EAST": 557897,
        "SOUTH": 940833,
+       "EAST": 557943,
+       "WEST": 557855,
        "NORTH": 557907
       },
-      "based": 3,
+      "based": 17,
       "watchable": true,
       "openRunning": true,
       "closeRunning": true,
@@ -2258,502 +5858,98 @@
       "closedOperators": "",
       "boardCount": 15,
       "openPlayed": 3,
-      "closedPlayed": 3
+      "closedPlayed": 2
+     }
+    ],
+    "/tables/usbc_954043_1_1/1": [
+     {
+      "calcTableId": "5",
+      "round": 1,
+      "home": 940843,
+      "visiting": 940844,
+      "vpHome": 11.52,
+      "vpVisiting": 8.48,
+      "impHome": 28.0,
+      "impVisiting": 21.0,
+      "mpHome": 11.52,
+      "mpVisiting": 8.48,
+      "impAdjustHome": 0.0,
+      "impAdjustVisiting": 0.0,
+      "readableImpAdjustHome": "",
+      "readableImpAdjustVisiting": "",
+      "openTableId": "OP 5",
+      "closeTableId": "CL 5",
+      "openPlayers": {
+       "WEST": 940631,
+       "EAST": 557813,
+       "NORTH": 437104,
+       "SOUTH": 557887
+      },
+      "closePlayers": {
+       "EAST": 557875,
+       "SOUTH": 940647,
+       "NORTH": 557821,
+       "WEST": 557861
+      },
+      "based": 16,
+      "watchable": true,
+      "openRunning": false,
+      "closeRunning": false,
+      "openCommentators": "",
+      "closedCommentators": "",
+      "openOperators": "",
+      "closedOperators": "",
+      "boardCount": 15,
+      "openPlayed": 15,
+      "closedPlayed": 15
+     },
+     {
+      "calcTableId": "6",
+      "round": 1,
+      "home": 940842,
+      "visiting": 940845,
+      "vpHome": 8.89,
+      "vpVisiting": 11.11,
+      "impHome": 45.0,
+      "impVisiting": 50.0,
+      "mpHome": 8.89,
+      "mpVisiting": 11.11,
+      "impAdjustHome": 0.0,
+      "impAdjustVisiting": 0.0,
+      "readableImpAdjustHome": "",
+      "readableImpAdjustVisiting": "",
+      "openTableId": "OP 6",
+      "closeTableId": "CL 6",
+      "openPlayers": {
+       "EAST": 557889,
+       "WEST": 557893,
+       "NORTH": 557897,
+       "SOUTH": 557835
+      },
+      "closePlayers": {
+       "SOUTH": 940833,
+       "EAST": 557943,
+       "WEST": 557855,
+       "NORTH": 557907
+      },
+      "based": 17,
+      "watchable": true,
+      "openRunning": false,
+      "closeRunning": false,
+      "openCommentators": "",
+      "closedCommentators": "",
+      "openOperators": "",
+      "closedOperators": "",
+      "boardCount": 15,
+      "openPlayed": 15,
+      "closedPlayed": 15
      }
     ]
    },
-   "archive": {
-    "/tables/usbc_954043_1_1/1": [
-     {
-      "calcTableId": "5",
-      "round": 1,
-      "home": 940843,
-      "visiting": 940844,
-      "vpHome": 9.55,
-      "vpVisiting": 10.45,
-      "impHome": 0.0,
-      "impVisiting": 2.0,
-      "mpHome": 9.55,
-      "mpVisiting": 10.45,
-      "impAdjustHome": 0.0,
-      "impAdjustVisiting": 0.0,
-      "readableImpAdjustHome": "",
-      "readableImpAdjustVisiting": "",
-      "openTableId": "OP 5",
-      "closeTableId": "CL 5",
-      "openPlayers": {
-       "NORTH": 940625,
-       "WEST": 940631,
-       "EAST": 557813,
-       "SOUTH": 557839
-      },
-      "closePlayers": {
-       "WEST": 557861,
-       "SOUTH": 940647,
-       "NORTH": 557821,
-       "EAST": 557875
-      },
-      "based": 2,
-      "watchable": true,
-      "openRunning": true,
-      "closeRunning": true,
-      "openCommentators": "",
-      "closedCommentators": "",
-      "openOperators": "",
-      "closedOperators": "",
-      "boardCount": 15,
-      "openPlayed": 2,
-      "closedPlayed": 3
-     },
-     {
-      "calcTableId": "6",
-      "round": 1,
-      "home": 940842,
-      "visiting": 940845,
-      "vpHome": 11.52,
-      "vpVisiting": 8.48,
-      "impHome": 12.0,
-      "impVisiting": 5.0,
-      "mpHome": 11.52,
-      "mpVisiting": 8.48,
-      "impAdjustHome": 0.0,
-      "impAdjustVisiting": 0.0,
-      "readableImpAdjustHome": "",
-      "readableImpAdjustVisiting": "",
-      "openTableId": "OP 6",
-      "closeTableId": "CL 6",
-      "openPlayers": {
-       "NORTH": 557943,
-       "SOUTH": 557855,
-       "EAST": 557889,
-       "WEST": 557893
-      },
-      "closePlayers": {
-       "WEST": 557835,
-       "EAST": 557897,
-       "SOUTH": 940833,
-       "NORTH": 557907
-      },
-      "based": 3,
-      "watchable": true,
-      "openRunning": true,
-      "closeRunning": true,
-      "openCommentators": "",
-      "closedCommentators": "",
-      "openOperators": "",
-      "closedOperators": "",
-      "boardCount": 15,
-      "openPlayed": 3,
-      "closedPlayed": 3
-     }
-    ],
-    "/team-frequencies/usbc_954043_1_1/1": [
-     {
-      "calculatedTableId": "5",
-      "registrations": {
-       "HOME": 940843,
-       "VISITING": 940844
-      },
-      "openResult": {
-       "contract": "4S",
-       "decl": "N",
-       "lead": "DA",
-       "result": 1,
-       "score": 450,
-       "replay": true,
-       "imp": -2.0,
-       "mp": 0.0
-      },
-      "closedResult": {
-       "contract": "4Dx",
-       "decl": "E",
-       "lead": "C5",
-       "result": -3,
-       "score": 500,
-       "replay": true,
-       "imp": -2.0,
-       "mp": 0.0
-      },
-      "round": 1,
-      "visitingImp": 2.0,
-      "homeMp": 0.0,
-      "visitingMp": 2.0,
-      "crossImp": true,
-      "openNsCross": 0.0,
-      "openEwCross": 0.0,
-      "closedNsCross": 2.33,
-      "closedEwCross": -2.33,
-      "openNs": [
-       940625,
-       557839
-      ],
-      "openEw": [
-       557813,
-       940631
-      ],
-      "closedNs": [
-       557821,
-       940647
-      ],
-      "closedEw": [
-       557875,
-       557861
-      ],
-      "status": "NORMAL",
-      "jury": false,
-      "openReplay": true,
-      "closedReplay": true
-     },
-     {
-      "calculatedTableId": "6",
-      "registrations": {
-       "HOME": 940842,
-       "VISITING": 940845
-      },
-      "openResult": {
-       "contract": "3Dx",
-       "decl": "E",
-       "lead": "C5",
-       "result": -2,
-       "score": 300,
-       "replay": true,
-       "imp": -5.0,
-       "mp": 0.0
-      },
-      "closedResult": {
-       "contract": "4Dx",
-       "decl": "E",
-       "lead": "C2",
-       "result": -3,
-       "score": 500,
-       "replay": true,
-       "imp": -5.0,
-       "mp": 0.0
-      },
-      "round": 1,
-      "visitingImp": 5.0,
-      "homeMp": 0.0,
-      "visitingMp": 2.0,
-      "crossImp": true,
-      "openNsCross": -4.67,
-      "openEwCross": 4.67,
-      "closedNsCross": 2.33,
-      "closedEwCross": -2.33,
-      "openNs": [
-       557943,
-       557855
-      ],
-      "openEw": [
-       557889,
-       557893
-      ],
-      "closedNs": [
-       557907,
-       940833
-      ],
-      "closedEw": [
-       557897,
-       557835
-      ],
-      "status": "NORMAL",
-      "jury": false,
-      "openReplay": true,
-      "closedReplay": true
-     }
-    ],
-    "/team-frequencies/usbc_954043_1_1/2": [
-     {
-      "calculatedTableId": "5",
-      "registrations": {
-       "HOME": 940843,
-       "VISITING": 940844
-      },
-      "openResult": {
-       "contract": "4S",
-       "decl": "E",
-       "lead": "HT",
-       "result": 1,
-       "score": -450,
-       "replay": true,
-       "imp": 0.0,
-       "mp": 1.0
-      },
-      "closedResult": {
-       "contract": "4S",
-       "decl": "E",
-       "lead": "S7",
-       "result": 1,
-       "score": -450,
-       "replay": true,
-       "imp": 0.0,
-       "mp": 1.0
-      },
-      "round": 1,
-      "homeImp": 0.0,
-      "visitingImp": 0.0,
-      "homeMp": 1.0,
-      "visitingMp": 1.0,
-      "crossImp": true,
-      "openNsCross": -0.67,
-      "openEwCross": 0.67,
-      "closedNsCross": -0.67,
-      "closedEwCross": 0.67,
-      "openNs": [
-       940625,
-       557839
-      ],
-      "openEw": [
-       557813,
-       940631
-      ],
-      "closedNs": [
-       557821,
-       940647
-      ],
-      "closedEw": [
-       557875,
-       557861
-      ],
-      "status": "NORMAL",
-      "jury": false,
-      "openReplay": true,
-      "closedReplay": true
-     },
-     {
-      "calculatedTableId": "6",
-      "registrations": {
-       "HOME": 940842,
-       "VISITING": 940845
-      },
-      "openResult": {
-       "contract": "3N",
-       "decl": "E",
-       "lead": "HT",
-       "result": 0,
-       "score": -400,
-       "replay": true,
-       "imp": 2.0,
-       "mp": 2.0
-      },
-      "closedResult": {
-       "contract": "4S",
-       "decl": "E",
-       "lead": "HT",
-       "result": 1,
-       "score": -450,
-       "replay": true,
-       "imp": 2.0,
-       "mp": 2.0
-      },
-      "round": 1,
-      "homeImp": 2.0,
-      "homeMp": 2.0,
-      "visitingMp": 0.0,
-      "crossImp": true,
-      "openNsCross": 2.0,
-      "openEwCross": -2.0,
-      "closedNsCross": -0.67,
-      "closedEwCross": 0.67,
-      "openNs": [
-       557943,
-       557855
-      ],
-      "openEw": [
-       557889,
-       557893
-      ],
-      "closedNs": [
-       557907,
-       940833
-      ],
-      "closedEw": [
-       557897,
-       557835
-      ],
-      "status": "NORMAL",
-      "jury": false,
-      "openReplay": true,
-      "closedReplay": true
-     }
-    ],
-    "/team-frequencies/usbc_954043_1_1/3": [
-     {
-      "calculatedTableId": "5",
-      "registrations": {
-       "HOME": 940843,
-       "VISITING": 940844
-      },
-      "closedResult": {
-       "contract": "4D",
-       "decl": "S",
-       "lead": "CA",
-       "result": -2,
-       "score": -100,
-       "replay": true
-      },
-      "round": 1,
-      "crossImp": false,
-      "status": "NORMAL",
-      "jury": false,
-      "openReplay": false,
-      "closedReplay": true
-     },
-     {
-      "calculatedTableId": "6",
-      "registrations": {
-       "HOME": 940842,
-       "VISITING": 940845
-      },
-      "openResult": {
-       "contract": "4H",
-       "decl": "S",
-       "lead": "D2",
-       "result": 0,
-       "score": 420,
-       "replay": true,
-       "imp": 10.0,
-       "mp": 2.0
-      },
-      "closedResult": {
-       "contract": "4H",
-       "decl": "S",
-       "lead": "D2",
-       "result": -1,
-       "score": -50,
-       "replay": true,
-       "imp": 10.0,
-       "mp": 2.0
-      },
-      "round": 1,
-      "homeImp": 10.0,
-      "homeMp": 2.0,
-      "visitingMp": 0.0,
-      "crossImp": false,
-      "status": "NORMAL",
-      "jury": false,
-      "openReplay": true,
-      "closedReplay": true
-     }
-    ],
-    "/team-frequencies/usbc_954043_1_1/4": [
-     {
-      "calculatedTableId": "5",
-      "registrations": {
-       "HOME": 940843,
-       "VISITING": 940844
-      },
-      "round": 1,
-      "crossImp": false,
-      "status": "NORMAL",
-      "jury": false,
-      "openReplay": false,
-      "closedReplay": false
-     },
-     {
-      "calculatedTableId": "6",
-      "registrations": {
-       "HOME": 940842,
-       "VISITING": 940845
-      },
-      "round": 1,
-      "crossImp": false,
-      "status": "NORMAL",
-      "jury": false,
-      "openReplay": false,
-      "closedReplay": false
-     }
-    ]
-   }
+   "archive": {}
   },
   "usbc_954016_1_1": {
    "live": {
-    "/team-frequencies/usbc_954016_1_1/4": [
-     {
-      "calculatedTableId": "1",
-      "registrations": {
-       "HOME": 941103,
-       "VISITING": 941100
-      },
-      "round": 1,
-      "crossImp": false,
-      "status": "NORMAL",
-      "jury": false,
-      "openReplay": false,
-      "closedReplay": false
-     },
-     {
-      "calculatedTableId": "2",
-      "registrations": {
-       "HOME": 941099,
-       "VISITING": 941107
-      },
-      "round": 1,
-      "crossImp": false,
-      "status": "NORMAL",
-      "jury": false,
-      "openReplay": false,
-      "closedReplay": false
-     }
-    ],
-    "/team-frequencies/usbc_954016_1_1/2": [
-     {
-      "calculatedTableId": "1",
-      "registrations": {
-       "HOME": 941103,
-       "VISITING": 941100
-      },
-      "openResult": {
-       "contract": "4S",
-       "decl": "E",
-       "lead": "HT",
-       "result": 1,
-       "score": -450,
-       "replay": true
-      },
-      "round": 1,
-      "crossImp": false,
-      "status": "NORMAL",
-      "jury": false,
-      "openReplay": true,
-      "closedReplay": false
-     },
-     {
-      "calculatedTableId": "2",
-      "registrations": {
-       "HOME": 941099,
-       "VISITING": 941107
-      },
-      "openResult": {
-       "contract": "4S",
-       "decl": "E",
-       "lead": "HT",
-       "result": 0,
-       "score": -420,
-       "replay": true,
-       "imp": 1.0,
-       "mp": 2.0
-      },
-      "closedResult": {
-       "contract": "3N",
-       "decl": "E",
-       "lead": "H9",
-       "result": 2,
-       "score": -460,
-       "replay": true,
-       "imp": 1.0,
-       "mp": 2.0
-      },
-      "round": 1,
-      "homeImp": 1.0,
-      "homeMp": 2.0,
-      "visitingMp": 0.0,
-      "crossImp": false,
-      "status": "NORMAL",
-      "jury": false,
-      "openReplay": true,
-      "closedReplay": true
-     }
-    ],
     "/team-frequencies/usbc_954016_1_1/3": [
      {
       "calculatedTableId": "1",
@@ -2761,12 +5957,55 @@
        "HOME": 941103,
        "VISITING": 941100
       },
+      "openResult": {
+       "contract": "4H",
+       "decl": "S",
+       "lead": "D2",
+       "result": -1,
+       "score": -50,
+       "replay": true,
+       "imp": -10.0,
+       "mp": 0.0
+      },
+      "closedResult": {
+       "contract": "4H",
+       "decl": "S",
+       "lead": "D2",
+       "result": 0,
+       "score": 420,
+       "replay": true,
+       "imp": -10.0,
+       "mp": 0.0
+      },
       "round": 1,
-      "crossImp": false,
+      "visitingImp": 10.0,
+      "homeMp": 0.0,
+      "visitingMp": 2.0,
+      "crossImp": true,
+      "openNsCross": -2.67,
+      "openEwCross": 2.67,
+      "closedNsCross": 10.33,
+      "closedEwCross": -10.33,
+      "openNs": [
+       178913,
+       178911
+      ],
+      "openEw": [
+       940685,
+       940643
+      ],
+      "closedNs": [
+       940683,
+       940665
+      ],
+      "closedEw": [
+       557833,
+       178915
+      ],
       "status": "NORMAL",
       "jury": false,
-      "openReplay": false,
-      "closedReplay": false
+      "openReplay": true,
+      "closedReplay": true
      },
      {
       "calculatedTableId": "2",
@@ -2774,12 +6013,284 @@
        "HOME": 941099,
        "VISITING": 941107
       },
+      "openResult": {
+       "contract": "4H",
+       "decl": "N",
+       "lead": "C5",
+       "result": -1,
+       "score": -50,
+       "replay": true,
+       "imp": 2.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "5D",
+       "decl": "S",
+       "lead": "D2",
+       "result": -2,
+       "score": -100,
+       "replay": true,
+       "imp": 2.0,
+       "mp": 2.0
+      },
       "round": 1,
-      "crossImp": false,
+      "homeImp": 2.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": true,
+      "openNsCross": -2.67,
+      "openEwCross": 2.67,
+      "closedNsCross": -5.0,
+      "closedEwCross": 5.0,
+      "openNs": [
+       178941,
+       178955
+      ],
+      "openEw": [
+       178949,
+       178905
+      ],
+      "closedNs": [
+       2563,
+       178961
+      ],
+      "closedEw": [
+       178963,
+       178959
+      ],
       "status": "NORMAL",
       "jury": false,
-      "openReplay": false,
-      "closedReplay": false
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954016_1_1/4": [
+     {
+      "calculatedTableId": "1",
+      "registrations": {
+       "HOME": 941103,
+       "VISITING": 941100
+      },
+      "openResult": {
+       "contract": "2N",
+       "decl": "S",
+       "lead": "S9",
+       "result": 0,
+       "score": 120,
+       "replay": true,
+       "imp": 8.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "2N",
+       "decl": "S",
+       "lead": "C7",
+       "result": -2,
+       "score": -200,
+       "replay": true,
+       "imp": 8.0,
+       "mp": 2.0
+      },
+      "round": 1,
+      "homeImp": 8.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": true,
+      "openNsCross": 4.67,
+      "openEwCross": -4.67,
+      "closedNsCross": -6.33,
+      "closedEwCross": 6.33,
+      "openNs": [
+       178913,
+       178911
+      ],
+      "openEw": [
+       940685,
+       940643
+      ],
+      "closedNs": [
+       940683,
+       940665
+      ],
+      "closedEw": [
+       557833,
+       178915
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "2",
+      "registrations": {
+       "HOME": 941099,
+       "VISITING": 941107
+      },
+      "openResult": {
+       "contract": "2N",
+       "decl": "S",
+       "lead": "S9",
+       "result": 0,
+       "score": 120,
+       "replay": true,
+       "imp": 6.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "2N",
+       "decl": "S",
+       "lead": "S9",
+       "result": -1,
+       "score": -100,
+       "replay": true,
+       "imp": 6.0,
+       "mp": 2.0
+      },
+      "round": 1,
+      "homeImp": 6.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": true,
+      "openNsCross": 4.67,
+      "openEwCross": -4.67,
+      "closedNsCross": -3.0,
+      "closedEwCross": 3.0,
+      "openNs": [
+       178941,
+       178955
+      ],
+      "openEw": [
+       178949,
+       178905
+      ],
+      "closedNs": [
+       2563,
+       178961
+      ],
+      "closedEw": [
+       178963,
+       178959
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954016_1_1/7": [
+     {
+      "calculatedTableId": "1",
+      "registrations": {
+       "HOME": 941103,
+       "VISITING": 941100
+      },
+      "openResult": {
+       "contract": "3N",
+       "decl": "S",
+       "lead": "CQ",
+       "result": 1,
+       "score": 630,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "closedResult": {
+       "contract": "3N",
+       "decl": "N",
+       "lead": "S8",
+       "result": 1,
+       "score": 630,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "round": 1,
+      "homeImp": 0.0,
+      "visitingImp": 0.0,
+      "homeMp": 1.0,
+      "visitingMp": 1.0,
+      "crossImp": true,
+      "openNsCross": 4.33,
+      "openEwCross": -4.33,
+      "closedNsCross": 4.33,
+      "closedEwCross": -4.33,
+      "openNs": [
+       178913,
+       178911
+      ],
+      "openEw": [
+       940685,
+       940643
+      ],
+      "closedNs": [
+       940683,
+       940665
+      ],
+      "closedEw": [
+       557833,
+       178915
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "2",
+      "registrations": {
+       "HOME": 941099,
+       "VISITING": 941107
+      },
+      "openResult": {
+       "contract": "3N",
+       "decl": "S",
+       "lead": "D9",
+       "result": 1,
+       "score": 630,
+       "replay": true,
+       "imp": 13.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "5Cx",
+       "decl": "S",
+       "lead": "H7",
+       "result": -1,
+       "score": -200,
+       "replay": true,
+       "imp": 13.0,
+       "mp": 2.0
+      },
+      "round": 1,
+      "homeImp": 13.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": true,
+      "openNsCross": 4.33,
+      "openEwCross": -4.33,
+      "closedNsCross": -13.0,
+      "closedEwCross": 13.0,
+      "openNs": [
+       178941,
+       178955
+      ],
+      "openEw": [
+       178949,
+       178905
+      ],
+      "closedNs": [
+       2563,
+       178961
+      ],
+      "closedEw": [
+       178963,
+       178959
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
      }
     ],
     "/team-frequencies/usbc_954016_1_1/1": [
@@ -2896,18 +6407,1780 @@
       "closedReplay": true
      }
     ],
+    "/team-frequencies/usbc_954016_1_1/9": [
+     {
+      "calculatedTableId": "1",
+      "registrations": {
+       "HOME": 941103,
+       "VISITING": 941100
+      },
+      "openResult": {
+       "contract": "2Cx",
+       "decl": "E",
+       "lead": "D7",
+       "result": -4,
+       "score": 1100,
+       "replay": true,
+       "imp": 15.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "4H",
+       "decl": "S",
+       "lead": "DQ",
+       "result": -1,
+       "score": -50,
+       "replay": true,
+       "imp": 15.0,
+       "mp": 2.0
+      },
+      "round": 1,
+      "homeImp": 15.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": true,
+      "openNsCross": 14.67,
+      "openEwCross": -14.67,
+      "closedNsCross": -6.33,
+      "closedEwCross": 6.33,
+      "openNs": [
+       178913,
+       178911
+      ],
+      "openEw": [
+       940685,
+       940643
+      ],
+      "closedNs": [
+       940683,
+       940665
+      ],
+      "closedEw": [
+       557833,
+       178915
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "2",
+      "registrations": {
+       "HOME": 941099,
+       "VISITING": 941107
+      },
+      "openResult": {
+       "contract": "4H",
+       "decl": "N",
+       "lead": "H9",
+       "result": -2,
+       "score": -100,
+       "replay": true,
+       "imp": -7.0,
+       "mp": 0.0
+      },
+      "closedResult": {
+       "contract": "2Sx",
+       "decl": "W",
+       "lead": "SK",
+       "result": -1,
+       "score": 200,
+       "replay": true,
+       "imp": -7.0,
+       "mp": 0.0
+      },
+      "round": 1,
+      "visitingImp": 7.0,
+      "homeMp": 0.0,
+      "visitingMp": 2.0,
+      "crossImp": true,
+      "openNsCross": -8.0,
+      "openEwCross": 8.0,
+      "closedNsCross": -0.33,
+      "closedEwCross": 0.33,
+      "openNs": [
+       178941,
+       178955
+      ],
+      "openEw": [
+       178949,
+       178905
+      ],
+      "closedNs": [
+       2563,
+       178961
+      ],
+      "closedEw": [
+       178963,
+       178959
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954016_1_1/5": [
+     {
+      "calculatedTableId": "1",
+      "registrations": {
+       "HOME": 941103,
+       "VISITING": 941100
+      },
+      "openResult": {
+       "contract": "2H",
+       "decl": "E",
+       "lead": "DK",
+       "result": -1,
+       "score": 50,
+       "replay": true,
+       "imp": 4.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "2H",
+       "decl": "E",
+       "lead": "DK",
+       "result": 0,
+       "score": -110,
+       "replay": true,
+       "imp": 4.0,
+       "mp": 2.0
+      },
+      "round": 1,
+      "homeImp": 4.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": true,
+      "openNsCross": 2.0,
+      "openEwCross": -2.0,
+      "closedNsCross": -3.33,
+      "closedEwCross": 3.33,
+      "openNs": [
+       178913,
+       178911
+      ],
+      "openEw": [
+       940685,
+       940643
+      ],
+      "closedNs": [
+       940683,
+       940665
+      ],
+      "closedEw": [
+       557833,
+       178915
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "2",
+      "registrations": {
+       "HOME": 941099,
+       "VISITING": 941107
+      },
+      "openResult": {
+       "contract": "2H",
+       "decl": "E",
+       "lead": "DK",
+       "result": 0,
+       "score": -110,
+       "replay": true,
+       "imp": -6.0,
+       "mp": 0.0
+      },
+      "closedResult": {
+       "contract": "2S",
+       "decl": "S",
+       "lead": "C9",
+       "result": 0,
+       "score": 110,
+       "replay": true,
+       "imp": -6.0,
+       "mp": 0.0
+      },
+      "round": 1,
+      "visitingImp": 6.0,
+      "homeMp": 0.0,
+      "visitingMp": 2.0,
+      "crossImp": true,
+      "openNsCross": -3.33,
+      "openEwCross": 3.33,
+      "closedNsCross": 4.67,
+      "closedEwCross": -4.67,
+      "openNs": [
+       178941,
+       178955
+      ],
+      "openEw": [
+       178949,
+       178905
+      ],
+      "closedNs": [
+       2563,
+       178961
+      ],
+      "closedEw": [
+       178963,
+       178959
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954016_1_1/11": [
+     {
+      "calculatedTableId": "1",
+      "registrations": {
+       "HOME": 941103,
+       "VISITING": 941100
+      },
+      "openResult": {
+       "contract": "1N",
+       "decl": "N",
+       "lead": "S5",
+       "result": 2,
+       "score": 150,
+       "replay": true,
+       "imp": 5.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "3N",
+       "decl": "S",
+       "lead": "H3",
+       "result": -1,
+       "score": -50,
+       "replay": true,
+       "imp": 5.0,
+       "mp": 2.0
+      },
+      "round": 1,
+      "homeImp": 5.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": true,
+      "openNsCross": 1.67,
+      "openEwCross": -1.67,
+      "closedNsCross": -5.0,
+      "closedEwCross": 5.0,
+      "openNs": [
+       178913,
+       178911
+      ],
+      "openEw": [
+       940685,
+       940643
+      ],
+      "closedNs": [
+       940683,
+       940665
+      ],
+      "closedEw": [
+       557833,
+       178915
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "2",
+      "registrations": {
+       "HOME": 941099,
+       "VISITING": 941107
+      },
+      "openResult": {
+       "contract": "2D",
+       "decl": "N",
+       "lead": "S7",
+       "result": 3,
+       "score": 150,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "closedResult": {
+       "contract": "2C",
+       "decl": "S",
+       "lead": "DJ",
+       "result": 3,
+       "score": 150,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "round": 1,
+      "homeImp": 0.0,
+      "visitingImp": 0.0,
+      "homeMp": 1.0,
+      "visitingMp": 1.0,
+      "crossImp": true,
+      "openNsCross": 1.67,
+      "openEwCross": -1.67,
+      "closedNsCross": 1.67,
+      "closedEwCross": -1.67,
+      "openNs": [
+       178941,
+       178955
+      ],
+      "openEw": [
+       178949,
+       178905
+      ],
+      "closedNs": [
+       2563,
+       178961
+      ],
+      "closedEw": [
+       178963,
+       178959
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954016_1_1/6": [
+     {
+      "calculatedTableId": "1",
+      "registrations": {
+       "HOME": 941103,
+       "VISITING": 941100
+      },
+      "openResult": {
+       "contract": "2S",
+       "decl": "W",
+       "lead": "DQ",
+       "result": 1,
+       "score": -140,
+       "replay": true,
+       "imp": 4.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "5Dx",
+       "decl": "S",
+       "lead": "SQ",
+       "result": -2,
+       "score": -300,
+       "replay": true,
+       "imp": 4.0,
+       "mp": 2.0
+      },
+      "round": 1,
+      "homeImp": 4.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": true,
+      "openNsCross": -0.67,
+      "openEwCross": 0.67,
+      "closedNsCross": -5.67,
+      "closedEwCross": 5.67,
+      "openNs": [
+       178913,
+       178911
+      ],
+      "openEw": [
+       940685,
+       940643
+      ],
+      "closedNs": [
+       940683,
+       940665
+      ],
+      "closedEw": [
+       557833,
+       178915
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "2",
+      "registrations": {
+       "HOME": 941099,
+       "VISITING": 941107
+      },
+      "openResult": {
+       "contract": "2S",
+       "decl": "W",
+       "lead": "DQ",
+       "result": 1,
+       "score": -140,
+       "replay": true,
+       "imp": -6.0,
+       "mp": 0.0
+      },
+      "closedResult": {
+       "contract": "4S",
+       "decl": "W",
+       "lead": "DQ",
+       "result": -1,
+       "score": 100,
+       "replay": true,
+       "imp": -6.0,
+       "mp": 0.0
+      },
+      "round": 1,
+      "visitingImp": 6.0,
+      "homeMp": 0.0,
+      "visitingMp": 2.0,
+      "crossImp": true,
+      "openNsCross": -0.67,
+      "openEwCross": 0.67,
+      "closedNsCross": 7.0,
+      "closedEwCross": -7.0,
+      "openNs": [
+       178941,
+       178955
+      ],
+      "openEw": [
+       178949,
+       178905
+      ],
+      "closedNs": [
+       2563,
+       178961
+      ],
+      "closedEw": [
+       178963,
+       178959
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954016_1_1/12": [
+     {
+      "calculatedTableId": "1",
+      "registrations": {
+       "HOME": 941103,
+       "VISITING": 941100
+      },
+      "openResult": {
+       "contract": "4H",
+       "decl": "W",
+       "lead": "S5",
+       "result": 1,
+       "score": -450,
+       "replay": true,
+       "imp": -1.0,
+       "mp": 0.0
+      },
+      "closedResult": {
+       "contract": "4H",
+       "decl": "W",
+       "lead": "C5",
+       "result": 0,
+       "score": -420,
+       "replay": true,
+       "imp": -1.0,
+       "mp": 0.0
+      },
+      "round": 1,
+      "visitingImp": 1.0,
+      "homeMp": 0.0,
+      "visitingMp": 2.0,
+      "crossImp": true,
+      "openNsCross": -1.33,
+      "openEwCross": 1.33,
+      "closedNsCross": 0.0,
+      "closedEwCross": 0.0,
+      "openNs": [
+       178913,
+       178911
+      ],
+      "openEw": [
+       940685,
+       940643
+      ],
+      "closedNs": [
+       940683,
+       940665
+      ],
+      "closedEw": [
+       557833,
+       178915
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "2",
+      "registrations": {
+       "HOME": 941099,
+       "VISITING": 941107
+      },
+      "openResult": {
+       "contract": "4H",
+       "decl": "W",
+       "lead": "H4",
+       "result": 0,
+       "score": -420,
+       "replay": true,
+       "imp": -1.0,
+       "mp": 0.0
+      },
+      "closedResult": {
+       "contract": "3N",
+       "decl": "E",
+       "lead": "C4",
+       "result": 0,
+       "score": -400,
+       "replay": true,
+       "imp": -1.0,
+       "mp": 0.0
+      },
+      "round": 1,
+      "visitingImp": 1.0,
+      "homeMp": 0.0,
+      "visitingMp": 2.0,
+      "crossImp": true,
+      "openNsCross": 0.0,
+      "openEwCross": 0.0,
+      "closedNsCross": 1.33,
+      "closedEwCross": -1.33,
+      "openNs": [
+       178941,
+       178955
+      ],
+      "openEw": [
+       178949,
+       178905
+      ],
+      "closedNs": [
+       2563,
+       178961
+      ],
+      "closedEw": [
+       178963,
+       178959
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954016_1_1/10": [
+     {
+      "calculatedTableId": "1",
+      "registrations": {
+       "HOME": 941103,
+       "VISITING": 941100
+      },
+      "openResult": {
+       "contract": "4H",
+       "decl": "N",
+       "lead": "C4",
+       "result": 1,
+       "score": 650,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "closedResult": {
+       "contract": "4H",
+       "decl": "N",
+       "lead": "C4",
+       "result": 1,
+       "score": 650,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "round": 1,
+      "homeImp": 0.0,
+      "visitingImp": 0.0,
+      "homeMp": 1.0,
+      "visitingMp": 1.0,
+      "crossImp": true,
+      "openNsCross": 0.33,
+      "openEwCross": -0.33,
+      "closedNsCross": 0.33,
+      "closedEwCross": -0.33,
+      "openNs": [
+       178913,
+       178911
+      ],
+      "openEw": [
+       940685,
+       940643
+      ],
+      "closedNs": [
+       940683,
+       940665
+      ],
+      "closedEw": [
+       557833,
+       178915
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "2",
+      "registrations": {
+       "HOME": 941099,
+       "VISITING": 941107
+      },
+      "openResult": {
+       "contract": "4H",
+       "decl": "N",
+       "lead": "C4",
+       "result": 0,
+       "score": 620,
+       "replay": true,
+       "imp": -1.0,
+       "mp": 0.0
+      },
+      "closedResult": {
+       "contract": "4H",
+       "decl": "N",
+       "lead": "D5",
+       "result": 1,
+       "score": 650,
+       "replay": true,
+       "imp": -1.0,
+       "mp": 0.0
+      },
+      "round": 1,
+      "visitingImp": 1.0,
+      "homeMp": 0.0,
+      "visitingMp": 2.0,
+      "crossImp": true,
+      "openNsCross": -1.0,
+      "openEwCross": 1.0,
+      "closedNsCross": 0.33,
+      "closedEwCross": -0.33,
+      "openNs": [
+       178941,
+       178955
+      ],
+      "openEw": [
+       178949,
+       178905
+      ],
+      "closedNs": [
+       2563,
+       178961
+      ],
+      "closedEw": [
+       178963,
+       178959
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954016_1_1/8": [
+     {
+      "calculatedTableId": "1",
+      "registrations": {
+       "HOME": 941103,
+       "VISITING": 941100
+      },
+      "openResult": {
+       "contract": "3Sx",
+       "decl": "W",
+       "lead": "DA",
+       "result": -3,
+       "score": 500,
+       "replay": true,
+       "imp": 15.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "5Cxx",
+       "decl": "S",
+       "lead": "SK",
+       "result": -2,
+       "score": -600,
+       "replay": true,
+       "imp": 15.0,
+       "mp": 2.0
+      },
+      "round": 1,
+      "homeImp": 15.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": true,
+      "openNsCross": 8.0,
+      "openEwCross": -8.0,
+      "closedNsCross": -14.0,
+      "closedEwCross": 14.0,
+      "openNs": [
+       178913,
+       178911
+      ],
+      "openEw": [
+       940685,
+       940643
+      ],
+      "closedNs": [
+       940683,
+       940665
+      ],
+      "closedEw": [
+       557833,
+       178915
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "2",
+      "registrations": {
+       "HOME": 941099,
+       "VISITING": 941107
+      },
+      "openResult": {
+       "contract": "3N",
+       "decl": "S",
+       "lead": "S2",
+       "result": 2,
+       "score": 460,
+       "replay": true,
+       "imp": 7.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "3S",
+       "decl": "W",
+       "lead": "DA",
+       "result": -3,
+       "score": 150,
+       "replay": true,
+       "imp": 7.0,
+       "mp": 2.0
+      },
+      "round": 1,
+      "homeImp": 7.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": true,
+      "openNsCross": 6.67,
+      "openEwCross": -6.67,
+      "closedNsCross": -0.67,
+      "closedEwCross": 0.67,
+      "openNs": [
+       178941,
+       178955
+      ],
+      "openEw": [
+       178949,
+       178905
+      ],
+      "closedNs": [
+       2563,
+       178961
+      ],
+      "closedEw": [
+       178963,
+       178959
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954016_1_1/13": [
+     {
+      "calculatedTableId": "1",
+      "registrations": {
+       "HOME": 941103,
+       "VISITING": 941100
+      },
+      "openResult": {
+       "contract": "5Hx",
+       "decl": "W",
+       "lead": "D7",
+       "result": -2,
+       "score": 500,
+       "replay": true,
+       "imp": 9.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "4H",
+       "decl": "W",
+       "lead": "D8",
+       "result": -1,
+       "score": 100,
+       "replay": true,
+       "imp": 9.0,
+       "mp": 2.0
+      },
+      "round": 1,
+      "homeImp": 9.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": true,
+      "openNsCross": 10.33,
+      "openEwCross": -10.33,
+      "closedNsCross": 0.0,
+      "closedEwCross": 0.0,
+      "openNs": [
+       178913,
+       178911
+      ],
+      "openEw": [
+       940685,
+       940643
+      ],
+      "closedNs": [
+       940683,
+       940665
+      ],
+      "closedEw": [
+       557833,
+       178915
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "2",
+      "registrations": {
+       "HOME": 941099,
+       "VISITING": 941107
+      },
+      "openResult": {
+       "contract": "4Hx",
+       "decl": "W",
+       "lead": "D9",
+       "result": -1,
+       "score": 200,
+       "replay": true,
+       "imp": 13.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "4H",
+       "decl": "W",
+       "lead": "D8",
+       "result": 0,
+       "score": -620,
+       "replay": true,
+       "imp": 13.0,
+       "mp": 2.0
+      },
+      "round": 1,
+      "homeImp": 13.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": true,
+      "openNsCross": 3.0,
+      "openEwCross": -3.0,
+      "closedNsCross": -13.33,
+      "closedEwCross": 13.33,
+      "openNs": [
+       178941,
+       178955
+      ],
+      "openEw": [
+       178949,
+       178905
+      ],
+      "closedNs": [
+       2563,
+       178961
+      ],
+      "closedEw": [
+       178963,
+       178959
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954016_1_1/2": [
+     {
+      "calculatedTableId": "1",
+      "registrations": {
+       "HOME": 941103,
+       "VISITING": 941100
+      },
+      "openResult": {
+       "contract": "4S",
+       "decl": "E",
+       "lead": "HT",
+       "result": 1,
+       "score": -450,
+       "replay": true,
+       "imp": -1.0,
+       "mp": 0.0
+      },
+      "closedResult": {
+       "contract": "4S",
+       "decl": "E",
+       "lead": "S7",
+       "result": 0,
+       "score": -420,
+       "replay": true,
+       "imp": -1.0,
+       "mp": 0.0
+      },
+      "round": 1,
+      "visitingImp": 1.0,
+      "homeMp": 0.0,
+      "visitingMp": 2.0,
+      "crossImp": true,
+      "openNsCross": -0.67,
+      "openEwCross": 0.67,
+      "closedNsCross": 0.67,
+      "closedEwCross": -0.67,
+      "openNs": [
+       178913,
+       178911
+      ],
+      "openEw": [
+       940685,
+       940643
+      ],
+      "closedNs": [
+       940683,
+       940665
+      ],
+      "closedEw": [
+       557833,
+       178915
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "2",
+      "registrations": {
+       "HOME": 941099,
+       "VISITING": 941107
+      },
+      "openResult": {
+       "contract": "4S",
+       "decl": "E",
+       "lead": "HT",
+       "result": 0,
+       "score": -420,
+       "replay": true,
+       "imp": 1.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "3N",
+       "decl": "E",
+       "lead": "H9",
+       "result": 2,
+       "score": -460,
+       "replay": true,
+       "imp": 1.0,
+       "mp": 2.0
+      },
+      "round": 1,
+      "homeImp": 1.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": true,
+      "openNsCross": 0.67,
+      "openEwCross": -0.67,
+      "closedNsCross": -0.67,
+      "closedEwCross": 0.67,
+      "openNs": [
+       178941,
+       178955
+      ],
+      "openEw": [
+       178949,
+       178905
+      ],
+      "closedNs": [
+       2563,
+       178961
+      ],
+      "closedEw": [
+       178963,
+       178959
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954016_1_1/14": [
+     {
+      "calculatedTableId": "1",
+      "registrations": {
+       "HOME": 941103,
+       "VISITING": 941100
+      },
+      "openResult": {
+       "contract": "3N",
+       "decl": "E",
+       "lead": "D5",
+       "result": 1,
+       "score": -430,
+       "replay": true,
+       "imp": 2.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "3N",
+       "decl": "E",
+       "lead": "HJ",
+       "result": 3,
+       "score": -490,
+       "replay": true,
+       "imp": 2.0,
+       "mp": 2.0
+      },
+      "round": 1,
+      "homeImp": 2.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": true,
+      "openNsCross": -1.67,
+      "openEwCross": 1.67,
+      "closedNsCross": -4.0,
+      "closedEwCross": 4.0,
+      "openNs": [
+       178913,
+       178911
+      ],
+      "openEw": [
+       940685,
+       940643
+      ],
+      "closedNs": [
+       940683,
+       940665
+      ],
+      "closedEw": [
+       557833,
+       178915
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "2",
+      "registrations": {
+       "HOME": 941099,
+       "VISITING": 941107
+      },
+      "openResult": {
+       "contract": "3N",
+       "decl": "W",
+       "lead": "H3",
+       "result": 1,
+       "score": -430,
+       "replay": true,
+       "imp": -7.0,
+       "mp": 0.0
+      },
+      "closedResult": {
+       "contract": "1H",
+       "decl": "S",
+       "lead": "DA",
+       "result": -3,
+       "score": -150,
+       "replay": true,
+       "imp": -7.0,
+       "mp": 0.0
+      },
+      "round": 1,
+      "visitingImp": 7.0,
+      "homeMp": 0.0,
+      "visitingMp": 2.0,
+      "crossImp": true,
+      "openNsCross": -1.67,
+      "openEwCross": 1.67,
+      "closedNsCross": 7.33,
+      "closedEwCross": -7.33,
+      "openNs": [
+       178941,
+       178955
+      ],
+      "openEw": [
+       178949,
+       178905
+      ],
+      "closedNs": [
+       2563,
+       178961
+      ],
+      "closedEw": [
+       178963,
+       178959
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954016_1_1/16": [
+     {
+      "calculatedTableId": "1",
+      "registrations": {
+       "HOME": 941103,
+       "VISITING": 941100
+      },
+      "openResult": {
+       "contract": "4S",
+       "decl": "E",
+       "lead": "CJ",
+       "result": 0,
+       "score": -620,
+       "replay": true,
+       "imp": 1.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "4S",
+       "decl": "E",
+       "lead": "CJ",
+       "result": 1,
+       "score": -650,
+       "replay": true,
+       "imp": 1.0,
+       "mp": 2.0
+      },
+      "round": 2,
+      "homeImp": 1.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": true,
+      "openNsCross": 0.33,
+      "openEwCross": -0.33,
+      "closedNsCross": -1.0,
+      "closedEwCross": 1.0,
+      "openNs": [
+       178921,
+       178915
+      ],
+      "openEw": [
+       940685,
+       940643
+      ],
+      "closedNs": [
+       940683,
+       940665
+      ],
+      "closedEw": [
+       178913,
+       178911
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "2",
+      "registrations": {
+       "HOME": 941099,
+       "VISITING": 941107
+      },
+      "openResult": {
+       "contract": "4S",
+       "decl": "E",
+       "lead": "CJ",
+       "result": 0,
+       "score": -620,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "closedResult": {
+       "contract": "4S",
+       "decl": "E",
+       "lead": "CJ",
+       "result": 0,
+       "score": -620,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 1.0
+      },
+      "round": 2,
+      "homeImp": 0.0,
+      "visitingImp": 0.0,
+      "homeMp": 1.0,
+      "visitingMp": 1.0,
+      "crossImp": true,
+      "openNsCross": 0.33,
+      "openEwCross": -0.33,
+      "closedNsCross": 0.33,
+      "closedEwCross": -0.33,
+      "openNs": [
+       178941,
+       178955
+      ],
+      "openEw": [
+       178949,
+       178905
+      ],
+      "closedNs": [
+       2563,
+       178961
+      ],
+      "closedEw": [
+       178963,
+       178959
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     }
+    ],
+    "/team-frequencies/usbc_954016_1_1/15": [
+     {
+      "calculatedTableId": "1",
+      "registrations": {
+       "HOME": 941103,
+       "VISITING": 941100
+      },
+      "openResult": {
+       "contract": "6S",
+       "decl": "E",
+       "lead": "DK",
+       "result": -2,
+       "score": 100,
+       "replay": true,
+       "imp": 11.0,
+       "mp": 2.0
+      },
+      "closedResult": {
+       "contract": "4S",
+       "decl": "E",
+       "lead": "CT",
+       "result": 0,
+       "score": -420,
+       "replay": true,
+       "imp": 11.0,
+       "mp": 2.0
+      },
+      "round": 1,
+      "homeImp": 11.0,
+      "homeMp": 2.0,
+      "visitingMp": 0.0,
+      "crossImp": true,
+      "openNsCross": 6.5,
+      "openEwCross": -6.5,
+      "closedNsCross": -10.5,
+      "closedEwCross": 10.5,
+      "openNs": [
+       178913,
+       178911
+      ],
+      "openEw": [
+       940685,
+       940643
+      ],
+      "closedNs": [
+       940683,
+       940665
+      ],
+      "closedEw": [
+       557833,
+       178915
+      ],
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": true
+     },
+     {
+      "calculatedTableId": "2",
+      "registrations": {
+       "HOME": 941099,
+       "VISITING": 941107
+      },
+      "openResult": {
+       "contract": "6S",
+       "decl": "E",
+       "lead": "DK",
+       "result": -1,
+       "score": 50,
+       "replay": true,
+       "imp": 0.0,
+       "mp": 6.44,
+       "jury": true
+      },
+      "closedResult": {
+       "contract": "Not played",
+       "replay": false,
+       "imp": 0.0,
+       "mp": 6.44,
+       "jury": true
+      },
+      "round": 1,
+      "homeImp": 6.44,
+      "visitingImp": -6.44,
+      "homeMp": 6.44,
+      "visitingMp": -4.44,
+      "crossImp": true,
+      "openNsCross": 4.0,
+      "openEwCross": -4.0,
+      "closedNsCross": 0.0,
+      "closedEwCross": 0.0,
+      "openNs": [
+       178941,
+       178955
+      ],
+      "openEw": [
+       178949,
+       178905
+      ],
+      "status": "NORMAL",
+      "jury": true,
+      "openReplay": true,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954016_1_1/19": [
+     {
+      "calculatedTableId": "1",
+      "registrations": {
+       "HOME": 941103,
+       "VISITING": 941100
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "2",
+      "registrations": {
+       "HOME": 941099,
+       "VISITING": 941107
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954016_1_1/18": [
+     {
+      "calculatedTableId": "1",
+      "registrations": {
+       "HOME": 941103,
+       "VISITING": 941100
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "2",
+      "registrations": {
+       "HOME": 941099,
+       "VISITING": 941107
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954016_1_1/17": [
+     {
+      "calculatedTableId": "1",
+      "registrations": {
+       "HOME": 941103,
+       "VISITING": 941100
+      },
+      "openResult": {
+       "contract": "3Dx",
+       "decl": "E",
+       "lead": "H5",
+       "result": -3,
+       "score": 500,
+       "replay": true
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": true,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "2",
+      "registrations": {
+       "HOME": 941099,
+       "VISITING": 941107
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954016_1_1/20": [
+     {
+      "calculatedTableId": "1",
+      "registrations": {
+       "HOME": 941103,
+       "VISITING": 941100
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "2",
+      "registrations": {
+       "HOME": 941099,
+       "VISITING": 941107
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954016_1_1/22": [
+     {
+      "calculatedTableId": "1",
+      "registrations": {
+       "HOME": 941103,
+       "VISITING": 941100
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "2",
+      "registrations": {
+       "HOME": 941099,
+       "VISITING": 941107
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954016_1_1/21": [
+     {
+      "calculatedTableId": "1",
+      "registrations": {
+       "HOME": 941103,
+       "VISITING": 941100
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "2",
+      "registrations": {
+       "HOME": 941099,
+       "VISITING": 941107
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954016_1_1/23": [
+     {
+      "calculatedTableId": "1",
+      "registrations": {
+       "HOME": 941103,
+       "VISITING": 941100
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "2",
+      "registrations": {
+       "HOME": 941099,
+       "VISITING": 941107
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954016_1_1/24": [
+     {
+      "calculatedTableId": "1",
+      "registrations": {
+       "HOME": 941103,
+       "VISITING": 941100
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "2",
+      "registrations": {
+       "HOME": 941099,
+       "VISITING": 941107
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954016_1_1/26": [
+     {
+      "calculatedTableId": "1",
+      "registrations": {
+       "HOME": 941103,
+       "VISITING": 941100
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "2",
+      "registrations": {
+       "HOME": 941099,
+       "VISITING": 941107
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954016_1_1/27": [
+     {
+      "calculatedTableId": "1",
+      "registrations": {
+       "HOME": 941103,
+       "VISITING": 941100
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "2",
+      "registrations": {
+       "HOME": 941099,
+       "VISITING": 941107
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954016_1_1/29": [
+     {
+      "calculatedTableId": "1",
+      "registrations": {
+       "HOME": 941103,
+       "VISITING": 941100
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "2",
+      "registrations": {
+       "HOME": 941099,
+       "VISITING": 941107
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954016_1_1/25": [
+     {
+      "calculatedTableId": "1",
+      "registrations": {
+       "HOME": 941103,
+       "VISITING": 941100
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "2",
+      "registrations": {
+       "HOME": 941099,
+       "VISITING": 941107
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954016_1_1/28": [
+     {
+      "calculatedTableId": "1",
+      "registrations": {
+       "HOME": 941103,
+       "VISITING": 941100
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "2",
+      "registrations": {
+       "HOME": 941099,
+       "VISITING": 941107
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
+    "/team-frequencies/usbc_954016_1_1/30": [
+     {
+      "calculatedTableId": "1",
+      "registrations": {
+       "HOME": 941103,
+       "VISITING": 941100
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     },
+     {
+      "calculatedTableId": "2",
+      "registrations": {
+       "HOME": 941099,
+       "VISITING": 941107
+      },
+      "round": 2,
+      "crossImp": false,
+      "status": "NORMAL",
+      "jury": false,
+      "openReplay": false,
+      "closedReplay": false
+     }
+    ],
     "/tables/usbc_954016_1_1/1": [
      {
       "calcTableId": "1",
       "round": 1,
       "home": 941103,
       "visiting": 941100,
-      "vpHome": 12.11,
-      "vpVisiting": 7.89,
-      "impHome": 10.0,
-      "impVisiting": 0.0,
-      "mpHome": 12.11,
-      "mpVisiting": 7.89,
+      "vpHome": 19.4,
+      "vpVisiting": 0.6,
+      "impHome": 84.0,
+      "impVisiting": 12.0,
+      "mpHome": 19.4,
+      "mpVisiting": 0.6,
       "impAdjustHome": 0.0,
       "impAdjustVisiting": 0.0,
       "readableImpAdjustHome": "",
@@ -2915,18 +8188,102 @@
       "openTableId": "OP 1",
       "closeTableId": "CL 1",
       "openPlayers": {
-       "SOUTH": 178911,
-       "NORTH": 178913,
+       "SOUTH": 178915,
+       "NORTH": 178921,
        "EAST": 940685,
        "WEST": 940643
       },
       "closePlayers": {
-       "WEST": 178915,
-       "EAST": 557833,
+       "EAST": 178913,
+       "WEST": 178911,
        "SOUTH": 940665,
        "NORTH": 940683
       },
-      "based": 1,
+      "based": 16,
+      "watchable": true,
+      "openRunning": false,
+      "closeRunning": false,
+      "openCommentators": "",
+      "closedCommentators": "",
+      "openOperators": "",
+      "closedOperators": "",
+      "boardCount": 15,
+      "openPlayed": 15,
+      "closedPlayed": 15
+     },
+     {
+      "calcTableId": "2",
+      "round": 1,
+      "home": 941099,
+      "visiting": 941107,
+      "vpHome": 15.37,
+      "vpVisiting": 4.63,
+      "impHome": 58.44,
+      "impVisiting": 28.0,
+      "mpHome": 15.37,
+      "mpVisiting": 4.63,
+      "impAdjustHome": 0.0,
+      "impAdjustVisiting": 0.0,
+      "readableImpAdjustHome": "",
+      "readableImpAdjustVisiting": "",
+      "openTableId": "OP 2",
+      "closeTableId": "CL 2",
+      "openPlayers": {
+       "NORTH": 178941,
+       "SOUTH": 178955,
+       "EAST": 178949,
+       "WEST": 178905
+      },
+      "closePlayers": {
+       "EAST": 178963,
+       "SOUTH": 178961,
+       "WEST": 178959,
+       "NORTH": 2563
+      },
+      "based": 15,
+      "watchable": true,
+      "openRunning": false,
+      "closeRunning": false,
+      "openCommentators": "",
+      "closedCommentators": "",
+      "openOperators": "",
+      "closedOperators": "",
+      "boardCount": 15,
+      "openPlayed": 15,
+      "closedPlayed": 15
+     }
+    ],
+    "/tables/usbc_954016_1_1/2": [
+     {
+      "calcTableId": "1",
+      "round": 2,
+      "home": 941103,
+      "visiting": 941100,
+      "vpHome": 19.4,
+      "vpVisiting": 0.6,
+      "impHome": 84.0,
+      "impVisiting": 12.0,
+      "mpHome": 19.4,
+      "mpVisiting": 0.6,
+      "impAdjustHome": 0.0,
+      "impAdjustVisiting": 0.0,
+      "readableImpAdjustHome": "",
+      "readableImpAdjustVisiting": "",
+      "openTableId": "OP 1",
+      "closeTableId": "CL 1",
+      "openPlayers": {
+       "SOUTH": 178915,
+       "NORTH": 178921,
+       "EAST": 940685,
+       "WEST": 940643
+      },
+      "closePlayers": {
+       "EAST": 178913,
+       "WEST": 178911,
+       "SOUTH": 940665,
+       "NORTH": 940683
+      },
+      "based": 16,
       "watchable": true,
       "openRunning": true,
       "closeRunning": true,
@@ -2940,15 +8297,15 @@
      },
      {
       "calcTableId": "2",
-      "round": 1,
+      "round": 2,
       "home": 941099,
       "visiting": 941107,
-      "vpHome": 12.3,
-      "vpVisiting": 7.7,
-      "impHome": 11.0,
-      "impVisiting": 0.0,
-      "mpHome": 12.3,
-      "mpVisiting": 7.7,
+      "vpHome": 15.37,
+      "vpVisiting": 4.63,
+      "impHome": 58.44,
+      "impVisiting": 28.0,
+      "mpHome": 15.37,
+      "mpVisiting": 4.63,
       "impAdjustHome": 0.0,
       "impAdjustVisiting": 0.0,
       "readableImpAdjustHome": "",
@@ -2957,17 +8314,17 @@
       "closeTableId": "CL 2",
       "openPlayers": {
        "NORTH": 178941,
-       "EAST": 178949,
        "SOUTH": 178955,
+       "EAST": 178949,
        "WEST": 178905
       },
       "closePlayers": {
-       "WEST": 178959,
        "EAST": 178963,
-       "NORTH": 2563,
-       "SOUTH": 178961
+       "SOUTH": 178961,
+       "WEST": 178959,
+       "NORTH": 2563
       },
-      "based": 2,
+      "based": 15,
       "watchable": true,
       "openRunning": true,
       "closeRunning": true,
@@ -2976,326 +8333,12 @@
       "openOperators": "",
       "closedOperators": "",
       "boardCount": 15,
-      "openPlayed": 2,
-      "closedPlayed": 2
+      "openPlayed": 1,
+      "closedPlayed": 1
      }
     ]
    },
-   "archive": {
-    "/tables/usbc_954016_1_1/1": [
-     {
-      "calcTableId": "1",
-      "round": 1,
-      "home": 941103,
-      "visiting": 941100,
-      "vpHome": 12.11,
-      "vpVisiting": 7.89,
-      "impHome": 10.0,
-      "impVisiting": 0.0,
-      "mpHome": 12.11,
-      "mpVisiting": 7.89,
-      "impAdjustHome": 0.0,
-      "impAdjustVisiting": 0.0,
-      "readableImpAdjustHome": "",
-      "readableImpAdjustVisiting": "",
-      "openTableId": "OP 1",
-      "closeTableId": "CL 1",
-      "openPlayers": {
-       "SOUTH": 178911,
-       "NORTH": 178913,
-       "EAST": 940685,
-       "WEST": 940643
-      },
-      "closePlayers": {
-       "WEST": 178915,
-       "EAST": 557833,
-       "SOUTH": 940665,
-       "NORTH": 940683
-      },
-      "based": 1,
-      "watchable": true,
-      "openRunning": true,
-      "closeRunning": true,
-      "openCommentators": "",
-      "closedCommentators": "",
-      "openOperators": "",
-      "closedOperators": "",
-      "boardCount": 15,
-      "openPlayed": 2,
-      "closedPlayed": 1
-     },
-     {
-      "calcTableId": "2",
-      "round": 1,
-      "home": 941099,
-      "visiting": 941107,
-      "vpHome": 12.3,
-      "vpVisiting": 7.7,
-      "impHome": 11.0,
-      "impVisiting": 0.0,
-      "mpHome": 12.3,
-      "mpVisiting": 7.7,
-      "impAdjustHome": 0.0,
-      "impAdjustVisiting": 0.0,
-      "readableImpAdjustHome": "",
-      "readableImpAdjustVisiting": "",
-      "openTableId": "OP 2",
-      "closeTableId": "CL 2",
-      "openPlayers": {
-       "NORTH": 178941,
-       "EAST": 178949,
-       "SOUTH": 178955,
-       "WEST": 178905
-      },
-      "closePlayers": {
-       "WEST": 178959,
-       "EAST": 178963,
-       "NORTH": 2563,
-       "SOUTH": 178961
-      },
-      "based": 2,
-      "watchable": true,
-      "openRunning": true,
-      "closeRunning": true,
-      "openCommentators": "",
-      "closedCommentators": "",
-      "openOperators": "",
-      "closedOperators": "",
-      "boardCount": 15,
-      "openPlayed": 2,
-      "closedPlayed": 2
-     }
-    ],
-    "/team-frequencies/usbc_954016_1_1/1": [
-     {
-      "calculatedTableId": "1",
-      "registrations": {
-       "HOME": 941103,
-       "VISITING": 941100
-      },
-      "openResult": {
-       "contract": "4S",
-       "decl": "S",
-       "lead": "D9",
-       "result": 0,
-       "score": 420,
-       "replay": true,
-       "imp": 10.0,
-       "mp": 2.0
-      },
-      "closedResult": {
-       "contract": "3N",
-       "decl": "N",
-       "lead": "H9",
-       "result": -1,
-       "score": -50,
-       "replay": true,
-       "imp": 10.0,
-       "mp": 2.0
-      },
-      "round": 1,
-      "homeImp": 10.0,
-      "homeMp": 2.0,
-      "visitingMp": 0.0,
-      "crossImp": true,
-      "openNsCross": 6.67,
-      "openEwCross": -6.67,
-      "closedNsCross": -6.67,
-      "closedEwCross": 6.67,
-      "openNs": [
-       178913,
-       178911
-      ],
-      "openEw": [
-       940685,
-       940643
-      ],
-      "closedNs": [
-       940683,
-       940665
-      ],
-      "closedEw": [
-       557833,
-       178915
-      ],
-      "status": "NORMAL",
-      "jury": false,
-      "openReplay": true,
-      "closedReplay": true
-     },
-     {
-      "calculatedTableId": "2",
-      "registrations": {
-       "HOME": 941099,
-       "VISITING": 941107
-      },
-      "openResult": {
-       "contract": "5C",
-       "decl": "N",
-       "lead": "DK",
-       "result": 1,
-       "score": 420,
-       "replay": true,
-       "imp": 10.0,
-       "mp": 2.0
-      },
-      "closedResult": {
-       "contract": "6C",
-       "decl": "S",
-       "lead": "D4",
-       "result": -1,
-       "score": -50,
-       "replay": true,
-       "imp": 10.0,
-       "mp": 2.0
-      },
-      "round": 1,
-      "homeImp": 10.0,
-      "homeMp": 2.0,
-      "visitingMp": 0.0,
-      "crossImp": true,
-      "openNsCross": 6.67,
-      "openEwCross": -6.67,
-      "closedNsCross": -6.67,
-      "closedEwCross": 6.67,
-      "openNs": [
-       178941,
-       178955
-      ],
-      "openEw": [
-       178949,
-       178905
-      ],
-      "closedNs": [
-       2563,
-       178961
-      ],
-      "closedEw": [
-       178963,
-       178959
-      ],
-      "status": "NORMAL",
-      "jury": false,
-      "openReplay": true,
-      "closedReplay": true
-     }
-    ],
-    "/team-frequencies/usbc_954016_1_1/2": [
-     {
-      "calculatedTableId": "1",
-      "registrations": {
-       "HOME": 941103,
-       "VISITING": 941100
-      },
-      "openResult": {
-       "contract": "4S",
-       "decl": "E",
-       "lead": "HT",
-       "result": 1,
-       "score": -450,
-       "replay": true
-      },
-      "round": 1,
-      "crossImp": false,
-      "status": "NORMAL",
-      "jury": false,
-      "openReplay": true,
-      "closedReplay": false
-     },
-     {
-      "calculatedTableId": "2",
-      "registrations": {
-       "HOME": 941099,
-       "VISITING": 941107
-      },
-      "openResult": {
-       "contract": "4S",
-       "decl": "E",
-       "lead": "HT",
-       "result": 0,
-       "score": -420,
-       "replay": true,
-       "imp": 1.0,
-       "mp": 2.0
-      },
-      "closedResult": {
-       "contract": "3N",
-       "decl": "E",
-       "lead": "H9",
-       "result": 2,
-       "score": -460,
-       "replay": true,
-       "imp": 1.0,
-       "mp": 2.0
-      },
-      "round": 1,
-      "homeImp": 1.0,
-      "homeMp": 2.0,
-      "visitingMp": 0.0,
-      "crossImp": false,
-      "status": "NORMAL",
-      "jury": false,
-      "openReplay": true,
-      "closedReplay": true
-     }
-    ],
-    "/team-frequencies/usbc_954016_1_1/3": [
-     {
-      "calculatedTableId": "1",
-      "registrations": {
-       "HOME": 941103,
-       "VISITING": 941100
-      },
-      "round": 1,
-      "crossImp": false,
-      "status": "NORMAL",
-      "jury": false,
-      "openReplay": false,
-      "closedReplay": false
-     },
-     {
-      "calculatedTableId": "2",
-      "registrations": {
-       "HOME": 941099,
-       "VISITING": 941107
-      },
-      "round": 1,
-      "crossImp": false,
-      "status": "NORMAL",
-      "jury": false,
-      "openReplay": false,
-      "closedReplay": false
-     }
-    ],
-    "/team-frequencies/usbc_954016_1_1/4": [
-     {
-      "calculatedTableId": "1",
-      "registrations": {
-       "HOME": 941103,
-       "VISITING": 941100
-      },
-      "round": 1,
-      "crossImp": false,
-      "status": "NORMAL",
-      "jury": false,
-      "openReplay": false,
-      "closedReplay": false
-     },
-     {
-      "calculatedTableId": "2",
-      "registrations": {
-       "HOME": 941099,
-       "VISITING": 941107
-      },
-      "round": 1,
-      "crossImp": false,
-      "status": "NORMAL",
-      "jury": false,
-      "openReplay": false,
-      "closedReplay": false
-     }
-    ]
-   }
+   "archive": {}
   }
  }
 }
