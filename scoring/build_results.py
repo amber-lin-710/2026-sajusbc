@@ -104,16 +104,35 @@ def is_phantom(reg):
 
 
 # ---------- scoring one stage ----------
-def find_segments(sessions, find, label):
+def in_play(sessions, tournament, hours=6):
+    """Is a session of the tournament that started in the last few hours still open?
+    The board-by-board data waits until play is over: LoveBridge doesn't release the
+    deals of boards in play, and asking for each one held up the scores for 10 minutes."""
+    now = datetime.now(timezone.utc)
+    for s in sessions:
+        if s.get("status") in lb.CLOSED or not tm.in_tournament(s, tournament):
+            continue
+        try:
+            t = datetime.fromisoformat(str(s.get("startDateTime")).replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if 0 <= (now - t).total_seconds() < hours * 3600:
+            return True
+    return False
+
+
+def find_segments(sessions, find, label, title=None):
     """The event's LoveBridge segments, found by name: pairs sessions whose
     tournament name has every word in find["tournament"] and whose event name
-    is the event's label (U16, U26W). Earliest segment first."""
+    is find["event"] (U16, U26 Women). Earliest segment first. With a title,
+    only segments named for that stage ("U16 Qualifier Day 2" for "Qualifier")."""
     words = [w.lower() for w in find.get("tournament", "").split()]
     segs = {}
     for s in sessions:
         t = str(s.get("tournamentName", "")).lower()
         if s.get("type") == "PAIR" and all(w in t for w in words) and \
-                str(s.get("eventName", "")).strip().upper() == find.get("event", label).upper():
+                str(s.get("eventName", "")).strip().upper() == find.get("event", label).upper() and \
+                (not title or title.lower() in str(s.get("segmentName", "")).lower()):
             k = (str(s.get("serverId")), str(s.get("segmentId")))
             segs[k] = min(segs.get(k, (9e9, "")), (s.get("segmentOrder") or 0, s.get("startDateTime") or ""))
     return [{"server": k[0], "segment": k[1]} for k in sorted(segs, key=segs.get)]
@@ -246,8 +265,8 @@ def build(config, sessions, fetch=lb.fetch_pairs_session, read_tab=read_sheet_ta
         for k, st in enumerate(evc["stages"]):
             if not st.get("segments") and len(evc["stages"]) == 1 and found:
                 st = dict(st, segments=found)  # one stage: every segment, in order (for example one per day)
-            elif not st.get("segments") and k < len(found):
-                st = dict(st, segments=[found[k]])
+            elif not st.get("segments") and evc.get("find"):
+                st = dict(st, segments=find_segments(sessions, evc["find"], label, st["title"]))
             info = {}
             rounds, pairs, adj = score_stage(label, st, sessions, name_of, adjustments, corrections, fetch, info=info)
             n = st["rounds"]
@@ -298,7 +317,7 @@ def build(config, sessions, fetch=lb.fetch_pairs_session, read_tab=read_sheet_ta
                                "live_round": (live[0] + 1) if live else None,
                                "boards_per_round": info.get("boards_per_round"), "rows": rows if rounds or carry else []})
         out["events"][ev] = {"stages": stages_out}
-    if config.get("boards"):
+    if config.get("boards") and not in_play(sessions, config["boards"]["tournament"]):
         namers = {evc.get("label", ev).upper(): namer(load_pairs(os.path.join(root, config.get("players_file", "players-data.js")), ev))
                   for ev, evc in config["events"].items() if evc.get("type") != "teams"}
 
@@ -337,7 +356,7 @@ def main():
             return json.load(open(path)) if path and os.path.exists(path) else {}
         except Exception:
             return {}
-    if a.boards_out:
+    if a.boards_out and "boards" in data:  # left as it was while play is on
         bdata = {"boards": data.pop("boards", None)}
         old = load(a.boards_out)
         bdata["updated"] = old.get("updated") if old.get("boards") == bdata["boards"] else now
