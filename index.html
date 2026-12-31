@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261231000951">
+<meta name="build" content="20261231001204">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -2489,7 +2489,7 @@ function emptyBracket(pfx, stages, evl, known = {}, roster = {}, seats = {}, liv
   const playing = live.filter((s) => s.stage.startsWith(pfx)).map((s) => s.matches.filter(played)).find((ms) => ms.length && ms.some((m) => !m.winner && !m.segments.every((g) => g[0] !== null) || m.live_segment));
   const segDone = playing ? Math.min(...playing.map((m) => m.segments.filter((g) => g[0] !== null).length - (m.live_segment ? 1 : 0))) : 0;
   const segLive = playing ? Math.max(0, ...playing.map((m) => m.live_segment || 0)) : 0;
-  const prelim = playing ? `<div class="prelim">Prelim: 30-min delay. ${segDone} segment${segDone === 1 ? "" : "s"} completed.${segLive ? ` Segment ${segLive} is in progress.` : ""}</div>` : "";
+  const prelim = playing ? `<div class="prelim">Prelim: 30-min delay. ${segLive ? `Q${segLive} in progress.` : `Q${segDone} complete.`}</div>` : "";
   const anySeats = Object.values(seats).some((a) => (a || []).some(Boolean));
   const lines = stages.length > 3 ? [[0, 1], [2, 3]] : [stages.map((_, i) => i)];
   return `<section class="rsec brk"><h3>${icon("trophy")}${evl ? esc(evl) + " " : ""}${pfx} Bracket</h3>${prelim}${lines.map((ix) => `<div class="bracket">${ix.map((i) => col(stages[i], i)).join("")}</div>`).join("")}${anySeats ? '<p class="xkey"><span class="srkey"></span>Seating rights</p>' : ""}${notes.length ? `<p class="xkey">* ${notes.map(esc).join(" · ")}</p>` : ""}${koLinks(Object.keys(KO_HANDS).find((k) => evLabel(k) === evl), pfx)}</section>`;
