@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261231015707">
+<meta name="build" content="20261231034156">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -2263,22 +2263,34 @@ const TEAMS_NOTICE = {
   u26: "FINAL STANDINGS. Note that Round 2 on LoveBridge is still incorrect.",
   u21: "FINAL STANDINGS. Note that Round 2 on LoveBridge is still incorrect.",
 };
-// Live results, written every few minutes by scoring/run_live.py (GitHub Action "Live results") to the live-data branch
-const LIVE_URL = "https://raw.githubusercontent.com/amber-lin-710/2026-sajusbc/live-data/results-live.json";
+// Live results, written every minute by scoring/run_live.py (GitHub Action "Live results") to the live-data branch.
+// raw.githubusercontent.com caches a file for 5 minutes and ignores ?t=, so read the copy for the minute just
+// written (live/YYYYMMDDHHMM.json, UTC), then the two minutes before, then results-live.json. Asking for a minute
+// before its file exists makes the cache answer "not found" for a minute or two, so ask only once it should be there.
+const LIVE_BASE = "https://raw.githubusercontent.com/amber-lin-710/2026-sajusbc/live-data/";
+const liveSlot = (t) => new Date(t).toISOString().replace(/\D/g, "").slice(0, 12);
 let LIVE = null;
+async function fetchLive() {
+  const now = Date.now();
+  const urls = [50, 110, 170].map((s) => `${LIVE_BASE}live/${liveSlot(now - s * 1000)}.json`).concat(`${LIVE_BASE}results-live.json?t=${Math.floor(now / 60000)}`);
+  for (const u of urls) {
+    try {
+      const r = await fetch(u, { cache: "no-store" });
+      if (r.ok) return await r.json();
+    } catch {}
+  }
+  return null;
+}
 async function loadLive() {
   if (page !== "results" || rmode !== "live" || document.hidden) return;
-  try {
-    const r = await fetch(LIVE_URL + "?t=" + Math.floor(Date.now() / 60000), { cache: "no-store" });
-    if (!r.ok) return;
-    const d = await r.json();
-    const changed = !LIVE || d.updated !== LIVE.updated;
-    LIVE = d;
-    if (changed && page === "results" && rmode === "live" && r2 !== rsub) renderResults();
-  } catch {}
+  const d = await fetchLive();
+  if (!d || (LIVE && d.updated && LIVE.updated && d.updated < LIVE.updated)) return;
+  const changed = !LIVE || d.updated !== LIVE.updated;
+  LIVE = d;
+  if (changed && page === "results" && rmode === "live" && r2 !== rsub) renderResults();
 }
 setTimeout(loadLive, 300);
-setInterval(loadLive, 2 * 60 * 1000);
+setInterval(loadLive, 30 * 1000);
 document.addEventListener("visibilitychange", loadLive);
 const ptTime = (iso) => new Date(iso).toLocaleString("en-US", { timeZone: "America/Los_Angeles", weekday: "short", hour: "numeric", minute: "2-digit" });
 // Bold line under the last qualifying place: U26 top 4 (USA1) and next 4 (USA2), U21 top 4

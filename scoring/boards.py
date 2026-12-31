@@ -12,6 +12,7 @@ finished it, so it can't reach a table that is still to play it.
 import hashlib
 import json
 import os
+import time
 
 import lovebridge as lb
 import pairs_scoring as ps
@@ -23,10 +24,11 @@ STRAIN = {"NT": "N", "SPADE": "S", "HEART": "H", "DIAMOND": "D", "CLUB": "C"}
 
 
 # ---------- reading LoveBridge ----------
-def _cached(key, fn, keep):
-    """fn() once per key for finished sessions (kept on disk between runs)."""
+def _cached(key, fn, keep, max_age=None):
+    """fn() once per key for finished sessions (kept on disk between runs; read
+    again once the copy is max_age seconds old, if max_age is given)."""
     path = os.path.join(CACHE, hashlib.sha1(key.encode()).hexdigest() + ".json")
-    if keep and os.path.exists(path):
+    if keep and os.path.exists(path) and (max_age is None or time.time() - os.path.getmtime(path) < max_age):
         try:
             return json.load(open(path))
         except Exception:
@@ -90,7 +92,7 @@ def fetch_results(ms):
                 freqs[str(b)] = v if isinstance(v, list) else []
         return {"regs": regs, "freqs": freqs}
 
-    raw = _cached(f"results/{mid}", get, keep=closed)
+    raw = _cached(f"results/{mid}", get, keep=closed, max_age=lb.CLOSED_MAX_AGE)
     regs = [r for r in raw["regs"] if isinstance(r, dict) and "registrationId" in r]
     names = {r["registrationId"]: lb.pair_name(r) for r in regs}
     phantom = {r["registrationId"] for r in regs if is_phantom(r)}

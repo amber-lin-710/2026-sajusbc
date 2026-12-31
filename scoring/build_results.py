@@ -315,6 +315,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "config.json"))
     ap.add_argument("--out", default="results-live.json")
+    ap.add_argument("--boards-out", help="write the board-by-board data here instead of into --out, "
+                    "so the file the page checks often stays small")
     ap.add_argument("--root", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                     help="website folder (for players-data.js)")
     ap.add_argument("--list", metavar="TEXT", help="list LoveBridge sessions whose names contain TEXT")
@@ -328,15 +330,22 @@ def main():
         return
     config = json.load(open(a.config))
     data = build(config, sessions, root=a.root)
-    old = {}
-    if os.path.exists(a.out):
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    def load(path):
         try:
-            old = json.load(open(a.out))
+            return json.load(open(path)) if path and os.path.exists(path) else {}
         except Exception:
-            old = {}
+            return {}
+    if a.boards_out:
+        bdata = {"boards": data.pop("boards", None)}
+        old = load(a.boards_out)
+        bdata["updated"] = old.get("updated") if old.get("boards") == bdata["boards"] else now
+        with open(a.boards_out, "w") as f:
+            json.dump(bdata, f, separators=(",", ":"))
+    old = load(a.out)
     same = old.get("events") == data["events"] and old.get("boards") == data.get("boards") and old.get("camp") == data.get("camp")
-    data["updated"] = old.get("updated") if same else \
-        datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    data["updated"] = old.get("updated") if same else now
     with open(a.out, "w") as f:
         json.dump(data, f, separators=(",", ":"))
     for ev, e in data["events"].items():

@@ -7,8 +7,11 @@ results first, so the script takes that first message and moves on.
 No sign-in is needed for either.
 """
 import asyncio
+import hashlib
 import html
 import json
+import os
+import pickle
 import time
 import urllib.error
 import urllib.request
@@ -16,6 +19,35 @@ import urllib.request
 HOST = "vugraph.lovebridge.com"
 HDR = {"User-Agent": "Mozilla/5.0 (SAJUSBC results script)", "Accept": "application/json, text/plain, */*"}
 CLOSED = ("CLOSED", "ARCHIVED")
+CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".cache")
+CLOSED_MAX_AGE = 15 * 60  # re-read a finished session this often, in case LoveBridge corrects it
+
+
+def cached_closed(key, ms, fn, max_age=CLOSED_MAX_AGE):
+    """fn() for a session, kept on disk while the session is finished.
+
+    Each update re-reads only sessions in play; a finished session is read again
+    once its copy is max_age seconds old. Directors' corrections and adjustments
+    are applied after this, so they always apply."""
+    if ms.get("status") not in CLOSED:
+        return fn()
+    path = os.path.join(CACHE, "s-" + hashlib.sha1(key.encode()).hexdigest() + ".pkl")
+    try:
+        if time.time() - os.path.getmtime(path) < max_age:
+            with open(path, "rb") as f:
+                return pickle.load(f)
+    except Exception:
+        pass
+    v = fn()
+    try:
+        os.makedirs(CACHE, exist_ok=True)
+        tmp = path + ".tmp"
+        with open(tmp, "wb") as f:
+            pickle.dump(v, f)
+        os.replace(tmp, path)
+    except Exception as e:
+        print("could not cache", key, e)
+    return v
 
 
 def get_json(path, tries=3):
@@ -109,6 +141,10 @@ def fetch_pairs_session(ms):
     ms: the session's entry from list_sessions().
     Returns {"status", "boards": [numbers], "registrations": [...],
              "results": {board: [{"ns", "ew", "score_ns"}]}}"""
+    return cached_closed(f"pairs/{ms['miniSessionId']}", ms, lambda: _fetch_pairs_session(ms))
+
+
+def _fetch_pairs_session(ms):
     mid = ms["miniSessionId"]
     first, bpr, nr = ms.get("firstBoard", 1), ms.get("boardsPerRound", 1), ms.get("numberOfRounds", 1)
     boards = list(range(first, first + bpr * nr))

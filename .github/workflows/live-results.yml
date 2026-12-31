@@ -1,6 +1,6 @@
 # Live results: during the event dates (scoring/config.json), each run rebuilds
-# results-live.json every 3 minutes for about 5.5 hours and pushes it to the
-# live-data branch when it changes. The results page reads it from there.
+# results-live.json every minute for about 5.5 hours and pushes it to the
+# live-data branch, with a copy for each minute. The results page reads it from there.
 # At the end of a run it starts the next one, so updates don't stop; the
 # schedule below is a backup in case a run fails.
 name: Live results
@@ -24,7 +24,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install "websockets>=14"
-      - run: python scoring/run_live.py --minutes 330 --every 3
+      - run: python scoring/run_live.py --minutes 330 --every 1
       - name: Start the next run
         if: always()
         env:
