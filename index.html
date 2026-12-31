@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261231034134">
+<meta name="build" content="20261231034156">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -2223,8 +2223,13 @@ const KO_HANDS = {
   u26: [["Hands 12/30 Q1 & Q2", "docs/hands/2026-u26-usa1-sf-first-half.pdf"]],
   u21: [["Hands 12/30 Q1 & Q2", "docs/hands/2026-u21-usa1-sf-first-half.pdf"]],
 };
-const koLinks = (ev, pfx) => {
-  const h = (KO_HANDS[ev] || []).map(([label, url]) => ({ label, url, menu: true }));
+// Pairs hand records by stage: [label, file]
+const PAIR_HANDS = {
+  u16: { Qualifier: [["Hands Qual R1-4", "docs/hands/2026-u16-qual-r1-4.pdf"], ["Hands Qual R5-8", "docs/hands/2026-u16-qual-r5-8.pdf"]] },
+};
+const koLinks = (ev, pfx) => handLinks(KO_HANDS[ev]);
+const handLinks = (list) => {
+  const h = (list || []).map(([label, url]) => ({ label, url, menu: true }));
   return h.length ? linkChips(h).replace('<div class="links">', `<div class="links"><span class="tbd">${icon("match")}LoveBridge (TBD)</span>`) : tbdLinks;
 };
 const tbdLinks = `<div class="links">${[["match", "LoveBridge (TBD)"], ["doc", "Hand Records (TBD)"]].map(([ic, l]) => `<span class="tbd">${icon(ic)}${l}</span>`).join("")}</div>`;
@@ -2379,7 +2384,7 @@ function liveResults(ev) {
         <div class="tblwrap"><table class="st pe"><thead><tr><th rowspan="2">Rank</th><th class="l" rowspan="2">Pair</th>${hasCarry ? '<th rowspan="2">Carry&shy;over</th>' : ""}${totFirst ? totHead : ""}${days.map(([d, k]) => `<th class="dh" colspan="${k}">${d}</th>`).join("")}${totFirst ? "" : totHead}</tr>
         <tr>${Array.from({ length: R }, (_, k) => `<th${firsts.includes(k) ? ' class="d1"' : ""}>R${k + 1}</th>`).join("")}</tr></thead>
         <tbody>${rows.map((p, i) => { const r = byPair[p]; const tot = `<td class="tot"${r && i < cut ? ` style="color:${color(ev)};font-weight:800"` : ""}>${r && (done || hasCarry) && r.total != null ? r.total.toFixed(2) : ""}</td>${lr ? `<td class="bdone">${bdone(r)}</td>` : ""}`; return `<tr${lrows && cut && i === cut - 1 ? ' class="qcut"' : ""}><td class="rk">${r && r.rank != null ? r.rank : ""}</td><td class="l">${esc(p)}</td>${hasCarry ? `<td>${r && r.carryover != null ? r.carryover.toFixed(2) : ""}</td>` : ""}${totFirst ? tot : ""}${Array.from({ length: R }, (_, k) => `<td${firsts.includes(k) ? ' class="d1"' : ""}>${r ? cell((r.rounds || [])[k]) : ""}</td>`).join("")}${totFirst ? "" : tot}</tr>`; }).join("")}</tbody></table></div>
-        ${upd}${note ? `<p class="rnote">${note}</p>` : ""}${tbdLinks}</section>`;
+        ${upd}${note ? `<p class="rnote">${note}</p>` : ""}${handLinks((PAIR_HANDS[ev] || {})[title])}</section>`;
     };
     const upd = (LD.stages || []).some((x) => (x.rows || []).length) && LIVE && LIVE.updated ? `Last updated ${ptTime(LIVE.updated)} Pacific.` : "Results will be posted here during the event.";
     return `<div class="rhead"><h2>${suit(ev)}${EVENTS[ev].name} Pairs</h2><p>${upd}</p></div>${ev === "u16" ? u16Lineups() : ""}${PAIRS_2026[ev].map(table).join("")}`;
