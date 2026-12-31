@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261231054836">
+<meta name="build" content="20261231172956">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -852,7 +852,7 @@ footer { margin-top: 28px; font-size: 13px; color: var(--muted); }
   <section id="page-city" hidden></section>
 </div>
 
-<script src="players-data.js?v=14928dfc"></script>
+<script src="players-data.js?v=0be27dc2"></script>
 <script src="past-data.js?v=082a1c4a"></script>
 <script src="results-data.js?v=402ca9cc"></script>
 <script src="draw-data.js?v=5b14b1e4"></script>
@@ -1711,7 +1711,7 @@ function renderResults() {
   } else if (rmode === "live") {
     r2 = null;
     v.innerHTML = liveResults(rsub);
-    wireLineups(v);
+    wireLineups(v, rsub);
     markBracketWraps();
     v.querySelectorAll("a.r2link").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); r2 = rsub; try { history.replaceState(null, "", "#" + rhash()); } catch {} renderResults(); window.scrollTo({ top: 0 }); }));
   } else if (rsub === "chal" || !R[rsub]) {
@@ -2211,7 +2211,7 @@ const PAIR_QCUT = { u16: { Qualifier: 8 } };
 const hasSeat = (seats, t, k) => !!(seats && t && (seats[t] || []).includes(k + 1));
 // Pairs tables: [title, rows, round counts per day]
 const PAIRS_2026 = {
-  u26w: [["Final", null, [["Thu Dec 31", 5], ["Fri Jan 1", 5], ["Sat Jan 2", 5]]]],
+  u26w: [["Final", null, [["Thu Dec 31", 5], ["Fri Jan 1", 5], ["Sat Jan 2", 5]], "Katie Hwang & Ivy Cheng and Nicole Qian & Helen Chow are not playing on Thursday and may join on Friday."]],
   // U16 final table hidden until the qualifier is done: ["Final", 8, [["Fri Jan 1", 7], ["Sat Jan 2", 7]], "The top 8 pairs from the qualifier play the final."]
   u16:  [["Qualifier", null, [["Wed Dec 30", 8], ["Thu Dec 31", 7]]]],
 };
@@ -2300,8 +2300,8 @@ const ptTime = (iso) => new Date(iso).toLocaleString("en-US", { timeZone: "Ameri
 // Bold line under the last qualifying place: U26 top 4 (USA1) and next 4 (USA2), U21 top 4
 const QCUTS = { u26: [4, 8], u21: [4] };
 const evLabel = (ev) => EVENTS[ev].name.replace(/ Open$/, "");
-// U16 qualifier line-ups from the director: per day, per round, per table [North, South, East, West]
-const U16_LINEUPS = [["Wed Dec 30", "2026-12-30", U16Q_ROUNDS, [
+// Pairs line-ups from the director, by event: per day, per round, per table [North, South, East, West]
+const LINEUPS = { u16: [["Wed Dec 30", "2026-12-30", U16Q_ROUNDS, [
     [["Beatrice Hung", "Ethan Wu", "Max Xia", "Zhouxiong (Bei) Wu"], ["Arjun Chaunal", "Kevin Wei", "Flora Ding", "Larry Wei"], ["Alex Zhu", "Ayansh Falke", "Emma Wang", "Zunairah Khan"], ["Kaitlyn Kuang", "Louisa Morrill", "Kaining Sheng", "Samuel Kuang"], ["Jessica Yao", "Leyi Chen", "Muyi Chen", "Ryan Wolpert"], ["Kurt Hoisie", "Liya Li", "Demian Li", "Derek Deschenes"], ["Jayson Lee", "Kate Lee", "Victor Saenyasiri", "Xi Mei"], ["Clayton Kaneko", "Joseph Hoagland", "Alvin Guo", "Jeremy Zhang"]],
     [["Beatrice Hung", "Ethan Wu", "Flora Ding", "Larry Wei"], ["Max Xia", "Zhouxiong (Bei) Wu", "Emma Wang", "Zunairah Khan"], ["Arjun Chaunal", "Kevin Wei", "Kaining Sheng", "Samuel Kuang"], ["Alex Zhu", "Ayansh Falke", "Jessica Yao", "Leyi Chen"], ["Demian Li", "Derek Deschenes", "Kaitlyn Kuang", "Louisa Morrill"], ["Muyi Chen", "Ryan Wolpert", "Jayson Lee", "Kate Lee"], ["Clayton Kaneko", "Joseph Hoagland", "Kurt Hoisie", "Liya Li"], ["Alvin Guo", "Jeremy Zhang", "Victor Saenyasiri", "Xi Mei"]],
     [["Beatrice Hung", "Ethan Wu", "Emma Wang", "Zunairah Khan"], ["Flora Ding", "Larry Wei", "Kaining Sheng", "Samuel Kuang"], ["Max Xia", "Zhouxiong (Bei) Wu", "Jessica Yao", "Leyi Chen"], ["Arjun Chaunal", "Kevin Wei", "Demian Li", "Derek Deschenes"], ["Jayson Lee", "Kate Lee", "Alex Zhu", "Ayansh Falke"], ["Kaitlyn Kuang", "Louisa Morrill", "Clayton Kaneko", "Joseph Hoagland"], ["Alvin Guo", "Jeremy Zhang", "Muyi Chen", "Ryan Wolpert"], ["Victor Saenyasiri", "Xi Mei", "Kurt Hoisie", "Liya Li"]],
@@ -2310,34 +2310,50 @@ const U16_LINEUPS = [["Wed Dec 30", "2026-12-30", U16Q_ROUNDS, [
     [["Beatrice Hung", "Ethan Wu", "Demian Li", "Derek Deschenes"], ["Jessica Yao", "Leyi Chen", "Jayson Lee", "Kate Lee"], ["Kaining Sheng", "Samuel Kuang", "Clayton Kaneko", "Joseph Hoagland"], ["Emma Wang", "Zunairah Khan", "Alvin Guo", "Jeremy Zhang"], ["Victor Saenyasiri", "Xi Mei", "Flora Ding", "Larry Wei"], ["Max Xia", "Zhouxiong (Bei) Wu", "Kurt Hoisie", "Liya Li"], ["Muyi Chen", "Ryan Wolpert", "Arjun Chaunal", "Kevin Wei"], ["Kaitlyn Kuang", "Louisa Morrill", "Alex Zhu", "Ayansh Falke"]],
     [["Beatrice Hung", "Ethan Wu", "Jayson Lee", "Kate Lee"], ["Demian Li", "Derek Deschenes", "Clayton Kaneko", "Joseph Hoagland"], ["Jessica Yao", "Leyi Chen", "Alvin Guo", "Jeremy Zhang"], ["Kaining Sheng", "Samuel Kuang", "Victor Saenyasiri", "Xi Mei"], ["Kurt Hoisie", "Liya Li", "Emma Wang", "Zunairah Khan"], ["Flora Ding", "Larry Wei", "Muyi Chen", "Ryan Wolpert"], ["Kaitlyn Kuang", "Louisa Morrill", "Max Xia", "Zhouxiong (Bei) Wu"], ["Alex Zhu", "Ayansh Falke", "Arjun Chaunal", "Kevin Wei"]],
     [["Beatrice Hung", "Ethan Wu", "Clayton Kaneko", "Joseph Hoagland"], ["Jayson Lee", "Kate Lee", "Alvin Guo", "Jeremy Zhang"], ["Demian Li", "Derek Deschenes", "Victor Saenyasiri", "Xi Mei"], ["Jessica Yao", "Leyi Chen", "Kurt Hoisie", "Liya Li"], ["Muyi Chen", "Ryan Wolpert", "Kaining Sheng", "Samuel Kuang"], ["Emma Wang", "Zunairah Khan", "Kaitlyn Kuang", "Louisa Morrill"], ["Alex Zhu", "Ayansh Falke", "Flora Ding", "Larry Wei"], ["Arjun Chaunal", "Kevin Wei", "Max Xia", "Zhouxiong (Bei) Wu"]]
-]]];
-let luPick = null;
+]], ["Thu Dec 31", "2026-12-31", U16Q_THU, [
+    [["Beatrice Hung", "Ethan Wu", "Alvin Guo", "Jeremy Zhang"], ["Clayton Kaneko", "Joseph Hoagland", "Victor Saenyasiri", "Xi Mei"], ["Jayson Lee", "Kate Lee", "Kurt Hoisie", "Liya Li"], ["Demian Li", "Derek Deschenes", "Muyi Chen", "Ryan Wolpert"], ["Kaitlyn Kuang", "Louisa Morrill", "Jessica Yao", "Leyi Chen"], ["Kaining Sheng", "Samuel Kuang", "Alex Zhu", "Ayansh Falke"], ["Arjun Chaunal", "Kevin Wei", "Emma Wang", "Zunairah Khan"], ["Max Xia", "Zhouxiong (Bei) Wu", "Flora Ding", "Larry Wei"]],
+    [["Beatrice Hung", "Ethan Wu", "Victor Saenyasiri", "Xi Mei"], ["Alvin Guo", "Jeremy Zhang", "Kurt Hoisie", "Liya Li"], ["Clayton Kaneko", "Joseph Hoagland", "Muyi Chen", "Ryan Wolpert"], ["Jayson Lee", "Kate Lee", "Kaitlyn Kuang", "Louisa Morrill"], ["Alex Zhu", "Ayansh Falke", "Demian Li", "Derek Deschenes"], ["Jessica Yao", "Leyi Chen", "Arjun Chaunal", "Kevin Wei"], ["Max Xia", "Zhouxiong (Bei) Wu", "Kaining Sheng", "Samuel Kuang"], ["Flora Ding", "Larry Wei", "Emma Wang", "Zunairah Khan"]],
+    [["Beatrice Hung", "Ethan Wu", "Kurt Hoisie", "Liya Li"], ["Victor Saenyasiri", "Xi Mei", "Muyi Chen", "Ryan Wolpert"], ["Alvin Guo", "Jeremy Zhang", "Kaitlyn Kuang", "Louisa Morrill"], ["Clayton Kaneko", "Joseph Hoagland", "Alex Zhu", "Ayansh Falke"], ["Arjun Chaunal", "Kevin Wei", "Jayson Lee", "Kate Lee"], ["Demian Li", "Derek Deschenes", "Max Xia", "Zhouxiong (Bei) Wu"], ["Flora Ding", "Larry Wei", "Jessica Yao", "Leyi Chen"], ["Emma Wang", "Zunairah Khan", "Kaining Sheng", "Samuel Kuang"]],
+    [["Beatrice Hung", "Ethan Wu", "Muyi Chen", "Ryan Wolpert"], ["Kurt Hoisie", "Liya Li", "Kaitlyn Kuang", "Louisa Morrill"], ["Victor Saenyasiri", "Xi Mei", "Alex Zhu", "Ayansh Falke"], ["Alvin Guo", "Jeremy Zhang", "Arjun Chaunal", "Kevin Wei"], ["Max Xia", "Zhouxiong (Bei) Wu", "Clayton Kaneko", "Joseph Hoagland"], ["Jayson Lee", "Kate Lee", "Flora Ding", "Larry Wei"], ["Emma Wang", "Zunairah Khan", "Demian Li", "Derek Deschenes"], ["Kaining Sheng", "Samuel Kuang", "Jessica Yao", "Leyi Chen"]],
+    [["Beatrice Hung", "Ethan Wu", "Kaitlyn Kuang", "Louisa Morrill"], ["Muyi Chen", "Ryan Wolpert", "Alex Zhu", "Ayansh Falke"], ["Kurt Hoisie", "Liya Li", "Arjun Chaunal", "Kevin Wei"], ["Victor Saenyasiri", "Xi Mei", "Max Xia", "Zhouxiong (Bei) Wu"], ["Flora Ding", "Larry Wei", "Alvin Guo", "Jeremy Zhang"], ["Clayton Kaneko", "Joseph Hoagland", "Emma Wang", "Zunairah Khan"], ["Kaining Sheng", "Samuel Kuang", "Jayson Lee", "Kate Lee"], ["Jessica Yao", "Leyi Chen", "Demian Li", "Derek Deschenes"]],
+    [["Beatrice Hung", "Ethan Wu", "Alex Zhu", "Ayansh Falke"], ["Kaitlyn Kuang", "Louisa Morrill", "Arjun Chaunal", "Kevin Wei"], ["Muyi Chen", "Ryan Wolpert", "Max Xia", "Zhouxiong (Bei) Wu"], ["Kurt Hoisie", "Liya Li", "Flora Ding", "Larry Wei"], ["Emma Wang", "Zunairah Khan", "Victor Saenyasiri", "Xi Mei"], ["Alvin Guo", "Jeremy Zhang", "Kaining Sheng", "Samuel Kuang"], ["Jessica Yao", "Leyi Chen", "Clayton Kaneko", "Joseph Hoagland"], ["Demian Li", "Derek Deschenes", "Jayson Lee", "Kate Lee"]],
+    [["Beatrice Hung", "Ethan Wu", "Arjun Chaunal", "Kevin Wei"], ["Alex Zhu", "Ayansh Falke", "Max Xia", "Zhouxiong (Bei) Wu"], ["Kaitlyn Kuang", "Louisa Morrill", "Flora Ding", "Larry Wei"], ["Muyi Chen", "Ryan Wolpert", "Emma Wang", "Zunairah Khan"], ["Kaining Sheng", "Samuel Kuang", "Kurt Hoisie", "Liya Li"], ["Victor Saenyasiri", "Xi Mei", "Jessica Yao", "Leyi Chen"], ["Demian Li", "Derek Deschenes", "Alvin Guo", "Jeremy Zhang"], ["Jayson Lee", "Kate Lee", "Clayton Kaneko", "Joseph Hoagland"]]
+]]],
+  u26w: [["Thu Dec 31", "2026-12-31", W_ROUNDS, [
+    [["Ava Donnellan", "Kyra Helmbold", "Margot Donnellan", "Alexandra Deschenes"], ["Sivan Garteiz", "Sarah Craig", "Jasmine Bakhshi", "Caroline Zhao"], ["Chloe Chow", "Ziyana Khan", "Fuyao Ling", "Elizabeth Morrill"]],
+    [["Ava Donnellan", "Kyra Helmbold", "Jasmine Bakhshi", "Caroline Zhao"], ["Margot Donnellan", "Alexandra Deschenes", "Chloe Chow", "Ziyana Khan"], ["Fuyao Ling", "Elizabeth Morrill", "Sivan Garteiz", "Sarah Craig"]],
+    [["Ava Donnellan", "Kyra Helmbold", "Chloe Chow", "Ziyana Khan"], ["Jasmine Bakhshi", "Caroline Zhao", "Fuyao Ling", "Elizabeth Morrill"], ["Sivan Garteiz", "Sarah Craig", "Margot Donnellan", "Alexandra Deschenes"]],
+    [["Ava Donnellan", "Kyra Helmbold", "Fuyao Ling", "Elizabeth Morrill"], ["Chloe Chow", "Ziyana Khan", "Sivan Garteiz", "Sarah Craig"], ["Margot Donnellan", "Alexandra Deschenes", "Jasmine Bakhshi", "Caroline Zhao"]],
+    [["Ava Donnellan", "Kyra Helmbold", "Sivan Garteiz", "Sarah Craig"], ["Fuyao Ling", "Elizabeth Morrill", "Margot Donnellan", "Alexandra Deschenes"], ["Jasmine Bakhshi", "Caroline Zhao", "Chloe Chow", "Ziyana Khan"]]
+]]] };
+const LU_TITLE = { u16: "U16 Qualifier", u26w: "U26 Women Final" }, LU_TABLE = { u16: "P", u26w: "W" };
+let luPick = {}; // round picked, by event
 // The round in play or next up, by Pacific time; the last round once the day is over
-function luDefault() {
+function luDefault(ev) {
   const parts = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map((x) => [x.type, x.value]));
   const today = `${parts.year}-${parts.month}-${parts.day}`, now = +parts.hour * 60 + +parts.minute;
-  let d = U16_LINEUPS.findIndex(([, date]) => date >= today);
-  if (d < 0) return [U16_LINEUPS.length - 1, U16_LINEUPS[U16_LINEUPS.length - 1][3].length - 1];
-  const [, date, times, rounds] = U16_LINEUPS[d];
+  let d = LINEUPS[ev].findIndex(([, date]) => date >= today);
+  if (d < 0) return [LINEUPS[ev].length - 1, LINEUPS[ev][LINEUPS[ev].length - 1][3].length - 1];
+  const [, date, times, rounds] = LINEUPS[ev][d];
   if (date > today) return [d, 0];
   const r = times.slice(0, rounds.length).findIndex(([, e]) => toMin(e) > now);
   return [d, r < 0 ? rounds.length - 1 : r];
 }
-function u16Lineups() {
-  const [d, r] = luPick || luDefault(), [day, , times, rounds] = U16_LINEUPS[d];
-  const first = U16_LINEUPS.slice(0, d).reduce((a, x) => a + x[3].length, 0);
-  const chips = U16_LINEUPS.map(([dd, , , rr], i) => `<div class="fqsort"><span>${dd}</span>${rr.map((_, k) => `<button type="button" data-lu="${i},${k}" aria-pressed="${i === d && k === r}">R${U16_LINEUPS.slice(0, i).reduce((a, x) => a + x[3].length, 0) + k + 1}</button>`).join("")}</div>`).join("");
+function lineups(ev) {
+  const [d, r] = luPick[ev] || luDefault(ev), [day, , times, rounds] = LINEUPS[ev][d];
+  const first = LINEUPS[ev].slice(0, d).reduce((a, x) => a + x[3].length, 0);
+  const chips = LINEUPS[ev].map(([dd, , , rr], i) => `<div class="fqsort"><span>${dd}</span>${rr.map((_, k) => `<button type="button" data-lu="${i},${k}" aria-pressed="${i === d && k === r}">R${LINEUPS[ev].slice(0, i).reduce((a, x) => a + x[3].length, 0) + k + 1}</button>`).join("")}</div>`).join("");
   const [st, en] = times[r] || [];
-  return `<section class="rsec" id="u16lu"><h3>${icon("match")}U16 Qualifier Line-ups</h3>
+  return `<section class="rsec" id="lineups"><h3>${icon("match")}${LU_TITLE[ev]} Line-ups</h3>
     <div class="luchips">${chips}</div>
     <h4 class="fqh">Round ${first + r + 1}<small>${day}${st ? ` · ${fmt(st)}–${fmt(en)}` : ""}</small></h4>
     <div class="tblwrap fqw"><table class="st lu"><thead><tr><th>Table</th><th class="l">North</th><th class="l">South</th><th class="l">East</th><th class="l">West</th></tr></thead>
-    <tbody>${rounds[r].map((t, k) => `<tr><td>P${k + 1}</td>${t.map((n) => `<td class="l">${esc(n)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`;
+    <tbody>${rounds[r].map((t, k) => `<tr><td>${LU_TABLE[ev]}${k + 1}</td>${t.map((n) => `<td class="l">${esc(n)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`;
 }
-function wireLineups(v) {
-  v.querySelectorAll("#u16lu [data-lu]").forEach((b) => b.addEventListener("click", () => {
-    luPick = b.dataset.lu.split(",").map(Number);
-    const sec = v.querySelector("#u16lu"); sec.outerHTML = u16Lineups(); wireLineups(v);
+function wireLineups(v, ev) {
+  v.querySelectorAll("#lineups [data-lu]").forEach((b) => b.addEventListener("click", () => {
+    luPick[ev] = b.dataset.lu.split(",").map(Number);
+    const sec = v.querySelector("#lineups"); sec.outerHTML = lineups(ev); wireLineups(v, ev);
   }));
 }
 function liveResults(ev) {
@@ -2391,7 +2407,7 @@ function liveResults(ev) {
         ${upd}${note ? `<p class="rnote">${note}</p>` : ""}${handLinks((PAIR_HANDS[ev] || {})[title])}</section>`;
     };
     const upd = (LD.stages || []).some((x) => (x.rows || []).length) && LIVE && LIVE.updated ? `Last updated ${ptTime(LIVE.updated)} Pacific.` : "Results will be posted here during the event.";
-    return `<div class="rhead"><h2>${suit(ev)}${EVENTS[ev].name} Pairs</h2><p>${upd}</p></div>${ev === "u16" ? u16Lineups() : ""}${PAIRS_2026[ev].map(table).join("")}`;
+    return `<div class="rhead"><h2>${suit(ev)}${EVENTS[ev].name} Pairs</h2><p>${upd}</p></div>${LINEUPS[ev] ? lineups(ev) : ""}${PAIRS_2026[ev].map(table).join("")}`;
   }
   // Teams: rosters for the player popover
   const roster = {};
