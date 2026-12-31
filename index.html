@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261231001500">
+<meta name="build" content="20261231000951">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -2218,13 +2218,13 @@ const HAND_RECORDS = {
   u21: [["M1–3", "1b2aSPwa825wrN0eX10Ggiewo-C_RCX2f"], ["M4–7", "1tHlTs9Yt2abOJQy1zFL75cYvaWrtnvih"], ["M8–10", "14gLcHk9g358lJL2l0liq6JEPONPEFWNE"], ["M11–14", "15CdtuNv5hyqu6VL4HdoatBogH8tdkPRa"]],
   u26: [["M1–3", "1KtjjS76-JDgb6KamtQpO1F5TLG8a8HPN"], ["M4–6", "1KEspZ64yiIAQU6w9T5KnH7BsgnYORuo1"], ["M7–9", "1V3bytFoPDLp8jN6-AMDC0QBkh6ewHQeS"], ["M10–11", "1EPWYY_zZ37bZV0F6El5tdDFdxj0wKie0"]],
 };
-// Knockout hand records by bracket: [label, file]. Quarters 1 and 2 are combined as "First Half".
+// Knockout hand records, the same for every bracket of an event: [label, file], named as Jan names them
 const KO_HANDS = {
-  u26: { USA1: [["Hands First Half", "docs/hands/2026-u26-usa1-sf-first-half.pdf"]] },
-  u21: { USA1: [["Hands First Half", "docs/hands/2026-u21-usa1-sf-first-half.pdf"]] },
+  u26: [["Hands 12/30 Q1 & Q2", "docs/hands/2026-u26-usa1-sf-first-half.pdf"]],
+  u21: [["Hands 12/30 Q1 & Q2", "docs/hands/2026-u21-usa1-sf-first-half.pdf"]],
 };
 const koLinks = (ev, pfx) => {
-  const h = ((KO_HANDS[ev] || {})[pfx] || []).map(([label, url]) => ({ label, url, menu: true }));
+  const h = (KO_HANDS[ev] || []).map(([label, url]) => ({ label, url, menu: true }));
   return h.length ? linkChips(h).replace('<div class="links">', `<div class="links"><span class="tbd">${icon("match")}LoveBridge (TBD)</span>`) : tbdLinks;
 };
 const tbdLinks = `<div class="links">${[["match", "LoveBridge (TBD)"], ["doc", "Hand Records (TBD)"]].map(([ic, l]) => `<span class="tbd">${icon(ic)}${l}</span>`).join("")}</div>`;
