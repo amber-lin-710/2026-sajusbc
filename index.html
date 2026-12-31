@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261231212738">
+<meta name="build" content="20261231214429">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -2229,13 +2229,16 @@ const HAND_RECORDS = {
 // Wednesday's Q3 & Q4 file covers every U26 and U21 match
 const WED_Q34 = ["Hands Q3 & Q4", "docs/hands/2026-ko-wed-q3-q4.pdf"];
 const U26_WED = [["Hands Q1 & Q2", "docs/hands/2026-u26-usa1-sf-first-half.pdf"], WED_Q34];
+// Thursday's Q1 & Q2 file covers both USA1 Finals, the U26 USA2 Quarterfinal and the U21 USA2 Semifinal
+const THU = [["Hands Q1 & Q2", "docs/hands/2026-ko-thu-q1-q2.pdf"]];
 const KO_HANDS = {
-  u26: { USA1: { 0: U26_WED }, USA2: { 0: U26_WED } },
-  u21: { USA1: { 0: [["Hands Q1 & Q2", "docs/hands/2026-u21-usa1-sf-first-half.pdf"], WED_Q34] } },
+  u26: { USA1: { 0: U26_WED, 1: THU }, USA2: { 0: U26_WED, 1: THU } },
+  u21: { USA1: { 0: [["Hands Q1 & Q2", "docs/hands/2026-u21-usa1-sf-first-half.pdf"], WED_Q34], 1: THU }, USA2: { 0: THU } },
 };
 // Pairs hand records by stage: [label, file]
 const PAIR_HANDS = {
   u16: { Qualifier: [["Hands Qual R1-4", "docs/hands/2026-u16-qual-r1-4.pdf"], ["Hands Qual R5-8", "docs/hands/2026-u16-qual-r5-8.pdf"], ["Hands Qual R9-12", "docs/hands/2026-u16-qual-r9-12.pdf"]] },
+  u26w: { Final: [["Hands R1-3", "docs/hands/2026-u26w-r1-3.pdf"]] },
 };
 const handLinks = (list) => {
   const h = (list || []).map(([label, url]) => ({ label, url, menu: true }));
