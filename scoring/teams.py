@@ -228,8 +228,10 @@ def build_ko(label, cfg, sessions, site_teams, adjustments, rr, fetch=fetch_team
                         f"{vugraph_url(ms)}?screen=score-card&calcTableId={calc}&round={f.get('round') or seg0 + k + 1}")
                 if not (f.get("openResult") and f.get("closedResult")):
                     continue  # board not finished in both rooms yet
-                seg[0] += f.get("homeImp") or 0
-                seg[1] += f.get("visitingImp") or 0
+                # A director's cross-IMP ruling comes as +x to one team and -x to the other
+                # (e.g. 6.44 / -6.44); only the positive side counts, as on LoveBridge's score card
+                seg[0] += max(f.get("homeImp") or 0, 0)
+                seg[1] += max(f.get("visitingImp") or 0, 0)
                 seg[2] += 1
         for (a, c), segs in tabs.items():
             key = frozenset((a, c))
