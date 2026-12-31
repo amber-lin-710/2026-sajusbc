@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261230234218">
+<meta name="build" content="20261231001500">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -710,7 +710,8 @@ a.tab.lu { margin-left: auto; text-decoration: none; }
 .blk.clip { cursor: help; }
 .blk.clip:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 #bpop small { display: block; margin-top: 3px; opacity: .8; }
-.blk.short .nt, .blk.short .tm { display: none; }
+.blk.short .nt, .blk.short .tm, .blk.mid .tm { display: none; }
+.colhead.done, .lane.done .blk, .agenda section.done, td.cell.done button { filter: grayscale(1); opacity: .5; }
 .blk.short .ti::after { content: attr(data-nt); font-weight: 400; opacity: .8; margin-left: 6px; }
 
 /* Agenda (phones) */
@@ -1084,7 +1085,12 @@ const INTRO = {
   chal: "Two days of training camp, followed by a two-day pairs event. U16 Open pairs that don't make the final may join on day 1. Play finishes by 5:30pm each day. The format depends on the number of pairs and will be announced later.",
 };
 
-const START = 10 * 60, END = 22 * 60, PX = 1.1;
+const START = 10 * 60, END = 22 * 60, PX = 1.4;
+// Days that have ended (Pacific time) are greyed out in the schedule
+const ptToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+const MON = { dec: "12", jan: "01" };
+const dayISO = (d) => { const m = d.id.match(/^([a-z]{3})(\d+)$/); return `${m[1] === "jan" ? 2027 : 2026}-${MON[m[1]]}-${m[2].padStart(2, "0")}`; };
+const dayDone = (d) => dayISO(d) < ptToday();
 const fmt = (t) => { let [h, m] = t.split(":").map(Number); const ap = h >= 12 ? "pm" : "am"; h = h % 12 || 12; return m ? `${h}:${String(m).padStart(2,"0")}${ap}` : `${h}${ap}`; };
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
 const color = (ev) => `var(--ev-${ev})`;
@@ -1432,11 +1438,11 @@ const CAMP_MATERIALS = [
     { n: "Hold-up & Avoidance", m: "PDF", url: DRIVE("1wCy8CGuzGWCf4TCWWdNnSjtlrbbEcV_r") },
     { n: "Defense: Switching Suits", m: "PDF", url: DRIVE("1g1fKPkP2WsDQ7LGKYgq33ItvVKROydrP") },
   ] },
-  { h: "Suit Combo Quiz", u21: [
-    { n: "Suit Combo Quiz", m: "PDF", url: DRIVE("15Qh9uMXnYiiaTVEBUgCvYWwGt0SL-EU3") },
+  { h: "Suit Combo Contest", u21: [
+    { n: "Suit Combo Contest", m: "PDF", url: DRIVE("15Qh9uMXnYiiaTVEBUgCvYWwGt0SL-EU3") },
     { n: "Answer Key", m: "PDF", url: DRIVE("16c0_En-1EiNG8cKwnXEDXYIH4o3EKNlW") },
   ], u16: [
-    { n: "Suit Combo Quiz", m: "PDF", url: DRIVE("10zLdtDsQWwc8A5bBZf_W8a3XKMGkO94r") },
+    { n: "Suit Combo Contest", m: "PDF", url: DRIVE("10zLdtDsQWwc8A5bBZf_W8a3XKMGkO94r") },
     { n: "Answer Key", m: "PDF", url: DRIVE("1rje3mWyi4WIS-l3rn0_hNyI_8zEpyAXU") },
   ] },
 ];
@@ -2515,7 +2521,7 @@ function renderOverview() {
       const lab = d.label[ev];
       if (!lab) return `<td class="cell empty"></td>`;
       const kind = dayKind(lab);
-      return `<td class="cell">${cutBefore(ev, i) ? cutMark : ""}${d.drop?.[ev] ? dropMark(d.drop[ev]) : ""}<button class="${kind}" data-id="${ev}" aria-label="${esc(`${EVENTS[ev].name}, ${d.long}: ${lab.replace(/\n/g, " ")}, ${d.count[ev] || ""}`)}"><span class="lab">${icon(KIND_ICON[kind])}${esc(lab)}</span><span class="cnt">${esc(d.count[ev] || "")}</span></button></td>`;
+      return `<td class="cell${dayDone(d) ? " done" : ""}">${cutBefore(ev, i) ? cutMark : ""}${d.drop?.[ev] ? dropMark(d.drop[ev]) : ""}<button class="${kind}" data-id="${ev}" aria-label="${esc(`${EVENTS[ev].name}, ${d.long}: ${lab.replace(/\n/g, " ")}, ${d.count[ev] || ""}`)}"><span class="lab">${icon(KIND_ICON[kind])}${esc(lab)}</span><span class="cnt">${esc(d.count[ev] || "")}</span></button></td>`;
     }).join("")
   }</tr>`).join("");
   const eveRow = (ic, txt) => `<div class="row">${icon(ic)}<span>${esc(txt)}</span></div>`;
@@ -2538,9 +2544,9 @@ function renderOverview() {
 
 function blockHTML(it, ev) {
   const top = (toMin(it.s) - START) * PX, h = (toMin(it.e) - toMin(it.s)) * PX - 3;
-  const short = h < 40;
+  const short = h < 34, mid = !short && h < 52 && it.n;
   const tip = `${fmt(it.s)}–${fmt(it.e)}|${it.t}|${it.n || ""}`;
-  return `<div class="blk ${it.k}${it.soft ? " soft" : ""}${short ? " short" : ""}" style="top:${top}px;height:${h}px;--c:${color(ev)}" data-tip="${esc(tip)}">
+  return `<div class="blk ${it.k}${it.soft ? " soft" : ""}${short ? " short" : ""}${mid ? " mid" : ""}" style="top:${top}px;height:${h}px;--c:${color(ev)}" data-tip="${esc(tip)}">
     <span class="tm">${fmt(it.s)}–${fmt(it.e)}</span><span class="ti" data-nt="${short && it.n ? esc(it.n) : ""}">${icon(iconFor(it))}${esc(it.t)}</span>${it.n ? `<span class="nt">${esc(it.n)}</span>` : ""}</div>`;
 }
 
@@ -2554,13 +2560,13 @@ function renderCategory(ev) {
     if (m % 60 === 0) axis += `<span class="t" style="top:${y}px">${fmt(toT(m))}</span>`;
   }
   const dayItems = (d) => d.items.filter((i) => i.ev === ev || i.ev === "all").sort((a, b) => toMin(a.s) - toMin(b.s));
-  const heads = days.map((d) => `<div class="colhead" style="--c:${color(ev)}">${cutBefore(ev, DAYS.indexOf(d)) ? cutMark : ""}<b>${d.dow}<small>${d.date}</small></b><span>${esc(d.label[ev]).replace(/\n/g, "<br>")}</span><em class="cnt">${esc(d.count[ev] || "")}</em></div>`).join("");
-  const lanes = days.map((d) => `<div class="lane">${lines}${dayItems(d).map((i) => blockHTML(i, ev)).join("")}</div>`).join("");
+  const heads = days.map((d) => `<div class="colhead${dayDone(d) ? " done" : ""}" style="--c:${color(ev)}">${cutBefore(ev, DAYS.indexOf(d)) ? cutMark : ""}<b>${d.dow}<small>${d.date}</small></b><span>${esc(d.label[ev]).replace(/\n/g, "<br>")}</span><em class="cnt">${esc(d.count[ev] || "")}</em></div>`).join("");
+  const lanes = days.map((d) => `<div class="lane${dayDone(d) ? " done" : ""}">${lines}${dayItems(d).map((i) => blockHTML(i, ev)).join("")}</div>`).join("");
   const grid = `<div class="gridwrap"><div class="grid" style="--cols:${days.length};--h:${H}px">
       <div class="corner"></div>${heads}
       <div class="axis">${axis}</div>${lanes}
     </div></div>`;
-  const agenda = days.map((d) => `<section style="--c:${color(ev)}"><h3>${d.long}<span>${esc(d.label[ev].replace(/\n/g, " · "))}</span><em class="cnt">${esc(d.count[ev] || "")}</em></h3><ol>${
+  const agenda = days.map((d) => `<section${dayDone(d) ? ' class="done"' : ""} style="--c:${color(ev)}"><h3>${d.long}<span>${esc(d.label[ev].replace(/\n/g, " · "))}</span><em class="cnt">${esc(d.count[ev] || "")}</em></h3><ol>${
     dayItems(d).map((i) => `<li class="${i.k}"><span class="tm">${fmt(i.s)}–${fmt(i.e)}</span><div><span class="ti">${icon(iconFor(i))}${esc(i.t)}</span>${i.n ? `<span class="nt">${esc(i.n)}</span>` : ""}</div></li>`).join("")
   }</ol></section>`).join("");
   const drawBtn = (window.DRAW || {})[ev] ? `<button class="drawbtn" data-draw="${ev}" style="--c:${color(ev)}">${icon("grid")}Round-robin draw</button>` : "";
@@ -2579,6 +2585,8 @@ function renderView() {
 }
 
 renderSite(); renderTabs(); renderView();
+// Re-draw after midnight Pacific so the day that just ended turns grey
+(() => { let day = ptToday(); setInterval(() => { const t = ptToday(); if (t !== day) { day = t; renderView(); } }, 5 * 60 * 1000); })();
 
 // Blocks too small to show their full name get an instant hover (tap on touch screens)
 (function () {
