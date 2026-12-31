@@ -18,7 +18,12 @@ PT = ZoneInfo("America/Los_Angeles")
 
 def fetch_team_session(ms, need_boards=False):
     """{"status", "teams": {id: name}, "phantom": set of ids, "tables": {round: [...]},
-    "freqs": {board: [...]}} for one team session."""
+    "freqs": {board: [...]}} for one team session (finished sessions come from the disk cache)."""
+    return lb.cached_closed(f"team/{ms['miniSessionId']}/{int(bool(need_boards))}", ms,
+                            lambda: _fetch_team_session(ms, need_boards))
+
+
+def _fetch_team_session(ms, need_boards=False):
     mid = ms["miniSessionId"]
     first, bpr, nr = ms.get("firstBoard", 1), ms.get("boardsPerRound", 1), ms.get("numberOfRounds", 1)
     fr = ms.get("firstRound", 1) or 1

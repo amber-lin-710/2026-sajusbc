@@ -1,23 +1,35 @@
-"""Keep results-live.json up to date during the event (run by the "Live
-results" GitHub Action). Rebuilds the results every few minutes and pushes
-the file to the live-data branch only when something changed. The website
-reads the file from that branch, so these updates never rebuild the site.
+"""Keep the live results up to date during the event (run by the "Live
+results" GitHub Action). Rebuilds the results every minute and pushes them to
+the live-data branch, so these updates never rebuild the site:
 
-    python scoring/run_live.py --minutes 28 --every 3
+    results-live.json     events and camp (small; the results page reads it)
+    results-boards.json   the board-by-board data (large)
+    live/YYYYMMDDHHMM.json  a copy of results-live.json for each minute (UTC),
+                          the last 15 minutes kept
+
+raw.githubusercontent.com caches a file for 5 minutes and ignores query
+strings, so the page reads the file for the minute just written, which no one
+has asked for before, and falls back to the minute before and then to
+results-live.json.
+
+    python scoring/run_live.py --minutes 28 --every 1
 """
 import argparse
+import glob
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
-from datetime import datetime
+from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 WORK = os.path.join(ROOT, ".live-data")
 BRANCH = "live-data"
+KEEP_MINUTES = 15
 
 
 def git(*args, cwd=ROOT, check=True):
@@ -28,7 +40,7 @@ def setup():
     if os.path.isdir(WORK):
         return
     if git("ls-remote", "--exit-code", "--heads", "origin", BRANCH, check=False).returncode == 0:
-        git("fetch", "origin", BRANCH)
+        git("fetch", "--depth", "1", "origin", BRANCH)
         git("worktree", "add", WORK, f"origin/{BRANCH}")
         git("checkout", "-B", BRANCH, cwd=WORK)
     else:
@@ -39,21 +51,34 @@ def setup():
     git("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com", cwd=WORK)
 
 
-def update():
+def slot(t):
+    return datetime.fromtimestamp(t, timezone.utc).strftime("%Y%m%d%H%M")
+
+
+def update(start):
     out = os.path.join(WORK, "results-live.json")
-    r = subprocess.run([sys.executable, os.path.join(HERE, "build_results.py"), "--out", out, "--root", ROOT],
+    t0 = time.time()
+    r = subprocess.run([sys.executable, os.path.join(HERE, "build_results.py"), "--out", out,
+                        "--boards-out", os.path.join(WORK, "results-boards.json"), "--root", ROOT],
                        text=True, capture_output=True)
     print(r.stdout + r.stderr, flush=True)
+    print(f"build took {time.time() - t0:.1f}s", flush=True)
     if r.returncode != 0:
         return
-    git("add", "results-live.json", cwd=WORK)
+    os.makedirs(os.path.join(WORK, "live"), exist_ok=True)
+    shutil.copyfile(out, os.path.join(WORK, "live", slot(start) + ".json"))
+    oldest = slot(start - KEEP_MINUTES * 60)
+    for f in glob.glob(os.path.join(WORK, "live", "*.json")):
+        if os.path.basename(f)[:-5] < oldest:
+            os.remove(f)
+    git("add", "-A", ".", cwd=WORK)
     if git("diff", "--cached", "--quiet", cwd=WORK, check=False).returncode == 0:
         print("no change", flush=True)
         return
     git("commit", "-qm", "Update live results", cwd=WORK)
     for k in range(4):
         if git("push", "origin", f"HEAD:{BRANCH}", cwd=WORK, check=False).returncode == 0:
-            print("pushed", flush=True)
+            print(f"pushed {slot(start)} at +{time.time() - start:.1f}s", flush=True)
             return
         time.sleep(5 * (k + 1))
     print("push failed", flush=True)
@@ -62,7 +87,7 @@ def update():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--minutes", type=float, default=28)
-    ap.add_argument("--every", type=float, default=3)
+    ap.add_argument("--every", type=float, default=1)
     ap.add_argument("--any-day", action="store_true", help="run even outside the event dates")
     a = ap.parse_args()
     cfg = json.load(open(os.path.join(HERE, "config.json")))
@@ -73,11 +98,16 @@ def main():
         return
     setup()
     end = time.time() + a.minutes * 60
+    period = a.every * 60
     while True:
-        update()
-        if time.time() + a.every * 60 > end:
+        start = time.time()
+        update(start)
+        # next update on the next whole period (whole minutes for --every 1), so each minute's file is
+        # written early in its minute, as the page expects
+        nxt = (int(time.time() // period) + 1) * period
+        if nxt > end:
             break
-        time.sleep(a.every * 60)
+        time.sleep(max(0, nxt - time.time()))
 
 
 if __name__ == "__main__":
