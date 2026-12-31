@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261231193545">
+<meta name="build" content="20261231200024">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -420,7 +420,7 @@ table.x.dr.rr td.team, table.x.dr.rr td.tot, table.x.dr.rr td.rk, table.x.dr.rr 
 table.x i.run { color: var(--muted); }
 table.x th.bdone { white-space: normal; line-height: 1.15; font-size: 11px; }
 table.x td.bdone { color: var(--muted); }
-table.st.pe th.bdone { white-space: normal; line-height: 1.15; font-size: 11px; width: 76px; } table.st.pe td.bdone { color: var(--muted); }
+table.st.pe th.bdone { white-space: normal; line-height: 1.15; font-size: 11px; width: 64px; } table.st.pe td.bdone { color: var(--muted); }
 table.x.lv th.bdone, table.x.lv td.bdone { width: 76px; min-width: 76px; max-width: 76px; }
 table.x.dr.rr th.bdone { width: auto; min-width: 0; max-width: none; }
 .prelim.rnotice { margin: 0 0 8px; }
@@ -450,11 +450,11 @@ th.bdone, td.bdone, table.st.pe th.bdone, table.st.pe td.bdone, table.x th.bdone
 .bm th a.lbsc { color: var(--c); text-decoration: underline; text-underline-offset: 2px; }
 .bm th a.lbsc:hover, .bm th a.lbsc:focus-visible { font-weight: 800; }
 .srkey { display: inline-block; width: 14px; height: 11px; margin-right: 6px; vertical-align: -1px; border: 1px solid var(--line); background: color-mix(in srgb, var(--c) 22%, var(--surface)); }
-table.st.pe th, table.st.pe td { padding-inline: 7px; }
+table.st.pe th, table.st.pe td { padding-inline: 5px; }
 table.st.pe td:not(.l) { min-width: 26px; }
 table.st.pe th.dh { text-align: center; border-bottom: 1px solid var(--line); }
 table.st.pe .d1, table.st.pe th.dh + th.dh { border-left: 2px solid var(--line); }
-table.st.pe td.l { min-width: 200px; }
+table.st.pe td.l { min-width: 120px; line-height: 1.25; } /* one player per line, so all the rounds fit */
 table.st.pe tbody td { height: 32px; }
 table.st.pe i.run { color: var(--muted); }
 table.st.pe tr.qcut > td { border-bottom: 3px solid var(--rule); }
@@ -2397,13 +2397,13 @@ function liveResults(ev) {
       const lbNote = ev === "u16" ? "LoveBridge does not include IMP &gt; VP conversions. See below for scores including IMP &gt; VP conversion.<br>" : "";
       const prelim = lrows && (lr || done) && (ev === "u16" || done < (ls.rounds || R)) ? `<div class="prelim">${lbNote}Prelim: 30-min delay. ${done} round${done === 1 ? "" : "s"} completed.${lr ? ` Round ${lr} is in progress.` : ""}</div>` : "";
       const upd = lrows && LIVE && LIVE.updated ? `<p class="xkey">Last updated ${ptTime(LIVE.updated)} Pacific.</p>` : "";
-      // U16: Total right after the names; qualifiers for the final above a bold line, totals in the event color
-      const totFirst = ev === "u16", cut = lrows ? ((PAIR_QCUT[ev] || {})[title] || 0) : 0;
+      // Total and boards completed right after the names; qualifiers for the final above a bold line, totals in the event color
+      const totFirst = true, cut = lrows ? ((PAIR_QCUT[ev] || {})[title] || 0) : 0;
       const totHead = `<th class="tot" rowspan="2">Total</th>${lr ? '<th class="bdone" rowspan="2">Boards completed</th>' : ""}`;
       return `<section class="rsec"><h3>${icon(title === "Final" ? "trophy" : "match")}${esc(evLabel(ev))} ${title}</h3>${prelim}
         <div class="tblwrap"><table class="st pe"><thead><tr><th rowspan="2">Rank</th><th class="l" rowspan="2">Pair</th>${hasCarry ? '<th rowspan="2">Carry&shy;over</th>' : ""}${totFirst ? totHead : ""}${days.map(([d, k]) => `<th class="dh" colspan="${k}">${d}</th>`).join("")}${totFirst ? "" : totHead}</tr>
         <tr>${Array.from({ length: R }, (_, k) => `<th${firsts.includes(k) ? ' class="d1"' : ""}>R${k + 1}</th>`).join("")}</tr></thead>
-        <tbody>${rows.map((p, i) => { const r = byPair[p]; const tot = `<td class="tot"${r && i < cut ? ` style="color:${color(ev)};font-weight:800"` : ""}>${r && (done || hasCarry) && r.total != null ? r.total.toFixed(2) : ""}</td>${lr ? `<td class="bdone">${bdone(r)}</td>` : ""}`; return `<tr${lrows && cut && i === cut - 1 ? ' class="qcut"' : ""}><td class="rk">${r && r.rank != null ? r.rank : ""}</td><td class="l">${esc(p)}</td>${hasCarry ? `<td>${r && r.carryover != null ? r.carryover.toFixed(2) : ""}</td>` : ""}${totFirst ? tot : ""}${Array.from({ length: R }, (_, k) => `<td${firsts.includes(k) ? ' class="d1"' : ""}>${r ? cell((r.rounds || [])[k]) : ""}</td>`).join("")}${totFirst ? "" : tot}</tr>`; }).join("")}</tbody></table></div>
+        <tbody>${rows.map((p, i) => { const r = byPair[p]; const tot = `<td class="tot"${r && i < cut ? ` style="color:${color(ev)};font-weight:800"` : ""}>${r && (done || hasCarry) && r.total != null ? r.total.toFixed(2) : ""}</td>${lr ? `<td class="bdone">${bdone(r)}</td>` : ""}`; return `<tr${lrows && cut && i === cut - 1 ? ' class="qcut"' : ""}><td class="rk">${r && r.rank != null ? r.rank : ""}</td><td class="l">${esc(p).replace(" &amp; ", " &amp;<br>")}</td>${hasCarry ? `<td>${r && r.carryover != null ? r.carryover.toFixed(2) : ""}</td>` : ""}${totFirst ? tot : ""}${Array.from({ length: R }, (_, k) => `<td${firsts.includes(k) ? ' class="d1"' : ""}>${r ? cell((r.rounds || [])[k]) : ""}</td>`).join("")}${totFirst ? "" : tot}</tr>`; }).join("")}</tbody></table></div>
         ${upd}${note ? `<p class="rnote">${note}</p>` : ""}${handLinks((PAIR_HANDS[ev] || {})[title])}</section>`;
     };
     const upd = (LD.stages || []).some((x) => (x.rows || []).length) && LIVE && LIVE.updated ? `Last updated ${ptTime(LIVE.updated)} Pacific.` : "Results will be posted here during the event.";
