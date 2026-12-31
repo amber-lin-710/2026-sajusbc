@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261231201223">
+<meta name="build" content="20261231201841">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -523,6 +523,7 @@ table.fq tr.ctot td { font-weight: 700; border-top: 2px solid var(--rule); }
 .mtile b { font-size: 13.5px; line-height: 1.25; }
 .mtile span { font-size: 11.5px; color: var(--muted); font-weight: 600; }
 .mcell .na { color: var(--muted); }
+.mcell .mstats { margin: 10px 0 0; font-size: 13px; font-variant-numeric: tabular-nums; } .mcell .mstats b { margin-right: 4px; }
 @media (max-width: 640px) {
   .mgrid { grid-template-columns: 1fr; }
   .mgrid .mhd { display: none; }
@@ -1441,7 +1442,10 @@ const CAMP_MATERIALS = [
     { n: "Hold-up & Avoidance", m: "PDF", url: DRIVE("1wCy8CGuzGWCf4TCWWdNnSjtlrbbEcV_r") },
     { n: "Defense: Switching Suits", m: "PDF", url: DRIVE("1g1fKPkP2WsDQ7LGKYgq33ItvVKROydrP") },
   ] },
-  { h: "Suit Combo Contest", u21: [
+  { h: "Suit Combo Contest", stats: {
+    u21: ["42 players (U21, U26 and U26 Women)", "Mean 9.4", "Median 9.5"],
+    u16: ["25 players", "Mean 7.4", "Median 7"],
+  }, u21: [
     { n: "Suit Combo Contest", m: "PDF", url: DRIVE("15Qh9uMXnYiiaTVEBUgCvYWwGt0SL-EU3") },
     { n: "Answer Key", m: "PDF", url: DRIVE("16c0_En-1EiNG8cKwnXEDXYIH4o3EKNlW") },
   ], u16: [
@@ -1451,7 +1455,7 @@ const CAMP_MATERIALS = [
 ];
 function campMaterials(v) {
   const tile = (it) => `<a class="mtile" href="${esc(it.url)}" target="_blank" rel="noopener">${icon("doc")}<b>${esc(it.n)}</b><span>${esc(it.m)}</span></a>`;
-  const cell = (r, col) => `<div class="mcell" style="--c:${col.c}"><span class="mlab">${col.h}</span>${(r[col.id] || []).length ? `<div class="mtiles">${r[col.id].map(tile).join("")}</div>` : `<span class="na">–</span>`}</div>`;
+  const cell = (r, col) => `<div class="mcell" style="--c:${col.c}"><span class="mlab">${col.h}</span>${(r[col.id] || []).length ? `<div class="mtiles">${r[col.id].map(tile).join("")}</div>` : `<span class="na">–</span>`}${r.stats && r.stats[col.id] ? `<p class="mstats"><b>Scores</b> ${r.stats[col.id].map(esc).join(" · ")}</p>` : ""}</div>`;
   v.innerHTML = `<div class="mgrid">
     <div class="mhd">Category</div>${CAMP_COLS.map((c) => `<div class="mhd" style="--c:${c.c}">${c.h}</div>`).join("")}
     ${CAMP_MATERIALS.map((r) => `<div class="mcat">${esc(r.h)}</div>${CAMP_COLS.map((c) => cell(r, c)).join("")}`).join("")}
