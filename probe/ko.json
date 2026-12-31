@@ -1,355 +1,1726 @@
 [
  {
-  "miniSessionId": "usbc_954031_1_1",
-  "segmentId": 954031,
-  "serverId": "usbc",
-  "name": "USA2 Stage 1 1/2",
-  "eventName": "Mitch Dunitz U26",
-  "segmentName": "USA2 Stage 1",
-  "arrangeType": "KNOCK_OUT",
-  "status": "CLOSED",
-  "startDateTime": "2026-12-30T18:00:00Z",
-  "firstRound": 1,
-  "numberOfRounds": 2,
-  "firstBoard": 1,
-  "boardsPerRound": 15,
-  "session": 1,
-  "boards_done": {
-   "1": 2,
-   "2": 2,
-   "3": 2,
-   "4": 2,
-   "5": 2,
-   "6": 2,
-   "7": 2,
-   "8": 2,
-   "9": 2,
-   "10": 2,
-   "11": 2,
-   "12": 2,
-   "13": 2,
-   "14": 2,
-   "15": 2,
-   "16": 2,
-   "17": 2,
-   "18": 2,
-   "19": 2,
-   "20": 2,
-   "21": 2,
-   "22": 2,
-   "23": 2,
-   "24": 2,
-   "25": 2,
-   "26": 2,
-   "27": 2,
-   "28": 2,
-   "29": 2,
-   "30": 2
+  "ms": "usbc_954031_1_1",
+  "board": 14,
+  "home": "Eckert",
+  "vis": "Zheng",
+  "calculatedTableId": "3",
+  "openResult": {
+   "contract": "3N",
+   "decl": "W",
+   "lead": "H3",
+   "result": 1,
+   "score": -430,
+   "replay": true,
+   "imp": 0.0,
+   "mp": 1.0,
+   "jury": false
   },
-  "teams": [
-   "Eckert",
-   "Lefevre",
-   "Sun",
-   "Zheng"
-  ]
+  "closedResult": {
+   "contract": "4N",
+   "decl": "E",
+   "lead": "ST",
+   "result": 0,
+   "score": -430,
+   "replay": true,
+   "imp": 0.0,
+   "mp": 1.0,
+   "jury": false
+  },
+  "round": 1,
+  "homeImp": 0.0,
+  "visitingImp": 0.0,
+  "homeMp": 1.0,
+  "visitingMp": 1.0,
+  "crossImp": true,
+  "openNsCross": 4.0,
+  "openEwCross": -4.0,
+  "closedNsCross": 4.0,
+  "closedEwCross": -4.0,
+  "openNs": [
+   178907,
+   178897
+  ],
+  "openEw": [
+   557901,
+   557931
+  ],
+  "closedNs": [
+   557929,
+   940659
+  ],
+  "closedEw": [
+   179077,
+   179083
+  ],
+  "status": "NORMAL",
+  "jury": false,
+  "openReplay": true,
+  "closedReplay": true
  },
  {
-  "miniSessionId": "usbc_940816_14_1",
-  "segmentId": 940816,
-  "serverId": "usbc",
-  "name": "Round Robin 14/14",
-  "eventName": "U21",
-  "segmentName": "Round Robin",
-  "arrangeType": "IMPORT",
-  "status": "CLOSED",
-  "startDateTime": "2026-12-30T01:45:00Z",
-  "firstRound": 14,
-  "numberOfRounds": 1,
-  "firstBoard": 49,
-  "boardsPerRound": 8,
-  "session": 14,
-  "boards_done": {
-   "49": 3,
-   "50": 3,
-   "51": 3,
-   "52": 3,
-   "53": 3,
-   "54": 3,
-   "55": 3,
-   "56": 3
+  "ms": "usbc_954031_1_1",
+  "board": 14,
+  "home": "Lefevre",
+  "vis": "Sun",
+  "calculatedTableId": "4",
+  "openResult": {
+   "contract": "6N",
+   "decl": "E",
+   "lead": "HA",
+   "result": 0,
+   "score": -990,
+   "replay": true,
+   "imp": -11.0,
+   "mp": 0.0,
+   "jury": false
   },
-  "teams": [
-   "Blocher",
-   "Bye",
-   "Ge",
-   "Hemmer",
-   "Hoagland",
-   "Kubera",
-   "Ling",
-   "Song"
-  ]
+  "closedResult": {
+   "contract": "4N",
+   "decl": "E",
+   "lead": "HJ",
+   "result": 1,
+   "score": -460,
+   "replay": true,
+   "imp": -11.0,
+   "mp": 0.0,
+   "jury": false
+  },
+  "round": 1,
+  "visitingImp": 11.0,
+  "homeMp": 0.0,
+  "visitingMp": 2.0,
+  "crossImp": true,
+  "openNsCross": -11.0,
+  "openEwCross": 11.0,
+  "closedNsCross": 3.0,
+  "closedEwCross": -3.0,
+  "openNs": [
+   940635,
+   940621
+  ],
+  "openEw": [
+   557941,
+   940627
+  ],
+  "closedNs": [
+   940667,
+   940629
+  ],
+  "closedEw": [
+   940655,
+   940677
+  ],
+  "status": "NORMAL",
+  "jury": false,
+  "openReplay": true,
+  "closedReplay": true
  },
  {
-  "miniSessionId": "usbc_954043_1_1",
-  "segmentId": 954043,
-  "serverId": "usbc",
-  "name": "USA1 Semifinal 1/2",
-  "eventName": "U21",
-  "segmentName": "USA1 Semifinal",
-  "arrangeType": "KNOCK_OUT",
-  "status": "CLOSED",
-  "startDateTime": "2026-12-30T18:00:00Z",
-  "firstRound": 1,
-  "numberOfRounds": 2,
-  "firstBoard": 1,
-  "boardsPerRound": 15,
-  "session": 1,
-  "boards_done": {
-   "1": 2,
-   "2": 2,
-   "3": 2,
-   "4": 2,
-   "5": 2,
-   "6": 2,
-   "7": 2,
-   "8": 2,
-   "9": 2,
-   "10": 2,
-   "11": 2,
-   "12": 2,
-   "13": 2,
-   "14": 2,
-   "15": 2,
-   "16": 2,
-   "17": 2,
-   "18": 2,
-   "19": 2,
-   "20": 2,
-   "21": 2,
-   "22": 2,
-   "23": 2,
-   "24": 2,
-   "25": 2,
-   "26": 2,
-   "27": 2,
-   "28": 2,
-   "29": 2,
-   "30": 2
+  "ms": "usbc_954031_1_1",
+  "board": 15,
+  "home": "Eckert",
+  "vis": "Zheng",
+  "calculatedTableId": "3",
+  "openResult": {
+   "contract": "4H",
+   "decl": "W",
+   "lead": "CK",
+   "result": -1,
+   "score": 50,
+   "replay": true,
+   "imp": 0.0,
+   "mp": 6.44,
+   "jury": true
   },
-  "teams": [
-   "Blocher",
-   "Ge",
-   "Hemmer",
-   "Hoagland"
-  ]
+  "closedResult": {
+   "contract": "Not played",
+   "replay": false,
+   "imp": 0.0,
+   "mp": 6.44,
+   "jury": true
+  },
+  "round": 1,
+  "homeImp": 6.44,
+  "visitingImp": -6.44,
+  "homeMp": 6.44,
+  "visitingMp": -4.44,
+  "crossImp": true,
+  "openNsCross": 5.5,
+  "openEwCross": -5.5,
+  "closedNsCross": 0.0,
+  "closedEwCross": 0.0,
+  "openNs": [
+   178907,
+   178897
+  ],
+  "openEw": [
+   557901,
+   557931
+  ],
+  "status": "NORMAL",
+  "jury": true,
+  "openReplay": true,
+  "closedReplay": false
  },
  {
-  "miniSessionId": "usbc_954016_2_1",
-  "segmentId": 954016,
-  "serverId": "usbc",
-  "name": "USA1 Semifinal 2/2",
-  "eventName": "Mitch Dunitz U26",
-  "segmentName": "USA1 Semifinal",
-  "arrangeType": "KNOCK_OUT",
-  "status": "LIVE",
-  "startDateTime": "2026-12-30T23:15:00Z",
-  "firstRound": 3,
-  "numberOfRounds": 2,
-  "firstBoard": 31,
-  "boardsPerRound": 15,
-  "session": 2,
-  "boards_done": {
-   "31": 2
+  "ms": "usbc_954031_1_1",
+  "board": 15,
+  "home": "Lefevre",
+  "vis": "Sun",
+  "calculatedTableId": "4",
+  "openResult": {
+   "contract": "4S",
+   "decl": "E",
+   "lead": "HK",
+   "result": 2,
+   "score": -480,
+   "replay": true,
+   "imp": -11.0,
+   "mp": 0.0,
+   "jury": false
   },
-  "teams": [
-   "Boge",
-   "Chen",
-   "Gong",
-   "Xu"
-  ]
+  "closedResult": {
+   "contract": "4H",
+   "decl": "W",
+   "lead": "CK",
+   "result": -1,
+   "score": 50,
+   "replay": true,
+   "imp": -11.0,
+   "mp": 0.0,
+   "jury": false
+  },
+  "round": 1,
+  "visitingImp": 11.0,
+  "homeMp": 0.0,
+  "visitingMp": 2.0,
+  "crossImp": true,
+  "openNsCross": -11.0,
+  "openEwCross": 11.0,
+  "closedNsCross": 5.5,
+  "closedEwCross": -5.5,
+  "openNs": [
+   940635,
+   940621
+  ],
+  "openEw": [
+   557941,
+   940627
+  ],
+  "closedNs": [
+   940667,
+   940629
+  ],
+  "closedEw": [
+   940655,
+   940677
+  ],
+  "status": "NORMAL",
+  "jury": false,
+  "openReplay": true,
+  "closedReplay": true
  },
  {
-  "miniSessionId": "usbc_954031_2_1",
-  "segmentId": 954031,
-  "serverId": "usbc",
-  "name": "USA2 Stage 1 2/2",
-  "eventName": "Mitch Dunitz U26",
-  "segmentName": "USA2 Stage 1",
-  "arrangeType": "KNOCK_OUT",
-  "status": "LIVE",
-  "startDateTime": "2026-12-30T23:15:00Z",
-  "firstRound": 3,
-  "numberOfRounds": 2,
-  "firstBoard": 31,
-  "boardsPerRound": 15,
-  "session": 2,
-  "boards_done": {
-   "31": 2
+  "ms": "usbc_954031_1_1",
+  "board": 16,
+  "home": "Eckert",
+  "vis": "Zheng",
+  "calculatedTableId": "3",
+  "openResult": {
+   "contract": "4S",
+   "decl": "E",
+   "lead": "CJ",
+   "result": 0,
+   "score": -620,
+   "replay": true,
+   "imp": 0.0,
+   "mp": 1.0,
+   "jury": false
   },
-  "teams": [
-   "Eckert",
-   "Lefevre",
-   "Sun",
-   "Zheng"
-  ]
+  "closedResult": {
+   "contract": "4S",
+   "decl": "E",
+   "lead": "CJ",
+   "result": 0,
+   "score": -620,
+   "replay": true,
+   "imp": 0.0,
+   "mp": 1.0,
+   "jury": false
+  },
+  "round": 2,
+  "homeImp": 0.0,
+  "visitingImp": 0.0,
+  "homeMp": 1.0,
+  "visitingMp": 1.0,
+  "crossImp": true,
+  "openNsCross": 0.33,
+  "openEwCross": -0.33,
+  "closedNsCross": 0.33,
+  "closedEwCross": -0.33,
+  "openNs": [
+   179083,
+   179077
+  ],
+  "openEw": [
+   940659,
+   557929
+  ],
+  "closedNs": [
+   557931,
+   557901
+  ],
+  "closedEw": [
+   178897,
+   178907
+  ],
+  "status": "NORMAL",
+  "jury": false,
+  "openReplay": true,
+  "closedReplay": true
  },
  {
-  "miniSessionId": "usbc_954016_1_1",
-  "segmentId": 954016,
-  "serverId": "usbc",
-  "name": "USA1 Semifinal 1/2",
-  "eventName": "Mitch Dunitz U26",
-  "segmentName": "USA1 Semifinal",
-  "arrangeType": "KNOCK_OUT",
-  "status": "CLOSED",
-  "startDateTime": "2026-12-30T18:00:00Z",
-  "firstRound": 1,
-  "numberOfRounds": 2,
-  "firstBoard": 1,
-  "boardsPerRound": 15,
-  "session": 1,
-  "boards_done": {
-   "1": 2,
-   "2": 2,
-   "3": 2,
-   "4": 2,
-   "5": 2,
-   "6": 2,
-   "7": 2,
-   "8": 2,
-   "9": 2,
-   "10": 2,
-   "11": 2,
-   "12": 2,
-   "13": 2,
-   "14": 2,
-   "15": 2,
-   "16": 2,
-   "17": 2,
-   "18": 2,
-   "19": 2,
-   "20": 2,
-   "21": 2,
-   "22": 2,
-   "23": 2,
-   "24": 2,
-   "25": 2,
-   "26": 2,
-   "27": 2,
-   "28": 2,
-   "29": 2,
-   "30": 2
+  "ms": "usbc_954031_1_1",
+  "board": 16,
+  "home": "Lefevre",
+  "vis": "Sun",
+  "calculatedTableId": "4",
+  "openResult": {
+   "contract": "4S",
+   "decl": "E",
+   "lead": "CJ",
+   "result": 1,
+   "score": -650,
+   "replay": true,
+   "imp": -1.0,
+   "mp": 0.0,
+   "jury": false
   },
-  "teams": [
-   "Boge",
-   "Chen",
-   "Gong",
-   "Xu"
-  ]
+  "closedResult": {
+   "contract": "4S",
+   "decl": "E",
+   "lead": "DJ",
+   "result": 0,
+   "score": -620,
+   "replay": true,
+   "imp": -1.0,
+   "mp": 0.0,
+   "jury": false
+  },
+  "round": 2,
+  "visitingImp": 1.0,
+  "homeMp": 0.0,
+  "visitingMp": 2.0,
+  "crossImp": true,
+  "openNsCross": -1.0,
+  "openEwCross": 1.0,
+  "closedNsCross": 0.33,
+  "closedEwCross": -0.33,
+  "openNs": [
+   940635,
+   940621
+  ],
+  "openEw": [
+   557941,
+   940627
+  ],
+  "closedNs": [
+   940667,
+   940629
+  ],
+  "closedEw": [
+   940655,
+   940677
+  ],
+  "status": "NORMAL",
+  "jury": false,
+  "openReplay": true,
+  "closedReplay": true
  },
  {
-  "miniSessionId": "usbc_954043_2_1",
-  "segmentId": 954043,
-  "serverId": "usbc",
-  "name": "USA1 Semifinal 2/2",
-  "eventName": "U21",
-  "segmentName": "USA1 Semifinal",
-  "arrangeType": "KNOCK_OUT",
-  "status": "LIVE",
-  "startDateTime": "2026-12-30T23:15:00Z",
-  "firstRound": 3,
-  "numberOfRounds": 2,
-  "firstBoard": 31,
-  "boardsPerRound": 15,
-  "session": 2,
-  "boards_done": {
-   "31": 2,
-   "32": 1,
-   "33": 1
+  "ms": "usbc_954031_1_1",
+  "board": 29,
+  "home": "Eckert",
+  "vis": "Zheng",
+  "calculatedTableId": "3",
+  "openResult": {
+   "contract": "4H",
+   "decl": "E",
+   "lead": "DA",
+   "result": 0,
+   "score": -620,
+   "replay": true,
+   "imp": -14.0,
+   "mp": 0.0,
+   "jury": false
   },
-  "teams": [
-   "Blocher",
-   "Ge",
-   "Hemmer",
-   "Hoagland"
-  ]
+  "closedResult": {
+   "contract": "3N",
+   "decl": "E",
+   "lead": "DA",
+   "result": -3,
+   "score": 300,
+   "replay": true,
+   "imp": -14.0,
+   "mp": 0.0,
+   "jury": false
+  },
+  "round": 2,
+  "visitingImp": 14.0,
+  "homeMp": 0.0,
+  "visitingMp": 2.0,
+  "crossImp": true,
+  "openNsCross": -7.0,
+  "openEwCross": 7.0,
+  "closedNsCross": 13.0,
+  "closedEwCross": -13.0,
+  "openNs": [
+   179083,
+   179077
+  ],
+  "openEw": [
+   940659,
+   557929
+  ],
+  "closedNs": [
+   557931,
+   557901
+  ],
+  "closedEw": [
+   178897,
+   178907
+  ],
+  "status": "NORMAL",
+  "jury": false,
+  "openReplay": true,
+  "closedReplay": true
  },
  {
-  "miniSessionId": "usbc_940803_11_1",
-  "segmentId": 940803,
-  "serverId": "usbc",
-  "name": "Round Robin 11/11",
-  "eventName": "Mitch Dunitz U26",
-  "segmentName": "Round Robin",
-  "arrangeType": "IMPORT",
-  "status": "CLOSED",
-  "startDateTime": "2026-12-30T00:35:00Z",
-  "firstRound": 11,
-  "numberOfRounds": 1,
-  "firstBoard": 41,
-  "boardsPerRound": 10,
-  "session": 11,
-  "boards_done": {
-   "41": 5,
-   "42": 5,
-   "43": 5,
-   "44": 5,
-   "45": 5,
-   "46": 5,
-   "47": 5,
-   "48": 5,
-   "49": 5,
-   "50": 5
+  "ms": "usbc_954031_1_1",
+  "board": 29,
+  "home": "Lefevre",
+  "vis": "Sun",
+  "calculatedTableId": "4",
+  "openResult": {
+   "contract": "2D",
+   "decl": "S",
+   "lead": "S6",
+   "result": -2,
+   "score": -200,
+   "replay": true,
+   "imp": 10.0,
+   "mp": 2.0,
+   "jury": false
   },
-  "teams": [
-   "Bakhshi",
-   "Boge",
-   "Bye",
-   "Chen",
-   "Eckert",
-   "Garteiz",
-   "Gong",
-   "Lefevre",
-   "McDonald",
-   "Sun",
-   "Xu",
-   "Zheng"
-  ]
+  "closedResult": {
+   "contract": "3N",
+   "decl": "E",
+   "lead": "D4",
+   "result": 3,
+   "score": -690,
+   "replay": true,
+   "imp": 10.0,
+   "mp": 2.0,
+   "jury": false
+  },
+  "round": 2,
+  "homeImp": 10.0,
+  "homeMp": 2.0,
+  "visitingMp": 0.0,
+  "crossImp": true,
+  "openNsCross": 2.67,
+  "openEwCross": -2.67,
+  "closedNsCross": -8.67,
+  "closedEwCross": 8.67,
+  "openNs": [
+   940635,
+   940621
+  ],
+  "openEw": [
+   557941,
+   940627
+  ],
+  "closedNs": [
+   940667,
+   940629
+  ],
+  "closedEw": [
+   940655,
+   940677
+  ],
+  "status": "NORMAL",
+  "jury": false,
+  "openReplay": true,
+  "closedReplay": true
  },
  {
-  "miniSessionId": "usbc_940816_13_1",
-  "segmentId": 940816,
-  "serverId": "usbc",
-  "name": "Round Robin 13/14",
-  "eventName": "U21",
-  "segmentName": "Round Robin",
-  "arrangeType": "IMPORT",
-  "status": "CLOSED",
-  "startDateTime": "2026-12-30T00:40:00Z",
-  "firstRound": 13,
-  "numberOfRounds": 1,
-  "firstBoard": 41,
-  "boardsPerRound": 8,
-  "session": 13,
-  "boards_done": {
-   "41": 3,
-   "42": 3,
-   "43": 3,
-   "44": 3,
-   "45": 3,
-   "46": 3,
-   "47": 3,
-   "48": 3
+  "ms": "usbc_954031_1_1",
+  "board": 30,
+  "home": "Eckert",
+  "vis": "Zheng",
+  "calculatedTableId": "3",
+  "openResult": {
+   "contract": "4S",
+   "decl": "S",
+   "lead": "S9",
+   "result": 1,
+   "score": 450,
+   "replay": true,
+   "imp": 11.0,
+   "mp": 2.0,
+   "jury": false
   },
-  "teams": [
-   "Blocher",
-   "Bye",
-   "Ge",
-   "Hemmer",
-   "Hoagland",
-   "Kubera",
-   "Ling",
-   "Song"
-  ]
+  "closedResult": {
+   "contract": "4S",
+   "decl": "S",
+   "lead": "C9",
+   "result": -1,
+   "score": -50,
+   "replay": true,
+   "imp": 11.0,
+   "mp": 2.0,
+   "jury": false
+  },
+  "round": 2,
+  "homeImp": 11.0,
+  "homeMp": 2.0,
+  "visitingMp": 0.0,
+  "crossImp": true,
+  "openNsCross": 9.33,
+  "openEwCross": -9.33,
+  "closedNsCross": -6.33,
+  "closedEwCross": 6.33,
+  "openNs": [
+   179083,
+   179077
+  ],
+  "openEw": [
+   940659,
+   557929
+  ],
+  "closedNs": [
+   557931,
+   557901
+  ],
+  "closedEw": [
+   178897,
+   178907
+  ],
+  "status": "NORMAL",
+  "jury": false,
+  "openReplay": true,
+  "closedReplay": true
+ },
+ {
+  "ms": "usbc_954031_1_1",
+  "board": 30,
+  "home": "Lefevre",
+  "vis": "Sun",
+  "calculatedTableId": "4",
+  "openResult": {
+   "contract": "3H",
+   "decl": "W",
+   "lead": "SQ",
+   "result": -1,
+   "score": 50,
+   "replay": true,
+   "imp": -2.0,
+   "mp": 0.0,
+   "jury": false
+  },
+  "closedResult": {
+   "contract": "4C",
+   "decl": "N",
+   "lead": "HK",
+   "result": 0,
+   "score": 130,
+   "replay": true,
+   "imp": -2.0,
+   "mp": 0.0,
+   "jury": false
+  },
+  "round": 2,
+  "visitingImp": 2.0,
+  "homeMp": 0.0,
+  "visitingMp": 2.0,
+  "crossImp": true,
+  "openNsCross": -2.67,
+  "openEwCross": 2.67,
+  "closedNsCross": -0.33,
+  "closedEwCross": 0.33,
+  "openNs": [
+   940635,
+   940621
+  ],
+  "openEw": [
+   557941,
+   940627
+  ],
+  "closedNs": [
+   940667,
+   940629
+  ],
+  "closedEw": [
+   940655,
+   940677
+  ],
+  "status": "NORMAL",
+  "jury": false,
+  "openReplay": true,
+  "closedReplay": true
+ },
+ {
+  "ms": "usbc_954043_1_1",
+  "board": 14,
+  "home": "Ge",
+  "vis": "Hemmer",
+  "calculatedTableId": "5",
+  "openResult": {
+   "contract": "4N",
+   "decl": "E",
+   "lead": "HJ",
+   "result": 2,
+   "score": -490,
+   "replay": true,
+   "imp": 0.0,
+   "mp": 1.0,
+   "jury": false
+  },
+  "closedResult": {
+   "contract": "3N",
+   "decl": "E",
+   "lead": "HJ",
+   "result": 3,
+   "score": -490,
+   "replay": true,
+   "imp": 0.0,
+   "mp": 1.0,
+   "jury": false
+  },
+  "round": 1,
+  "homeImp": 0.0,
+  "visitingImp": 0.0,
+  "homeMp": 1.0,
+  "visitingMp": 1.0,
+  "crossImp": true,
+  "openNsCross": -1.33,
+  "openEwCross": 1.33,
+  "closedNsCross": -1.33,
+  "closedEwCross": 1.33,
+  "openNs": [
+   940625,
+   557839
+  ],
+  "openEw": [
+   557813,
+   940631
+  ],
+  "closedNs": [
+   557821,
+   940647
+  ],
+  "closedEw": [
+   557875,
+   557861
+  ],
+  "status": "NORMAL",
+  "jury": false,
+  "openReplay": true,
+  "closedReplay": true
+ },
+ {
+  "ms": "usbc_954043_1_1",
+  "board": 14,
+  "home": "Blocher",
+  "vis": "Hoagland",
+  "calculatedTableId": "6",
+  "openResult": {
+   "contract": "3N",
+   "decl": "E",
+   "lead": "D5",
+   "result": 1,
+   "score": -430,
+   "replay": true,
+   "imp": 0.0,
+   "mp": 1.0,
+   "jury": false
+  },
+  "closedResult": {
+   "contract": "3N",
+   "decl": "W",
+   "lead": "C6",
+   "result": 1,
+   "score": -430,
+   "replay": true,
+   "imp": 0.0,
+   "mp": 1.0,
+   "jury": false
+  },
+  "round": 1,
+  "homeImp": 0.0,
+  "visitingImp": 0.0,
+  "homeMp": 1.0,
+  "visitingMp": 1.0,
+  "crossImp": true,
+  "openNsCross": 1.33,
+  "openEwCross": -1.33,
+  "closedNsCross": 1.33,
+  "closedEwCross": -1.33,
+  "openNs": [
+   557943,
+   557855
+  ],
+  "openEw": [
+   557889,
+   557893
+  ],
+  "closedNs": [
+   557907,
+   940833
+  ],
+  "closedEw": [
+   557897,
+   557835
+  ],
+  "status": "NORMAL",
+  "jury": false,
+  "openReplay": true,
+  "closedReplay": true
+ },
+ {
+  "ms": "usbc_954043_1_1",
+  "board": 15,
+  "home": "Ge",
+  "vis": "Hemmer",
+  "calculatedTableId": "5",
+  "openResult": {
+   "contract": "2N",
+   "decl": "N",
+   "lead": "SK",
+   "result": -3,
+   "score": -300,
+   "replay": true,
+   "imp": 3.0,
+   "mp": 2.0,
+   "jury": false
+  },
+  "closedResult": {
+   "contract": "4S",
+   "decl": "E",
+   "lead": "S7",
+   "result": 0,
+   "score": -420,
+   "replay": true,
+   "imp": 3.0,
+   "mp": 2.0,
+   "jury": false
+  },
+  "round": 1,
+  "homeImp": 3.0,
+  "homeMp": 2.0,
+  "visitingMp": 0.0,
+  "crossImp": true,
+  "openNsCross": 3.67,
+  "openEwCross": -3.67,
+  "closedNsCross": -0.33,
+  "closedEwCross": 0.33,
+  "openNs": [
+   940625,
+   557839
+  ],
+  "openEw": [
+   557813,
+   940631
+  ],
+  "closedNs": [
+   557821,
+   940647
+  ],
+  "closedEw": [
+   557875,
+   557861
+  ],
+  "status": "NORMAL",
+  "jury": false,
+  "openReplay": true,
+  "closedReplay": true
+ },
+ {
+  "ms": "usbc_954043_1_1",
+  "board": 15,
+  "home": "Blocher",
+  "vis": "Hoagland",
+  "calculatedTableId": "6",
+  "openResult": {
+   "contract": "4S",
+   "decl": "E",
+   "lead": "CT",
+   "result": 0,
+   "score": -420,
+   "replay": true,
+   "imp": 2.0,
+   "mp": 2.0,
+   "jury": false
+  },
+  "closedResult": {
+   "contract": "4Cx",
+   "decl": "N",
+   "lead": "SK",
+   "result": -2,
+   "score": -500,
+   "replay": true,
+   "imp": 2.0,
+   "mp": 2.0,
+   "jury": false
+  },
+  "round": 1,
+  "homeImp": 2.0,
+  "homeMp": 2.0,
+  "visitingMp": 0.0,
+  "crossImp": true,
+  "openNsCross": -0.33,
+  "openEwCross": 0.33,
+  "closedNsCross": -3.0,
+  "closedEwCross": 3.0,
+  "openNs": [
+   557943,
+   557855
+  ],
+  "openEw": [
+   557889,
+   557893
+  ],
+  "closedNs": [
+   557907,
+   940833
+  ],
+  "closedEw": [
+   557897,
+   557835
+  ],
+  "status": "NORMAL",
+  "jury": false,
+  "openReplay": true,
+  "closedReplay": true
+ },
+ {
+  "ms": "usbc_954043_1_1",
+  "board": 16,
+  "home": "Ge",
+  "vis": "Hemmer",
+  "calculatedTableId": "5",
+  "openResult": {
+   "contract": "4S",
+   "decl": "E",
+   "lead": "CJ",
+   "result": 0,
+   "score": -620,
+   "replay": true,
+   "imp": 1.0,
+   "mp": 2.0,
+   "jury": false
+  },
+  "closedResult": {
+   "contract": "4S",
+   "decl": "E",
+   "lead": "S4",
+   "result": 1,
+   "score": -650,
+   "replay": true,
+   "imp": 1.0,
+   "mp": 2.0,
+   "jury": false
+  },
+  "round": 2,
+  "homeImp": 1.0,
+  "homeMp": 2.0,
+  "visitingMp": 0.0,
+  "crossImp": true,
+  "openNsCross": -3.0,
+  "openEwCross": 3.0,
+  "closedNsCross": -4.33,
+  "closedEwCross": 4.33,
+  "openNs": [
+   437104,
+   557887
+  ],
+  "openEw": [
+   557813,
+   940631
+  ],
+  "closedNs": [
+   557821,
+   940647
+  ],
+  "closedEw": [
+   557875,
+   557861
+  ],
+  "status": "NORMAL",
+  "jury": false,
+  "openReplay": true,
+  "closedReplay": true
+ },
+ {
+  "ms": "usbc_954043_1_1",
+  "board": 16,
+  "home": "Blocher",
+  "vis": "Hoagland",
+  "calculatedTableId": "6",
+  "openResult": {
+   "contract": "3S",
+   "decl": "E",
+   "lead": "CJ",
+   "result": 0,
+   "score": -140,
+   "replay": true,
+   "imp": 10.0,
+   "mp": 2.0,
+   "jury": false
+  },
+  "closedResult": {
+   "contract": "4S",
+   "decl": "E",
+   "lead": "CJ",
+   "result": 0,
+   "score": -620,
+   "replay": true,
+   "imp": 10.0,
+   "mp": 2.0,
+   "jury": false
+  },
+  "round": 2,
+  "homeImp": 10.0,
+  "homeMp": 2.0,
+  "visitingMp": 0.0,
+  "crossImp": true,
+  "openNsCross": 10.33,
+  "openEwCross": -10.33,
+  "closedNsCross": -3.0,
+  "closedEwCross": 3.0,
+  "openNs": [
+   557897,
+   557835
+  ],
+  "openEw": [
+   557889,
+   557893
+  ],
+  "closedNs": [
+   557907,
+   940833
+  ],
+  "closedEw": [
+   557943,
+   557855
+  ],
+  "status": "NORMAL",
+  "jury": false,
+  "openReplay": true,
+  "closedReplay": true
+ },
+ {
+  "ms": "usbc_954043_1_1",
+  "board": 29,
+  "home": "Ge",
+  "vis": "Hemmer",
+  "calculatedTableId": "5",
+  "openResult": {
+   "contract": "3N",
+   "decl": "E",
+   "lead": "DA",
+   "result": -3,
+   "score": 300,
+   "replay": true,
+   "imp": 14.0,
+   "mp": 2.0,
+   "jury": false
+  },
+  "closedResult": {
+   "contract": "5C",
+   "decl": "E",
+   "lead": "DK",
+   "result": 0,
+   "score": -600,
+   "replay": true,
+   "imp": 14.0,
+   "mp": 2.0,
+   "jury": false
+  },
+  "round": 2,
+  "homeImp": 14.0,
+  "homeMp": 2.0,
+  "visitingMp": 0.0,
+  "crossImp": true,
+  "openNsCross": 12.67,
+  "openEwCross": -12.67,
+  "closedNsCross": -7.33,
+  "closedEwCross": 7.33,
+  "openNs": [
+   437104,
+   557887
+  ],
+  "openEw": [
+   557813,
+   940631
+  ],
+  "closedNs": [
+   557821,
+   940647
+  ],
+  "closedEw": [
+   557875,
+   557861
+  ],
+  "status": "NORMAL",
+  "jury": false,
+  "openReplay": true,
+  "closedReplay": true
+ },
+ {
+  "ms": "usbc_954043_1_1",
+  "board": 29,
+  "home": "Blocher",
+  "vis": "Hoagland",
+  "calculatedTableId": "6",
+  "openResult": {
+   "contract": "3S",
+   "decl": "E",
+   "lead": "DK",
+   "result": 0,
+   "score": -140,
+   "replay": true,
+   "imp": 11.0,
+   "mp": 2.0,
+   "jury": false
+  },
+  "closedResult": {
+   "contract": "5H",
+   "decl": "E",
+   "lead": "DA",
+   "result": 0,
+   "score": -650,
+   "replay": true,
+   "imp": 11.0,
+   "mp": 2.0,
+   "jury": false
+  },
+  "round": 2,
+  "homeImp": 11.0,
+  "homeMp": 2.0,
+  "visitingMp": 0.0,
+  "crossImp": true,
+  "openNsCross": 3.67,
+  "openEwCross": -3.67,
+  "closedNsCross": -9.0,
+  "closedEwCross": 9.0,
+  "openNs": [
+   557897,
+   557835
+  ],
+  "openEw": [
+   557889,
+   557893
+  ],
+  "closedNs": [
+   557907,
+   940833
+  ],
+  "closedEw": [
+   557943,
+   557855
+  ],
+  "status": "NORMAL",
+  "jury": false,
+  "openReplay": true,
+  "closedReplay": true
+ },
+ {
+  "ms": "usbc_954043_1_1",
+  "board": 30,
+  "home": "Ge",
+  "vis": "Hemmer",
+  "calculatedTableId": "5",
+  "openResult": {
+   "contract": "4S",
+   "decl": "N",
+   "lead": "HK",
+   "result": -1,
+   "score": -50,
+   "replay": true,
+   "imp": -4.0,
+   "mp": 0.0,
+   "jury": false
+  },
+  "closedResult": {
+   "contract": "3H",
+   "decl": "W",
+   "lead": "DK",
+   "result": -2,
+   "score": 100,
+   "replay": true,
+   "imp": -4.0,
+   "mp": 0.0,
+   "jury": false
+  },
+  "round": 2,
+  "visitingImp": 4.0,
+  "homeMp": 0.0,
+  "visitingMp": 2.0,
+  "crossImp": true,
+  "openNsCross": -5.0,
+  "openEwCross": 5.0,
+  "closedNsCross": 0.0,
+  "closedEwCross": 0.0,
+  "openNs": [
+   437104,
+   557887
+  ],
+  "openEw": [
+   557813,
+   940631
+  ],
+  "closedNs": [
+   557821,
+   940647
+  ],
+  "closedEw": [
+   557875,
+   557861
+  ],
+  "status": "NORMAL",
+  "jury": false,
+  "openReplay": true,
+  "closedReplay": true
+ },
+ {
+  "ms": "usbc_954043_1_1",
+  "board": 30,
+  "home": "Blocher",
+  "vis": "Hoagland",
+  "calculatedTableId": "6",
+  "openResult": {
+   "contract": "3S",
+   "decl": "S",
+   "lead": "C9",
+   "result": 0,
+   "score": 140,
+   "replay": true,
+   "imp": -2.0,
+   "mp": 0.0,
+   "jury": false
+  },
+  "closedResult": {
+   "contract": "3S",
+   "decl": "S",
+   "lead": "C9",
+   "result": 2,
+   "score": 200,
+   "replay": true,
+   "imp": -2.0,
+   "mp": 0.0,
+   "jury": false
+  },
+  "round": 2,
+  "visitingImp": 2.0,
+  "homeMp": 0.0,
+  "visitingMp": 2.0,
+  "crossImp": true,
+  "openNsCross": 1.33,
+  "openEwCross": -1.33,
+  "closedNsCross": 3.67,
+  "closedEwCross": -3.67,
+  "openNs": [
+   557897,
+   557835
+  ],
+  "openEw": [
+   557889,
+   557893
+  ],
+  "closedNs": [
+   557907,
+   940833
+  ],
+  "closedEw": [
+   557943,
+   557855
+  ],
+  "status": "NORMAL",
+  "jury": false,
+  "openReplay": true,
+  "closedReplay": true
+ },
+ {
+  "ms": "usbc_954016_1_1",
+  "board": 14,
+  "home": "Gong",
+  "vis": "Chen",
+  "calculatedTableId": "1",
+  "openResult": {
+   "contract": "3N",
+   "decl": "E",
+   "lead": "D5",
+   "result": 1,
+   "score": -430,
+   "replay": true,
+   "imp": 2.0,
+   "mp": 2.0,
+   "jury": false
+  },
+  "closedResult": {
+   "contract": "3N",
+   "decl": "E",
+   "lead": "HJ",
+   "result": 3,
+   "score": -490,
+   "replay": true,
+   "imp": 2.0,
+   "mp": 2.0,
+   "jury": false
+  },
+  "round": 1,
+  "homeImp": 2.0,
+  "homeMp": 2.0,
+  "visitingMp": 0.0,
+  "crossImp": true,
+  "openNsCross": -1.67,
+  "openEwCross": 1.67,
+  "closedNsCross": -4.0,
+  "closedEwCross": 4.0,
+  "openNs": [
+   178913,
+   178911
+  ],
+  "openEw": [
+   940685,
+   940643
+  ],
+  "closedNs": [
+   940683,
+   940665
+  ],
+  "closedEw": [
+   557833,
+   178915
+  ],
+  "status": "NORMAL",
+  "jury": false,
+  "openReplay": true,
+  "closedReplay": true
+ },
+ {
+  "ms": "usbc_954016_1_1",
+  "board": 14,
+  "home": "Boge",
+  "vis": "Xu",
+  "calculatedTableId": "2",
+  "openResult": {
+   "contract": "3N",
+   "decl": "W",
+   "lead": "H3",
+   "result": 1,
+   "score": -430,
+   "replay": true,
+   "imp": -7.0,
+   "mp": 0.0,
+   "jury": false
+  },
+  "closedResult": {
+   "contract": "1H",
+   "decl": "S",
+   "lead": "DA",
+   "result": -3,
+   "score": -150,
+   "replay": true,
+   "imp": -7.0,
+   "mp": 0.0,
+   "jury": false
+  },
+  "round": 1,
+  "visitingImp": 7.0,
+  "homeMp": 0.0,
+  "visitingMp": 2.0,
+  "crossImp": true,
+  "openNsCross": -1.67,
+  "openEwCross": 1.67,
+  "closedNsCross": 7.33,
+  "closedEwCross": -7.33,
+  "openNs": [
+   178941,
+   178955
+  ],
+  "openEw": [
+   178949,
+   178905
+  ],
+  "closedNs": [
+   2563,
+   178961
+  ],
+  "closedEw": [
+   178963,
+   178959
+  ],
+  "status": "NORMAL",
+  "jury": false,
+  "openReplay": true,
+  "closedReplay": true
+ },
+ {
+  "ms": "usbc_954016_1_1",
+  "board": 15,
+  "home": "Gong",
+  "vis": "Chen",
+  "calculatedTableId": "1",
+  "openResult": {
+   "contract": "6S",
+   "decl": "E",
+   "lead": "DK",
+   "result": -2,
+   "score": 100,
+   "replay": true,
+   "imp": 11.0,
+   "mp": 2.0,
+   "jury": false
+  },
+  "closedResult": {
+   "contract": "4S",
+   "decl": "E",
+   "lead": "CT",
+   "result": 0,
+   "score": -420,
+   "replay": true,
+   "imp": 11.0,
+   "mp": 2.0,
+   "jury": false
+  },
+  "round": 1,
+  "homeImp": 11.0,
+  "homeMp": 2.0,
+  "visitingMp": 0.0,
+  "crossImp": true,
+  "openNsCross": 6.5,
+  "openEwCross": -6.5,
+  "closedNsCross": -10.5,
+  "closedEwCross": 10.5,
+  "openNs": [
+   178913,
+   178911
+  ],
+  "openEw": [
+   940685,
+   940643
+  ],
+  "closedNs": [
+   940683,
+   940665
+  ],
+  "closedEw": [
+   557833,
+   178915
+  ],
+  "status": "NORMAL",
+  "jury": false,
+  "openReplay": true,
+  "closedReplay": true
+ },
+ {
+  "ms": "usbc_954016_1_1",
+  "board": 15,
+  "home": "Boge",
+  "vis": "Xu",
+  "calculatedTableId": "2",
+  "openResult": {
+   "contract": "6S",
+   "decl": "E",
+   "lead": "DK",
+   "result": -1,
+   "score": 50,
+   "replay": true,
+   "imp": 0.0,
+   "mp": 6.44,
+   "jury": true
+  },
+  "closedResult": {
+   "contract": "Not played",
+   "replay": false,
+   "imp": 0.0,
+   "mp": 6.44,
+   "jury": true
+  },
+  "round": 1,
+  "homeImp": 6.44,
+  "visitingImp": -6.44,
+  "homeMp": 6.44,
+  "visitingMp": -4.44,
+  "crossImp": true,
+  "openNsCross": 4.0,
+  "openEwCross": -4.0,
+  "closedNsCross": 0.0,
+  "closedEwCross": 0.0,
+  "openNs": [
+   178941,
+   178955
+  ],
+  "openEw": [
+   178949,
+   178905
+  ],
+  "status": "NORMAL",
+  "jury": true,
+  "openReplay": true,
+  "closedReplay": false
+ },
+ {
+  "ms": "usbc_954016_1_1",
+  "board": 16,
+  "home": "Gong",
+  "vis": "Chen",
+  "calculatedTableId": "1",
+  "openResult": {
+   "contract": "4S",
+   "decl": "E",
+   "lead": "CJ",
+   "result": 0,
+   "score": -620,
+   "replay": true,
+   "imp": 1.0,
+   "mp": 2.0,
+   "jury": false
+  },
+  "closedResult": {
+   "contract": "4S",
+   "decl": "E",
+   "lead": "CJ",
+   "result": 1,
+   "score": -650,
+   "replay": true,
+   "imp": 1.0,
+   "mp": 2.0,
+   "jury": false
+  },
+  "round": 2,
+  "homeImp": 1.0,
+  "homeMp": 2.0,
+  "visitingMp": 0.0,
+  "crossImp": true,
+  "openNsCross": 0.33,
+  "openEwCross": -0.33,
+  "closedNsCross": -1.0,
+  "closedEwCross": 1.0,
+  "openNs": [
+   178921,
+   178915
+  ],
+  "openEw": [
+   940685,
+   940643
+  ],
+  "closedNs": [
+   940683,
+   940665
+  ],
+  "closedEw": [
+   178913,
+   178911
+  ],
+  "status": "NORMAL",
+  "jury": false,
+  "openReplay": true,
+  "closedReplay": true
+ },
+ {
+  "ms": "usbc_954016_1_1",
+  "board": 16,
+  "home": "Boge",
+  "vis": "Xu",
+  "calculatedTableId": "2",
+  "openResult": {
+   "contract": "4S",
+   "decl": "E",
+   "lead": "CJ",
+   "result": 0,
+   "score": -620,
+   "replay": true,
+   "imp": 0.0,
+   "mp": 1.0,
+   "jury": false
+  },
+  "closedResult": {
+   "contract": "4S",
+   "decl": "E",
+   "lead": "CJ",
+   "result": 0,
+   "score": -620,
+   "replay": true,
+   "imp": 0.0,
+   "mp": 1.0,
+   "jury": false
+  },
+  "round": 2,
+  "homeImp": 0.0,
+  "visitingImp": 0.0,
+  "homeMp": 1.0,
+  "visitingMp": 1.0,
+  "crossImp": true,
+  "openNsCross": 0.33,
+  "openEwCross": -0.33,
+  "closedNsCross": 0.33,
+  "closedEwCross": -0.33,
+  "openNs": [
+   178941,
+   178955
+  ],
+  "openEw": [
+   178949,
+   178905
+  ],
+  "closedNs": [
+   2563,
+   178961
+  ],
+  "closedEw": [
+   178963,
+   178959
+  ],
+  "status": "NORMAL",
+  "jury": false,
+  "openReplay": true,
+  "closedReplay": true
+ },
+ {
+  "ms": "usbc_954016_1_1",
+  "board": 29,
+  "home": "Gong",
+  "vis": "Chen",
+  "calculatedTableId": "1",
+  "openResult": {
+   "contract": "4Hx",
+   "decl": "E",
+   "lead": "DA",
+   "result": 0,
+   "score": -790,
+   "replay": true,
+   "imp": -3.0,
+   "mp": 0.0,
+   "jury": false
+  },
+  "closedResult": {
+   "contract": "3N",
+   "decl": "E",
+   "lead": "DK",
+   "result": 3,
+   "score": -690,
+   "replay": true,
+   "imp": -3.0,
+   "mp": 0.0,
+   "jury": false
+  },
+  "round": 2,
+  "visitingImp": 3.0,
+  "homeMp": 0.0,
+  "visitingMp": 2.0,
+  "crossImp": true,
+  "openNsCross": -3.33,
+  "openEwCross": 3.33,
+  "closedNsCross": 0.67,
+  "closedEwCross": -0.67,
+  "openNs": [
+   178921,
+   178915
+  ],
+  "openEw": [
+   940685,
+   940643
+  ],
+  "closedNs": [
+   940683,
+   940665
+  ],
+  "closedEw": [
+   178913,
+   178911
+  ],
+  "status": "NORMAL",
+  "jury": false,
+  "openReplay": true,
+  "closedReplay": true
+ },
+ {
+  "ms": "usbc_954016_1_1",
+  "board": 29,
+  "home": "Boge",
+  "vis": "Xu",
+  "calculatedTableId": "2",
+  "openResult": {
+   "contract": "3N",
+   "decl": "E",
+   "lead": "DA",
+   "result": 3,
+   "score": -690,
+   "replay": true,
+   "imp": -1.0,
+   "mp": 0.0,
+   "jury": false
+  },
+  "closedResult": {
+   "contract": "3N",
+   "decl": "E",
+   "lead": "DK",
+   "result": 2,
+   "score": -660,
+   "replay": true,
+   "imp": -1.0,
+   "mp": 0.0,
+   "jury": false
+  },
+  "round": 2,
+  "visitingImp": 1.0,
+  "homeMp": 0.0,
+  "visitingMp": 2.0,
+  "crossImp": true,
+  "openNsCross": 0.67,
+  "openEwCross": -0.67,
+  "closedNsCross": 2.0,
+  "closedEwCross": -2.0,
+  "openNs": [
+   178941,
+   178955
+  ],
+  "openEw": [
+   178949,
+   178905
+  ],
+  "closedNs": [
+   2563,
+   178961
+  ],
+  "closedEw": [
+   178963,
+   178959
+  ],
+  "status": "NORMAL",
+  "jury": false,
+  "openReplay": true,
+  "closedReplay": true
+ },
+ {
+  "ms": "usbc_954016_1_1",
+  "board": 30,
+  "home": "Gong",
+  "vis": "Chen",
+  "calculatedTableId": "1",
+  "openResult": {
+   "contract": "2S",
+   "decl": "N",
+   "lead": "HK",
+   "result": 2,
+   "score": 170,
+   "replay": true,
+   "imp": 3.0,
+   "mp": 2.0,
+   "jury": false
+  },
+  "closedResult": {
+   "contract": "3H",
+   "decl": "W",
+   "lead": "CA",
+   "result": -1,
+   "score": 50,
+   "replay": true,
+   "imp": 3.0,
+   "mp": 2.0,
+   "jury": false
+  },
+  "round": 2,
+  "homeImp": 3.0,
+  "homeMp": 2.0,
+  "visitingMp": 0.0,
+  "crossImp": true,
+  "openNsCross": 5.0,
+  "openEwCross": -5.0,
+  "closedNsCross": 1.0,
+  "closedEwCross": -1.0,
+  "openNs": [
+   178921,
+   178915
+  ],
+  "openEw": [
+   940685,
+   940643
+  ],
+  "closedNs": [
+   940683,
+   940665
+  ],
+  "closedEw": [
+   178913,
+   178911
+  ],
+  "status": "NORMAL",
+  "jury": false,
+  "openReplay": true,
+  "closedReplay": true
+ },
+ {
+  "ms": "usbc_954016_1_1",
+  "board": 30,
+  "home": "Boge",
+  "vis": "Xu",
+  "calculatedTableId": "2",
+  "openResult": {
+   "contract": "4S",
+   "decl": "N",
+   "lead": "HK",
+   "result": -1,
+   "score": -50,
+   "replay": true,
+   "imp": 0.0,
+   "mp": 1.0,
+   "jury": false
+  },
+  "closedResult": {
+   "contract": "4S",
+   "decl": "N",
+   "lead": "HK",
+   "result": -1,
+   "score": -50,
+   "replay": true,
+   "imp": 0.0,
+   "mp": 1.0,
+   "jury": false
+  },
+  "round": 2,
+  "homeImp": 0.0,
+  "visitingImp": 0.0,
+  "homeMp": 1.0,
+  "visitingMp": 1.0,
+  "crossImp": true,
+  "openNsCross": -3.0,
+  "openEwCross": 3.0,
+  "closedNsCross": -3.0,
+  "closedEwCross": 3.0,
+  "openNs": [
+   178941,
+   178955
+  ],
+  "openEw": [
+   178949,
+   178905
+  ],
+  "closedNs": [
+   2563,
+   178961
+  ],
+  "closedEw": [
+   178963,
+   178959
+  ],
+  "status": "NORMAL",
+  "jury": false,
+  "openReplay": true,
+  "closedReplay": true
  }
 ]
