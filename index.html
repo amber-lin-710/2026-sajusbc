@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261231201841">
+<meta name="build" content="20261231203425">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -1455,7 +1455,7 @@ const CAMP_MATERIALS = [
 ];
 function campMaterials(v) {
   const tile = (it) => `<a class="mtile" href="${esc(it.url)}" target="_blank" rel="noopener">${icon("doc")}<b>${esc(it.n)}</b><span>${esc(it.m)}</span></a>`;
-  const cell = (r, col) => `<div class="mcell" style="--c:${col.c}"><span class="mlab">${col.h}</span>${(r[col.id] || []).length ? `<div class="mtiles">${r[col.id].map(tile).join("")}</div>` : `<span class="na">–</span>`}${r.stats && r.stats[col.id] ? `<p class="mstats"><b>Scores</b> ${r.stats[col.id].map(esc).join(" · ")}</p>` : ""}</div>`;
+  const cell = (r, col) => `<div class="mcell" style="--c:${col.c}"><span class="mlab">${col.h}</span>${(r[col.id] || []).length ? `<div class="mtiles">${r[col.id].map(tile).join("")}</div>` : `<span class="na">–</span>`}${r.stats && r.stats[col.id] ? `<p class="mstats"><b>Scores (out of 18)</b> ${r.stats[col.id].map(esc).join(" · ")}</p>` : ""}</div>`;
   v.innerHTML = `<div class="mgrid">
     <div class="mhd">Category</div>${CAMP_COLS.map((c) => `<div class="mhd" style="--c:${c.c}">${c.h}</div>`).join("")}
     ${CAMP_MATERIALS.map((r) => `<div class="mcat">${esc(r.h)}</div>${CAMP_COLS.map((c) => cell(r, c)).join("")}`).join("")}
