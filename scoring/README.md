@@ -68,3 +68,9 @@ it; `--clear` takes it off the page.
 - `demo_2024.py`, `preview.py`: sample data and screenshots for testing.
 - `live_test.py`: before the event, runs the script on any pairs session in
   play on LoveBridge, to test reading scores while a session is live.
+
+## A team that withdraws mid-match
+
+Add it to the event's `withdrawals` in `config.json`, e.g. `{"stage": "USA1 Final", "team": "Blocher"}`. The match is
+closed with the other team as winner and a note under the bracket. The page has the same list in `KO_WITHDREW`
+(index.html), which covers the time until the live job restarts with the new config.

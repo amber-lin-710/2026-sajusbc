@@ -179,6 +179,10 @@
           "bracket": "USA2"
         }
       ],
+      "withdrawals": [
+        {"stage": "USA1 Final", "team": "Blocher"},
+        {"stage": "USA2 Semifinal", "team": "Hoagland"}
+      ],
       "manual_rr": {
         "2": [
           [

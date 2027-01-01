@@ -284,6 +284,11 @@ def build_ko(label, cfg, sessions, site_teams, adjustments, rr, fetch=fetch_team
         tot = [sum(g[0] for g in played) + pen[0], sum(g[1] for g in played) + pen[1]]
         finished = len(played) == nseg and live is None
         winner = (m["teamA"] if tot[0] > tot[1] else m["teamB"] if tot[1] > tot[0] else None) if finished else None
+        # a team that withdrew mid-match (config "withdrawals": [{"stage", "team"}]): the other team wins
+        wd = next((w["team"] for w in cfg.get("withdrawals", []) if w["stage"].lower() == name.lower() and w["team"] in (m["teamA"], m["teamB"])), None)
+        if wd and not finished:
+            finished, winner, live, live_done = True, (m["teamB"] if wd == m["teamA"] else m["teamA"]), None, None
+            notes.append(f"{wd} withdrew after Q{len(played)}.")
         if finished and bracket == "USA1" and winner:
             usa1.discard(m["teamB"] if winner == m["teamA"] else m["teamA"])
         stg = stages.setdefault(name, {"stage": name, "boards": boards, "matches": [], "notes": []})
