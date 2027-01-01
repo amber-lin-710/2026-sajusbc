@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20270101021633">
+<meta name="build" content="20270101024552">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -461,6 +461,7 @@ th.bdone, td.bdone, table.st.pe th.bdone, table.st.pe td.bdone, table.x th.bdone
 .srkey { display: inline-block; width: 14px; height: 11px; margin-right: 6px; vertical-align: -1px; border: 1px solid var(--line); background: color-mix(in srgb, var(--c) 22%, var(--surface)); }
 table.st.pe th, table.st.pe td { padding-inline: 5px; }
 table.st.pe td:not(.l) { min-width: 26px; }
+table.st.pe.many th, table.st.pe.many td { padding-inline: 3px; } table.st.pe.many td:not(.l):not(.tot) { font-size: 12px; } /* more than 15 rounds */
 table.st.pe th.dh { text-align: center; border-bottom: 1px solid var(--line); }
 table.st.pe .d1, table.st.pe th.dh + th.dh { border-left: 2px solid var(--line); }
 table.st.pe th.l, table.st.pe td.l { width: 1%; } table.st.pe td.l { line-height: 1.25; } /* one player per line, so all the rounds fit */
@@ -998,11 +999,11 @@ const U21_MEALS = [["13:00","14:30","Lunch"],["18:35","20:00","Dinner"]];
 const KO = [["10:00","11:45"],["12:00","13:45"],["15:15","17:00"],["17:15","19:00"]];
 const KO_MEALS = [["13:45","15:15","Lunch"],["19:00","20:00","Dinner"]];
 const ko = (ev) => play(ev, KO, "Segment", 1, 15, 1, KO_MEALS);
-// U26 Women: 6 pairs, 5 rounds a day of 10 boards (65 min, 15-min breaks), 3 before lunch;
+// U26 Women on Thursday: 6 pairs, 5 rounds of 10 boards (65 min, 15-min breaks), 3 before lunch;
 // 90-minute lunch 1:45–3:15, the same as the teams
 const W_ROUNDS = [...seq("10:00", 65, 15, 3), ...seq("15:15", 65, 15, 2)];
 const W_MEALS = [["13:45","15:15","Lunch"],["17:40","20:00","Dinner"]];
-// U16 final: 8-board rounds of 55 min, 10-min breaks,
+// U16 final, and the U26 Women on Friday and Saturday (8 pairs, 7 rounds a day): 8-board rounds of 55 min, 10-min breaks,
 // 3 rounds in the morning, 90-minute lunch 1:05–2:35 (same as the Challenger), 4 rounds in the afternoon
 const U16_ROUNDS = [...seq("10:00", 55, 10, 3), ...seq("14:35", 55, 10, 4)];
 const U16_MEALS = [["13:05","14:35","Lunch"],["18:45","20:00","Dinner"]];
@@ -1069,21 +1070,21 @@ const DAYS = [
     ] },
   { id: "jan1", dow: "Fri", date: "Jan 1", long: "Friday, January 1",
     label: { u26: "USA1 Final (2/2)\nUSA2 SF", u21: "USA2 Final", u26w: "Final (2/3)\nDrop-ins OK", u16: "Final (1/2)", chal: "Day (1/2)\nU16 drop-ins OK" },
-    count: { u26: "2 + 2 teams", u21: "2 teams", u26w: "6 pairs", u16: "8 pairs", chal: "Pairs TBD" },
+    count: { u26: "2 + 2 teams", u21: "2 teams", u26w: "8 pairs", u16: "8 pairs", chal: "Pairs TBD" },
     items: [
       ...play("u26", KO, "Segment", 5, 15, 1, KO_MEALS),
       ...ko("u21"),
-      ...play("u26w", W_ROUNDS, "Round", 6, 10, 1, W_MEALS),
+      ...play("u26w", U16_ROUNDS, "Round", 6, 8, 1, U16_MEALS),
       ...play("u16", U16_ROUNDS, "Round", 1, 8, 1, U16_MEALS),
       ...chalPlay("Challenger (1/2)"),
       MENTOR(),
     ] },
   { id: "jan2", dow: "Sat", date: "Jan 2", long: "Saturday, January 2",
     label: { u26: "USA2 Final", u26w: "Final (3/3)", u16: "Final (2/2)", chal: "Day (2/2)" },
-    count: { u26: "2 teams", u26w: "6 pairs", u16: "8 pairs", chal: "Pairs TBD" },
+    count: { u26: "2 teams", u26w: "8 pairs", u16: "8 pairs", chal: "Pairs TBD" },
     items: [
       ...ko("u26"),
-      ...play("u26w", W_ROUNDS, "Round", 11, 10, 1, W_MEALS),
+      ...play("u26w", U16_ROUNDS, "Round", 13, 8, 1, U16_MEALS),
       ...play("u16", U16_ROUNDS, "Round", 8, 8, 1, U16_MEALS),
       ...chalPlay("Challenger (2/2)"),
       MENTOR(),
@@ -1092,8 +1093,8 @@ const DAYS = [
 const INTRO = {
   u26:  "One day of training camp, followed by an 11-team round robin of 10-board matches (each team has one bye). Knockout matches are 60 boards, played in four 15-board segments a day. The USA1 Final consists of 120 boards played over two days.",
   u21:  "One day of training camp, followed by a 7-team double round robin of 8-board matches (each team has two byes). Knockout matches are 60 boards, played in four 15-board segments a day.",
-  u26w: "Two days of training camp, followed by a three-day final. Each day is a complete round robin of 6 pairs: 5 rounds of 10 boards.",
-  u16:  "Two days of training camp, a two-day qualifier (16 pairs, a complete round robin of 15 rounds of 6 boards: 8 on Wednesday, 7 on Thursday), then a two-day final for the top 8 pairs (a double round robin of 14 rounds of 8 boards). Pairs that don't make the final may enter the U16 Challenger.",
+  u26w: "Two days of training camp, followed by a three-day final. Thursday was a complete round robin of 6 pairs: 5 rounds of 10 boards. Friday and Saturday are each a complete round robin of 8 pairs: 7 rounds of 8 boards.",
+  u16:  "Two days of training camp, a two-day qualifier (16 pairs, a complete round robin of 15 rounds of 6 boards: 8 on Wednesday, 7 on Thursday), then a two-day final for the top 8 pairs (a double round robin of 14 rounds of 8 boards). Final rounds start at the same times as the U26 Women. Pairs that don't make the final may enter the U16 Challenger.",
   chal: "Two days of training camp, followed by a two-day pairs event. U16 Open pairs that don't make the final may join on day 1. Play finishes by 5:30pm each day. The format depends on the number of pairs and will be announced later.",
 };
 
@@ -2228,7 +2229,7 @@ const PAIRS_NOTICE = { u16: { Qualifier: "FINAL STANDINGS." } };
 const hasSeat = (seats, t, k) => !!(seats && t && (seats[t] || []).includes(k + 1));
 // Pairs tables: [title, rows, round counts per day]
 const PAIRS_2026 = {
-  u26w: [["Final", null, [["Thu Dec 31", 5], ["Fri Jan 1", 5], ["Sat Jan 2", 5]], "Katie Hwang & Ivy Cheng and Nicole Qian & Helen Chow are not playing on Thursday and may join on Friday."]],
+  u26w: [["Final", null, [["Thu Dec 31", 5], ["Fri Jan 1", 7], ["Sat Jan 2", 7]], "Katie Hwang & Ivy Cheng and Nicole Qian & Helen Chow did not play on Thursday and may join on Friday. A pair that joins on Friday starts with 10 VPs for each Thursday round (50 VPs)."]],
   u16:  [["Qualifier", null, [["Wed Dec 30", 8], ["Thu Dec 31", 7]]],
          ["Final", 8, [["Fri Jan 1", 7], ["Sat Jan 2", 7]], "The top 8 pairs from the qualifier play the final."]],
 };
@@ -2491,7 +2492,7 @@ function liveResults(ev) {
       const totFirst = true, cut = lrows ? ((PAIR_QCUT[ev] || {})[title] || 0) : 0;
       const totHead = `<th class="tot" rowspan="2">Total</th>${lr ? '<th class="bdone" rowspan="2">Boards completed</th>' : ""}`;
       return `<section class="rsec"><h3>${icon(title === "Final" ? "trophy" : "match")}${esc(evLabel(ev))} ${title}</h3>${prelim}
-        <div class="tblwrap"><table class="st pe"><thead><tr><th rowspan="2">Rank</th><th class="l" rowspan="2">Pair</th>${hasCarry ? '<th rowspan="2">Carry&shy;over</th>' : ""}${totFirst ? totHead : ""}${days.map(([d, k]) => `<th class="dh" colspan="${k}">${d}</th>`).join("")}${totFirst ? "" : totHead}</tr>
+        <div class="tblwrap"><table class="st pe${R > 15 ? " many" : ""}"><thead><tr><th rowspan="2">Rank</th><th class="l" rowspan="2">Pair</th>${hasCarry ? '<th rowspan="2">Carry&shy;over</th>' : ""}${totFirst ? totHead : ""}${days.map(([d, k]) => `<th class="dh" colspan="${k}">${d}</th>`).join("")}${totFirst ? "" : totHead}</tr>
         <tr>${Array.from({ length: R }, (_, k) => `<th${firsts.includes(k) ? ' class="d1"' : ""}>R${k + 1}</th>`).join("")}</tr></thead>
         <tbody>${rows.map((p, i) => { const r = byPair[p]; const tot = `<td class="tot"${r && i < cut ? ` style="color:${color(ev)};font-weight:800"` : ""}>${r && (done || hasCarry) && r.total != null ? r.total.toFixed(2) : ""}</td>${lr ? `<td class="bdone">${bdone(r)}</td>` : ""}`; return `<tr${lrows && cut && i === cut - 1 ? ' class="qcut"' : ""}><td class="rk">${r && r.rank != null ? r.rank : ""}</td><td class="l">${esc(p).replace(" &amp; ", " &amp;<br>")}</td>${hasCarry ? `<td>${r && r.carryover != null ? r.carryover.toFixed(2) : ""}</td>` : ""}${totFirst ? tot : ""}${Array.from({ length: R }, (_, k) => `<td${firsts.includes(k) ? ' class="d1"' : ""}>${r ? cell((r.rounds || [])[k]) : ""}</td>`).join("")}${totFirst ? "" : tot}</tr>`; }).join("")}</tbody></table></div>
         ${upd}${note ? `<p class="rnote">${note}</p>` : ""}${handLinks((PAIR_HANDS[ev] || {})[title])}</section>`;
