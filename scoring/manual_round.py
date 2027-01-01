@@ -186,11 +186,12 @@ def main():
         print(f"{r['rank']:>3} {r['pair']:<34} {excl[r['pair']]:>7.2f} + {v:>5.2f} = {r['total']:>7.2f}   {c.get('imps', '')} IMPs, {c.get('played', of)} boards")
     # If this round finishes the stage, the next stage's carryover follows from it
     nxt = next((x for x in evc["stages"] if (x.get("carryover") or {}).get("from") == st["title"]), None)
-    start = []
+    start, calc = [], None
     if nxt and played >= of:
         full = br.build(dict(cfg, events={ev: evc}), sessions, fetch=with_manual, read_tab=read_tab, root=ROOT)["events"][ev]["stages"]
         f = next(x for x in full if x["title"] == nxt["title"])
         if f["rows"] and not f["complete_rounds"] and not f["live_round"]:
+            calc = f.get("carry_calc")
             start = [{"pair": r["pair"], "rank": r["rank"], "carryover": r["carryover"], "total": r["total"], "rounds": []} for r in f["rows"]]
             print(f"{label} {nxt['title']} carryover:")
             for r in start:
@@ -202,7 +203,7 @@ def main():
     if nxt:
         data[ev].pop(nxt["title"], None)
         if start:
-            data[ev][nxt["title"]] = {"start": start, "from": st["title"], "round": a.round}
+            data[ev][nxt["title"]] = {"start": start, "from": st["title"], "round": a.round, "calc": calc}
     write_page(data)
     print("index.html updated")
 

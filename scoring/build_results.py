@@ -209,8 +209,13 @@ def round_cell(res, adjs):
     return None
 
 
-def carryover(qual_rounds, qual_total, finalists, n_pairs, n_qual_rounds, n_final_rounds, max_share, legacy_2024=False, nonq_total=None):
-    """U16 carryover, as in the 2024 calculation sheet.
+def carryover(*args, **kwargs):
+    return carryover_detail(*args, **kwargs)[0]
+
+
+def carryover_detail(qual_rounds, qual_total, finalists, n_pairs, n_qual_rounds, n_final_rounds, max_share, legacy_2024=False, nonq_total=None):
+    """U16 carryover, as in the 2024 calculation sheet. Returns the carryover
+    and each step of the calculation, for the results page.
 
     VPs a finalist won against other finalists (in rounds where the opponent
     at its table was another finalist) count double, the totals are scaled so
@@ -232,7 +237,12 @@ def carryover(qual_rounds, qual_total, finalists, n_pairs, n_qual_rounds, n_fina
     top = max(H, key=H.get)
     cap = max_share * n_qual_rounds * 20
     k = 1.0 if H[top] <= cap or H[top] == 0 else cap / H[top]
-    return {p: H[p] * k * n_final_rounds / n_qual_rounds for p in finalists}
+    carry = {p: H[p] * k * n_final_rounds / n_qual_rounds for p in finalists}
+    calc = {"pairs": n_pairs, "finalists": len(finalists), "qual_rounds": n_qual_rounds, "final_rounds": n_final_rounds,
+            "scale": round(scale, 4), "cap": r2(cap), "capped": k < 1, "cap_factor": round(k, 4),
+            "rows": {p: {"total": r2(C[p]), "vs_q": r2(D[p]), "vs_nq": r2(E[p]), "doubled": r2(2 * D[p] + E[p]), "reweighted": r2(F[p]),
+                         "diff": r2(F[p] - low), "share": r2(H[p]), "capped": r2(H[p] * k), "carry": r2(carry[p])} for p in finalists}}
+    return carry, calc
 
 
 def build(config, sessions, fetch=lb.fetch_pairs_session, read_tab=read_sheet_tab, root="."):
@@ -277,16 +287,16 @@ def build(config, sessions, fetch=lb.fetch_pairs_session, read_tab=read_sheet_ta
             # the round in play counts too, at its running VPs, so the totals move as boards come in
             live_vps = {p: sum(((rounds[k].get(p) or {}).get("live_vp") or 0) for k in live) for p in pairs}
             totals = {p: totals[p] + live_vps[p] for p in pairs}
-            carry = None
+            carry, calc = None, None
             co = st.get("carryover")
             if co and co["from"] in done and done[co["from"]]["finished"]:
                 q = done[co["from"]]
                 finalists = pairs if pairs else sorted(q["totals"], key=q["totals"].get, reverse=True)[:co["finalists"]]
                 finalists = [p for p in finalists if p in q["totals"]]
                 if len(finalists) >= 2:
-                    carry = carryover(q["rounds"], q["totals"], finalists, len(q["totals"]),
-                                      co.get("qualifier_matches", q["n"]), n, co["max_share"],
-                                      co.get("legacy_2024", False), co.get("nonq_total"))
+                    carry, calc = carryover_detail(q["rounds"], q["totals"], finalists, len(q["totals"]),
+                                                   co.get("qualifier_matches", q["n"]), n, co["max_share"],
+                                                   co.get("legacy_2024", False), co.get("nonq_total"))
                     for p in carry:
                         totals[p] = totals.get(p, 0) + carry[p]
                     pairs = sorted(set(pairs) | set(carry))
@@ -316,6 +326,8 @@ def build(config, sessions, fetch=lb.fetch_pairs_session, read_tab=read_sheet_ta
             stages_out.append({"title": st["title"], "rounds": n, "complete_rounds": len(complete),
                                "live_round": (live[0] + 1) if live else None,
                                "boards_per_round": info.get("boards_per_round"), "rows": rows if rounds or carry else []})
+            if calc:
+                stages_out[-1]["carry_calc"] = calc  # the carryover step by step, for the page
         out["events"][ev] = {"stages": stages_out}
     if config.get("boards") and not in_play(sessions, config["boards"]["tournament"]):
         namers = {evc.get("label", ev).upper(): namer(load_pairs(os.path.join(root, config.get("players_file", "players-data.js")), ev))
