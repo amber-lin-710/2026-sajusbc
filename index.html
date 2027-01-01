@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20270101061006">
+<meta name="build" content="20270101094010">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -864,7 +864,7 @@ footer { margin-top: 28px; font-size: 13px; color: var(--muted); }
   <section id="page-city" hidden></section>
 </div>
 
-<script src="players-data.js?v=77faf5e1"></script>
+<script src="players-data.js?v=e391c319"></script>
 <script src="past-data.js?v=082a1c4a"></script>
 <script src="results-data.js?v=402ca9cc"></script>
 <script src="draw-data.js?v=5b14b1e4"></script>
@@ -939,13 +939,6 @@ const camp = (ev, end = "18:00") => [
   { ev, s: "14:30", e: end, k: "camp", t: "Training camp", n: "Afternoon session" },
   { ev, s: "18:00", e: "20:00", k: "meal", t: "Dinner" },
 ];
-// U16 Challenger: session blocks (format depends on sign-ups), everything ends by 5:30pm
-const chalPlay = (label) => [
-  { ev: "chal", s: "10:00", e: "13:05", k: "ko", t: label, n: "Session 1 · format TBD" },
-  { ev: "chal", s: "13:05", e: "14:35", k: "meal", t: "Lunch" },
-  { ev: "chal", s: "14:35", e: "17:30", k: "ko", t: label, n: "Session 2 · format TBD" },
-  { ev: "chal", s: "17:30", e: "20:00", k: "meal", t: "Dinner" },
-];
 // Training camp days: the high-level blocks from the camp's Daily Plan
 const cb = (ev, s, e, t, n, k = "camp") => ({ ev, s, e, k, t, n });
 const MEALS = (ev, lunch = ["13:00", "14:30"], dinner = "18:00") => [cb(ev, lunch[0], lunch[1], "Lunch", "", "meal"), cb(ev, dinner, "20:00", "Dinner", "", "meal")];
@@ -1009,6 +1002,10 @@ const W_MEALS = [["13:45","15:15","Lunch"],["17:40","20:00","Dinner"]];
 // 3 rounds in the morning, 90-minute lunch 1:05–2:35 (same as the Challenger), 4 rounds in the afternoon
 const U16_ROUNDS = [...seq("10:00", 55, 10, 3), ...seq("14:35", 55, 10, 4)];
 const U16_MEALS = [["13:05","14:35","Lunch"],["18:45","20:00","Dinner"]];
+// U16 Challenger: 13 pairs and a volunteer pair play a complete round robin of 13 rounds of 8 boards at the U16 final's
+// round times: 7 on Friday, 6 on Saturday (no 5:50pm round). A pair's round against the volunteers does not count.
+const CHAL_SAT = U16_ROUNDS.slice(0, 6);
+const CHAL_SAT_MEALS = [["13:05","14:35","Lunch"],["17:40","20:00","Dinner"]];
 // U16 qualifier: 6-board rounds of 40 min, 10-min breaks, 4 rounds in the morning, 90-minute lunch 1:10–2:40, up to 4 in the afternoon
 const U16Q_ROUNDS = [...seq("10:00", 40, 10, 4), ...seq("14:40", 40, 10, 4)];
 const U16Q_MEALS = [["13:10","14:40","Lunch"],["18:00","20:00","Dinner"]];
@@ -1071,24 +1068,24 @@ const DAYS = [
       MENTOR(),
     ] },
   { id: "jan1", dow: "Fri", date: "Jan 1", long: "Friday, January 1",
-    label: { u26: "USA1 Final (2/2)\nUSA2 SF", u21: "USA2 Final", u26w: "Final (2/3)\nDrop-ins OK", u16: "Final (1/2)", chal: "Day (1/2)\nU16 drop-ins OK" },
-    count: { u26: "2 + 2 teams", u21: "2 teams", u26w: "8 pairs", u16: "8 pairs", chal: "Pairs TBD" },
+    label: { u26: "USA1 Final (2/2)\nUSA2 SF", u21: "USA2 Final", u26w: "Final (2/3)\nDrop-ins OK", u16: "Final (1/2)", chal: "Day (1/2)" },
+    count: { u26: "2 + 2 teams", u21: "2 teams", u26w: "8 pairs", u16: "8 pairs", chal: "13 pairs" },
     items: [
       ...play("u26", KO, "Segment", 5, 15, 1, KO_MEALS),
       ...ko("u21"),
       ...play("u26w", U16_ROUNDS, "Round", 6, 8, 1, U16_MEALS),
       ...play("u16", U16_ROUNDS, "Round", 1, 8, 1, U16_MEALS),
-      ...chalPlay("Challenger (1/2)"),
+      ...play("chal", U16_ROUNDS, "Round", 1, 8, 1, U16_MEALS),
       MENTOR(),
     ] },
   { id: "jan2", dow: "Sat", date: "Jan 2", long: "Saturday, January 2",
     label: { u26: "USA2 Final", u26w: "Final (3/3)", u16: "Final (2/2)", chal: "Day (2/2)" },
-    count: { u26: "2 teams", u26w: "8 pairs", u16: "8 pairs", chal: "Pairs TBD" },
+    count: { u26: "2 teams", u26w: "8 pairs", u16: "8 pairs", chal: "13 pairs" },
     items: [
       ...ko("u26"),
       ...play("u26w", U16_ROUNDS, "Round", 13, 8, 1, U16_MEALS),
       ...play("u16", U16_ROUNDS, "Round", 8, 8, 1, U16_MEALS),
-      ...chalPlay("Challenger (2/2)"),
+      ...play("chal", CHAL_SAT, "Round", 8, 8, 1, CHAL_SAT_MEALS),
       MENTOR(),
     ] },
 ];
@@ -1097,7 +1094,7 @@ const INTRO = {
   u21:  "One day of training camp, followed by a 7-team double round robin of 8-board matches (each team has two byes). Knockout matches are 60 boards, played in four 15-board segments a day.",
   u26w: "Two days of training camp, followed by a three-day final. Thursday was a complete round robin of 6 pairs: 5 rounds of 10 boards. Friday and Saturday are each a complete round robin of 8 pairs: 7 rounds of 8 boards.",
   u16:  "Two days of training camp, a two-day qualifier (16 pairs, a complete round robin of 15 rounds of 6 boards: 8 on Wednesday, 7 on Thursday), then a two-day final for the top 8 pairs (a double round robin of 14 rounds of 8 boards). Final rounds start at the same times as the U26 Women. Pairs that don't make the final may enter the U16 Challenger.",
-  chal: "Two days of training camp, followed by a two-day pairs event. U16 Open pairs that don't make the final may join on day 1. Play finishes by 5:30pm each day. The format depends on the number of pairs and will be announced later.",
+  chal: "Two days of training camp, followed by a two-day pairs event. The 13 pairs and a pair of volunteers play a complete round robin of 13 rounds of 8 boards (7 on Friday, 6 on Saturday), at the same round times as the U16 Open final. Each pair plays one round against the volunteers, and that round does not count.",
 };
 
 const START = 10 * 60, END = 22 * 60, PX = 1.4;
@@ -2219,7 +2216,7 @@ const KO_2026 = {
 // Knockout matchups as the directors announce them: KO_TEAMS[ev][bracket][stage index] = [[teamA, teamB], ...]
 const KO_TEAMS = {
   u26: { USA1: { 0: [["Gong", "Chen"], ["Boge", "Xu"]], 1: [["Gong", "Xu"]] }, USA2: { 0: [["Eckert", "Zheng"], ["Lefevre", "Sun"]], 1: [["Boge", "Eckert"], ["Chen", "Lefevre"]] } },
-  u21: { USA1: { 0: [["Ge", "Hemmer"], ["Blocher", "Hoagland"]], 1: [["Blocher", "Ge"]] }, USA2: { 0: [["Hoagland", "Hemmer"]] } },
+  u21: { USA1: { 0: [["Ge", "Hemmer"], ["Blocher", "Hoagland"]], 1: [["Blocher", "Ge"]] }, USA2: { 0: [["Hoagland", "Hemmer"]], 1: [["Hemmer", "Blocher"]] } },
 };
 // Seating rights by segment, as the directors announce them: KO_SEATS[ev][bracket][stage index][match index] = {team: [segments]}
 const KO_SEATS = {
@@ -2453,7 +2450,7 @@ function carrySection(ev) {
 }
 function liveResults(ev) {
   const P = (window.PLAYERS || {})[ev] || { groups: [] };
-  if (ev === "chal") return `<section class="pending"><h2>${EVENTS[ev].name}</h2><p>The format depends on the number of pairs and will be announced later. Results will be posted here during the event.</p></section>`;
+  if (ev === "chal") return `<section class="pending"><h2>${EVENTS[ev].name}</h2><p>13 pairs and a pair of volunteers play a complete round robin of 13 rounds of 8 boards on Friday and Saturday. Each pair's round against the volunteers does not count. Results will be posted here during the event.</p></section>`;
   if (EVENTS[ev].sub !== "Teams") {
     const pairs = P.groups.map((g) => g.name);
     if (!LIVE) loadLive();
