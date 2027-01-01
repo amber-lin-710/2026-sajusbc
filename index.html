@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20270101210422">
+<meta name="build" content="20270101210514">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -460,6 +460,8 @@ table.x tr.qcut > td { border-bottom: 3px solid var(--rule); }
 table.x [data-qc] { border-right: 3px solid var(--rule); }
 table.x.dr thead th.l { vertical-align: bottom; font-family: var(--font-display); font-size: 13px; }
 .bm td.tbd { color: var(--muted); }
+/* A quarter that was not played because a team withdrew: a slash through the box */
+.bm tr td.wd { background-image: linear-gradient(to bottom right, transparent calc(50% - .8px), var(--rule) calc(50% - .8px), var(--rule) calc(50% + .8px), transparent calc(50% + .8px)); }
 .bm td.sr { background: color-mix(in srgb, var(--c) 22%, var(--surface)); }
 .bm.bdn table { width: calc(150px + var(--n) * 52px + 66px + 76px); } .bm col.bdc { width: 76px; }
 th.bdone, td.bdone, table.st.pe th.bdone, table.st.pe td.bdone, table.x th.bdone, table.x td.bdone { text-align: center !important; }
@@ -2702,10 +2704,11 @@ function koWithdrawn(ev, live) {
     const notes = [...(s.notes || [])];
     const matches = s.matches.map((m) => {
       const t = out.find((x) => x === m.teamA || x === m.teamB);
-      if (!t || m.winner) return m;
+      if (!t) return m;
+      if (m.winner) return { ...m, withdrew: t };  // the feed has the result: only mark the match, for its unplayed quarters
       const note = `${t} withdrew after Q${m.segments.filter((g) => g[0] !== null).length}.`;
       if (!notes.includes(note)) notes.push(note);
-      return { ...m, winner: t === m.teamA ? m.teamB : m.teamA, live_segment: null, boards_done: null };
+      return { ...m, winner: t === m.teamA ? m.teamB : m.teamA, live_segment: null, boards_done: null, withdrew: t };
     });
     return { ...s, matches, notes };
   });
@@ -2718,7 +2721,7 @@ function emptyBracket(pfx, stages, evl, known = {}, roster = {}, seats = {}, liv
   const played = (lm) => lm && lm.segments.some((g) => g[0] !== null);
   const row = (n, t, st, lm) => {
     const side = lm ? (lm.teamA === t ? 0 : 1) : 0, on = played(lm);
-    const cell = (k) => { const g = on && lm.segments[k], v = g ? g[side] : null; return `<td${hasSeat(st, t, k) ? ' class="sr"' : ""}>${v === null || v === undefined ? "" : fmtN(v)}</td>`; };
+    const cell = (k) => { const g = on && lm.segments[k], v = g ? g[side] : null; const wd = on && lm.withdrew && (lm.segments[k] || [null])[0] === null; return `<td${hasSeat(st, t, k) || wd ? ` class="${[hasSeat(st, t, k) ? "sr" : "", wd ? "wd" : ""].join(" ").trim()}"` : ""}${wd ? ` title="Not played: ${esc(lm.withdrew)} withdrew"` : ""}>${v === null || v === undefined ? "" : fmtN(v)}</td>`; };
     const bd = inPlay(lm) ? (side ? "" : `<td class="bdone" rowspan="2">${lm.boards_done ?? 0}/${lm.segment_boards || 15}</td>`) : "";
     return `<tr${on && lm.winner && lm.winner === t ? ' class="win"' : ""}>${t ? `<td>${tm(t, roster)}</td>` : '<td class="tbd">TBD</td>'}${Array.from({ length: n }, (_, k) => cell(k)).join("")}<td class="tot">${on ? fmtN(side ? lm.totalB : lm.totalA) : ""}</td>${bd}</tr>`;
   };
