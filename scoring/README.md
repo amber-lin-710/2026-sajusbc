@@ -82,3 +82,11 @@ The U16 Challenger has 13 pairs and a pair of volunteers. List the volunteers un
 Their table is left out of every round's comparisons, they have no row, and the pair that plays
 them gets the stage's `volunteer_vp` (10) for that round, shown as "Vol. 10.00". `boards.skip_events` keeps the event off the
 board-by-board page.
+
+## Boards that will be replaced
+
+When the directors take boards out of a round to replay them later, list them under the stage's
+`replaced_boards` in `config.json`: `{"round": 3, "boards": [20, 21, 22, 23, 24]}` (the stage's
+round number, the day's board numbers). The round is then scored on its other boards, on the full
+round's VP scale, and each result carries a note. The page marks the round from `PAIR_REPLACED`
+in `index.html`.

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20270101204920">
+<meta name="build" content="20270101205500">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -1011,7 +1011,7 @@ const U16_MEALS = [["13:05","14:35","Lunch"],["18:45","20:00","Dinner"]];
 // U26 Women; lunch is 60 minutes (1:35–2:35) and the afternoon is as on Friday
 const SAT_ROUNDS = [...seq("10:30", 55, 10, 3), ...seq("14:35", 55, 10, 4)];
 const SAT_MEALS = [["13:35","14:35","Lunch"],["18:45","20:00","Dinner"]];
-const repl = (ev, s, e, n) => ({ ev, s, e, k: "match", t: "Replacement boards", n: `${n} boards` });
+const repl = (ev, s, e, n) => ({ ev, s, e, k: "match", t: "Replacement boards", n });
 // U16 Challenger: 13 pairs and a volunteer pair play a complete round robin of 13 rounds of 8 boards at the U16 final's
 // round times: 7 on Friday, 6 on Saturday, then a round of replacement boards at 5:50pm. A pair gets 10 VPs for its
 // round against the volunteers.
@@ -1093,9 +1093,9 @@ const DAYS = [
     count: { u26: "2 teams", u26w: "8 pairs", u16: "8 pairs", chal: "13 pairs" },
     items: [
       ...ko("u26"),
-      repl("u26w", "09:30", "10:20", 7), ...play("u26w", SAT_ROUNDS, "Round", 13, 8, 1, SAT_MEALS),
-      repl("u16", "09:30", "10:20", 5), ...play("u16", SAT_ROUNDS, "Round", 8, 8, 1, SAT_MEALS),
-      ...play("chal", CHAL_SAT, "Round", 8, 8, 1, SAT_MEALS), repl("chal", "17:50", "18:45", 7),
+      repl("u26w", "09:30", "10:20", "7 boards: 9–12 of round 7 and 17–19 of round 8"), ...play("u26w", SAT_ROUNDS, "Round", 13, 8, 1, SAT_MEALS),
+      repl("u16", "09:30", "10:20", "5 boards: 20–24 of round 3"), ...play("u16", SAT_ROUNDS, "Round", 8, 8, 1, SAT_MEALS),
+      ...play("chal", CHAL_SAT, "Round", 8, 8, 1, SAT_MEALS), repl("chal", "17:50", "18:45", "7 boards: 9–12 of round 2 and 17–19 of round 3"),
       MENTOR(),
     ] },
 ];
@@ -1365,6 +1365,9 @@ function renderCity() {
 
 // ---------- Announcements (newest first) ----------
 const NEWS = [
+  { date: "Friday, January 1, 2027", items: [
+    { title: "Saturday: replacement boards", html: `<p>Some of Friday's boards will be replaced on Saturday.</p><p><b>U16 Open final:</b> 9:30–10:20am, 5 boards (boards 20–24 of round 3).<br><b>U26 Women:</b> 9:30–10:20am, 7 boards (boards 9–12 of round 7 and 17–19 of round 8).<br><b>U16 Challenger:</b> 5:50–6:45pm, 7 boards (boards 9–12 of round 2 and 17–19 of round 3).</p><p>Saturday's regular rounds start at 10:30am for all three events.<br>Lunch is 1:35–2:35pm.<br>The afternoon rounds are at the same times as Friday.</p><p>Until the replacement boards are played, those rounds are scored on their other boards and are marked with an asterisk in the results.</p>` },
+  ] },
   { date: "Thursday, December 31, 2026", items: [
     { title: "Team Ge wins the U21 Open", html: `<p>Congratulations to Team Ge, winners of the U21 Open and the 2026 U21 USA1 team: Kayden Ge (captain), Andrew Chen, Eric Xiao, Brian Zhang, Charlie Chen and Jeff Xiao.</p><p>Team Ge led Team Blocher 183–81 after three quarters of the USA1 final, and Team Blocher withdrew before the fourth.</p><div class="nphotos eq"><figure class="nphoto"><img src="photos/news/u21-winners-2026-12-31-1.jpg" alt="The six players of Team Ge wearing gold medals, with the U21 trophy" loading="lazy"><figcaption>Team Ge with the U21 trophy and gold medals.</figcaption></figure><figure class="nphoto"><img src="photos/news/u21-winners-2026-12-31-2.jpg" alt="Team Ge celebrating with the U21 trophy" loading="lazy"><figcaption>Celebrating the win.</figcaption></figure></div><div class="links"><button class="drawlink" data-res="u21" style="--c:${color("u21")}">${suit("u21")}U21 Open results</button></div>` },
   ] },
@@ -2241,6 +2244,12 @@ const PAIR_QCUT = { u16: { Qualifier: 8 } };
 const PAIRS_NOTICE = { u16: { Qualifier: "FINAL STANDINGS." } };
 const hasSeat = (seats, t, k) => !!(seats && t && (seats[t] || []).includes(k + 1));
 // Pairs tables: [title, rows, round counts per day]
+// Boards taken out of a round, to be replaced later: the round's header gets an asterisk and the table a line for each
+const PAIR_REPLACED = {
+  u16: { Final: { when: "Saturday at 9:30am", rounds: { 3: "20–24" } } },
+  u26w: { Final: { when: "Saturday at 9:30am", rounds: { 7: "9–12", 8: "17–19" } } },
+  chal: { "Round Robin": { when: "Saturday at 5:50pm", rounds: { 2: "9–12", 3: "17–19" } } },
+};
 const PAIRS_2026 = {
   u26w: [["Final", null, [["Thu Dec 31", 5], ["Fri Jan 1", 7], ["Sat Jan 2", 7]], "Katie Hwang & Ivy Cheng and Nicole Qian & Helen Chow joined on Friday.<br>Each starts with 10 VPs for each of the 5 Thursday rounds (50 VPs), shown as carryover."]],
   u16:  [["Final", 8, [["Fri Jan 1", 7], ["Sat Jan 2", 7]], "The top 8 pairs from the qualifier play the final."],
@@ -2568,13 +2577,15 @@ function liveResults(ev) {
       const prelim = fin[title] ? `<div class="prelim">${lbNote}${esc(fin[title])}</div>` : mr && mr.start && fin[mr.from] ? "" : mr && mr.start ? `<div class="prelim">Carryover is based on ${esc(mr.from)} round ${mr.round} as entered by hand. Unofficial until LoveBridge confirms it.</div>` : lrows && (lr || done) && (ev === "u16" || done < (ls.rounds || R)) ? `<div class="prelim">${lbNote}Prelim: 30-min delay. ${done} round${done === 1 ? "" : "s"} completed.${lr ? ` Round ${lr} is in progress.` : ""}${mr ? `<br>Round ${mr.round}${mr.full ? "" : ` (${mr.played} of ${mr.of} boards)`} was entered by hand from the tables, ahead of LoveBridge. Unofficial until LoveBridge confirms it.` : ""}</div>` : "";
       const upd = lrows && LIVE && LIVE.updated ? `<p class="xkey">Last updated ${ptTime(LIVE.updated)} Pacific.</p>` : "";
       // Total and boards completed right after the names; qualifiers for the final above a bold line, totals in the event color
+      const RP = (PAIR_REPLACED[ev] || {})[title], rpN = RP ? Object.keys(RP.rounds).length : 0;
+      const rpNote = RP ? `<p class="rnote">${Object.entries(RP.rounds).map(([k, b]) => `* Round ${k}: boards ${b} will be replaced on ${RP.when}.`).join("<br>")}<br>Until then ${rpN > 1 ? "these rounds are" : "the round is"} scored on ${rpN > 1 ? "their" : "its"} other boards.</p>` : "";
       const totFirst = true, cut = lrows ? ((PAIR_QCUT[ev] || {})[title] || 0) : 0;
       const totHead = `<th class="tot" rowspan="2">Total</th>${lr ? '<th class="bdone" rowspan="2">Boards completed</th>' : ""}`;
       return `<section class="rsec"><h3>${icon(title === "Final" ? "trophy" : "match")}${esc(evLabel(ev))} ${title}</h3>${prelim}
         <div class="tblwrap"><table class="st pe${R > 15 ? " many" : ""}"><thead><tr><th rowspan="2">Rank</th><th class="l" rowspan="2">Pair</th>${hasCarry ? '<th rowspan="2">Carry&shy;over</th>' : ""}${totFirst ? totHead : ""}${days.map(([d, k]) => `<th class="dh" colspan="${k}">${d}</th>`).join("")}${totFirst ? "" : totHead}</tr>
-        <tr>${Array.from({ length: R }, (_, k) => `<th${firsts.includes(k) ? ' class="d1"' : ""}>R${k + 1}</th>`).join("")}</tr></thead>
+        <tr>${Array.from({ length: R }, (_, k) => `<th${firsts.includes(k) ? ' class="d1"' : ""}>R${k + 1}${RP && RP.rounds[k + 1] ? "*" : ""}</th>`).join("")}</tr></thead>
         <tbody>${rows.map((p, i) => { const r = byPair[p]; const tot = `<td class="tot"${r && i < cut ? ` style="color:${color(ev)};font-weight:800"` : ""}>${r && (done || hasCarry) && r.total != null ? r.total.toFixed(2) : ""}</td>${lr ? `<td class="bdone">${bdone(r)}</td>` : ""}`; return `<tr${lrows && cut && i === cut - 1 ? ' class="qcut"' : ""}><td class="rk">${r && r.rank != null ? r.rank : ""}</td><td class="l">${esc(p).replace(" &amp; ", " &amp;<br>")}</td>${hasCarry ? `<td>${r && r.carryover != null ? r.carryover.toFixed(2) : ""}</td>` : ""}${totFirst ? tot : ""}${Array.from({ length: R }, (_, k) => `<td${firsts.includes(k) ? ' class="d1"' : ""}>${r ? cell((r.rounds || [])[k]) : ""}</td>`).join("")}${totFirst ? "" : tot}</tr>`; }).join("")}</tbody></table></div>
-        ${upd}${note ? `<p class="rnote">${note}</p>` : ""}${handLinks((PAIR_HANDS[ev] || {})[title])}</section>`;
+        ${upd}${rpNote}${note ? `<p class="rnote">${note}</p>` : ""}${handLinks((PAIR_HANDS[ev] || {})[title])}</section>`;
     };
     const upd = (LD.stages || []).some((x) => (x.rows || []).length) && LIVE && LIVE.updated ? `Last updated ${ptTime(LIVE.updated)} Pacific.` : "Results will be posted here during the event.";
     return `<div class="rhead"><h2>${suit(ev)}${EVENTS[ev].name} Pairs</h2><p>${upd}</p></div>${LINEUPS[ev] ? lineups(ev) : ""}${PAIRS_2026[ev].map(table).join("")}${ev === "u16" ? vpSection() : ""}${carrySection(ev)}`;

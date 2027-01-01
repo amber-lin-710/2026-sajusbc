@@ -76,7 +76,7 @@ def round_blocks(first_board, boards_per_round, number_of_rounds):
             for k in range(number_of_rounds)]
 
 
-def score_round(board_results, boards, boards_per_round, real_pairs, finished=False, bye_vp=10.0):
+def score_round(board_results, boards, boards_per_round, real_pairs, finished=False, bye_vp=10.0, scale_boards=None):
     """Score one round.
 
     board_results: {board: [{"ns", "ew", "score_ns"}]}, score_ns None when the
@@ -84,6 +84,8 @@ def score_round(board_results, boards, boards_per_round, real_pairs, finished=Fa
     real_pairs: the pairs in the event (phantom or sit-out pair left out).
     finished: True once LoveBridge has closed the session, so a board that a
     table never played no longer holds up the round.
+    scale_boards: the length of the VP scale, when it is not boards_per_round
+    (a round scored on fewer boards until its replacement boards are played).
 
     Returns {pair: {"vp", "imps", "complete", "played", "bye", "opp"}}.
     VPs come only when the round is complete: every table has played every
@@ -112,7 +114,7 @@ def score_round(board_results, boards, boards_per_round, real_pairs, finished=Fa
             common = [b for b in boards if (ns, b) in score and (other, b) in score]
             m = sum(imps(score[(ns, b)] - score[(other, b)]) for b in common)
             run.append(m)
-            vps.append(vp(m, boards_per_round))
+            vps.append(vp(m, scale_boards or boards_per_round))
         n = len(run) or 1
         ns_vp = sum(vps) / len(vps) if complete and vps else None
         played = sum(1 for b in boards if (ns, b) in score)

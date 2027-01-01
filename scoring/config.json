@@ -228,7 +228,19 @@
             "from": "Qualifier",
             "finalists": 8,
             "max_share": 0.2
-          }
+          },
+          "replaced_boards": [
+            {
+              "round": 3,
+              "boards": [
+                20,
+                21,
+                22,
+                23,
+                24
+              ]
+            }
+          ]
         }
       ],
       "find": {
@@ -243,7 +255,26 @@
           "title": "Final",
           "rounds": 19,
           "segments": [],
-          "dropin_vp": 10
+          "dropin_vp": 10,
+          "replaced_boards": [
+            {
+              "round": 7,
+              "boards": [
+                9,
+                10,
+                11,
+                12
+              ]
+            },
+            {
+              "round": 8,
+              "boards": [
+                17,
+                18,
+                19
+              ]
+            }
+          ]
         }
       ],
       "find": {
@@ -261,7 +292,26 @@
           "volunteers": [
             "Ace O. Clubs & Jack O. Diamonds"
           ],
-          "volunteer_vp": 10.0
+          "volunteer_vp": 10.0,
+          "replaced_boards": [
+            {
+              "round": 2,
+              "boards": [
+                9,
+                10,
+                11,
+                12
+              ]
+            },
+            {
+              "round": 3,
+              "boards": [
+                17,
+                18,
+                19
+              ]
+            }
+          ]
         }
       ],
       "find": {

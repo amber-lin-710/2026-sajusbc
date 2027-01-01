@@ -176,6 +176,12 @@ def score_stage(ev_label, stage, sessions, name_of, adjustments, corrections, fe
                         if pair_key(names.get(x["ns"])) == pair_key(c["ns"]) and \
                                 (not c["ew"] or pair_key(names.get(x["ew"])) == pair_key(c["ew"])):
                             x["score_ns"] = c["score"]
+            # Boards taken out of a round, to be replaced later: the round is scored on its other
+            # boards, on the full round's VP scale, and each result carries a note
+            gone = sorted({b for x in stage.get("replaced_boards", []) if x["round"] == rno for b in x["boards"]} & set(boards))
+            kept = [b for b in boards if b not in gone]
+            for b in gone:
+                res[b] = []
             vs = {}  # the pair at the volunteers' table this round: boards played there
             if vols:
                 for b in boards:
@@ -187,7 +193,12 @@ def score_stage(ev_label, stage, sessions, name_of, adjustments, corrections, fe
             if not any(x["score_ns"] is not None for b in boards for x in res[b]):
                 rounds.append({})  # not started: show nothing for it
                 continue
-            out = ps.score_round(res, boards, ms.get("boardsPerRound", len(boards)), real, finished=finished)
+            bpr = ms.get("boardsPerRound", len(boards))
+            out = ps.score_round(res, kept, len(kept) if gone else bpr, real, finished=finished, scale_boards=bpr)
+            if gone:
+                span = f"{gone[0]}–{gone[-1]}" if len(gone) > 1 else str(gone[0])
+                for v in out.values():
+                    v["note"] = f"Boards {span} will be replaced. Scored on {len(kept)} of {bpr} boards until then."
             if vols:
                 done = bool(out) and all(v["complete"] for v in out.values())
                 for p in {p for p, v in out.items() if v.get("bye")} | {p for p in vs if p in real and p not in out}:
@@ -221,7 +232,7 @@ def pair_key(name):
 def round_cell(res, adjs):
     vp = res.get("vp") if res else None
     extra = sum(a["vp"] or 0 for a in adjs)
-    notes = [a["note"] for a in adjs if a["note"]]
+    notes = ([res["note"]] if res and res.get("note") else []) + [a["note"] for a in adjs if a["note"]]
     if res and res.get("vol"):  # the round against the volunteer pair: a set number of VPs, or no result
         v = res.get("vp") if res.get("complete") else res.get("live_vp")
         cell = {"vp": None, "vol": True, "played": res.get("played"), "note": "; ".join(notes) or None}
