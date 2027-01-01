@@ -39,6 +39,21 @@ events in the
 explains each column. Pairs changes show at the next update; the script
 reads only the U16 and U26W rows.
 
+## A round entered by hand
+
+To show a pairs round before LoveBridge's 30-minute delay is up, put the board
+results in a CSV (columns Board, NS players, EW players, NS score; one row per
+table and board) and run
+
+    python scoring/manual_round.py u16 Qualifier 15 results.csv
+
+It scores the round the same way as the live results, uses LoveBridge's own
+score wherever it already has one, and writes the result into `MANUAL_ROUND`
+in `index.html`. Push `index.html` with a new build stamp. The page shows the
+hand-entered round, marked as unofficial, until the live feed has as many
+boards of that round for every pair. Run it again with more boards to update
+it; `--clear` takes it off the page.
+
 ## Files
 
 - `pairs_scoring.py`: IMP table, USBF VP scale and Gotard scoring of a round.
@@ -46,6 +61,7 @@ reads only the U16 and U26W rows.
 - `lovebridge.py`: reads sessions and board results from LoveBridge.
 - `build_results.py`: builds `results-live.json`, including the U16 carryover.
 - `run_live.py`: the update loop the Action runs.
+- `manual_round.py`: a pairs round from board results entered by hand (above).
 - `check_2024.py`: reruns the 2024 events and compares them with the
   published 2024 results: every pairs round, total and carryover, and every
   team match.

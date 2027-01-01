@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261231233223">
+<meta name="build" content="20270101013301">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -2378,6 +2378,30 @@ const vpSection = () => `<section class="rsec adjs"><details${vpOpen ? " open" :
   <div class="tblwrap"><table class="st"><thead><tr><th class="l">Compared with</th><th>Your IMPs</th><th>VPs</th></tr></thead><tbody><tr><td class="l">Table 2</td><td>+12</td><td>14.92</td></tr><tr><td class="l">Table 3</td><td>−3</td><td>8.54</td></tr><tr><td class="l">Table 4</td><td>+5</td><td>12.33</td></tr><tr><td class="l"><b>Your round score (average)</b></td><td></td><td class="tot">11.93</td></tr></tbody></table></div>
   <p>With 16 pairs there are 8 tables, so each round score is the average of 7 comparisons.</p>
   <p>Source: <a href="https://docs.google.com/document/d/1u-wwrO-wNUmkQCj5mmMEEXt0PSsOpkKfLqZOJbbG6mM/edit" target="_blank" rel="noopener">2026 Conditions of Contest</a>, IMP to VP Conversion.</p></div></details></section>`;
+// A pairs round scored from board results entered by hand, ahead of LoveBridge's 30-minute delay (written by
+// scoring/manual_round.py). Shown until the live feed has as many boards of that round for every pair.
+const MANUAL_ROUND = {"u16":{"Qualifier":{"round":15,"played":3,"of":6,"rows":{"Kate Lee & Jayson Lee":{"cell":{"imps":-4.7,"played":3,"card":"https://vugraph.lovebridge.com/screen/usbc/954067?screen=private-score&registrationId=957901&session=2","live_vp":8.05},"total":177.23,"excl":169.19},"Louisa Morrill & Kaitlyn Kuang":{"cell":{"imps":9.7,"played":3,"card":"https://vugraph.lovebridge.com/screen/usbc/954067?screen=private-score&registrationId=957904&session=2","live_vp":13.88},"total":169.38,"excl":155.5},"Xi Mei & Victor Saenyasiri":{"cell":{"imps":8.7,"played":3,"card":"https://vugraph.lovebridge.com/screen/usbc/954067?screen=private-score&registrationId=957908&session=2","live_vp":13.49},"total":167.03,"excl":153.55},"Muyi Chen & Ryan Wolpert":{"cell":{"imps":-5.4,"played":3,"card":"https://vugraph.lovebridge.com/screen/usbc/954067?screen=private-score&registrationId=957907&session=2","live_vp":7.8},"total":164.79,"excl":156.99},"Arjun Chaunal & Kevin Wei":{"cell":{"imps":0.1,"played":3,"card":"https://vugraph.lovebridge.com/screen/usbc/954067?screen=private-score&registrationId=957895&session=2","live_vp":10.02},"total":161.87,"excl":151.85},"Leyi Chen & Jessica Yao":{"cell":{"imps":-8.7,"played":3,"card":"https://vugraph.lovebridge.com/screen/usbc/954067?screen=private-score&registrationId=957902&session=2","live_vp":6.51},"total":160.59,"excl":154.08},"Jeremy Zhang & Alvin Guo":{"cell":{"imps":5.7,"played":3,"card":"https://vugraph.lovebridge.com/screen/usbc/954067?screen=private-score&registrationId=957894&session=2","live_vp":12.28},"total":154.62,"excl":142.34},"Kaining Sheng & Samuel Kuang":{"cell":{"imps":-11.6,"played":3,"card":"https://vugraph.lovebridge.com/screen/usbc/954067?screen=private-score&registrationId=957903&session=2","live_vp":5.48},"total":153.1,"excl":147.62},"Ayansh Falke & Alex Zhu":{"cell":{"imps":9.1,"played":3,"card":"https://vugraph.lovebridge.com/screen/usbc/954067?screen=private-score&registrationId=957893&session=2","live_vp":13.61},"total":148.13,"excl":134.51},"Joseph Hoagland & Clayton Kaneko":{"cell":{"imps":4.7,"played":3,"card":"https://vugraph.lovebridge.com/screen/usbc/954067?screen=private-score&registrationId=957897&session=2","live_vp":11.95},"total":146.56,"excl":134.61},"Ethan Wu & Beatrice Hung":{"cell":{"imps":-0.1,"played":3,"card":"https://vugraph.lovebridge.com/screen/usbc/954067?screen=private-score&registrationId=957896&session=2","live_vp":9.98},"total":136.86,"excl":126.88},"Larry Wei & Flora Ding":{"cell":{"imps":-9.7,"played":3,"card":"https://vugraph.lovebridge.com/screen/usbc/954067?screen=private-score&registrationId=957900&session=2","live_vp":6.12},"total":136.4,"excl":130.28},"Derek Deschenes & Demian Li":{"cell":{"imps":-5.7,"played":3,"card":"https://vugraph.lovebridge.com/screen/usbc/954067?screen=private-score&registrationId=957898&session=2","live_vp":7.72},"total":134.3,"excl":126.58},"Max Xia & Zhouxiong (Bei) Wu":{"cell":{"imps":-9.1,"played":3,"card":"https://vugraph.lovebridge.com/screen/usbc/954067?screen=private-score&registrationId=957906&session=2","live_vp":6.39},"total":134.11,"excl":127.73},"Kurt Hoisie & Liya Li":{"cell":{"imps":11.6,"played":3,"card":"https://vugraph.lovebridge.com/screen/usbc/954067?screen=private-score&registrationId=957905&session=2","live_vp":14.52},"total":127.62,"excl":113.1},"Zunairah Khan & Emma Wang":{"cell":{"imps":5.4,"played":3,"card":"https://vugraph.lovebridge.com/screen/usbc/954067?screen=private-score&registrationId=957899&session=2","live_vp":12.2},"total":127.41,"excl":115.21}}}}};
+function manualStage(ev, ls) {
+  const M = ls && (MANUAL_ROUND[ev] || {})[ls.title];
+  if (!M || !ls.rows || !ls.rows.length) return ls;
+  const k = M.round - 1, cents = (x) => Math.round(x * 100) / 100;
+  const n = (c) => !c ? 0 : c.vp != null ? M.of : c.played || 0;
+  if (!ls.rows.some((r) => M.rows[r.pair] && n((r.rounds || [])[k]) < n(M.rows[r.pair].cell))) return ls;
+  const rows = ls.rows.map((r) => {
+    const m = M.rows[r.pair], c = (r.rounds || [])[k];
+    if (!m) return { ...r };
+    const rounds = [...(r.rounds || [])];
+    while (rounds.length <= k) rounds.push(null);
+    rounds[k] = m.cell;
+    // The feed's total without this round: while that is what it was when the round was entered, the entered total applies
+    const rest = cents((r.total || 0) - (c ? c.vp ?? c.live_vp ?? 0 : 0));
+    return { ...r, rounds, total: Math.abs(rest - m.excl) < 0.011 ? m.total : cents(rest + (m.cell.vp ?? m.cell.live_vp ?? 0)) };
+  }).sort((a, b) => b.total - a.total);
+  rows.forEach((r, i) => { r.rank = i && r.total === rows[i - 1].total ? rows[i - 1].rank : i + 1; });
+  const full = rows.every((r) => ((r.rounds || [])[k] || {}).vp != null);
+  return { ...ls, rows, manual: { round: M.round, played: M.played, of: M.of, full }, complete_rounds: (ls.complete_rounds || 0) + (full ? 1 : 0),
+    live_round: full ? (ls.live_round === M.round ? null : ls.live_round) : ls.live_round || M.round };
+}
 function liveResults(ev) {
   const P = (window.PLAYERS || {})[ev] || { groups: [] };
   if (ev === "chal") return `<section class="pending"><h2>${EVENTS[ev].name}</h2><p>The format depends on the number of pairs and will be announced later. Results will be posted here during the event.</p></section>`;
@@ -2400,7 +2424,7 @@ function liveResults(ev) {
     };
     const table = ([title, n, days, note]) => {
       const R = days.reduce((a, d) => a + d[1], 0);
-      const ls = (LD.stages || []).find((x) => x.title === title);
+      const ls = manualStage(ev, (LD.stages || []).find((x) => x.title === title));
       const lrows = ls && ls.rows && ls.rows.length ? [...ls.rows] : null;
       if (lrows && lrows.some((r) => r.rank != null)) lrows.sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999));
       const hasCarry = !!(lrows && lrows.some((r) => r.carryover != null));
@@ -2416,8 +2440,9 @@ function liveResults(ev) {
         const n = !c ? 0 : c.vp != null ? bpr : c.played || 0;
         return bpr ? `${n}/${bpr}` : String(n ?? "");
       };
+      const mr = ls && ls.manual;
       const lbNote = ev === "u16" ? "LoveBridge does not include IMP &gt; VP conversions. See below for scores including IMP &gt; VP conversion.<br>" : "";
-      const prelim = lrows && (lr || done) && (ev === "u16" || done < (ls.rounds || R)) ? `<div class="prelim">${lbNote}Prelim: 30-min delay. ${done} round${done === 1 ? "" : "s"} completed.${lr ? ` Round ${lr} is in progress.` : ""}</div>` : "";
+      const prelim = lrows && (lr || done) && (ev === "u16" || done < (ls.rounds || R)) ? `<div class="prelim">${lbNote}Prelim: 30-min delay. ${done} round${done === 1 ? "" : "s"} completed.${lr ? ` Round ${lr} is in progress.` : ""}${mr ? `<br>Round ${mr.round}${mr.full ? "" : ` (${mr.played} of ${mr.of} boards)`} was entered by hand from the tables, ahead of LoveBridge. Unofficial until LoveBridge confirms it.` : ""}</div>` : "";
       const upd = lrows && LIVE && LIVE.updated ? `<p class="xkey">Last updated ${ptTime(LIVE.updated)} Pacific.</p>` : "";
       // Total and boards completed right after the names; qualifiers for the final above a bold line, totals in the event color
       const totFirst = true, cut = lrows ? ((PAIR_QCUT[ev] || {})[title] || 0) : 0;
