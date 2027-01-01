@@ -31,7 +31,8 @@ def imps(diff):
 # Where USBF's published scale differs from the WBF formula by 0.01
 # (usbf.org/victory-point-scales/usbf-15-board-victory-point-scale,
 # as copied into the 2024 calculation sheet). Winner's VPs by IMP margin.
-USBF_EXCEPTIONS = {15: {13: 13.62, 35: 17.61, 39: 18.13, 41: 18.37}}
+USBF_EXCEPTIONS = {15: {13: 13.62, 35: 17.61, 39: 18.13, 41: 18.37},
+                   8: {40: 19.74}}  # usbf.org/victory-point-scales/usbf-8-board-victory-point-scale
 
 
 def vp(margin, boards):

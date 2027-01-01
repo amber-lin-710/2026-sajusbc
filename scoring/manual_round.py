@@ -10,7 +10,9 @@ is scored the same way as the live results (build_results.py), with these
 scores filling in the boards LoveBridge doesn't show yet. Where LoveBridge
 already has a score, LoveBridge's is used. The result goes into MANUAL_ROUND in
 index.html: the page shows it until the live feed has as many boards of the
-round for every pair, then goes back to the feed. Commit and push index.html
+round for every pair, then goes back to the feed. When the round finishes a
+stage, the next stage's carryover goes on the page too, until the feed has it.
+Commit and push index.html
 afterwards (with a new build stamp).
 """
 import argparse
@@ -182,10 +184,25 @@ def main():
         c = rows[r["pair"]]["cell"]
         v = c.get("vp", c.get("live_vp"))
         print(f"{r['rank']:>3} {r['pair']:<34} {excl[r['pair']]:>7.2f} + {v:>5.2f} = {r['total']:>7.2f}   {c.get('imps', '')} IMPs, {c.get('played', of)} boards")
+    # If this round finishes the stage, the next stage's carryover follows from it
+    nxt = next((x for x in evc["stages"] if (x.get("carryover") or {}).get("from") == st["title"]), None)
+    start = []
+    if nxt and played >= of:
+        full = br.build(dict(cfg, events={ev: evc}), sessions, fetch=with_manual, read_tab=read_tab, root=ROOT)["events"][ev]["stages"]
+        f = next(x for x in full if x["title"] == nxt["title"])
+        if f["rows"] and not f["complete_rounds"] and not f["live_round"]:
+            start = [{"pair": r["pair"], "rank": r["rank"], "carryover": r["carryover"], "total": r["total"], "rounds": []} for r in f["rows"]]
+            print(f"{label} {nxt['title']} carryover:")
+            for r in start:
+                print(f"{r['rank']:>3} {r['pair']:<34} {r['carryover']:>6.2f}")
     if a.dry_run:
         return
     data = page_data()
     data.setdefault(ev, {})[st["title"]] = {"round": a.round, "played": played, "of": of, "rows": rows}
+    if nxt:
+        data[ev].pop(nxt["title"], None)
+        if start:
+            data[ev][nxt["title"]] = {"start": start, "from": st["title"], "round": a.round}
     write_page(data)
     print("index.html updated")
 
