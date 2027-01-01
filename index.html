@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20270101210514">
+<meta name="build" content="20270101211905">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -255,6 +255,7 @@ table.fq.fp { width: 902px; }
 .fqsort button + button { border-left: 0; }
 .luchips { display: flex; flex-wrap: wrap; gap: 8px 18px; }
 table.st.lu { width: auto; }
+.rin { display: block; font-weight: 400; font-size: 10.5px; white-space: nowrap; opacity: .85; }
 .luroom { display: block; font-weight: 400; font-size: 11px; opacity: .8; }
 table.st.lu td.l, table.st.lu th.l { min-width: 150px; }
 table.st.lu td:first-child, table.st.lu th:first-child { text-align: center; }
@@ -2250,11 +2251,12 @@ const PAIR_QCUT = { u16: { Qualifier: 8 } };
 const PAIRS_NOTICE = { u16: { Qualifier: "FINAL STANDINGS." } };
 const hasSeat = (seats, t, k) => !!(seats && t && (seats[t] || []).includes(k + 1));
 // Pairs tables: [title, rows, round counts per day]
-// Boards taken out of a round, to be replaced later: the round's header gets an asterisk and the table a line for each
+// Boards taken out of a round, to be replaced later: [boards, how many]. The round's header gets an asterisk and
+// how many of its boards are in the scores so far, and the table a line for each round
 const PAIR_REPLACED = {
-  u16: { Final: { when: "Saturday at 9:30am", rounds: { 3: "20–24" } } },
-  u26w: { Final: { when: "Saturday at 9:30am", rounds: { 7: "9–12", 8: "17–19" } } },
-  chal: { "Round Robin": { when: "Saturday at 5:50pm", rounds: { 2: "9–12", 3: "17–19" } } },
+  u16: { Final: { when: "Saturday at 9:30am", rounds: { 3: ["20–24", 5] } } },
+  u26w: { Final: { when: "Saturday at 9:30am", rounds: { 7: ["9–12", 4], 8: ["17–19", 3] } } },
+  chal: { "Round Robin": { when: "Saturday at 5:50pm", rounds: { 2: ["9–12", 4], 3: ["17–19", 3] } } },
 };
 const PAIRS_2026 = {
   u26w: [["Final", null, [["Thu Dec 31", 5], ["Fri Jan 1", 7], ["Sat Jan 2", 7]], "Katie Hwang & Ivy Cheng and Nicole Qian & Helen Chow joined on Friday.<br>Each starts with 10 VPs for each of the 5 Thursday rounds (50 VPs), shown as carryover."]],
@@ -2584,12 +2586,12 @@ function liveResults(ev) {
       const upd = lrows && LIVE && LIVE.updated ? `<p class="xkey">Last updated ${ptTime(LIVE.updated)} Pacific.</p>` : "";
       // Total and boards completed right after the names; qualifiers for the final above a bold line, totals in the event color
       const RP = (PAIR_REPLACED[ev] || {})[title], rpN = RP ? Object.keys(RP.rounds).length : 0;
-      const rpNote = RP ? `<p class="rnote">${Object.entries(RP.rounds).map(([k, b]) => `* Round ${k}: boards ${b} will be replaced on ${RP.when}.`).join("<br>")}<br>Until then ${rpN > 1 ? "these rounds are" : "the round is"} scored on ${rpN > 1 ? "their" : "its"} other boards.</p>` : "";
+      const rpNote = RP ? `<p class="rnote">${Object.entries(RP.rounds).map(([k, [b, n]]) => `* Round ${k}: boards ${b} will be replaced on ${RP.when} (${(bpr || 8) - n} of ${bpr || 8} boards in so far).`).join("<br>")}<br>Until then ${rpN > 1 ? "these rounds are" : "the round is"} scored on ${rpN > 1 ? "their" : "its"} other boards.</p>` : "";
       const totFirst = true, cut = lrows ? ((PAIR_QCUT[ev] || {})[title] || 0) : 0;
       const totHead = `<th class="tot" rowspan="2">Total</th>${lr ? '<th class="bdone" rowspan="2">Boards completed</th>' : ""}`;
       return `<section class="rsec"><h3>${icon(title === "Final" ? "trophy" : "match")}${esc(evLabel(ev))} ${title}</h3>${prelim}
         <div class="tblwrap"><table class="st pe${R > 15 ? " many" : ""}"><thead><tr><th rowspan="2">Rank</th><th class="l" rowspan="2">Pair</th>${hasCarry ? '<th rowspan="2">Carry&shy;over</th>' : ""}${totFirst ? totHead : ""}${days.map(([d, k]) => `<th class="dh" colspan="${k}">${d}</th>`).join("")}${totFirst ? "" : totHead}</tr>
-        <tr>${Array.from({ length: R }, (_, k) => `<th${firsts.includes(k) ? ' class="d1"' : ""}>R${k + 1}${RP && RP.rounds[k + 1] ? "*" : ""}</th>`).join("")}</tr></thead>
+        <tr>${Array.from({ length: R }, (_, k) => `<th${firsts.includes(k) ? ' class="d1"' : ""}>R${k + 1}${RP && RP.rounds[k + 1] ? `*<small class="rin">${(bpr || 8) - RP.rounds[k + 1][1]}/${bpr || 8} in</small>` : ""}</th>`).join("")}</tr></thead>
         <tbody>${rows.map((p, i) => { const r = byPair[p]; const tot = `<td class="tot"${r && i < cut ? ` style="color:${color(ev)};font-weight:800"` : ""}>${r && (done || hasCarry) && r.total != null ? r.total.toFixed(2) : ""}</td>${lr ? `<td class="bdone">${bdone(r)}</td>` : ""}`; return `<tr${lrows && cut && i === cut - 1 ? ' class="qcut"' : ""}><td class="rk">${r && r.rank != null ? r.rank : ""}</td><td class="l">${esc(p).replace(" &amp; ", " &amp;<br>")}</td>${hasCarry ? `<td>${r && r.carryover != null ? r.carryover.toFixed(2) : ""}</td>` : ""}${totFirst ? tot : ""}${Array.from({ length: R }, (_, k) => `<td${firsts.includes(k) ? ' class="d1"' : ""}>${r ? cell((r.rounds || [])[k]) : ""}</td>`).join("")}${totFirst ? "" : tot}</tr>`; }).join("")}</tbody></table></div>
         ${upd}${rpNote}${note ? `<p class="rnote">${note}</p>` : ""}${handLinks((PAIR_HANDS[ev] || {})[title])}</section>`;
     };
