@@ -158,6 +158,13 @@ def score_stage(ev_label, stage, sessions, name_of, adjustments, corrections, fe
         vol_keys = {pair_key(v) for v in stage.get("volunteers", [])}
         vols = {rid for rid in regs if pair_key(names[rid]) in vol_keys}
         real = [rid for rid, r in regs.items() if not is_phantom(r) and rid not in vols]
+        # A final whose LoveBridge segment still lists every pair of the stage before (the U16 final
+        # has all 16 qualifier pairs): only the pairs at a table count, or no round would ever be
+        # complete while the session is open
+        n_field = (stage.get("carryover") or {}).get("finalists")
+        seated = {x[k] for v in d["results"].values() for x in v for k in ("ns", "ew")}
+        if n_field and len(real) > n_field and len([rid for rid in real if rid in seated]) >= n_field:
+            real = [rid for rid in real if rid in seated]
         finished = d["status"] in lb.CLOSED
         blocks = ps.round_blocks(ms.get("firstBoard", 1), ms.get("boardsPerRound", 1), ms.get("numberOfRounds", 1))
         for boards in blocks:
