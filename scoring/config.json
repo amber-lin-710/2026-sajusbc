@@ -260,7 +260,8 @@
           "segments": [],
           "volunteers": [
             "Ace O. Clubs & Jack O. Diamonds"
-          ]
+          ],
+          "volunteer_vp": 10.0
         }
       ],
       "find": {

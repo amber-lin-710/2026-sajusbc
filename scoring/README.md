@@ -80,5 +80,5 @@ closed with the other team as winner and a note under the bracket. The page has 
 The U16 Challenger has 13 pairs and a pair of volunteers. List the volunteers under the stage's
 `volunteers` in `config.json`, named as LoveBridge has them (`"Ace O. Clubs & Jack O. Diamonds"`).
 Their table is left out of every round's comparisons, they have no row, and the pair that plays
-them has no result for that round (shown as "Vol."). `boards.skip_events` keeps the event off the
+them gets the stage's `volunteer_vp` (10) for that round, shown as "Vol. 10.00". `boards.skip_events` keeps the event off the
 board-by-board page.

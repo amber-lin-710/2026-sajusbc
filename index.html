@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20270101184203">
+<meta name="build" content="20270101184445">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -1004,7 +1004,7 @@ const W_MEALS = [["13:45","15:15","Lunch"],["17:40","20:00","Dinner"]];
 const U16_ROUNDS = [...seq("10:00", 55, 10, 3), ...seq("14:35", 55, 10, 4)];
 const U16_MEALS = [["13:05","14:35","Lunch"],["18:45","20:00","Dinner"]];
 // U16 Challenger: 13 pairs and a volunteer pair play a complete round robin of 13 rounds of 8 boards at the U16 final's
-// round times: 7 on Friday, 6 on Saturday (no 5:50pm round). A pair's round against the volunteers does not count.
+// round times: 7 on Friday, 6 on Saturday (no 5:50pm round). A pair gets 10 VPs for its round against the volunteers.
 const CHAL_SAT = U16_ROUNDS.slice(0, 6);
 const CHAL_SAT_MEALS = [["13:05","14:35","Lunch"],["17:40","20:00","Dinner"]];
 // U16 qualifier: 6-board rounds of 40 min, 10-min breaks, 4 rounds in the morning, 90-minute lunch 1:10–2:40, up to 4 in the afternoon
@@ -1095,7 +1095,7 @@ const INTRO = {
   u21:  "One day of training camp, followed by a 7-team double round robin of 8-board matches (each team has two byes). Knockout matches are 60 boards, played in four 15-board segments a day.",
   u26w: "Two days of training camp, followed by a three-day final. Thursday was a complete round robin of 6 pairs: 5 rounds of 10 boards. Friday and Saturday are each a complete round robin of 8 pairs: 7 rounds of 8 boards.",
   u16:  "Two days of training camp, a two-day qualifier (16 pairs, a complete round robin of 15 rounds of 6 boards: 8 on Wednesday, 7 on Thursday), then a two-day final for the top 8 pairs (a double round robin of 14 rounds of 8 boards). Final rounds start at the same times as the U26 Women. Pairs that don't make the final may enter the U16 Challenger.",
-  chal: "Two days of training camp, followed by a two-day pairs event. The 13 pairs and a pair of volunteers play a complete round robin of 13 rounds of 8 boards (7 on Friday, 6 on Saturday), at the same round times as the U16 Open final. Each pair plays one round against the volunteers, and that round does not count.",
+  chal: "Two days of training camp, followed by a two-day pairs event. The 13 pairs and a pair of volunteers play a complete round robin of 13 rounds of 8 boards (7 on Friday, 6 on Saturday), at the same round times as the U16 Open final. Each pair plays one round against the volunteers and gets 10 VPs for it.",
 };
 
 const START = 10 * 60, END = 22 * 60, PX = 1.4;
@@ -2236,7 +2236,7 @@ const PAIRS_2026 = {
   u26w: [["Final", null, [["Thu Dec 31", 5], ["Fri Jan 1", 7], ["Sat Jan 2", 7]], "Katie Hwang & Ivy Cheng and Nicole Qian & Helen Chow joined on Friday. Each starts with 10 VPs for each of the 5 Thursday rounds (50 VPs), shown as carryover."]],
   u16:  [["Final", 8, [["Fri Jan 1", 7], ["Sat Jan 2", 7]], "The top 8 pairs from the qualifier play the final."],
          ["Qualifier", null, [["Wed Dec 30", 8], ["Thu Dec 31", 7]]]],
-  chal: [["Round Robin", null, [["Fri Jan 1", 7], ["Sat Jan 2", 6]], "Each pair plays one round against a pair of volunteers (Vol.). That round does not count, and the volunteers' table is left out of the scoring of every round, so each pair has 12 scored rounds."]],
+  chal: [["Round Robin", null, [["Fri Jan 1", 7], ["Sat Jan 2", 6]], "Each pair plays one round against a pair of volunteers (Vol.) and gets 10 VPs for it. The volunteers' table is left out of the scoring of every round."]],
 };
 // Round robin hand records (PDFs in the shared Drive folder): [label, Drive file id]
 const HAND_RECORDS = {
@@ -2528,7 +2528,7 @@ function liveResults(ev) {
     const cell = (c) => {
       if (!c) return "";
       const tip = c.note || "";
-      if (c.vol) return '<span class="vol" title="Played the volunteer pair. This round does not count.">Vol.</span>';
+      if (c.vol) { const v = c.vp ?? c.live_vp; return `<span class="vol" title="Played the volunteer pair: ${v != null ? `${v} VPs` : "no VPs"} for this round.">Vol.${v != null ? ` ${v.toFixed(2)}` : ""}</span>`; }
       if (c.bye) return `<span${tip ? ` title="${esc(tip)}"` : ""}>Bye${c.vp != null ? ` ${c.vp.toFixed(2)}` : ""}</span>`;
       if (c.vp != null) return `<span${tip ? ` title="${esc(tip)}"` : ""}>${lk(c, c.vp.toFixed(2))}${tip ? "*" : ""}</span>`;
       if (c.live_vp != null) return `<i class="run" title="${esc(`Running VPs after ${c.played} board${c.played === 1 ? "" : "s"} (${fx(c.imps)} IMPs)${tip ? ". " + tip : ""}`)}">${lk(c, c.live_vp.toFixed(2))}</i>`;

@@ -154,7 +154,7 @@ def score_stage(ev_label, stage, sessions, name_of, adjustments, corrections, fe
         regs = {r["registrationId"]: r for r in d["registrations"]}
         names = {rid: name_of(r) for rid, r in regs.items()}
         # A volunteer pair that fills in an odd field: its table is left out of the scoring,
-        # and the pair that plays it has no result for that round
+        # and the pair that plays it gets the stage's volunteer_vp for that round (no result if unset)
         vol_keys = {pair_key(v) for v in stage.get("volunteers", [])}
         vols = {rid for rid in regs if pair_key(names[rid]) in vol_keys}
         real = [rid for rid, r in regs.items() if not is_phantom(r) and rid not in vols]
@@ -184,8 +184,9 @@ def score_stage(ev_label, stage, sessions, name_of, adjustments, corrections, fe
             if vols:
                 done = bool(out) and all(v["complete"] for v in out.values())
                 for p in {p for p, v in out.items() if v.get("bye")} | {p for p in vs if p in real and p not in out}:
-                    out[p] = {"vp": None, "imps": 0.0, "complete": done, "played": vs.get(p, 0), "bye": False,
-                              "vol": True, "opp": None, "live_vp": None}
+                    vvp = stage.get("volunteer_vp")  # counts from the start of the round, so the standings stay level
+                    out[p] = {"vp": vvp if done else None, "imps": 0.0, "complete": done, "played": vs.get(p, 0), "bye": False,
+                              "vol": True, "opp": None, "live_vp": None if done else vvp}
             # LoveBridge personal score card for the pair, for the session that holds this round
             card = (f"https://vugraph.lovebridge.com/screen/{ms['serverId']}/{ms['segmentId']}"
                     f"?screen=private-score&registrationId={{}}&session={ms.get('session') or 1}") if ms.get("serverId") and ms.get("segmentId") else None
@@ -214,8 +215,11 @@ def round_cell(res, adjs):
     vp = res.get("vp") if res else None
     extra = sum(a["vp"] or 0 for a in adjs)
     notes = [a["note"] for a in adjs if a["note"]]
-    if res and res.get("vol"):  # the round against the volunteer pair: no result
-        return {"vp": None, "vol": True, "played": res.get("played"), "note": "; ".join(notes) or None}
+    if res and res.get("vol"):  # the round against the volunteer pair: a set number of VPs, or no result
+        v = res.get("vp") if res.get("complete") else res.get("live_vp")
+        cell = {"vp": None, "vol": True, "played": res.get("played"), "note": "; ".join(notes) or None}
+        cell["vp" if res.get("complete") else "live_vp"] = r2(v + extra) if v is not None else None
+        return cell
     if res and res.get("complete"):
         return {"vp": r2(vp + extra), "bye": res.get("bye", False) or None, "note": "; ".join(notes) or None,
                 "card": res.get("card")}
