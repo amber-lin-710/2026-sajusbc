@@ -310,7 +310,10 @@ def build(config, sessions, fetch=lb.fetch_pairs_session, read_tab=read_sheet_ta
             co = st.get("carryover")
             if co and co["from"] in done and done[co["from"]]["finished"]:
                 q = done[co["from"]]
-                finalists = pairs if pairs else sorted(q["totals"], key=q["totals"].get, reverse=True)[:co["finalists"]]
+                # Until every finalist has a score in, fill the field from the top of the stage before:
+                # the carryover compares the finalists with each other, so it needs all of them
+                top = sorted(q["totals"], key=q["totals"].get, reverse=True)
+                finalists = list(dict.fromkeys(list(pairs) + top))[:max(co["finalists"], len(pairs))]
                 finalists = [p for p in finalists if p in q["totals"]]
                 if len(finalists) >= 2:
                     carry, calc = carryover_detail(q["rounds"], q["totals"], finalists, len(q["totals"]),
