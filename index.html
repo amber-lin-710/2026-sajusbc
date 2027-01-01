@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20270101180812">
+<meta name="build" content="20270101181008">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -251,6 +251,7 @@ table.fq.fp { width: 902px; }
 .fqsort button + button { border-left: 0; }
 .luchips { display: flex; flex-wrap: wrap; gap: 8px 18px; }
 table.st.lu { width: auto; }
+.luroom { display: block; font-weight: 400; font-size: 11px; opacity: .8; }
 table.st.lu td.l, table.st.lu th.l { min-width: 150px; }
 table.st.lu td:first-child, table.st.lu th:first-child { text-align: center; }
 .fqsort button[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
@@ -2233,8 +2234,8 @@ const hasSeat = (seats, t, k) => !!(seats && t && (seats[t] || []).includes(k + 
 // Pairs tables: [title, rows, round counts per day]
 const PAIRS_2026 = {
   u26w: [["Final", null, [["Thu Dec 31", 5], ["Fri Jan 1", 7], ["Sat Jan 2", 7]], "Katie Hwang & Ivy Cheng and Nicole Qian & Helen Chow joined on Friday. Each starts with 10 VPs for each of the 5 Thursday rounds (50 VPs), shown as carryover."]],
-  u16:  [["Qualifier", null, [["Wed Dec 30", 8], ["Thu Dec 31", 7]]],
-         ["Final", 8, [["Fri Jan 1", 7], ["Sat Jan 2", 7]], "The top 8 pairs from the qualifier play the final."]],
+  u16:  [["Final", 8, [["Fri Jan 1", 7], ["Sat Jan 2", 7]], "The top 8 pairs from the qualifier play the final."],
+         ["Qualifier", null, [["Wed Dec 30", 8], ["Thu Dec 31", 7]]]],
 };
 // Round robin hand records (PDFs in the shared Drive folder): [label, Drive file id]
 const HAND_RECORDS = {
@@ -2342,6 +2343,22 @@ const LINEUPS = { u16: [["Wed Dec 30", "2026-12-30", U16Q_ROUNDS, [
     [["Beatrice Hung", "Ethan Wu", "Kaitlyn Kuang", "Louisa Morrill"], ["Muyi Chen", "Ryan Wolpert", "Alex Zhu", "Ayansh Falke"], ["Kurt Hoisie", "Liya Li", "Arjun Chaunal", "Kevin Wei"], ["Victor Saenyasiri", "Xi Mei", "Max Xia", "Zhouxiong (Bei) Wu"], ["Flora Ding", "Larry Wei", "Alvin Guo", "Jeremy Zhang"], ["Clayton Kaneko", "Joseph Hoagland", "Emma Wang", "Zunairah Khan"], ["Kaining Sheng", "Samuel Kuang", "Jayson Lee", "Kate Lee"], ["Jessica Yao", "Leyi Chen", "Demian Li", "Derek Deschenes"]],
     [["Beatrice Hung", "Ethan Wu", "Alex Zhu", "Ayansh Falke"], ["Kaitlyn Kuang", "Louisa Morrill", "Arjun Chaunal", "Kevin Wei"], ["Muyi Chen", "Ryan Wolpert", "Max Xia", "Zhouxiong (Bei) Wu"], ["Kurt Hoisie", "Liya Li", "Flora Ding", "Larry Wei"], ["Emma Wang", "Zunairah Khan", "Victor Saenyasiri", "Xi Mei"], ["Alvin Guo", "Jeremy Zhang", "Kaining Sheng", "Samuel Kuang"], ["Jessica Yao", "Leyi Chen", "Clayton Kaneko", "Joseph Hoagland"], ["Demian Li", "Derek Deschenes", "Jayson Lee", "Kate Lee"]],
     [["Beatrice Hung", "Ethan Wu", "Arjun Chaunal", "Kevin Wei"], ["Alex Zhu", "Ayansh Falke", "Max Xia", "Zhouxiong (Bei) Wu"], ["Kaitlyn Kuang", "Louisa Morrill", "Flora Ding", "Larry Wei"], ["Muyi Chen", "Ryan Wolpert", "Emma Wang", "Zunairah Khan"], ["Kaining Sheng", "Samuel Kuang", "Kurt Hoisie", "Liya Li"], ["Victor Saenyasiri", "Xi Mei", "Jessica Yao", "Leyi Chen"], ["Demian Li", "Derek Deschenes", "Alvin Guo", "Jeremy Zhang"], ["Jayson Lee", "Kate Lee", "Clayton Kaneko", "Joseph Hoagland"]]
+]], ["Fri Jan 1", "2027-01-01", U16_ROUNDS, [
+    [["Jeremy Zhang", "Alvin Guo", "Kate Lee", "Jayson Lee"], ["Arjun Chaunal", "Kevin Wei", "Xi Mei", "Victor Saenyasiri"], ["Muyi Chen", "Ryan Wolpert", "Leyi Chen", "Jessica Yao"], ["Kaining Sheng", "Samuel Kuang", "Louisa Morrill", "Kaitlyn Kuang"]],
+    [["Jeremy Zhang", "Alvin Guo", "Leyi Chen", "Jessica Yao"], ["Kaining Sheng", "Samuel Kuang", "Muyi Chen", "Ryan Wolpert"], ["Kate Lee", "Jayson Lee", "Arjun Chaunal", "Kevin Wei"], ["Louisa Morrill", "Kaitlyn Kuang", "Xi Mei", "Victor Saenyasiri"]],
+    [["Jeremy Zhang", "Alvin Guo", "Arjun Chaunal", "Kevin Wei"], ["Louisa Morrill", "Kaitlyn Kuang", "Kate Lee", "Jayson Lee"], ["Leyi Chen", "Jessica Yao", "Kaining Sheng", "Samuel Kuang"], ["Xi Mei", "Victor Saenyasiri", "Muyi Chen", "Ryan Wolpert"]],
+    [["Jeremy Zhang", "Alvin Guo", "Kaining Sheng", "Samuel Kuang"], ["Xi Mei", "Victor Saenyasiri", "Leyi Chen", "Jessica Yao"], ["Arjun Chaunal", "Kevin Wei", "Louisa Morrill", "Kaitlyn Kuang"], ["Muyi Chen", "Ryan Wolpert", "Kate Lee", "Jayson Lee"]],
+    [["Jeremy Zhang", "Alvin Guo", "Louisa Morrill", "Kaitlyn Kuang"], ["Muyi Chen", "Ryan Wolpert", "Arjun Chaunal", "Kevin Wei"], ["Kaining Sheng", "Samuel Kuang", "Xi Mei", "Victor Saenyasiri"], ["Kate Lee", "Jayson Lee", "Leyi Chen", "Jessica Yao"]],
+    [["Jeremy Zhang", "Alvin Guo", "Xi Mei", "Victor Saenyasiri"], ["Kate Lee", "Jayson Lee", "Kaining Sheng", "Samuel Kuang"], ["Louisa Morrill", "Kaitlyn Kuang", "Muyi Chen", "Ryan Wolpert"], ["Leyi Chen", "Jessica Yao", "Arjun Chaunal", "Kevin Wei"]],
+    [["Jeremy Zhang", "Alvin Guo", "Muyi Chen", "Ryan Wolpert"], ["Leyi Chen", "Jessica Yao", "Louisa Morrill", "Kaitlyn Kuang"], ["Xi Mei", "Victor Saenyasiri", "Kate Lee", "Jayson Lee"], ["Arjun Chaunal", "Kevin Wei", "Kaining Sheng", "Samuel Kuang"]]
+]], ["Sat Jan 2", "2027-01-02", U16_ROUNDS, [
+    [["Kate Lee", "Jayson Lee", "Jeremy Zhang", "Alvin Guo"], ["Xi Mei", "Victor Saenyasiri", "Arjun Chaunal", "Kevin Wei"], ["Leyi Chen", "Jessica Yao", "Muyi Chen", "Ryan Wolpert"], ["Louisa Morrill", "Kaitlyn Kuang", "Kaining Sheng", "Samuel Kuang"]],
+    [["Leyi Chen", "Jessica Yao", "Jeremy Zhang", "Alvin Guo"], ["Muyi Chen", "Ryan Wolpert", "Kaining Sheng", "Samuel Kuang"], ["Arjun Chaunal", "Kevin Wei", "Kate Lee", "Jayson Lee"], ["Xi Mei", "Victor Saenyasiri", "Louisa Morrill", "Kaitlyn Kuang"]],
+    [["Arjun Chaunal", "Kevin Wei", "Jeremy Zhang", "Alvin Guo"], ["Kate Lee", "Jayson Lee", "Louisa Morrill", "Kaitlyn Kuang"], ["Kaining Sheng", "Samuel Kuang", "Leyi Chen", "Jessica Yao"], ["Muyi Chen", "Ryan Wolpert", "Xi Mei", "Victor Saenyasiri"]],
+    [["Kaining Sheng", "Samuel Kuang", "Jeremy Zhang", "Alvin Guo"], ["Leyi Chen", "Jessica Yao", "Xi Mei", "Victor Saenyasiri"], ["Louisa Morrill", "Kaitlyn Kuang", "Arjun Chaunal", "Kevin Wei"], ["Kate Lee", "Jayson Lee", "Muyi Chen", "Ryan Wolpert"]],
+    [["Louisa Morrill", "Kaitlyn Kuang", "Jeremy Zhang", "Alvin Guo"], ["Arjun Chaunal", "Kevin Wei", "Muyi Chen", "Ryan Wolpert"], ["Xi Mei", "Victor Saenyasiri", "Kaining Sheng", "Samuel Kuang"], ["Leyi Chen", "Jessica Yao", "Kate Lee", "Jayson Lee"]],
+    [["Xi Mei", "Victor Saenyasiri", "Jeremy Zhang", "Alvin Guo"], ["Kaining Sheng", "Samuel Kuang", "Kate Lee", "Jayson Lee"], ["Muyi Chen", "Ryan Wolpert", "Louisa Morrill", "Kaitlyn Kuang"], ["Arjun Chaunal", "Kevin Wei", "Leyi Chen", "Jessica Yao"]],
+    [["Muyi Chen", "Ryan Wolpert", "Jeremy Zhang", "Alvin Guo"], ["Louisa Morrill", "Kaitlyn Kuang", "Leyi Chen", "Jessica Yao"], ["Kate Lee", "Jayson Lee", "Xi Mei", "Victor Saenyasiri"], ["Kaining Sheng", "Samuel Kuang", "Arjun Chaunal", "Kevin Wei"]]
 ]]],
   u26w: [["Thu Dec 31", "2026-12-31", W_ROUNDS, [
     [["Ava Donnellan", "Kyra Helmbold", "Margot Donnellan", "Alexandra Deschenes"], ["Sivan Garteiz", "Sarah Craig", "Jasmine Bakhshi", "Caroline Zhao"], ["Chloe Chow", "Ziyana Khan", "Fuyao Ling", "Elizabeth Morrill"]],
@@ -2349,8 +2366,43 @@ const LINEUPS = { u16: [["Wed Dec 30", "2026-12-30", U16Q_ROUNDS, [
     [["Ava Donnellan", "Kyra Helmbold", "Chloe Chow", "Ziyana Khan"], ["Jasmine Bakhshi", "Caroline Zhao", "Fuyao Ling", "Elizabeth Morrill"], ["Sivan Garteiz", "Sarah Craig", "Margot Donnellan", "Alexandra Deschenes"]],
     [["Ava Donnellan", "Kyra Helmbold", "Fuyao Ling", "Elizabeth Morrill"], ["Chloe Chow", "Ziyana Khan", "Sivan Garteiz", "Sarah Craig"], ["Margot Donnellan", "Alexandra Deschenes", "Jasmine Bakhshi", "Caroline Zhao"]],
     [["Ava Donnellan", "Kyra Helmbold", "Sivan Garteiz", "Sarah Craig"], ["Fuyao Ling", "Elizabeth Morrill", "Margot Donnellan", "Alexandra Deschenes"], ["Jasmine Bakhshi", "Caroline Zhao", "Chloe Chow", "Ziyana Khan"]]
+]], ["Fri Jan 1", "2027-01-01", U16_ROUNDS, [
+    [["Nicole Qian", "Helen Chow", "Chloe Chow", "Ziyana Khan"], ["Ava Donnellan", "Kyra Helmbold", "Margot Donnellan", "Alexandra Deschenes"], ["Sivan Garteiz", "Sarah Craig", "Jasmine Bakhshi", "Caroline Zhao"], ["Katie Hwang", "Ivy Cheng", "Fuyao Ling", "Elizabeth Morrill"]],
+    [["Nicole Qian", "Helen Chow", "Jasmine Bakhshi", "Caroline Zhao"], ["Katie Hwang", "Ivy Cheng", "Sivan Garteiz", "Sarah Craig"], ["Chloe Chow", "Ziyana Khan", "Ava Donnellan", "Kyra Helmbold"], ["Fuyao Ling", "Elizabeth Morrill", "Margot Donnellan", "Alexandra Deschenes"]],
+    [["Nicole Qian", "Helen Chow", "Ava Donnellan", "Kyra Helmbold"], ["Fuyao Ling", "Elizabeth Morrill", "Chloe Chow", "Ziyana Khan"], ["Jasmine Bakhshi", "Caroline Zhao", "Katie Hwang", "Ivy Cheng"], ["Margot Donnellan", "Alexandra Deschenes", "Sivan Garteiz", "Sarah Craig"]],
+    [["Nicole Qian", "Helen Chow", "Katie Hwang", "Ivy Cheng"], ["Margot Donnellan", "Alexandra Deschenes", "Jasmine Bakhshi", "Caroline Zhao"], ["Ava Donnellan", "Kyra Helmbold", "Fuyao Ling", "Elizabeth Morrill"], ["Sivan Garteiz", "Sarah Craig", "Chloe Chow", "Ziyana Khan"]],
+    [["Nicole Qian", "Helen Chow", "Fuyao Ling", "Elizabeth Morrill"], ["Sivan Garteiz", "Sarah Craig", "Ava Donnellan", "Kyra Helmbold"], ["Katie Hwang", "Ivy Cheng", "Margot Donnellan", "Alexandra Deschenes"], ["Chloe Chow", "Ziyana Khan", "Jasmine Bakhshi", "Caroline Zhao"]],
+    [["Nicole Qian", "Helen Chow", "Margot Donnellan", "Alexandra Deschenes"], ["Chloe Chow", "Ziyana Khan", "Katie Hwang", "Ivy Cheng"], ["Fuyao Ling", "Elizabeth Morrill", "Sivan Garteiz", "Sarah Craig"], ["Jasmine Bakhshi", "Caroline Zhao", "Ava Donnellan", "Kyra Helmbold"]],
+    [["Nicole Qian", "Helen Chow", "Sivan Garteiz", "Sarah Craig"], ["Jasmine Bakhshi", "Caroline Zhao", "Fuyao Ling", "Elizabeth Morrill"], ["Margot Donnellan", "Alexandra Deschenes", "Chloe Chow", "Ziyana Khan"], ["Ava Donnellan", "Kyra Helmbold", "Katie Hwang", "Ivy Cheng"]]
+]], ["Sat Jan 2", "2027-01-02", U16_ROUNDS, [
+    [["Chloe Chow", "Ziyana Khan", "Nicole Qian", "Helen Chow"], ["Margot Donnellan", "Alexandra Deschenes", "Ava Donnellan", "Kyra Helmbold"], ["Jasmine Bakhshi", "Caroline Zhao", "Sivan Garteiz", "Sarah Craig"], ["Fuyao Ling", "Elizabeth Morrill", "Katie Hwang", "Ivy Cheng"]],
+    [["Jasmine Bakhshi", "Caroline Zhao", "Nicole Qian", "Helen Chow"], ["Sivan Garteiz", "Sarah Craig", "Katie Hwang", "Ivy Cheng"], ["Ava Donnellan", "Kyra Helmbold", "Chloe Chow", "Ziyana Khan"], ["Margot Donnellan", "Alexandra Deschenes", "Fuyao Ling", "Elizabeth Morrill"]],
+    [["Ava Donnellan", "Kyra Helmbold", "Nicole Qian", "Helen Chow"], ["Chloe Chow", "Ziyana Khan", "Fuyao Ling", "Elizabeth Morrill"], ["Katie Hwang", "Ivy Cheng", "Jasmine Bakhshi", "Caroline Zhao"], ["Sivan Garteiz", "Sarah Craig", "Margot Donnellan", "Alexandra Deschenes"]],
+    [["Katie Hwang", "Ivy Cheng", "Nicole Qian", "Helen Chow"], ["Jasmine Bakhshi", "Caroline Zhao", "Margot Donnellan", "Alexandra Deschenes"], ["Fuyao Ling", "Elizabeth Morrill", "Ava Donnellan", "Kyra Helmbold"], ["Chloe Chow", "Ziyana Khan", "Sivan Garteiz", "Sarah Craig"]],
+    [["Fuyao Ling", "Elizabeth Morrill", "Nicole Qian", "Helen Chow"], ["Ava Donnellan", "Kyra Helmbold", "Sivan Garteiz", "Sarah Craig"], ["Margot Donnellan", "Alexandra Deschenes", "Katie Hwang", "Ivy Cheng"], ["Jasmine Bakhshi", "Caroline Zhao", "Chloe Chow", "Ziyana Khan"]],
+    [["Margot Donnellan", "Alexandra Deschenes", "Nicole Qian", "Helen Chow"], ["Katie Hwang", "Ivy Cheng", "Chloe Chow", "Ziyana Khan"], ["Sivan Garteiz", "Sarah Craig", "Fuyao Ling", "Elizabeth Morrill"], ["Ava Donnellan", "Kyra Helmbold", "Jasmine Bakhshi", "Caroline Zhao"]],
+    [["Sivan Garteiz", "Sarah Craig", "Nicole Qian", "Helen Chow"], ["Fuyao Ling", "Elizabeth Morrill", "Jasmine Bakhshi", "Caroline Zhao"], ["Chloe Chow", "Ziyana Khan", "Margot Donnellan", "Alexandra Deschenes"], ["Katie Hwang", "Ivy Cheng", "Ava Donnellan", "Kyra Helmbold"]]
+]]],
+  chal: [["Fri Jan 1", "2027-01-01", U16_ROUNDS, [
+    [["Ace of Clubs", "Jack of Diamonds", "Larry Wei", "Alex Zhu"], ["Liya Li", "Mihai Constantin", "Demian Li", "Derek Deschenes"], ["Kurt Hoisie", "Arthur Hung", "Beatrice Hung", "Ethan Wu"], ["Flora Ding", "Zhouxiong (Bei) Wu", "Emma Wang", "Zunairah Khan"], ["Xintong Zhong", "Emily Yu", "Evan Luo", "Leo Xu"], ["Kewei Zou", "Max Xia", "Kristen Wu", "Kloe Wu"], ["Jonas Louie", "Kelsie Louie", "Ayansh Falke", "Noah Li"]],
+    [["Ace of Clubs", "Jack of Diamonds", "Kristen Wu", "Kloe Wu"], ["Flora Ding", "Zhouxiong (Bei) Wu", "Kurt Hoisie", "Arthur Hung"], ["Xintong Zhong", "Emily Yu", "Liya Li", "Mihai Constantin"], ["Kewei Zou", "Max Xia", "Demian Li", "Derek Deschenes"], ["Jonas Louie", "Kelsie Louie", "Beatrice Hung", "Ethan Wu"], ["Larry Wei", "Alex Zhu", "Emma Wang", "Zunairah Khan"], ["Ayansh Falke", "Noah Li", "Evan Luo", "Leo Xu"]],
+    [["Ace of Clubs", "Jack of Diamonds", "Emma Wang", "Zunairah Khan"], ["Kewei Zou", "Max Xia", "Xintong Zhong", "Emily Yu"], ["Jonas Louie", "Kelsie Louie", "Flora Ding", "Zhouxiong (Bei) Wu"], ["Larry Wei", "Alex Zhu", "Kurt Hoisie", "Arthur Hung"], ["Ayansh Falke", "Noah Li", "Liya Li", "Mihai Constantin"], ["Kristen Wu", "Kloe Wu", "Demian Li", "Derek Deschenes"], ["Evan Luo", "Leo Xu", "Beatrice Hung", "Ethan Wu"]],
+    [["Ace of Clubs", "Jack of Diamonds", "Demian Li", "Derek Deschenes"], ["Larry Wei", "Alex Zhu", "Jonas Louie", "Kelsie Louie"], ["Ayansh Falke", "Noah Li", "Kewei Zou", "Max Xia"], ["Kristen Wu", "Kloe Wu", "Xintong Zhong", "Emily Yu"], ["Evan Luo", "Leo Xu", "Flora Ding", "Zhouxiong (Bei) Wu"], ["Emma Wang", "Zunairah Khan", "Kurt Hoisie", "Arthur Hung"], ["Beatrice Hung", "Ethan Wu", "Liya Li", "Mihai Constantin"]],
+    [["Ace of Clubs", "Jack of Diamonds", "Kurt Hoisie", "Arthur Hung"], ["Kristen Wu", "Kloe Wu", "Ayansh Falke", "Noah Li"], ["Evan Luo", "Leo Xu", "Larry Wei", "Alex Zhu"], ["Emma Wang", "Zunairah Khan", "Jonas Louie", "Kelsie Louie"], ["Beatrice Hung", "Ethan Wu", "Kewei Zou", "Max Xia"], ["Demian Li", "Derek Deschenes", "Xintong Zhong", "Emily Yu"], ["Liya Li", "Mihai Constantin", "Flora Ding", "Zhouxiong (Bei) Wu"]],
+    [["Ace of Clubs", "Jack of Diamonds", "Xintong Zhong", "Emily Yu"], ["Emma Wang", "Zunairah Khan", "Evan Luo", "Leo Xu"], ["Beatrice Hung", "Ethan Wu", "Kristen Wu", "Kloe Wu"], ["Demian Li", "Derek Deschenes", "Ayansh Falke", "Noah Li"], ["Liya Li", "Mihai Constantin", "Larry Wei", "Alex Zhu"], ["Kurt Hoisie", "Arthur Hung", "Jonas Louie", "Kelsie Louie"], ["Flora Ding", "Zhouxiong (Bei) Wu", "Kewei Zou", "Max Xia"]],
+    [["Ace of Clubs", "Jack of Diamonds", "Jonas Louie", "Kelsie Louie"], ["Demian Li", "Derek Deschenes", "Beatrice Hung", "Ethan Wu"], ["Liya Li", "Mihai Constantin", "Emma Wang", "Zunairah Khan"], ["Kurt Hoisie", "Arthur Hung", "Evan Luo", "Leo Xu"], ["Flora Ding", "Zhouxiong (Bei) Wu", "Kristen Wu", "Kloe Wu"], ["Xintong Zhong", "Emily Yu", "Ayansh Falke", "Noah Li"], ["Kewei Zou", "Max Xia", "Larry Wei", "Alex Zhu"]]
+]], ["Sat Jan 2", "2027-01-02", CHAL_SAT, [
+    [["Ace of Clubs", "Jack of Diamonds", "Ayansh Falke", "Noah Li"], ["Kurt Hoisie", "Arthur Hung", "Liya Li", "Mihai Constantin"], ["Flora Ding", "Zhouxiong (Bei) Wu", "Demian Li", "Derek Deschenes"], ["Xintong Zhong", "Emily Yu", "Beatrice Hung", "Ethan Wu"], ["Kewei Zou", "Max Xia", "Emma Wang", "Zunairah Khan"], ["Jonas Louie", "Kelsie Louie", "Evan Luo", "Leo Xu"], ["Larry Wei", "Alex Zhu", "Kristen Wu", "Kloe Wu"]],
+    [["Ace of Clubs", "Jack of Diamonds", "Evan Luo", "Leo Xu"], ["Xintong Zhong", "Emily Yu", "Flora Ding", "Zhouxiong (Bei) Wu"], ["Kewei Zou", "Max Xia", "Kurt Hoisie", "Arthur Hung"], ["Jonas Louie", "Kelsie Louie", "Liya Li", "Mihai Constantin"], ["Larry Wei", "Alex Zhu", "Demian Li", "Derek Deschenes"], ["Ayansh Falke", "Noah Li", "Beatrice Hung", "Ethan Wu"], ["Kristen Wu", "Kloe Wu", "Emma Wang", "Zunairah Khan"]],
+    [["Ace of Clubs", "Jack of Diamonds", "Beatrice Hung", "Ethan Wu"], ["Jonas Louie", "Kelsie Louie", "Kewei Zou", "Max Xia"], ["Larry Wei", "Alex Zhu", "Xintong Zhong", "Emily Yu"], ["Ayansh Falke", "Noah Li", "Flora Ding", "Zhouxiong (Bei) Wu"], ["Kristen Wu", "Kloe Wu", "Kurt Hoisie", "Arthur Hung"], ["Evan Luo", "Leo Xu", "Liya Li", "Mihai Constantin"], ["Emma Wang", "Zunairah Khan", "Demian Li", "Derek Deschenes"]],
+    [["Ace of Clubs", "Jack of Diamonds", "Liya Li", "Mihai Constantin"], ["Ayansh Falke", "Noah Li", "Larry Wei", "Alex Zhu"], ["Kristen Wu", "Kloe Wu", "Jonas Louie", "Kelsie Louie"], ["Evan Luo", "Leo Xu", "Kewei Zou", "Max Xia"], ["Emma Wang", "Zunairah Khan", "Xintong Zhong", "Emily Yu"], ["Beatrice Hung", "Ethan Wu", "Flora Ding", "Zhouxiong (Bei) Wu"], ["Demian Li", "Derek Deschenes", "Kurt Hoisie", "Arthur Hung"]],
+    [["Ace of Clubs", "Jack of Diamonds", "Flora Ding", "Zhouxiong (Bei) Wu"], ["Evan Luo", "Leo Xu", "Kristen Wu", "Kloe Wu"], ["Emma Wang", "Zunairah Khan", "Ayansh Falke", "Noah Li"], ["Beatrice Hung", "Ethan Wu", "Larry Wei", "Alex Zhu"], ["Demian Li", "Derek Deschenes", "Jonas Louie", "Kelsie Louie"], ["Liya Li", "Mihai Constantin", "Kewei Zou", "Max Xia"], ["Kurt Hoisie", "Arthur Hung", "Xintong Zhong", "Emily Yu"]],
+    [["Ace of Clubs", "Jack of Diamonds", "Kewei Zou", "Max Xia"], ["Beatrice Hung", "Ethan Wu", "Emma Wang", "Zunairah Khan"], ["Demian Li", "Derek Deschenes", "Evan Luo", "Leo Xu"], ["Liya Li", "Mihai Constantin", "Kristen Wu", "Kloe Wu"], ["Kurt Hoisie", "Arthur Hung", "Ayansh Falke", "Noah Li"], ["Flora Ding", "Zhouxiong (Bei) Wu", "Larry Wei", "Alex Zhu"], ["Xintong Zhong", "Emily Yu", "Jonas Louie", "Kelsie Louie"]]
 ]]] };
-const LU_TITLE = { u16: "U16 Qualifier", u26w: "U26 Women Final" }, LU_TABLE = { u16: "P", u26w: "W" };
+const LU_TITLE = { u16: "U16", u26w: "U26 Women Final", chal: "U16 Challenger" }, LU_TABLE = { u16: "P", u26w: "W", chal: "Q", Final: "F" };
+// By day: the stage, where an event has more than one (round numbers restart), and the room of each seat [N, S, E, W]
+const LU_STAGE = { u16: ["Qualifier", "Qualifier", "Final", "Final"] };
+const LU_ROOMS = { u16: { 2: ["Alameda", "Camino Real", "Alameda", "Camino Real"], 3: ["Alameda", "Camino Real", "Alameda", "Camino Real"] }, u26w: { 1: ["Blue Room (Lafayette)", "Red Room (Cypress)", "Blue Room (Lafayette)", "Red Room (Cypress)"], 2: ["Blue Room (Lafayette)", "Red Room (Cypress)", "Blue Room (Lafayette)", "Red Room (Cypress)"] }, chal: { 0: ["Bayshore East", "Bayshore West", "Bayshore East", "Bayshore West"], 1: ["Bayshore East", "Bayshore West", "Bayshore East", "Bayshore West"] } };
 let luPick = {}; // round picked, by event
 // The round in play or next up, by Pacific time; the last round once the day is over
 function luDefault(ev) {
@@ -2364,15 +2416,16 @@ function luDefault(ev) {
   return [d, r < 0 ? rounds.length - 1 : r];
 }
 function lineups(ev) {
-  const [d, r] = luPick[ev] || luDefault(ev), [day, , times, rounds] = LINEUPS[ev][d];
-  const first = LINEUPS[ev].slice(0, d).reduce((a, x) => a + x[3].length, 0);
-  const chips = LINEUPS[ev].map(([dd, , , rr], i) => `<div class="fqsort"><span>${dd}</span>${rr.map((_, k) => `<button type="button" data-lu="${i},${k}" aria-pressed="${i === d && k === r}">R${LINEUPS[ev].slice(0, i).reduce((a, x) => a + x[3].length, 0) + k + 1}</button>`).join("")}</div>`).join("");
-  const [st, en] = times[r] || [];
+  const L = LINEUPS[ev], S = LU_STAGE[ev] || [], [d, r] = luPick[ev] || luDefault(ev), [day, , times, rounds] = L[d];
+  // Round numbers run through the days of a stage
+  const first = (i) => L.slice(0, i).reduce((a, x, j) => a + (S[j] === S[i] ? x[3].length : 0), 0);
+  const chips = L.map(([dd, , , rr], i) => `<div class="fqsort"><span>${S[i] ? `${S[i]} · ` : ""}${dd}</span>${rr.map((_, k) => `<button type="button" data-lu="${i},${k}" aria-pressed="${i === d && k === r}">R${first(i) + k + 1}</button>`).join("")}</div>`).join("");
+  const [st, en] = times[r] || [], rooms = (LU_ROOMS[ev] || {})[d], tp = (S[d] === "Final" && ev === "u16") ? LU_TABLE.Final : LU_TABLE[ev];
   return `<section class="rsec" id="lineups"><h3>${icon("match")}${LU_TITLE[ev]} Line-ups</h3>
     <div class="luchips">${chips}</div>
-    <h4 class="fqh">Round ${first + r + 1}<small>${day}${st ? ` · ${fmt(st)}–${fmt(en)}` : ""}</small></h4>
-    <div class="tblwrap fqw"><table class="st lu"><thead><tr><th>Table</th><th class="l">North</th><th class="l">South</th><th class="l">East</th><th class="l">West</th></tr></thead>
-    <tbody>${rounds[r].map((t, k) => `<tr><td>${LU_TABLE[ev]}${k + 1}</td>${t.map((n) => `<td class="l">${esc(n)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`;
+    <h4 class="fqh">${S[d] ? `${S[d]} ` : ""}Round ${first(d) + r + 1}<small>${day}${st ? ` · ${fmt(st)}–${fmt(en)}` : ""}</small></h4>
+    <div class="tblwrap fqw"><table class="st lu"><thead><tr><th>Table</th>${["North", "South", "East", "West"].map((s, k) => `<th class="l">${s}${rooms ? `<small class="luroom">${esc(rooms[k])}</small>` : ""}</th>`).join("")}</tr></thead>
+    <tbody>${rounds[r].map((t, k) => `<tr><td>${tp}${k + 1}</td>${t.map((n) => `<td class="l">${esc(n)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`;
 }
 function wireLineups(v, ev) {
   v.querySelectorAll("#lineups [data-lu]").forEach((b) => b.addEventListener("click", () => {
@@ -2463,7 +2516,7 @@ function carrySection(ev) {
 }
 function liveResults(ev) {
   const P = (window.PLAYERS || {})[ev] || { groups: [] };
-  if (ev === "chal") return `<section class="pending"><h2>${EVENTS[ev].name}</h2><p>13 pairs and a pair of volunteers play a complete round robin of 13 rounds of 8 boards on Friday and Saturday. Each pair's round against the volunteers does not count. Results will be posted here during the event.</p></section>`;
+  if (ev === "chal") return `${lineups(ev)}<section class="pending"><h2>${EVENTS[ev].name}</h2><p>13 pairs and a pair of volunteers play a complete round robin of 13 rounds of 8 boards on Friday and Saturday. Each pair's round against the volunteers does not count. Results will be posted here during the event.</p></section>`;
   if (EVENTS[ev].sub !== "Teams") {
     const pairs = P.groups.map((g) => g.name);
     if (!LIVE) loadLive();
