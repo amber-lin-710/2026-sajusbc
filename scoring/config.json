@@ -180,8 +180,14 @@
         }
       ],
       "withdrawals": [
-        {"stage": "USA1 Final", "team": "Blocher"},
-        {"stage": "USA2 Semifinal", "team": "Hoagland"}
+        {
+          "stage": "USA1 Final",
+          "team": "Blocher"
+        },
+        {
+          "stage": "USA2 Semifinal",
+          "team": "Hoagland"
+        }
       ],
       "manual_rr": {
         "2": [
@@ -244,12 +250,32 @@
         "tournament": "2026 JUSBC",
         "event": "U26 Women"
       }
+    },
+    "chal": {
+      "label": "U16 Challenger",
+      "stages": [
+        {
+          "title": "Round Robin",
+          "rounds": 13,
+          "segments": [],
+          "volunteers": [
+            "Ace O. Clubs & Jack O. Diamonds"
+          ]
+        }
+      ],
+      "find": {
+        "tournament": "2026 JUSBC",
+        "event": "U16 Challengers"
+      }
     }
   },
   "camp": {
     "tournament": "2026 Junior Camp Training"
   },
   "boards": {
-    "tournament": "2026 JUSBC"
+    "tournament": "2026 JUSBC",
+    "skip_events": [
+      "Challenger"
+    ]
   }
 }

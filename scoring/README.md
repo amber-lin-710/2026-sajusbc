@@ -74,3 +74,11 @@ it; `--clear` takes it off the page.
 Add it to the event's `withdrawals` in `config.json`, e.g. `{"stage": "USA1 Final", "team": "Blocher"}`. The match is
 closed with the other team as winner and a note under the bracket. The page has the same list in `KO_WITHDREW`
 (index.html), which covers the time until the live job restarts with the new config.
+
+## A volunteer pair that fills in an odd field
+
+The U16 Challenger has 13 pairs and a pair of volunteers. List the volunteers under the stage's
+`volunteers` in `config.json`, named as LoveBridge has them (`"Ace O. Clubs & Jack O. Diamonds"`).
+Their table is left out of every round's comparisons, they have no row, and the pair that plays
+them has no result for that round (shown as "Vol."). `boards.skip_events` keeps the event off the
+board-by-board page.

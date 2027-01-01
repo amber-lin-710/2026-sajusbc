@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20270101181724">
+<meta name="build" content="20270101182001">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -2236,6 +2236,7 @@ const PAIRS_2026 = {
   u26w: [["Final", null, [["Thu Dec 31", 5], ["Fri Jan 1", 7], ["Sat Jan 2", 7]], "Katie Hwang & Ivy Cheng and Nicole Qian & Helen Chow joined on Friday. Each starts with 10 VPs for each of the 5 Thursday rounds (50 VPs), shown as carryover."]],
   u16:  [["Final", 8, [["Fri Jan 1", 7], ["Sat Jan 2", 7]], "The top 8 pairs from the qualifier play the final."],
          ["Qualifier", null, [["Wed Dec 30", 8], ["Thu Dec 31", 7]]]],
+  chal: [["Round Robin", null, [["Fri Jan 1", 7], ["Sat Jan 2", 6]], "Each pair plays one round against a pair of volunteers (Vol.). That round does not count, and the volunteers' table is left out of the scoring of every round, so each pair has 12 scored rounds."]],
 };
 // Round robin hand records (PDFs in the shared Drive folder): [label, Drive file id]
 const HAND_RECORDS = {
@@ -2516,7 +2517,6 @@ function carrySection(ev) {
 }
 function liveResults(ev) {
   const P = (window.PLAYERS || {})[ev] || { groups: [] };
-  if (ev === "chal") return `${lineups(ev)}<section class="pending"><h2>${EVENTS[ev].name}</h2><p>13 pairs and a pair of volunteers play a complete round robin of 13 rounds of 8 boards on Friday and Saturday. Each pair's round against the volunteers does not count. Results will be posted here during the event.</p></section>`;
   if (EVENTS[ev].sub !== "Teams") {
     const pairs = P.groups.map((g) => g.name);
     if (!LIVE) loadLive();
@@ -2528,6 +2528,7 @@ function liveResults(ev) {
     const cell = (c) => {
       if (!c) return "";
       const tip = c.note || "";
+      if (c.vol) return '<span class="vol" title="Played the volunteer pair. This round does not count.">Vol.</span>';
       if (c.bye) return `<span${tip ? ` title="${esc(tip)}"` : ""}>Bye${c.vp != null ? ` ${c.vp.toFixed(2)}` : ""}</span>`;
       if (c.vp != null) return `<span${tip ? ` title="${esc(tip)}"` : ""}>${lk(c, c.vp.toFixed(2))}${tip ? "*" : ""}</span>`;
       if (c.live_vp != null) return `<i class="run" title="${esc(`Running VPs after ${c.played} board${c.played === 1 ? "" : "s"} (${fx(c.imps)} IMPs)${tip ? ". " + tip : ""}`)}">${lk(c, c.live_vp.toFixed(2))}</i>`;
@@ -2549,6 +2550,7 @@ function liveResults(ev) {
       const bdone = (r) => {
         const c = r && (r.rounds || [])[lr - 1];
         if (c && c.bye) return "Bye";
+        if (c && c.vol) return "Vol.";
         const n = !c ? 0 : c.vp != null ? bpr : c.played || 0;
         return bpr ? `${n}/${bpr}` : String(n ?? "");
       };

@@ -153,7 +153,11 @@ def score_stage(ev_label, stage, sessions, name_of, adjustments, corrections, fe
         d = fetch(ms)
         regs = {r["registrationId"]: r for r in d["registrations"]}
         names = {rid: name_of(r) for rid, r in regs.items()}
-        real = [rid for rid, r in regs.items() if not is_phantom(r)]
+        # A volunteer pair that fills in an odd field: its table is left out of the scoring,
+        # and the pair that plays it has no result for that round
+        vol_keys = {pair_key(v) for v in stage.get("volunteers", [])}
+        vols = {rid for rid in regs if pair_key(names[rid]) in vol_keys}
+        real = [rid for rid, r in regs.items() if not is_phantom(r) and rid not in vols]
         finished = d["status"] in lb.CLOSED
         blocks = ps.round_blocks(ms.get("firstBoard", 1), ms.get("boardsPerRound", 1), ms.get("numberOfRounds", 1))
         for boards in blocks:
@@ -165,14 +169,27 @@ def score_stage(ev_label, stage, sessions, name_of, adjustments, corrections, fe
                         if pair_key(names.get(x["ns"])) == pair_key(c["ns"]) and \
                                 (not c["ew"] or pair_key(names.get(x["ew"])) == pair_key(c["ew"])):
                             x["score_ns"] = c["score"]
+            vs = {}  # the pair at the volunteers' table this round: boards played there
+            if vols:
+                for b in boards:
+                    for x in res[b]:
+                        if x["ns"] in vols or x["ew"] in vols:
+                            o = x["ew"] if x["ns"] in vols else x["ns"]
+                            vs[o] = vs.get(o, 0) + (x["score_ns"] is not None)
+                    res[b] = [x for x in res[b] if x["ns"] not in vols and x["ew"] not in vols]
             if not any(x["score_ns"] is not None for b in boards for x in res[b]):
                 rounds.append({})  # not started: show nothing for it
                 continue
             out = ps.score_round(res, boards, ms.get("boardsPerRound", len(boards)), real, finished=finished)
+            if vols:
+                done = bool(out) and all(v["complete"] for v in out.values())
+                for p in {p for p, v in out.items() if v.get("bye")} | {p for p in vs if p in real and p not in out}:
+                    out[p] = {"vp": None, "imps": 0.0, "complete": done, "played": vs.get(p, 0), "bye": False,
+                              "vol": True, "opp": None, "live_vp": None}
             # LoveBridge personal score card for the pair, for the session that holds this round
             card = (f"https://vugraph.lovebridge.com/screen/{ms['serverId']}/{ms['segmentId']}"
                     f"?screen=private-score&registrationId={{}}&session={ms.get('session') or 1}") if ms.get("serverId") and ms.get("segmentId") else None
-            rounds.append({names[p]: dict(v, opp=names.get(v["opp"]), card=card.format(p) if card and not v.get("bye") else None)
+            rounds.append({names[p]: dict(v, opp=names.get(v["opp"]), card=card.format(p) if card and not v.get("bye") and not v.get("vol") else None)
                            for p, v in out.items() if p in names})
     pairs = sorted({p for r in rounds for p in r})
     known = {pair_key(p): p for p in pairs}
@@ -197,6 +214,8 @@ def round_cell(res, adjs):
     vp = res.get("vp") if res else None
     extra = sum(a["vp"] or 0 for a in adjs)
     notes = [a["note"] for a in adjs if a["note"]]
+    if res and res.get("vol"):  # the round against the volunteer pair: no result
+        return {"vp": None, "vol": True, "played": res.get("played"), "note": "; ".join(notes) or None}
     if res and res.get("complete"):
         return {"vp": r2(vp + extra), "bye": res.get("bye", False) or None, "note": "; ".join(notes) or None,
                 "card": res.get("card")}

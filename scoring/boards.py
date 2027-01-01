@@ -215,7 +215,9 @@ def cross_imps(rows):
 def build_boards(cfg, sessions, pair_name_of=None, fetch_results=fetch_results, fetch_deals=fetch_deals):
     """{"days": [{"day", "deals": [{"n", "dealer", "vul", "par", "dd", "hands", "rows": [...]}]}]}"""
     pair_name_of = pair_name_of or (lambda ev, rid, res: res["names"].get(rid, ""))
-    mine = [s for s in sessions if s.get("type") in ("PAIR", "TEAM") and tm.in_tournament(s, cfg["tournament"])]
+    skip = [w.lower() for w in cfg.get("skip_events", [])]  # events left off the board-by-board page
+    mine = [s for s in sessions if s.get("type") in ("PAIR", "TEAM") and tm.in_tournament(s, cfg["tournament"])
+            and not any(w in str(s.get("eventName", "")).lower() for w in skip)]
     groups, unknown, blocked = {}, [], set()
     for ms in mine:
         day = tm.session_day(ms)
