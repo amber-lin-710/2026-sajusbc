@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20270101184445">
+<meta name="build" content="20270101193507">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -148,6 +148,10 @@ table.st.cot th:not(.l), table.st.cot td:not(.l) { text-align: right; } table.st
 .bm tr + tr td { border-top: 1px solid var(--line); }
 .bm tr.win td { font-weight: 700; background: color-mix(in srgb, var(--c) var(--shade-play), var(--surface)); }
 .bm tr.win td.tot { color: var(--c); }
+/* A gold crown after the winner's name: the shading alone is hard to tell from the event colors */
+.bm tr.win td:first-child .tm::after { content: ""; display: inline-block; width: 16px; height: 13px; margin-left: 6px; vertical-align: -1px; background: #d9a514;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath d='M2 5l5 5 5-9 5 9 5-5-2 14H4z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath d='M2 5l5 5 5-9 5 9 5-5-2 14H4z'/%3E%3C/svg%3E") center / contain no-repeat; }
 .bm tbody tr:last-child td:first-child { border-bottom-left-radius: 0; }
 .bm tbody tr:last-child td:last-child { border-bottom-right-radius: 0; }
 .bm .from { margin-left: 6px; font-size: 10px; font-weight: 600; color: var(--muted); border: 1px solid var(--line); border-radius: 0; padding: 0 5px; }
