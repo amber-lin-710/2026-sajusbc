@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20270101202032">
+<meta name="build" content="20270101204920">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -1007,10 +1007,15 @@ const W_MEALS = [["13:45","15:15","Lunch"],["17:40","20:00","Dinner"]];
 // 3 rounds in the morning, 90-minute lunch 1:05–2:35 (same as the Challenger), 4 rounds in the afternoon
 const U16_ROUNDS = [...seq("10:00", 55, 10, 3), ...seq("14:35", 55, 10, 4)];
 const U16_MEALS = [["13:05","14:35","Lunch"],["18:45","20:00","Dinner"]];
+// Saturday: the morning starts 30 minutes later, after a 9:30 round of replacement boards for the U16 final and the
+// U26 Women; lunch is 60 minutes (1:35–2:35) and the afternoon is as on Friday
+const SAT_ROUNDS = [...seq("10:30", 55, 10, 3), ...seq("14:35", 55, 10, 4)];
+const SAT_MEALS = [["13:35","14:35","Lunch"],["18:45","20:00","Dinner"]];
+const repl = (ev, s, e, n) => ({ ev, s, e, k: "match", t: "Replacement boards", n: `${n} boards` });
 // U16 Challenger: 13 pairs and a volunteer pair play a complete round robin of 13 rounds of 8 boards at the U16 final's
-// round times: 7 on Friday, 6 on Saturday (no 5:50pm round). A pair gets 10 VPs for its round against the volunteers.
-const CHAL_SAT = U16_ROUNDS.slice(0, 6);
-const CHAL_SAT_MEALS = [["13:05","14:35","Lunch"],["17:40","20:00","Dinner"]];
+// round times: 7 on Friday, 6 on Saturday, then a round of replacement boards at 5:50pm. A pair gets 10 VPs for its
+// round against the volunteers.
+const CHAL_SAT = SAT_ROUNDS.slice(0, 6);
 // U16 qualifier: 6-board rounds of 40 min, 10-min breaks, 4 rounds in the morning, 90-minute lunch 1:10–2:40, up to 4 in the afternoon
 const U16Q_ROUNDS = [...seq("10:00", 40, 10, 4), ...seq("14:40", 40, 10, 4)];
 const U16Q_MEALS = [["13:10","14:40","Lunch"],["18:00","20:00","Dinner"]];
@@ -1088,18 +1093,18 @@ const DAYS = [
     count: { u26: "2 teams", u26w: "8 pairs", u16: "8 pairs", chal: "13 pairs" },
     items: [
       ...ko("u26"),
-      ...play("u26w", U16_ROUNDS, "Round", 13, 8, 1, U16_MEALS),
-      ...play("u16", U16_ROUNDS, "Round", 8, 8, 1, U16_MEALS),
-      ...play("chal", CHAL_SAT, "Round", 8, 8, 1, CHAL_SAT_MEALS),
+      repl("u26w", "09:30", "10:20", 7), ...play("u26w", SAT_ROUNDS, "Round", 13, 8, 1, SAT_MEALS),
+      repl("u16", "09:30", "10:20", 5), ...play("u16", SAT_ROUNDS, "Round", 8, 8, 1, SAT_MEALS),
+      ...play("chal", CHAL_SAT, "Round", 8, 8, 1, SAT_MEALS), repl("chal", "17:50", "18:45", 7),
       MENTOR(),
     ] },
 ];
 const INTRO = {
   u26:  "One day of training camp, followed by an 11-team round robin of 10-board matches (each team has one bye). Knockout matches are 60 boards, played in four 15-board segments a day. The USA1 Final consists of 120 boards played over two days.",
   u21:  "One day of training camp, followed by a 7-team double round robin of 8-board matches (each team has two byes). Knockout matches are 60 boards, played in four 15-board segments a day.",
-  u26w: "Two days of training camp, followed by a three-day final. Thursday was a complete round robin of 6 pairs: 5 rounds of 10 boards. Friday and Saturday are each a complete round robin of 8 pairs: 7 rounds of 8 boards.",
-  u16:  "Two days of training camp, a two-day qualifier (16 pairs, a complete round robin of 15 rounds of 6 boards: 8 on Wednesday, 7 on Thursday), then a two-day final for the top 8 pairs (a double round robin of 14 rounds of 8 boards). Final rounds start at the same times as the U26 Women. Pairs that don't make the final may enter the U16 Challenger.",
-  chal: "Two days of training camp, followed by a two-day pairs event. The 13 pairs and a pair of volunteers play a complete round robin of 13 rounds of 8 boards (7 on Friday, 6 on Saturday), at the same round times as the U16 Open final. Each pair plays one round against the volunteers and gets 10 VPs for it.",
+  u26w: "Two days of training camp, followed by a three-day final. Thursday was a complete round robin of 6 pairs: 5 rounds of 10 boards. Friday and Saturday are each a complete round robin of 8 pairs: 7 rounds of 8 boards. Saturday starts at 9:30am with a round of 7 replacement boards, and the first regular round is at 10:30am.",
+  u16:  "Two days of training camp, a two-day qualifier (16 pairs, a complete round robin of 15 rounds of 6 boards: 8 on Wednesday, 7 on Thursday), then a two-day final for the top 8 pairs (a double round robin of 14 rounds of 8 boards). Final rounds start at the same times as the U26 Women. Saturday starts at 9:30am with a round of 5 replacement boards, and the first regular round is at 10:30am. Pairs that don't make the final may enter the U16 Challenger.",
+  chal: "Two days of training camp, followed by a two-day pairs event. The 13 pairs and a pair of volunteers play a complete round robin of 13 rounds of 8 boards (7 on Friday, 6 on Saturday), at the same round times as the U16 Open final. Saturday starts at 10:30am and ends with a round of 7 replacement boards at 5:50pm. Each pair plays one round against the volunteers and gets 10 VPs for it.",
 };
 
 const START = 10 * 60, END = 22 * 60, PX = 1.4;
@@ -2356,7 +2361,7 @@ const LINEUPS = { u16: [["Wed Dec 30", "2026-12-30", U16Q_ROUNDS, [
     [["Jeremy Zhang", "Alvin Guo", "Louisa Morrill", "Kaitlyn Kuang"], ["Muyi Chen", "Ryan Wolpert", "Arjun Chaunal", "Kevin Wei"], ["Kaining Sheng", "Samuel Kuang", "Xi Mei", "Victor Saenyasiri"], ["Kate Lee", "Jayson Lee", "Leyi Chen", "Jessica Yao"]],
     [["Jeremy Zhang", "Alvin Guo", "Xi Mei", "Victor Saenyasiri"], ["Kate Lee", "Jayson Lee", "Kaining Sheng", "Samuel Kuang"], ["Louisa Morrill", "Kaitlyn Kuang", "Muyi Chen", "Ryan Wolpert"], ["Leyi Chen", "Jessica Yao", "Arjun Chaunal", "Kevin Wei"]],
     [["Jeremy Zhang", "Alvin Guo", "Muyi Chen", "Ryan Wolpert"], ["Leyi Chen", "Jessica Yao", "Louisa Morrill", "Kaitlyn Kuang"], ["Xi Mei", "Victor Saenyasiri", "Kate Lee", "Jayson Lee"], ["Arjun Chaunal", "Kevin Wei", "Kaining Sheng", "Samuel Kuang"]]
-]], ["Sat Jan 2", "2027-01-02", U16_ROUNDS, [
+]], ["Sat Jan 2", "2027-01-02", SAT_ROUNDS, [
     [["Kate Lee", "Jayson Lee", "Jeremy Zhang", "Alvin Guo"], ["Xi Mei", "Victor Saenyasiri", "Arjun Chaunal", "Kevin Wei"], ["Leyi Chen", "Jessica Yao", "Muyi Chen", "Ryan Wolpert"], ["Louisa Morrill", "Kaitlyn Kuang", "Kaining Sheng", "Samuel Kuang"]],
     [["Leyi Chen", "Jessica Yao", "Jeremy Zhang", "Alvin Guo"], ["Muyi Chen", "Ryan Wolpert", "Kaining Sheng", "Samuel Kuang"], ["Arjun Chaunal", "Kevin Wei", "Kate Lee", "Jayson Lee"], ["Xi Mei", "Victor Saenyasiri", "Louisa Morrill", "Kaitlyn Kuang"]],
     [["Arjun Chaunal", "Kevin Wei", "Jeremy Zhang", "Alvin Guo"], ["Kate Lee", "Jayson Lee", "Louisa Morrill", "Kaitlyn Kuang"], ["Kaining Sheng", "Samuel Kuang", "Leyi Chen", "Jessica Yao"], ["Muyi Chen", "Ryan Wolpert", "Xi Mei", "Victor Saenyasiri"]],
@@ -2379,7 +2384,7 @@ const LINEUPS = { u16: [["Wed Dec 30", "2026-12-30", U16Q_ROUNDS, [
     [["Nicole Qian", "Helen Chow", "Fuyao Ling", "Elizabeth Morrill"], ["Sivan Garteiz", "Sarah Craig", "Ava Donnellan", "Kyra Helmbold"], ["Katie Hwang", "Ivy Cheng", "Margot Donnellan", "Alexandra Deschenes"], ["Chloe Chow", "Ziyana Khan", "Jasmine Bakhshi", "Caroline Zhao"]],
     [["Nicole Qian", "Helen Chow", "Margot Donnellan", "Alexandra Deschenes"], ["Chloe Chow", "Ziyana Khan", "Katie Hwang", "Ivy Cheng"], ["Fuyao Ling", "Elizabeth Morrill", "Sivan Garteiz", "Sarah Craig"], ["Jasmine Bakhshi", "Caroline Zhao", "Ava Donnellan", "Kyra Helmbold"]],
     [["Nicole Qian", "Helen Chow", "Sivan Garteiz", "Sarah Craig"], ["Jasmine Bakhshi", "Caroline Zhao", "Fuyao Ling", "Elizabeth Morrill"], ["Margot Donnellan", "Alexandra Deschenes", "Chloe Chow", "Ziyana Khan"], ["Ava Donnellan", "Kyra Helmbold", "Katie Hwang", "Ivy Cheng"]]
-]], ["Sat Jan 2", "2027-01-02", U16_ROUNDS, [
+]], ["Sat Jan 2", "2027-01-02", SAT_ROUNDS, [
     [["Chloe Chow", "Ziyana Khan", "Nicole Qian", "Helen Chow"], ["Margot Donnellan", "Alexandra Deschenes", "Ava Donnellan", "Kyra Helmbold"], ["Jasmine Bakhshi", "Caroline Zhao", "Sivan Garteiz", "Sarah Craig"], ["Fuyao Ling", "Elizabeth Morrill", "Katie Hwang", "Ivy Cheng"]],
     [["Jasmine Bakhshi", "Caroline Zhao", "Nicole Qian", "Helen Chow"], ["Sivan Garteiz", "Sarah Craig", "Katie Hwang", "Ivy Cheng"], ["Ava Donnellan", "Kyra Helmbold", "Chloe Chow", "Ziyana Khan"], ["Margot Donnellan", "Alexandra Deschenes", "Fuyao Ling", "Elizabeth Morrill"]],
     [["Ava Donnellan", "Kyra Helmbold", "Nicole Qian", "Helen Chow"], ["Chloe Chow", "Ziyana Khan", "Fuyao Ling", "Elizabeth Morrill"], ["Katie Hwang", "Ivy Cheng", "Jasmine Bakhshi", "Caroline Zhao"], ["Sivan Garteiz", "Sarah Craig", "Margot Donnellan", "Alexandra Deschenes"]],
@@ -2764,8 +2769,8 @@ function renderOverview() {
     <div class="ovwrap"><table class="ov"><colgroup><col class="lead">${DAYS.map(() => "<col>").join("")}</colgroup><thead><tr><th></th>${head}</tr></thead><tbody>${rows}${eve}</tbody></table></div>`;
 }
 
-function blockHTML(it, ev) {
-  const top = (toMin(it.s) - START) * PX, h = (toMin(it.e) - toMin(it.s)) * PX - 3;
+function blockHTML(it, ev, start = START) {
+  const top = (toMin(it.s) - start) * PX, h = (toMin(it.e) - toMin(it.s)) * PX - 3;
   const short = h < 34, mid = !short && h < 52 && it.n;
   const tip = `${fmt(it.s)}–${fmt(it.e)}|${it.t}|${it.n || ""}`;
   return `<div class="blk ${it.k}${it.soft ? " soft" : ""}${short ? " short" : ""}${mid ? " mid" : ""}" style="top:${top}px;height:${h}px;--c:${color(ev)}" data-tip="${esc(tip)}">
@@ -2774,16 +2779,18 @@ function blockHTML(it, ev) {
 
 function renderCategory(ev) {
   const days = DAYS.filter((d) => d.label[ev]);
-  const H = (END - START) * PX;
+  // The grid starts at 10am, or on the hour before the category's earliest item
+  const S0 = Math.min(START, ...days.flatMap((d) => d.items.filter((i) => i.ev === ev || i.ev === "all").map((i) => Math.floor(toMin(i.s) / 60) * 60)));
+  const H = (END - S0) * PX;
   let axis = "", lines = "";
-  for (let m = START; m <= END; m += 30) {
-    const y = (m - START) * PX;
+  for (let m = S0; m <= END; m += 30) {
+    const y = (m - S0) * PX;
     lines += `<div class="hour${m % 60 ? " half" : ""}" style="top:${y}px"></div>`;
     if (m % 60 === 0) axis += `<span class="t" style="top:${y}px">${fmt(toT(m))}</span>`;
   }
   const dayItems = (d) => d.items.filter((i) => i.ev === ev || i.ev === "all").sort((a, b) => toMin(a.s) - toMin(b.s));
   const heads = days.map((d) => `<div class="colhead${dayDone(d) ? " done" : ""}" style="--c:${color(ev)}">${cutBefore(ev, DAYS.indexOf(d)) ? cutMark : ""}<b>${d.dow}<small>${d.date}</small></b><span>${esc(d.label[ev]).replace(/\n/g, "<br>")}</span><em class="cnt">${esc(d.count[ev] || "")}</em></div>`).join("");
-  const lanes = days.map((d) => `<div class="lane${dayDone(d) ? " done" : ""}">${lines}${dayItems(d).map((i) => blockHTML(i, ev)).join("")}</div>`).join("");
+  const lanes = days.map((d) => `<div class="lane${dayDone(d) ? " done" : ""}">${lines}${dayItems(d).map((i) => blockHTML(i, ev, S0)).join("")}</div>`).join("");
   const grid = `<div class="gridwrap"><div class="grid" style="--cols:${days.length};--h:${H}px">
       <div class="corner"></div>${heads}
       <div class="axis">${axis}</div>${lanes}
