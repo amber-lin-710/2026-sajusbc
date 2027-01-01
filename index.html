@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20270101013712">
+<meta name="build" content="20270101014435">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -2215,6 +2215,8 @@ const KO_SEATS = {
 };
 // Pairs tables: places that qualify for the next stage (bold line under the last one)
 const PAIR_QCUT = { u16: { Qualifier: 8 } };
+// A stage whose results are final: this replaces the "Prelim" banner above its table
+const PAIRS_NOTICE = { u16: { Qualifier: "FINAL STANDINGS." } };
 const hasSeat = (seats, t, k) => !!(seats && t && (seats[t] || []).includes(k + 1));
 // Pairs tables: [title, rows, round counts per day]
 const PAIRS_2026 = {
@@ -2239,8 +2241,8 @@ const KO_HANDS = {
 };
 // Pairs hand records by stage: [label, file]
 const PAIR_HANDS = {
-  u16: { Qualifier: [["Hands Qual R1-4", "docs/hands/2026-u16-qual-r1-4.pdf"], ["Hands Qual R5-8", "docs/hands/2026-u16-qual-r5-8.pdf"], ["Hands Qual R9-12", "docs/hands/2026-u16-qual-r9-12.pdf"]] },
-  u26w: { Final: [["Hands R1-3", "docs/hands/2026-u26w-r1-3.pdf"]] },
+  u16: { Qualifier: [["Hands Qual R1-4", "docs/hands/2026-u16-qual-r1-4.pdf"], ["Hands Qual R5-8", "docs/hands/2026-u16-qual-r5-8.pdf"], ["Hands Qual R9-12", "docs/hands/2026-u16-qual-r9-12.pdf"], ["Hands Qual R13-15", "docs/hands/2026-u16-qual-r13-15.pdf"]] },
+  u26w: { Final: [["Hands R1-3", "docs/hands/2026-u26w-r1-3.pdf"], ["Hands R4-5", "docs/hands/2026-u26w-r4-5.pdf"]] },
 };
 const handLinks = (list) => {
   const h = (list || []).map(([label, url]) => ({ label, url, menu: true }));
@@ -2444,7 +2446,8 @@ function liveResults(ev) {
       };
       const mr = ls && ls.manual;
       const lbNote = ev === "u16" ? "LoveBridge does not include IMP &gt; VP conversions. See below for scores including IMP &gt; VP conversion.<br>" : "";
-      const prelim = mr && mr.start ? `<div class="prelim">Carryover is based on ${esc(mr.from)} round ${mr.round} as entered by hand. Unofficial until LoveBridge confirms it.</div>` : lrows && (lr || done) && (ev === "u16" || done < (ls.rounds || R)) ? `<div class="prelim">${lbNote}Prelim: 30-min delay. ${done} round${done === 1 ? "" : "s"} completed.${lr ? ` Round ${lr} is in progress.` : ""}${mr ? `<br>Round ${mr.round}${mr.full ? "" : ` (${mr.played} of ${mr.of} boards)`} was entered by hand from the tables, ahead of LoveBridge. Unofficial until LoveBridge confirms it.` : ""}</div>` : "";
+      const fin = PAIRS_NOTICE[ev] || {};
+      const prelim = fin[title] ? `<div class="prelim">${lbNote}${esc(fin[title])}</div>` : mr && mr.start && fin[mr.from] ? "" : mr && mr.start ? `<div class="prelim">Carryover is based on ${esc(mr.from)} round ${mr.round} as entered by hand. Unofficial until LoveBridge confirms it.</div>` : lrows && (lr || done) && (ev === "u16" || done < (ls.rounds || R)) ? `<div class="prelim">${lbNote}Prelim: 30-min delay. ${done} round${done === 1 ? "" : "s"} completed.${lr ? ` Round ${lr} is in progress.` : ""}${mr ? `<br>Round ${mr.round}${mr.full ? "" : ` (${mr.played} of ${mr.of} boards)`} was entered by hand from the tables, ahead of LoveBridge. Unofficial until LoveBridge confirms it.` : ""}</div>` : "";
       const upd = lrows && LIVE && LIVE.updated ? `<p class="xkey">Last updated ${ptTime(LIVE.updated)} Pacific.</p>` : "";
       // Total and boards completed right after the names; qualifiers for the final above a bold line, totals in the event color
       const totFirst = true, cut = lrows ? ((PAIR_QCUT[ev] || {})[title] || 0) : 0;
