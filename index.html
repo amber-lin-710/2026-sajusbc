@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20270101235236">
+<meta name="build" content="20270102003724">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -341,7 +341,10 @@ table.st td.rk { font-weight: 700; color: var(--c); }
 .nphotos.eq .nphoto { max-width: 480px; flex: 1 1 300px; }
 .nphoto img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
 .nphoto figcaption { font-size: 13px; color: var(--muted); }
-#page-news .rhead h2, #page-city .rhead h2, #page-faq .rhead h2, #page-floor .rhead h2 { display: flex; align-items: center; gap: 8px; }
+#icats[hidden] { display: none; }
+#icats { padding-bottom: 4px; }
+a.drawbtn { text-decoration: none; }
+#page-photos .rhead h2, #page-news .rhead h2, #page-city .rhead h2, #page-faq .rhead h2, #page-floor .rhead h2 { display: flex; align-items: center; gap: 8px; }
 /* Floor plan */
 .fmap { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--line); }
 .fmaplink { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
@@ -868,6 +871,10 @@ footer { margin-top: 28px; font-size: 13px; color: var(--muted); }
 
   <section id="page-news" hidden></section>
 
+  <section id="page-photos" hidden></section>
+
+  <nav class="cats" id="icats" role="tablist" aria-label="Choose an info page" hidden></nav>
+
   <section id="page-floor" hidden></section>
 
   <section id="page-faq" hidden></section>
@@ -908,6 +915,8 @@ const PATHS = {
   home: "M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10",
   alarm: "M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2.5 2M5 3 2 6M19 3l3 3",
   heart: "M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.3l7.8-7.8 1-1.1a5.5 5.5 0 0 0 0-7.8z",
+  camera: "M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z",
+  info: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16v-5M12 8h.01",
   megaphone: "M3 10v4a1 1 0 0 0 1 1h3l6 4V5L7 9H4a1 1 0 0 0-1 1zM16.5 9a4 4 0 0 1 0 6M19.5 6a8 8 0 0 1 0 12",
   grid:   "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
   arrow:  "M5 12h14M13 6l6 6-6 6",
@@ -1132,15 +1141,23 @@ const PAGES = [
   { id: "schedule", name: "Schedule", ic: "cal" },
   { id: "results", name: "Results", ic: "trophy" },
   { id: "players", name: "The Players", ic: "people" },
+  { id: "photos", name: "Photos", ic: "camera" },
   { id: "camp", name: "Training Camp", ic: "camp" },
   { id: "past", name: "Past Events", ic: "history" },
-  { id: "floor", name: "Floor Plan", ic: "map" },
-  { id: "faq", name: "FAQ", ic: "help" },
-  { id: "city", name: "Santa Clara", ic: "pin" },
+  { id: "info", name: "Info", ic: "info" },
 ];
+// The Info tab holds three pages. Each keeps its own address (#floor, #faq, #city); `page` is one of these ids while Info is open
+const INFO_TABS = [
+  { id: "floor", name: "Floor Plan", ic: "map", sub: "Room maps" },
+  { id: "faq", name: "FAQ", ic: "help", sub: "Rules and logistics" },
+  { id: "city", name: "Santa Clara", ic: "pin", sub: "Food and things to do" },
+];
+const INFO = INFO_TABS.map((t) => t.id);
+const PHOTOS_URL = "https://photos.app.goo.gl/EujXuynYmUseWkp87";
 const fromHash = ["hotel", "home"].includes(location.hash.slice(1)) ? "news" : location.hash.slice(1), saved = store.get("sajusbc-cat");
 let current = ids.includes(fromHash) ? fromHash : ids.includes(saved) ? saved : "overview";
-let page = PAGES.some((p) => p.id === fromHash) ? fromHash : /^(results|example)-/.test(fromHash) ? "results" : /^camp-(partnership|practice-match|practice-results|materials)$/.test(fromHash) ? "camp" : ids.includes(fromHash) ? "schedule" : "news"; // no address: the Home page
+let isub = INFO.includes(fromHash) ? fromHash : INFO.includes(store.get("sajusbc-isub")) ? store.get("sajusbc-isub") : "floor";
+let page = fromHash === "info" || INFO.includes(fromHash) ? isub : PAGES.some((p) => p.id === fromHash) ? fromHash : /^(results|example)-/.test(fromHash) ? "results" : /^camp-(partnership|practice-match|practice-results|materials)$/.test(fromHash) ? "camp" : ids.includes(fromHash) ? "schedule" : "news"; // no address: the Home page
 let rsub = ORDER.includes(fromHash.replace(/^(results|example)-/, "")) ? fromHash.replace(/^(results|example)-/, "") : (ORDER.includes(store.get("sajusbc-rsub")) ? store.get("sajusbc-rsub") : "u26");
 // Results sub-menu: 2026 results ("live") or the 2024 example
 let rmode = /^example-/.test(fromHash) ? "example" : "live";
@@ -1158,9 +1175,9 @@ const rhash = () => (rmode === "example" ? "example-" : "results-") + rsub + (rm
 
 function renderSite() {
   const el = document.getElementById("site");
-  el.innerHTML = PAGES.map((p) => `<button class="sitetab" id="site-${p.id}" data-id="${p.id}"${p.id === page ? ' aria-current="page"' : ""}${p.ev ? ` style="--c:${color(p.ev)}"` : ""}>${p.ev ? suit(p.ev) : icon(p.ic)}${p.name}</button>`).join("");
+  el.innerHTML = PAGES.map((p) => `<button class="sitetab" id="site-${p.id}" data-id="${p.id}"${p.id === page || (p.id === "info" && INFO.includes(page)) ? ' aria-current="page"' : ""}${p.ev ? ` style="--c:${color(p.ev)}"` : ""}>${p.ev ? suit(p.ev) : icon(p.ic)}${p.name}</button>`).join("");
   el.querySelectorAll(".sitetab").forEach((b) => b.addEventListener("click", () => {
-    page = b.dataset.id;
+    page = b.dataset.id === "info" ? isub : b.dataset.id;
     try { history.replaceState(null, "", "#" + (page === "schedule" ? current : page === "results" ? rhash() : page === "camp" ? campHash(csub) : page === "news" ? "home" : page)); } catch {}
     renderSite();
   }));
@@ -1170,10 +1187,19 @@ function renderSite() {
   document.getElementById("page-players").hidden = page !== "players";
   document.getElementById("page-camp").hidden = page !== "camp";
   document.getElementById("page-news").hidden = page !== "news";
+  document.getElementById("page-photos").hidden = page !== "photos";
+  const inav = document.getElementById("icats");
+  inav.hidden = !INFO.includes(page);
+  if (INFO.includes(page)) {
+    isub = page; store.set("sajusbc-isub", isub);
+    inav.innerHTML = INFO_TABS.map((t) => `<button class="tab" role="tab" aria-selected="${t.id === page}" data-id="${t.id}" style="--c:var(--ink)"><i aria-hidden="true">${icon(t.ic)}</i><b>${t.name}</b><span>${t.sub}</span></button>`).join("");
+    inav.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => { page = b.dataset.id; try { history.replaceState(null, "", "#" + page); } catch {} renderSite(); }));
+  }
   document.getElementById("page-floor").hidden = page !== "floor";
   document.getElementById("page-faq").hidden = page !== "faq";
   document.getElementById("page-city").hidden = page !== "city";
   if (page === "news") renderNews();
+  if (page === "photos") renderPhotos();
   if (page === "floor") renderFloor();
   if (page === "faq") renderFaq();
   if (page === "city") renderCity();
@@ -1181,6 +1207,12 @@ function renderSite() {
   if (page === "past") renderPast();
   if (page === "players") renderPlayers();
   if (page === "camp") renderCamp();
+}
+
+// ---------- Photos ----------
+function renderPhotos() {
+  document.getElementById("page-photos").innerHTML = `<div class="rhead"><h2>${icon("camera")} Photos</h2><p>Photos from the week are in a shared Google Photos album.</p></div>
+    <p><a class="drawbtn" href="${PHOTOS_URL}" target="_blank" rel="noopener" style="--c:var(--ink)">${icon("camera")}Open the album on Google Photos</a></p>`;
 }
 
 // ---------- Floor plan ----------
