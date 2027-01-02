@@ -64,6 +64,12 @@
           "bracket": "USA2"
         }
       ],
+      "withdrawals": [
+        {
+          "stage": "USA2 Semifinal",
+          "team": "Chen"
+        }
+      ],
       "manual_rr": {
         "2": [
           [

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20270102014043">
+<meta name="build" content="20270102035443">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -2765,7 +2765,7 @@ function drawTable(ev, D, roster, extra = 0) {
 // Knockout bracket with the teams still to be decided
 // A team that withdrew mid-match: KO_WITHDREW[ev][stage] = [team, ...]; the other team wins.
 // Same list as "withdrawals" in scoring/config.json; this covers the feed until its job restarts with that config.
-const KO_WITHDREW = { u21: { "USA1 Final": ["Blocher"], "USA2 Semifinal": ["Hoagland"] } };
+const KO_WITHDREW = { u26: { "USA2 Semifinal": ["Chen"] }, u21: { "USA1 Final": ["Blocher"], "USA2 Semifinal": ["Hoagland"] } };
 function koWithdrawn(ev, live) {
   const W = KO_WITHDREW[ev];
   if (!W) return live;
