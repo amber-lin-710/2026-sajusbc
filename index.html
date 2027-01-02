@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20270102003724">
+<meta name="build" content="20270102010454">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -344,6 +344,13 @@ table.st td.rk { font-weight: 700; color: var(--c); }
 #icats[hidden] { display: none; }
 #icats { padding-bottom: 4px; }
 a.drawbtn { text-decoration: none; }
+.phcall { display: grid; justify-items: center; gap: 14px; padding: 22px 16px 24px; margin-bottom: 18px; background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--accent); text-align: center; }
+.phbig { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(24px, 4.2vw, 38px); line-height: 1.15; text-wrap: balance; }
+.phnote { margin: 0 0 10px; color: var(--muted); }
+.phgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.phgrid a { display: block; line-height: 0; }
+.phgrid img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+@media (max-width: 820px) { .phgrid { grid-template-columns: repeat(2, 1fr); gap: 6px; } }
 #page-photos .rhead h2, #page-news .rhead h2, #page-city .rhead h2, #page-faq .rhead h2, #page-floor .rhead h2 { display: flex; align-items: center; gap: 8px; }
 /* Floor plan */
 .fmap { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--line); }
@@ -1210,9 +1217,28 @@ function renderSite() {
 }
 
 // ---------- Photos ----------
+// A sample of the shared album, shown as a preview: [file in photos/album/, what it shows]
+const PHOTO_PREVIEW = [
+  ["01-class", "A full room for a training camp class"],
+  ["08-play", "Players at the table during a match"],
+  ["02-mentor", "A mentor with two of the youngest players"],
+  ["07-room", "The playing room during a session"],
+  ["04-cards", "Two young players sorting their cards"],
+  ["10-lounge", "A practice deal in the lounge"],
+  ["05-tablets", "A table bidding on tablets"],
+  ["06-tree", "Four players with their cards by the tree"],
+  ["03-worksheets", "Working through a practice sheet"],
+  ["11-vugraph", "Watching the matches on vugraph"],
+  ["09-table", "Mid-hand at a practice table"],
+  ["12-study", "Going over hands between sessions"],
+];
 function renderPhotos() {
-  document.getElementById("page-photos").innerHTML = `<div class="rhead"><h2>${icon("camera")} Photos</h2><p>Photos from the week are in a shared Google Photos album.</p></div>
-    <p><a class="drawbtn" href="${PHOTOS_URL}" target="_blank" rel="noopener" style="--c:var(--ink)">${icon("camera")}Open the album on Google Photos</a></p>`;
+  const ext = 'target="_blank" rel="noopener"';
+  document.getElementById("page-photos").innerHTML = `<div class="rhead"><h2>${icon("camera")} Photos</h2></div>
+    <div class="phcall"><p class="phbig">Please add your photos to the shared Google Photos album!</p>
+      <a class="drawbtn" href="${PHOTOS_URL}" ${ext} style="--c:var(--ink)">${icon("camera")}Open the album on Google Photos</a></div>
+    <p class="phnote">A few photos from the week.<br>The full album has many more.</p>
+    <div class="phgrid">${PHOTO_PREVIEW.map(([f, alt]) => `<a href="${PHOTOS_URL}" ${ext}><img src="photos/album/${f}.jpg" alt="${esc(alt)}" width="1100" height="825" loading="lazy"></a>`).join("")}</div>`;
 }
 
 // ---------- Floor plan ----------
