@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20270102010827">
+<meta name="build" content="20270102014043">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Schedule, results and announcements for the 2026 Sam Amer Junior US Bridge Championships (USBF), Hyatt Regency Santa Clara.">
 <link rel="icon" href="favicon.png">
@@ -940,7 +940,7 @@ const PATHS = {
 };
 const icon = (name) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${PATHS[name]}"/></svg>`;
 function iconFor(it) {
-  if (it.k === "span") return /crazy/i.test(it.t) ? "party" : /mentor|Q&A/i.test(it.t) ? "chat" : "moon";
+  if (it.k === "span") return /crazy/i.test(it.t) ? "party" : /mentor|Q&A/i.test(it.t) ? "chat" : /award/i.test(it.t) ? "trophy" : "moon";
   return { camp: "camp", match: "match", ko: "trophy", meal: "meal", arrive: "bag" }[it.k] || "match";
 }
 const dayKind = (label) => /^Training camp/.test(label) ? "camp" : /^Arrivals/.test(label) ? "arrive" : "play";
@@ -1034,7 +1034,9 @@ const U16_MEALS = [["13:05","14:35","Lunch"],["18:45","20:00","Dinner"]];
 // Saturday: the morning starts 30 minutes later, after a 9:30 round of replacement boards for the U16 final and the
 // U26 Women; lunch is 60 minutes (1:35–2:35) and the afternoon is as on Friday
 const SAT_ROUNDS = [...seq("10:30", 55, 10, 3), ...seq("14:35", 55, 10, 4)];
-const SAT_MEALS = [["13:35","14:35","Lunch"],["18:45","20:00","Dinner"]];
+// Saturday: play ends at 6:45pm, the pairs awards ceremony is 7:00–7:15pm, then dinner
+const SAT_MEALS = [["13:35","14:35","Lunch"],["19:15","20:00","Dinner"]];
+const AWARDS = () => ["u26w", "u16", "chal"].map((ev) => ({ ev, s: "19:00", e: "19:15", k: "span", t: "Awards ceremony", notOverview: true }));
 const repl = (ev, s, e, n) => ({ ev, s, e, k: "match", t: "Replacement boards", n });
 // U16 Challenger: 13 pairs and a volunteer pair play a complete round robin of 13 rounds of 8 boards at the U16 final's
 // round times: 7 on Friday, 6 on Saturday, then a round of replacement boards at 5:50pm. A pair gets 10 VPs for its
@@ -1120,6 +1122,7 @@ const DAYS = [
       repl("u26w", "09:30", "10:20", "7 boards: 9–12 of round 7 and 17–19 of round 8"), ...play("u26w", SAT_ROUNDS, "Round", 13, 8, 1, SAT_MEALS),
       repl("u16", "09:30", "10:20", "5 boards: 20–24 of round 3"), ...play("u16", SAT_ROUNDS, "Round", 8, 8, 1, SAT_MEALS),
       ...play("chal", CHAL_SAT, "Round", 8, 8, 1, SAT_MEALS), repl("chal", "17:50", "18:45", "7 boards: 9–12 of round 2 and 17–19 of round 3"),
+      ...AWARDS(),
       MENTOR(),
     ] },
 ];
